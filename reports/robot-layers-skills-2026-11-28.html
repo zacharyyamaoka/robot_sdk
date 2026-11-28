@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Layers and Skills</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--card:#fff;--line:#e3e0d8;--accent:#2f6fb0;--good:#2e7d4f;--bad:#b0432f;--code:#f3f1ec;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#e9e7e1;--muted:#a3a19a;--card:#21211e;--line:#36352f;--accent:#7fb0e6;--good:#6cc191;--bad:#e08a76;--code:#2a2925;}}
+:root[data-theme="dark"]{--bg:#171715;--fg:#e9e7e1;--muted:#a3a19a;--card:#21211e;--line:#36352f;--accent:#7fb0e6;--good:#6cc191;--bad:#e08a76;--code:#2a2925;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.7rem;margin:0 0 6px} h2{font-size:1.25rem;margin:40px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px} h3{font-size:1.05rem;margin:22px 0 6px}
+.verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);padding:14px 16px;border-radius:8px}
+.muted{color:var(--muted)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top} th{font-weight:600}
+td.n{text-align:center;font-variant-numeric:tabular-nums} tr.pick td{background:color-mix(in srgb,var(--good) 12%,transparent)}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif} svg .sm{fill:var(--muted);font-size:11.5px}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5} svg .hw{fill:color-mix(in srgb,var(--accent) 14%,var(--card));stroke:var(--accent);stroke-width:1.5}
+svg .sk{fill:color-mix(in srgb,var(--good) 14%,var(--card));stroke:var(--good);stroke-width:1.5}
+</style>
+</head>
+<body><main>
+<h1>Robot layers and skills</h1>
+<p class="muted">2026-11-28 · answers "## APi feedback" in Daily Note Nov 28 · design only; nothing here is built yet</p>
+
+<div class="verdict">
+<strong>You're right: <code>twin.calibrate()</code> is in the wrong place. Calibration is something the robot <em>does</em>, so it's a <strong>robot skill</strong>. A skill reads and writes through a <code>HardwareInterface</code> and returns fitted parameters. The "twin" stops being an actor: it's just a sim backend fed fitted parameters.</strong>
+<ul>
+<li>Each layer gets one job. Parts are manufacturer data. Models are equations plus the backends built from them. The description composes parts and holds nominal values (bare, serializable). The HardwareInterface only reads and writes. Skills are everything the robot does. robot_bt composes skills.</li>
+<li>Most of this already exists. <code>robot_skills</code> (Nov 27) has <code>home_joints</code> and <code>recover_to_ready</code>, and <code>robot_bt</code> composes them. sim2real's calibration is already four steps (plan, measure, identify, score); only "measure" touches the robot.</li>
+<li><strong>Pick:</strong> <code>robot_skills.calibrate(hw, schedule)</code> is the truth. <code>robot.calibrate()</code> on the outer box is the convenience. A behaviour-tree subtree is how it's composed. sim2real becomes a math library with no robot verbs.</li>
+</ul>
+</div>
+
+<h2>The stack, one job per layer</h2>
+<svg viewBox="0 0 860 330" width="100%" role="img" aria-label="Layer stack from robot_msgs up to robot_bt">
+  <rect class="box" x="20" y="280" width="820" height="38" rx="7"/><text x="34" y="304"><tspan font-weight="600">robot_msgs</tspan>  types only: ServoCommand/State, JointTable, RobotConfig, HardwareInterface + BackendConfig protocols</text>
+  <rect class="box" x="20" y="236" width="400" height="38" rx="7"/><text x="34" y="260"><tspan font-weight="600">robot_parts</tspan>  manufacturer data (datasheets)</text>
+  <rect class="box" x="440" y="236" width="400" height="38" rx="7"/><text x="454" y="260"><tspan font-weight="600">robot_models</tspan>  equations per type + backends from them</text>
+  <rect class="box" x="20" y="192" width="820" height="38" rx="7"/><text x="34" y="216"><tspan font-weight="600">robot_description</tspan>  parts composed into one robot · nominal values · serializable, no behaviour</text>
+  <rect class="hw" x="20" y="134" width="820" height="52" rx="7"/><text x="34" y="157"><tspan font-weight="600">HardwareInterface</tspan>  connect(description, RobotConfig, parameters, BackendConfig) → read() / write(). Nothing else.</text>
+  <text class="sm" x="34" y="176">backends: MuJoCo · analytical · kinematic · real · remote (each a BackendConfig)</text>
+  <rect class="sk" x="20" y="76" width="820" height="52" rx="7"/><text x="34" y="99"><tspan font-weight="600">robot_skills</tspan>  everything the robot does: home · recover · calibrate · pick · place …</text>
+  <text class="sm" x="34" y="118">each skill: (hw, its own config) → typed result. The same call on sim and real.</text>
+  <rect class="box" x="20" y="18" width="820" height="52" rx="7"/><text x="34" y="41"><tspan font-weight="600">robot_bt</tspan> composes skills into tasks (Calibrate = Sequence(home, excite…, fit, evaluate)) · <tspan font-weight="600">RobotMind</tspan> picks the mission</text>
+  <text class="sm" x="34" y="60">the outer box (robot.calibrate(), robot.home()) is a thin front door here</text>
+</svg>
+<p class="muted">Dependencies point down only. The arrow you wrote, msgs → models → parts → description → hardware interface, is the order of the lower layers. Skills and robot_bt sit on top.</p>
+
+<h3>Where each thing you named lives</h3>
+<table>
+<tr><th>Thing</th><th>Lives in</th><th>Why</th></tr>
+<tr><td>Datasheet values, SKUs</td><td>robot_parts</td><td>"quite barebones, like the manufacturer info"</td></tr>
+<tr><td>MuJoCo, analytical, kinematic backends</td><td>robot_models (MuJoCo as an optional extra)</td><td>"in robot_models you can build all the backends". Today they sit in sim2real.hardware, so they move down.</td></tr>
+<tr><td>One robot's composition and nominal values</td><td>robot_description</td><td>bare and serializable, like a Keras config</td></tr>
+<tr><td>One copy's table, transports, homed zero</td><td>RobotConfig (robot_msgs type, a file per copy)</td><td>configured data, per copy</td></tr>
+<tr><td>Fitted parameters</td><td>a <code>Parameters</code> record per copy (data)</td><td>what calibration produces; the input to a sim backend</td></tr>
+<tr><td>Homing, recovery, calibration routines</td><td>robot_skills</td><td>"the routines need to live above this"; parts don't own them</td></tr>
+<tr><td>Calibration schedule</td><td>a robot_bt subtree, or a plain sequence of skills</td><td>"you could even compose with a behaviour tree"</td></tr>
+<tr><td>Fitting and scoring math</td><td>sim2real (a library: plan, identify, evaluate)</td><td>pure functions over recorded runs; it never touches a robot</td></tr>
+</table>
+
+<h3>What happens to the "twin"</h3>
+<p>It stops being a class with verbs. "The twin" is just a HardwareInterface on a sim backend fed this copy's fitted parameters:</p>
+<pre><code>twin = HardwareInterface.from_robot_description(rd, MujocoConfig(), config=CAN11, parameters=CAN11_FITTED)</code></pre>
+<p>That answers "does the hardware interface include the twin?" No. The parameters are an <em>input</em> when a sim backend is built, the same way a CAN id is an input when a real one is.</p>
+
+<h2>Where does <code>calibrate</code> live? 5 proposals</h2>
+<h3>Criteria (weight)</h3>
+<ul>
+<li><strong>One job per layer (5):</strong> the hardware interface reads and writes; the description holds data.</li>
+<li><strong>Same call on sim and real (5)</strong></li>
+<li><strong>Composes like every other skill (4):</strong> a behaviour tree can call it next to home and pick.</li>
+<li><strong>Readable from outside (3):</strong> <code>robot.calibrate()</code> reads naturally.</li>
+<li><strong>Migration cost from today (3):</strong> higher is cheaper.</li>
+</ul>
+
+<h3>P1 · <code>twin.calibrate(on=, hardware=)</code> (today)</h3>
+<pre><code>fitted = RobotTwin.from_robot_description(rd).calibrate(on="real", hardware=RealConfig())</code></pre>
+<h3>P2 · <code>hw.calibrate()</code></h3>
+<pre><code>hw = HardwareInterface.from_robot_description(rd, RealConfig(), config=CAN11)
+fitted = hw.calibrate()</code></pre>
+<h3>P3 · A skill: <code>robot_skills.calibrate(hw, schedule)</code></h3>
+<pre><code>from robot_skills import calibrate
+schedule = sim2real.plan(rd)                                   # what to excite, from the description
+result = calibrate(hw, schedule)                               # measure through hw; sim2real.identify + evaluate inside
+result.parameters, result.score, result.evidence               # a typed result, like HomingResult
+twin = HardwareInterface.from_robot_description(rd, MujocoConfig(), config=CAN11, parameters=result.parameters)</code></pre>
+<h3>P4 · The outer box: <code>robot.calibrate()</code></h3>
+<pre><code>robot = Robot(rd, config=CAN11, backend=RealConfig())         # description + config + hw + the skill library
+robot.home(); result = robot.calibrate(); robot.pick(item)     # each is a robot_skills call on robot.hw</code></pre>
+<h3>P5 · A behaviour-tree subtree in robot_bt</h3>
+<pre><code>Calibrate = Sequence("calibrate",
+    Skill(home_joints), ForEach(schedule.runs, Skill(run_excitation)),
+    Action(sim2real.identify), Action(sim2real.evaluate), Gate(score_ok))</code></pre>
+
+<table>
+<tr><th>Proposal</th><th>one job ×5</th><th>sim = real ×5</th><th>composes ×4</th><th>reads ×3</th><th>cost ×3</th><th>/100</th></tr>
+<tr><td>P1 twin.calibrate</td><td class="n">1</td><td class="n">4</td><td class="n">1</td><td class="n">3</td><td class="n">5</td><td class="n">53</td></tr>
+<tr><td>P2 hw.calibrate</td><td class="n">1</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">3</td><td class="n">61</td></tr>
+<tr class="pick"><td>P3 skill function</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n"><strong>91</strong></td></tr>
+<tr><td>P4 outer box method</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">85</td></tr>
+<tr><td>P5 behaviour-tree subtree</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">2</td><td class="n">2</td><td class="n">82</td></tr>
+</table>
+<p><strong>Pick: all three of P3, P4 and P5, each at its own level, not competing.</strong> P3 is the one implementation. P4 is your "outer box with a <code>.calibrate()</code>", sugar that calls P3 with the robot's own hw and schedule. P5 is how P3 is built inside once calibration has more than one step, which it always does (home, then excite, then fit). P1 and P2 go: P1 puts a verb on data, and P2 makes the read/write interface do everything.</p>
+
+<h2>One change to robot_skills as it is</h2>
+<p>Today's skills take a deployment executor with no arguments (<code>home_joints(execute)</code>). To make "the same skill on sim and real" true, a skill should take the <code>HardwareInterface</code> plus its own config: <code>home_joints(hw, HomingConfig(...))</code>. The executor form can stay as an adapter for procedures that still live inside deployment code (the five-bar's queue-backed homing). New skills take hw.</p>
+
+<h2>Migration path (when you say go; nothing started)</h2>
+<ol>
+<li><strong>Add <code>robot_skills.calibrate(hw, schedule)</code></strong> over sim2real's existing plan / identify / evaluate, returning <code>CalibrationResult</code>. <code>twin.calibrate</code> becomes a thin delegate, so nothing breaks. Proof: the golden equivalence test passes through the skill.</li>
+<li><strong>Move the sim backends</strong> from sim2real.hardware to robot_models.backends (MuJoCo as an extra). sim2real re-exports them for a release.</li>
+<li><strong>Retire RobotTwin's verbs.</strong> A "twin" is <code>from_robot_description(rd, MujocoConfig(), parameters=…)</code>, and fitted values are a <code>Parameters</code> record per copy.</li>
+<li><strong>A <code>Robot</code> outer box</strong> (description + config + hw + skills), and a robot_bt <code>Calibrate</code> subtree.</li>
+</ol>
+<p class="muted">Already decided earlier, still holding: the description stays bare (Nov 17); HardwareInterface is the one type (today); description + parameters + RobotConfig compose and are never written back (spec robot_msgs 8204eb9).</p>
+</main></body>
+</html>
