@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Types and Homing</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--card:#fff;--line:#e3e0d8;--accent:#2f6fb0;--good:#2e7d4f;--warn:#a5651a;--code:#f3f1ec;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#e9e7e1;--muted:#a3a19a;--card:#21211e;--line:#36352f;--accent:#7fb0e6;--good:#6cc191;--warn:#e0a860;--code:#2a2925;}}
+:root[data-theme="dark"]{--bg:#171715;--fg:#e9e7e1;--muted:#a3a19a;--card:#21211e;--line:#36352f;--accent:#7fb0e6;--good:#6cc191;--warn:#e0a860;--code:#2a2925;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.7rem;margin:0 0 6px} h2{font-size:1.25rem;margin:40px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px} h3{font-size:1.05rem;margin:22px 0 6px}
+.verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);padding:14px 16px;border-radius:8px}
+.warn{border-left-color:var(--warn)}
+.muted{color:var(--muted)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top} th{font-weight:600}
+td.n{text-align:center;font-variant-numeric:tabular-nums} tr.pick td{background:color-mix(in srgb,var(--good) 12%,transparent)}
+.tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+</style>
+</head>
+<body><main>
+<h1>Skill types, what a skill takes, and homing the pendulum</h1>
+<p class="muted">2026-11-28 · answers "# Whats next?" in Daily Note Nov 28 · design only; the code shown is a sketch, not run</p>
+
+<div class="verdict">
+<strong>Three answers.</strong>
+<ul>
+<li><strong>What a skill takes: one frozen record, this robot copy</strong> = description (nominal) + calibrated parameters + RobotConfig. That's the "HardwareDeployment" you reached for, as pure data. Skills read the <em>calibrated view</em> of the description from it, and nothing is written back.</li>
+<li><strong>Skill types: a frozen dataclass per skill, under an abstract base per type</strong> (<code>Home</code>, <code>Calibrate</code>, <code>Grasp</code>). The base fixes the signature (record in, a typed plan out). Each robot's subclass fills it in, and <code>Home.for_robot(copy)</code> auto-configures from the copy. The behaviour tree's <code>Home</code> node takes any <code>Home</code>.</li>
+<li><strong>Pendulum homing:</strong> a limp drop can be off by <strong>up to ±9.3°</strong> on CAN 11's twin of record (Coulomb 0.75 N·m vs gravity 4.66 N·m). A slow sweep in both directions, taking the zero crossing of the <em>mean</em> torque, cancels friction exactly in theory. Two-sided releases are the cross-check. Prove both on the twin against a hidden bottom first.</li>
+</ul>
+</div>
+
+<h2>1 · What a skill takes</h2>
+<p>You landed in the right place. A separate record "tells you immediately what it is" and keeps the values apart. It's also what today's spec already says: description + parameters + RobotConfig compose and are never written back (robot_msgs <code>8204eb9</code>).</p>
+<table>
+<tr><th>Piece</th><th>What it is</th><th>Changes when</th></tr>
+<tr><td>RobotDescription</td><td>nominal values, the same on every copy</td><td>redesign</td></tr>
+<tr><td>Parameters</td><td>calibrated values for <em>this copy</em> (friction, masses, offsets)</td><td>each calibration</td></tr>
+<tr><td>RobotConfig</td><td>where this copy is plugged in, plus its homed zero</td><td>rewiring, re-homing</td></tr>
+<tr><td><strong>the copy record</strong></td><td>all three, frozen and serializable</td><td>whenever any of them changes (a new record, never an edit)</td></tr>
+</table>
+<pre><code>copy = RobotCopy(description=PENDULUM, parameters=CAN11_FITTED_1128, config=CAN11)   # pure data, one file per copy
+copy.calibrated                     # the description's values with this copy's parameters applied: a VIEW, never written back
+copy.is_calibrated                  # parameters is not None
+hw   = HardwareInterface.connect(copy, MujocoConfig())    # the twin is just this; RealConfig() for the robot</code></pre>
+<ul>
+<li><strong>Your "CalibratedRobotDescription" is <code>copy.calibrated</code>:</strong> a read-only view. Everything you'd do from a description works on it, with the tuned numbers.</li>
+<li><strong>RobotTwin's iteration history</strong> (each fit, its score, the runs behind it) becomes a <em>calibration log</em>: a list of Parameters records with their evidence. It stops being the thing a skill takes.</li>
+<li><strong>Naming.</strong> The code already has a <code>HardwareDeployment</code>, but it holds backend <em>factories</em>, so it isn't pure data. My recommendation: make the copy record the one deployment type (description, parameters, config), and let the BackendConfig build the backend at connect, as already picked (P2). I've written <code>RobotCopy</code> above to keep the two apart until you pick the name.</li>
+<li><strong>So most skills take the copy, not a bare description</strong>, and read <code>copy.calibrated</code>. A skill that only needs nominal geometry can still take <code>copy.description</code>.</li>
+</ul>
+
+<h2>2 · Skill types: 5 proposals</h2>
+<h3>Criteria (weight)</h3>
+<ul>
+<li><strong>Pure (5):</strong> copy in, plan out, never sees the HardwareInterface (your rule from earlier today).</li>
+<li><strong>Semantic type for the behaviour tree (5):</strong> a tree says "Home" and any robot's Home fits, with no re-wiring per robot.</li>
+<li><strong>Auto-configures from the copy (4):</strong> "I really like auto configuring skills".</li>
+<li><strong>Readable and serializable config (3):</strong> a skill's settings are data you can log and diff.</li>
+<li><strong>Lightweight (3)</strong></li>
+</ul>
+
+<h3>P1 · Pure function plus a type alias</h3>
+<pre><code>Home = Callable[[RobotCopy], HomePlan]
+def home_pendulum(copy: RobotCopy) -> HomePlan: ...</code></pre>
+<h3>P2 · Callable frozen dataclass under an abstract base per type</h3>
+<pre><code>class Home(Skill[HomePlan]):                         # the TYPE: copy in, HomePlan out
+    @classmethod
+    def for_robot(cls, copy) -> "Home": ...         # auto-configure: pick the subclass + defaults from the copy
+
+@dataclass(frozen=True)
+class HomePendulumBottom(Home):                     # one IMPLEMENTATION, its settings as fields
+    sweeps: int = 3
+    speed_deg_s: float = 2.0
+    def __call__(self, copy: RobotCopy) -> HomePlan: ...   # pure</code></pre>
+<h3>P3 · Decorator registry with metadata</h3>
+<pre><code>@skill(type="home", returns=HomePlan, robots=("pendulum",))
+def home_pendulum(copy, *, sweeps=3): ...
+skills.find(type="home", robot=copy)                # the tree looks one up by type</code></pre>
+<h3>P4 · The type is the output type</h3>
+<pre><code>@dataclass(frozen=True)
+class HomePlan:                                     # what every Home must return
+    sequence: JointCommandSequence
+    expect: HomeExpect                              # what success looks like (zero defined, spread under tol)
+    def result(self, runs) -> HomingResult: ...     # how to read the outcome from the recorded run</code></pre>
+<h3>P5 · Skills as behaviour-tree node types with ports</h3>
+<pre><code>class Home(SkillNode):                              # like_keras-style typed ports
+    copy = In(RobotCopy); plan = Out(HomePlan)</code></pre>
+
+<table>
+<tr><th>Proposal</th><th>pure ×5</th><th>BT type ×5</th><th>auto ×4</th><th>config ×3</th><th>light ×3</th><th>/100</th></tr>
+<tr><td>P1 function + alias</td><td class="n">5</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">5</td><td class="n">64</td></tr>
+<tr class="pick"><td>P2 frozen callable + base</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n"><strong>94</strong></td></tr>
+<tr><td>P3 decorator registry</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">78</td></tr>
+<tr><td>P4 type = output type</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">79</td></tr>
+<tr><td>P5 BT node with ports</td><td class="n">3</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">70</td></tr>
+</table>
+<p><strong>Pick: P2, returning P4's typed plan.</strong></p>
+<ul>
+<li>The base class <em>is</em> the skill type, so a behaviour tree's <code>Home</code> node accepts any <code>Home</code>.</li>
+<li>The frozen fields are the skill's config, so they log, diff and serialize.</li>
+<li><code>for_robot(copy)</code> is the auto-configure.</li>
+<li><code>HomePlan</code> carries the sequence, what success looks like, and how to read the result.</li>
+</ul>
+<p class="muted">Prior art: scikit-learn estimators (frozen params + one method, the type is the base class); BehaviorTree.CPP node models (a node type declares its ports); RobMoSys's skill level (a skill type is a contract; robots supply implementations); and today's own <code>HomingResult</code> / <code>RecoveryResult</code> in robot_skills.</p>
+
+<h2>3 · Homing the 1-DOF pendulum</h2>
+<div class="verdict warn">
+<strong>"Cut power, it hangs at the bottom, about zero" can be off by up to ±9.3° on CAN 11.</strong> In the twin of record, Coulomb friction is 0.75 N·m against 4.66 N·m of gravity torque at 90°. A limp pendulum stops wherever gravity can't beat friction: |θ − bottom| ≤ asin(0.75/4.66) = 9.3°.
+</div>
+<table>
+<tr><th>Method</th><th>How</th><th>Error it leaves</th></tr>
+<tr><td>Limp drop</td><td>go limp, wait for Settled, record</td><td>anywhere in ±9.3°</td></tr>
+<tr><td>Limp drop × N</td><td>repeat, take the mean</td><td>only if the drops land on both sides. Released from the same side, they all stop on that side, so the bias stays.</td></tr>
+<tr><td>Dither</td><td>limp plus a decaying ± torque above 0.75 N·m, then settle</td><td>shrinks the band as the dither decays; leftover ≈ the band at the amplitude where it stops moving</td></tr>
+<tr><td>Two-sided release</td><td>release from +30°, record the rest; from −30°, record; average</td><td>friction stops it on opposite sides, so the mean cancels it when the band is symmetric</td></tr>
+<tr class="pick"><td><strong>Bidirectional slow sweep</strong></td><td>position-hold sweep up through the bottom then back, slowly; at each angle, measured torque = gravity ± friction; the mean of the up and down curves crosses zero at the bottom</td><td>friction cancels exactly in the mean; what's left is torque-sensing error and backlash</td></tr>
+</table>
+<p><strong>Recommendation:</strong> the sweep is the zero. Two-sided releases are the independent check, and they must agree within a set tolerance or the skill refuses. Both are plain JointCommandSequences built from primitives that exist: hold and move, the <code>Settled</code> condition, <code>Record</code> and <code>Reduce</code>. <code>Reduce(define=0, tolerance=…)</code> already "refuses on spread", which is exactly the check needed.</p>
+<pre><code>@dataclass(frozen=True)
+class HomePendulumBottom(Home):
+    sweep_deg: float = 25.0; speed_deg_s: float = 2.0; releases: int = 2; agree_deg: float = 0.5
+    def __call__(self, copy) -> HomePlan:
+        j = copy.config.joints.names[0]
+        steps = [sweep(j, +self.sweep_deg, self.speed_deg_s, record="up"),      # torque vs angle, going up
+                 sweep(j, -self.sweep_deg, self.speed_deg_s, record="down"),    # and coming back
+                 *two_sided_releases(j, 30.0, self.releases, record="rest"),    # the cross-check
+                 Reduce(joint=j, tag="rest", verify=True, tolerance=radians(self.agree_deg))]
+        return HomePlan(JointCommandSequence(name="home pendulum bottom", steps=steps),
+                        expect=HomeExpect(agree_deg=self.agree_deg),
+                        zero_from=mean_torque_zero_crossing("up", "down"))   # read from the recorded run, pure</code></pre>
+<p><strong>Prove it on the twin first</strong> (your sim-ground-truth rule): hide the bottom in the twin (offset it by a secret angle), run the skill, and check that it finds the bottom within 0.1°. Then run it with the real friction (0.75 N·m) and confirm the limp drop is visibly worse. Only after that, a slow run on CAN 11.</p>
+
+<h2>Decided for you · left</h2>
+<ul>
+<li><strong>Decided:</strong> skills take one frozen copy record. Skill types are P2 + P4. Pendulum homing is the sweep plus a two-sided check. All of this is design; nothing is built yet.</li>
+<li><strong>Yours to pick:</strong> the copy record's name: <code>HardwareDeployment</code> (reuse it, making it pure data) or <code>RobotCopy</code>. Default: reuse <code>HardwareDeployment</code>, since you reached for it.</li>
+<li><strong>Next leg, when you say go:</strong> the <code>Home</code> base and <code>HomePendulumBottom</code> in robot_skills, with the hidden-bottom test on the twin.</li>
+</ul>
+</main></body>
+</html>
