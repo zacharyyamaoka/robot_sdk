@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-28T19:48:59+00:00",
+ "generated": "2026-11-28T20:17:39+00:00",
  "sources": {
   "robot_sdk": "013a1b4",
-  "robot_msgs": "8204eb9",
+  "robot_msgs": "a8c19e6",
   "robot_models": "61b292c",
   "robot_controllers": "f32ab2b",
   "robot_reach": "6d1fcba",
@@ -12,9 +12,9 @@
   "robot_autonomy": "0f68b89",
   "robot_metrics": "f953427",
   "robot_activity": "2ebea6e",
-  "traj_compare": "67b2de8",
+  "traj_compare": "2354975",
   "robot_msg_viz": "39f526a",
-  "sim2real": "518490c",
+  "sim2real": "c5b4483",
   "robot_diagnostics": "441cbb0",
   "like_keras": "921b3ba",
   "robot_sdk_agent": "f0027b9",
@@ -56,7 +56,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "137 modules"
+     "evidence": "138 modules"
     }
    ]
   },
@@ -476,7 +476,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "125 modules"
+     "evidence": "126 modules"
     }
    ]
   },
@@ -708,6 +708,22 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.control.Command",
+   "name": "Command",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Set each joint in `commands` (one `JointCommand` per joint) from now on",
+   "docs_url": "https://robotmsgs.com/types/control/Command/"
+  },
+  {
+   "id": "robot_msgs.control.Condition",
+   "name": "Condition",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Wait until the `until` predicates hold (`mode` `all` or `any`)",
+   "docs_url": "https://robotmsgs.com/types/control/Condition/"
+  },
+  {
    "id": "robot_msgs.control.ControllerManager",
    "name": "ControllerManager",
    "package": "robot_msgs",
@@ -730,6 +746,14 @@
    "module": "robot_msgs.control",
    "what": "Done when the step has run `duration` seconds",
    "docs_url": "https://robotmsgs.com/types/control/Elapsed/"
+  },
+  {
+   "id": "robot_msgs.control.FollowEnded",
+   "name": "FollowEnded",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Every trajectory followed so far has played to its end and each of its joints is within `tolerance` (rad) of its last point",
+   "docs_url": "https://robotmsgs.com/types/control/FollowEnded/"
   },
   {
    "id": "robot_msgs.control.GroundTruth",
@@ -4309,6 +4333,26 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.Command",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:204",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Condition",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:203",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.EffortStall",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.j1_home.effort_stall",
@@ -4393,6 +4437,16 @@
    "kind": "imports",
    "symbol": "sim2real.sim.homing.wrist_real",
    "where": "src/sim2real/sim/homing/wrist_real.py:42",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.FollowEnded",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:203",
    "public": false,
    "declared": false,
    "verified": true
@@ -4613,6 +4667,16 @@
    "kind": "consumes",
    "symbol": "sim2real.sim.homing.wrist_gff.with_wrist_gravity_ff",
    "where": "src/sim2real/sim/homing/wrist_gff.py:120",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointCommandSequence",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.tape.tape_sequence",
+   "where": "src/sim2real/hardware/tape.py:209",
    "public": true,
    "declared": false,
    "verified": true
@@ -5372,7 +5436,7 @@
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "produces",
    "symbol": "sim2real.hardware.tape.robot_config_for",
-   "where": "src/sim2real/hardware/tape.py:120",
+   "where": "src/sim2real/hardware/tape.py:109",
    "public": true,
    "declared": false,
    "verified": true
@@ -5742,7 +5806,17 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "imports",
    "symbol": "sim2real.twin",
-   "where": "src/sim2real/twin.py:683",
+   "where": "src/sim2real/twin.py:748",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:205",
    "public": false,
    "declared": false,
    "verified": true

@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-28T01:05:08+00:00",
- "graph_generated": "2026-11-28T01:04:58+00:00",
+ "generated": "2026-11-28T19:11:43+00:00",
+ "graph_generated": "2026-11-28T19:11:30+00:00",
  "checks": [
   {
    "id": "tests",
@@ -42,11 +42,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main df7fd6b",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46089457112",
+     "detail": "test.yml passed on main 8204eb9",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46158131928",
      "workflow": "test.yml",
-     "sha": "df7fd6b",
-     "at": "2026-11-28T00:44:00Z"
+     "sha": "8204eb9",
+     "at": "2026-11-28T15:06:52Z"
     },
     "lint": {
      "state": "pass",
@@ -56,7 +56,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 92 shared types; uses none of them",
+     "detail": "defines 100 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -133,27 +133,30 @@
   {
    "id": "robot_controllers",
    "kind": "package",
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 04d0d58",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/45742321774",
+     "detail": "test.yml passed on main f32ab2b",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46156965929",
      "workflow": "test.yml",
-     "sha": "04d0d58",
-     "at": "2026-11-26T02:25:29Z"
+     "sha": "f32ab2b",
+     "at": "2026-11-28T14:53:24Z"
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/bench/stack_replay.py:87: public API robot_controllers.bench.stack_replay.PlantBackend consumes robot_msgs.control.JointTable, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/robot_controllers/bench/stack_replay.py:87: public API robot_controllers.bench.stack_replay.PlantBackend consumes robot_msgs.control.JointTable, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/bench/stack_replay.py:54: public API robot_controllers.bench.stack_replay.load_bundle_task produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_controllers/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "8 declared + verified · 26 found, not declared · 0 missing",
+     "detail": "8 declared + verified · 36 found, not declared · 0 missing",
      "verified": 8,
-     "found": 26,
+     "found": 36,
      "missing": 0
     },
     "release": {
@@ -470,11 +473,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main b4dbe8e",
-     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46091075532",
+     "detail": "test.yml failed on main 67b2de8",
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46150219902",
      "workflow": "test.yml",
-     "sha": "b4dbe8e",
-     "at": "2026-11-28T01:02:38Z"
+     "sha": "67b2de8",
+     "at": "2026-11-28T13:33:40Z"
     },
     "lint": {
      "state": "pass",
@@ -563,23 +566,28 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 7355462",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/45582384039",
+     "detail": "test.yml passed on main 518490c",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46162146841",
      "workflow": "test.yml",
-     "sha": "7355462",
-     "at": "2026-11-25T09:07:20Z"
+     "sha": "518490c",
+     "at": "2026-11-28T15:52:29Z"
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/hardware/tape.py:72: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/sim2real/hardware/tape.py:72: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/tape.py:41: public API sim2real.hardware.tape.commands produces robot_msgs.control.ServoCommand, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/mujoco.py:318: public API sim2real.hardware.mujoco.MjcfBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/tape.py:120: public API sim2real.hardware.tape.robot_config_for produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "20 declared + verified · 101 found, not declared · 0 missing",
+     "detail": "20 declared + verified · 129 found, not declared · 0 missing",
      "verified": 20,
-     "found": 101,
+     "found": 129,
      "missing": 0
     },
     "release": {
@@ -656,12 +664,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 7d942f9",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/45699121243",
+     "state": "fail",
+     "detail": "test.yml failed on main 921b3ba",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46157398664",
      "workflow": "test.yml",
-     "sha": "7d942f9",
-     "at": "2026-11-25T20:52:42Z"
+     "sha": "921b3ba",
+     "at": "2026-11-28T14:58:41Z"
     },
     "lint": {
      "state": "pass",
@@ -670,10 +678,10 @@
      "url": "https://github.com/zacharyyamaoka/like_keras/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "warn",
-     "detail": "0 declared + verified · 10 found, not declared · 0 missing: none of its type uses are declared",
-     "verified": 0,
-     "found": 10,
+     "state": "pass",
+     "detail": "6 declared + verified · 12 found, not declared · 0 missing",
+     "verified": 6,
+     "found": 12,
      "missing": 0
     },
     "release": {
@@ -815,8 +823,8 @@
  ],
  "summary": {
   "pass": 3,
-  "warn": 5,
-  "fail": 9,
+  "warn": 4,
+  "fail": 10,
   "unknown": 0
  }
 }
