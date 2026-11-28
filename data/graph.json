@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-28T19:11:30+00:00",
+ "generated": "2026-11-28T19:21:07+00:00",
  "sources": {
-  "robot_sdk": "5f71c99",
+  "robot_sdk": "d9aabc2",
   "robot_msgs": "8204eb9",
   "robot_models": "61b292c",
   "robot_controllers": "f32ab2b",

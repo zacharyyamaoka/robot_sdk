@@ -1,23 +1,23 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-26T19:08:20+00:00",
+ "generated": "2026-11-28T19:11:30+00:00",
  "sources": {
-  "robot_sdk": "74c3278",
-  "robot_msgs": "d8ff06d",
+  "robot_sdk": "5f71c99",
+  "robot_msgs": "8204eb9",
   "robot_models": "61b292c",
-  "robot_controllers": "04d0d58",
+  "robot_controllers": "f32ab2b",
   "robot_reach": "6d1fcba",
   "robot_thermal": "928622d",
   "robot_trajectories": "3351a11",
   "robot_autonomy": "0f68b89",
   "robot_metrics": "f953427",
   "robot_activity": "2ebea6e",
-  "traj_compare": "6524578",
+  "traj_compare": "67b2de8",
   "robot_msg_viz": "39f526a",
-  "sim2real": "7355462",
-  "robot_diagnostics": "2ab15cb",
-  "like_keras": "7d942f9",
-  "robot_sdk_agent": "706387f",
+  "sim2real": "518490c",
+  "robot_diagnostics": "441cbb0",
+  "like_keras": "921b3ba",
+  "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "a4794e3",
   "robot_collision": "19aa8d0"
  },
@@ -36,7 +36,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.6.0",
+   "version": "0.8.0",
    "deps": {
     "required": [],
     "extras": {
@@ -56,7 +56,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "119 modules"
+     "evidence": "137 modules"
     }
    ]
   },
@@ -124,13 +124,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "54 modules"
+     "evidence": "55 modules"
     },
     {
      "id": "cpp",
@@ -362,14 +362,15 @@
   {
    "id": "traj_compare",
    "pypi": "traj-compare",
-   "repo_url": "https://github.com/zacharyyamaoka/traj_compare",
+   "repo_url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer",
    "role": "viewer",
    "layer": "viewers",
    "one_line": "A/B trajectory comparison report; a runs workbench over many sites; trajectory and grasp coverage viewers",
    "summary": "Viewers on robot_msgs types, in three parts. Comparison: a turn-key A/B trajectory viewer that writes one static `report.html` (target vs sim vs real). Trajectory coverage (`traj_compare.coverage`: how much of a robot's joint limits, workspace and tool orientations a set of trajectories visits) and grasp coverage (`traj_compare.grasp_coverage`: how much of a gripper's jaw range, approach directions, rolls and offered area a set of GraspPose uses, and where the failures sat), each one payload feeding a data-ui workbench, Matplotlib, Viser and W&B; grasp coverage is also deployed as its own grasp dataset viewer (`grasp_viewer` link). Coverage of any list of dataclass records moved to its own package, dataclass_coverage.",
    "use_when": "Comparing runs (target vs sim vs real, before vs after), benchmark reports, \"how much of the space does this trajectory or grasp dataset cover?\". **Never write a bespoke trajectory plot or coverage page.**",
    "links": {
-    "github": "https://github.com/zacharyyamaoka/traj_compare",
+    "github": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer",
+    "site": "https://zacharyyamaoka.github.io/trajectory_comparison_viewer/",
     "pypi": "https://pypi.org/project/traj-compare/",
     "grasp_viewer": "https://grasp-viewer.zach-yamaoka.workers.dev"
    },
@@ -396,7 +397,7 @@
      "id": "python",
      "status": "full",
      "where": "src/traj_compare",
-     "evidence": "34 modules"
+     "evidence": "35 modules"
     }
    ]
   },
@@ -469,13 +470,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "117 modules"
+     "evidence": "125 modules"
     }
    ]
   },
@@ -486,8 +487,8 @@
    "role": "library",
    "layer": "checks",
    "one_line": "Diagnostics as pure functions: diagnose(config, data) -> Result",
-   "summary": "Robot Diagnostics (RobotDx). Diagnostics as checks: a diagnostic = a metric + a threshold, with a registry, records (ROS `DiagnosticStatus` shape), roll-ups and ~33 stock checks: tracking and stop error, ISO 9283, frequency response, fidelity, coverage, feedback, health, camera, events. Stdlib-only core; the stock maths (numpy, robot_metrics, sim2real) is the `stock` extra, imported lazily. The io-diagnostics app (dashboard, device tree) uses it.",
-   "use_when": "Is this robot, joint or sensor healthy? Pass/fail checks on runs, health dashboards, turning a metric into an alarm.",
+   "summary": "Robot Diagnostics (RobotDx). Diagnostics as checks: a diagnostic = a metric + a threshold, with a registry, records (ROS `DiagnosticStatus` shape), roll-ups and ~33 stock checks: tracking and stop error, ISO 9283, frequency response, fidelity, coverage, feedback, health, camera, events. JTC diagnostics (`stock.jtc`): one causal per-tick monitor over target, command and measured state (ros2 JTC tolerances, command sent, tick timing, torque residual, blocked / contact / collision, servo timeout and fault), the same numbers live and on a replay. Stdlib-only core; the stock maths (numpy, robot_metrics, sim2real) is the `stock` extra, imported lazily. The io-diagnostics app (dashboard, device tree) uses it.",
+   "use_when": "Is this robot, joint or sensor healthy? Pass/fail checks on runs, health dashboards, turning a metric into an alarm. A joint trajectory controller's per-tick diagnostics and collision detection.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_diagnostics",
     "pypi": "https://pypi.org/project/robot-diagnostics/"
@@ -510,7 +511,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_diagnostics",
-     "evidence": "28 modules"
+     "evidence": "29 modules"
     }
    ]
   },
@@ -545,7 +546,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "14 modules"
+     "evidence": "15 modules"
     },
     {
      "id": "cpp",
@@ -699,6 +700,22 @@
    "docs_url": "https://robotmsgs.com/types/compare/Violation/"
   },
   {
+   "id": "robot_msgs.control.BackendUnavailable",
+   "name": "BackendUnavailable",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "A deployment's backend cannot be opened here (no hardware, no driver, refused on purpose)",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.ControllerManager",
+   "name": "ControllerManager",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "See the module docstring",
+   "docs_url": null
+  },
+  {
    "id": "robot_msgs.control.EffortStall",
    "name": "EffortStall",
    "package": "robot_msgs",
@@ -715,6 +732,22 @@
    "docs_url": "https://robotmsgs.com/types/control/Elapsed/"
   },
   {
+   "id": "robot_msgs.control.GroundTruth",
+   "name": "GroundTruth",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "The simulator's truth for joints `name[i]` at `header.stamp` (s), the instant its sample was taken",
+   "docs_url": "https://robotmsgs.com/types/control/GroundTruth/"
+  },
+  {
+   "id": "robot_msgs.control.HardwareInterface",
+   "name": "HardwareInterface",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "A deployment opened on one backend: `read()` / `write()` joint-named; see the module docstring",
+   "docs_url": null
+  },
+  {
    "id": "robot_msgs.control.JointCommand",
    "name": "JointCommand",
    "package": "robot_msgs",
@@ -723,11 +756,19 @@
    "docs_url": "https://robotmsgs.com/types/control/JointCommand/"
   },
   {
+   "id": "robot_msgs.control.JointCommandController",
+   "name": "JointCommandController",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "The one writer to `joint_names`; see the module docstring",
+   "docs_url": null
+  },
+  {
    "id": "robot_msgs.control.JointCommandSequence",
    "name": "JointCommandSequence",
    "package": "robot_msgs",
    "module": "robot_msgs.control",
-   "what": "The steps in order for joints `joint_names`, plus one abort guard for every step",
+   "what": "A recipe read top to bottom: `steps` are `JointCommandStep`s or (0.8) the primitives `Command`, `Delay`, `Condition`; lists inside `steps` are flattened, so helper calls compose directly: `JointCommandSequence(steps=[find_hardstop(...), move_to(...)])`",
    "docs_url": "https://robotmsgs.com/types/control/JointCommandSequence/"
   },
   {
@@ -747,12 +788,28 @@
    "docs_url": "https://robotmsgs.com/types/control/JointCommandStep/"
   },
   {
+   "id": "robot_msgs.control.JointTable",
+   "name": "JointTable",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Joint name -> `Servo`, in joint order; the only place a CAN id or transport key lives",
+   "docs_url": "https://robotmsgs.com/types/control/JointTable/"
+  },
+  {
    "id": "robot_msgs.control.Reached",
    "name": "Reached",
    "package": "robot_msgs",
    "module": "robot_msgs.control",
    "what": "Done when every listed joint's setpoint is at its target and the joint is within `tolerance` of it, slower than `speed`, for `dwell` seconds",
    "docs_url": "https://robotmsgs.com/types/control/Reached/"
+  },
+  {
+   "id": "robot_msgs.control.Servo",
+   "name": "Servo",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "One joint's servo: where it is on the bus, and ``joint = sign * servo + offset_rad``",
+   "docs_url": "https://robotmsgs.com/types/control/Servo/"
   },
   {
    "id": "robot_msgs.control.ServoCommand",
@@ -1009,6 +1066,14 @@
    "module": "robot_msgs.manipulation",
    "what": "The waypoints in order, all in `header.frame_id`, for the tool frame `tool_frame`",
    "docs_url": "https://robotmsgs.com/types/manipulation/WaypointAction/"
+  },
+  {
+   "id": "robot_msgs.robot.RobotConfig",
+   "name": "RobotConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.robot",
+   "what": "Component name → that component's configuration message, e.g",
+   "docs_url": "https://robotmsgs.com/types/robot/RobotConfig/"
   },
   {
    "id": "robot_msgs.sensor.CameraInfo",
@@ -1404,6 +1469,16 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.control.ControllerManager",
+   "kind": "imports",
+   "symbol": "robot_controllers.bench.stack_replay",
+   "where": "src/robot_controllers/bench/stack_replay.py:33",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
    "symbol": "robot_controllers.bench.rungs",
@@ -1414,10 +1489,30 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "imports",
+   "symbol": "robot_controllers.bench.stack_replay",
+   "where": "src/robot_controllers/bench/stack_replay.py:33",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
    "symbol": "robot_controllers.bench.rungs",
    "where": "src/robot_controllers/bench/rungs.py:33",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.JointCommandController",
+   "kind": "imports",
+   "symbol": "robot_controllers.bench.stack_replay",
+   "where": "src/robot_controllers/bench/stack_replay.py:33",
    "public": false,
    "declared": false,
    "verified": true
@@ -1444,10 +1539,30 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.stack_replay.PlantBackend",
+   "where": "src/robot_controllers/bench/stack_replay.py:87",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
    "symbol": "robot_controllers.bench.rungs",
    "where": "src/robot_controllers/bench/rungs.py:33",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "robot_controllers.bench.stack_replay",
+   "where": "src/robot_controllers/bench/stack_replay.py:33",
    "public": false,
    "declared": false,
    "verified": true
@@ -1470,6 +1585,16 @@
    "where": "src/robot_controllers/bench/plant.py:190",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.stack_replay.PlantBackend.write",
+   "where": "src/robot_controllers/bench/stack_replay.py:95",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -1540,6 +1665,16 @@
    "where": "src/robot_controllers/bench/plant.py:165",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.stack_replay.PlantBackend.read",
+   "where": "src/robot_controllers/bench/stack_replay.py:92",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -1619,6 +1754,16 @@
    "symbol": "robot_controllers.bench.plant",
    "where": "src/robot_controllers/bench/plant.py:36",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.stack_replay.replay",
+   "where": "src/robot_controllers/bench/stack_replay.py:151",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -1730,6 +1875,26 @@
    "where": "src/robot_controllers/controllers/layout.py:462",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.stack_replay.load_bundle_task",
+   "where": "src/robot_controllers/bench/stack_replay.py:54",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.stack_replay.trajectory_from_samples",
+   "where": "src/robot_controllers/bench/stack_replay.py:73",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -2417,7 +2582,7 @@
    "type": "robot_msgs.compare.Tolerances",
    "kind": "consumes",
    "symbol": "traj_compare.dataset.write_dataset_report",
-   "where": "src/traj_compare/dataset.py:2108",
+   "where": "src/traj_compare/dataset.py:2112",
    "public": true,
    "declared": false,
    "verified": true
@@ -2497,7 +2662,7 @@
    "type": "robot_msgs.trajectory.JointLimits",
    "kind": "consumes",
    "symbol": "traj_compare.model.Comparison.joint_limits",
-   "where": "src/traj_compare/model.py:607",
+   "where": "src/traj_compare/model.py:609",
    "public": true,
    "declared": false,
    "verified": true
@@ -2567,7 +2732,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "traj_compare.rerun_target_run.target_vs_run_blueprint",
-   "where": "src/traj_compare/rerun_target_run.py:683",
+   "where": "src/traj_compare/rerun_target_run.py:688",
    "public": true,
    "declared": false,
    "verified": true
@@ -2577,7 +2742,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "traj_compare.rerun_target_run.write_target_vs_run_rrd",
-   "where": "src/traj_compare/rerun_target_run.py:694",
+   "where": "src/traj_compare/rerun_target_run.py:700",
    "public": true,
    "declared": false,
    "verified": true
@@ -2617,7 +2782,7 @@
    "type": "robot_msgs.trajectory.PoseTrajectory",
    "kind": "consumes",
    "symbol": "traj_compare.rerun_target_run.target_vs_run_blueprint",
-   "where": "src/traj_compare/rerun_target_run.py:684",
+   "where": "src/traj_compare/rerun_target_run.py:689",
    "public": true,
    "declared": false,
    "verified": true
@@ -2627,7 +2792,7 @@
    "type": "robot_msgs.trajectory.PoseTrajectory",
    "kind": "consumes",
    "symbol": "traj_compare.rerun_target_run.write_target_vs_run_rrd",
-   "where": "src/traj_compare/rerun_target_run.py:698",
+   "where": "src/traj_compare/rerun_target_run.py:704",
    "public": true,
    "declared": false,
    "verified": true
@@ -4094,6 +4259,56 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mujoco",
+   "where": "src/sim2real/hardware/mujoco.py:35",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.real",
+   "where": "src/sim2real/hardware/real.py:47",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.remote",
+   "where": "src/sim2real/hardware/remote.py:17",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.simple",
+   "where": "src/sim2real/hardware/simple.py:22",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:31",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.EffortStall",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.j1_home.effort_stall",
@@ -4179,6 +4394,36 @@
    "symbol": "sim2real.sim.homing.wrist_real",
    "where": "src/sim2real/sim/homing/wrist_real.py:42",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.GroundTruth",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mujoco",
+   "where": "src/sim2real/hardware/mujoco.py:35",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.GroundTruth",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.simple",
+   "where": "src/sim2real/hardware/simple.py:22",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.tape.play",
+   "where": "src/sim2real/hardware/tape.py:72",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -4684,6 +4929,26 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum",
+   "where": "src/sim2real/hardware/pendulum.py:18",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:31",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.Reached",
    "kind": "consumes",
    "symbol": "sim2real.sim.homing.sag_proof.still_at_target",
@@ -4700,6 +4965,96 @@
    "where": "src/sim2real/sim/homing/sag_proof.py:69",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum",
+   "where": "src/sim2real/hardware/pendulum.py:18",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:31",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.commands.capped",
+   "where": "src/sim2real/hardware/commands.py:31",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.commands.servo_mode",
+   "where": "src/sim2real/hardware/commands.py:19",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
+   "where": "src/sim2real/hardware/mujoco.py:327",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.mujoco.RackTwinBackend.write",
+   "where": "src/sim2real/hardware/mujoco.py:200",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.real.RackBoardBackend.write",
+   "where": "src/sim2real/hardware/real.py:232",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
+   "where": "src/sim2real/hardware/simple.py:127",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.simple.KinematicBackend.write",
+   "where": "src/sim2real/hardware/simple.py:68",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -4748,6 +5103,46 @@
    "kind": "consumes",
    "symbol": "sim2real.sim.homing.wrist_real.RealWristPlant.tick",
    "where": "src/sim2real/sim/homing/wrist_real.py:114",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.tape.commands",
+   "where": "src/sim2real/hardware/tape.py:41",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
+   "where": "src/sim2real/hardware/mujoco.py:318",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.mujoco.RackTwinBackend.read",
+   "where": "src/sim2real/hardware/mujoco.py:179",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.real.RackBoardBackend.read",
+   "where": "src/sim2real/hardware/real.py:210",
    "public": true,
    "declared": false,
    "verified": true
@@ -4974,6 +5369,16 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.robot.RobotConfig",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.tape.robot_config_for",
+   "where": "src/sim2real/hardware/tape.py:120",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.reset",
@@ -5166,6 +5571,46 @@
    "package": "sim2real",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "sim2real.hardware.mujoco",
+   "where": "src/sim2real/hardware/mujoco.py:36",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.real",
+   "where": "src/sim2real/hardware/real.py:48",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.simple",
+   "where": "src/sim2real/hardware/simple.py:23",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.tape",
+   "where": "src/sim2real/hardware/tape.py:33",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "sim2real.real",
    "where": "src/sim2real/real.py:290",
    "public": false,
@@ -5297,7 +5742,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "imports",
    "symbol": "sim2real.twin",
-   "where": "src/sim2real/twin.py:673",
+   "where": "src/sim2real/twin.py:683",
    "public": false,
    "declared": false,
    "verified": true
@@ -5334,6 +5779,86 @@
   },
   {
    "package": "like_keras",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "consumes",
+   "symbol": "like_keras.hardware_interface.serve_hardware_interface",
+   "where": "src/like_keras/hardware_interface.py:150",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "produces",
+   "symbol": "like_keras.hardware_interface.attached_hardware_interface",
+   "where": "src/like_keras/hardware_interface.py:278",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "consumes",
+   "symbol": "like_keras.hardware_interface.AttachedBackend",
+   "where": "src/like_keras/hardware_interface.py:192",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "produces",
+   "symbol": "like_keras.hardware_interface.identity_table",
+   "where": "src/like_keras/hardware_interface.py:178",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "like_keras.hardware_interface",
+   "where": "src/like_keras/hardware_interface.py:64",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "like_keras.hardware_interface.AttachedBackend.write",
+   "where": "src/like_keras/hardware_interface.py:237",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "like_keras.hardware_interface.AttachedBackend.read",
+   "where": "src/like_keras/hardware_interface.py:222",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "imports",
+   "symbol": "like_keras.hardware_interface",
+   "where": "src/like_keras/hardware_interface.py:65",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "imports",
    "symbol": "like_keras.attach",
@@ -5368,16 +5893,6 @@
    "kind": "imports",
    "symbol": "like_keras.backends.inproc",
    "where": "src/like_keras/backends/inproc.py:717",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "like_keras.codec",
-   "where": "src/like_keras/codec.py:294",
    "public": false,
    "declared": false,
    "verified": true
@@ -5388,6 +5903,16 @@
    "kind": "imports",
    "symbol": "like_keras.component",
    "where": "src/like_keras/component.py:365",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "like_keras.hardware_interface",
+   "where": "src/like_keras/hardware_interface.py:66",
    "public": false,
    "declared": false,
    "verified": true
