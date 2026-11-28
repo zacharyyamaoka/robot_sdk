@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-28T14:33:08+00:00",
- "graph_generated": "2026-11-28T14:32:55+00:00",
+ "generated": "2026-11-28T14:39:24+00:00",
+ "graph_generated": "2026-11-28T14:39:13+00:00",
  "checks": [
   {
    "id": "tests",
@@ -656,31 +656,24 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 8f51ef2",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46154863514",
+     "state": "running",
+     "detail": "test.yml is running on main 72b4cfb",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46155716730",
      "workflow": "test.yml",
-     "sha": "8f51ef2",
-     "at": "2026-11-28T14:28:52Z"
+     "sha": "72b4cfb",
+     "at": "2026-11-28T14:38:39Z"
     },
     "lint": {
-     "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/like_keras/hardware_interface.py:150: public API like_keras.hardware_interface.serve_hardware_interface consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
-     "failures": [
-      "src/like_keras/hardware_interface.py:150: public API like_keras.hardware_interface.serve_hardware_interface consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
-      "src/like_keras/hardware_interface.py:278: public API like_keras.hardware_interface.attached_hardware_interface produces robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
-      "src/like_keras/hardware_interface.py:192: public API like_keras.hardware_interface.AttachedBackend consumes robot_msgs.control.JointTable, which robot-sdk.toml doesn't declare",
-      "src/like_keras/hardware_interface.py:178: public API like_keras.hardware_interface.identity_table produces robot_msgs.control.JointTable, which robot-sdk.toml doesn't declare",
-      "src/like_keras/hardware_interface.py:237: public API like_keras.hardware_interface.AttachedBackend.write consumes robot_msgs.control.ServoCommand, which robot-sdk.toml doesn't declare",
-      "src/like_keras/hardware_interface.py:222: public API like_keras.hardware_interface.AttachedBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare"
-     ],
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
      "url": "https://github.com/zacharyyamaoka/like_keras/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "warn",
-     "detail": "0 declared + verified · 19 found, not declared · 0 missing: none of its type uses are declared",
-     "verified": 0,
-     "found": 19,
+     "state": "pass",
+     "detail": "6 declared + verified · 13 found, not declared · 0 missing",
+     "verified": 6,
+     "found": 13,
      "missing": 0
     },
     "release": {

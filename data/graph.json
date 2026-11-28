@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-28T14:32:55+00:00",
+ "generated": "2026-11-28T14:39:13+00:00",
  "sources": {
   "robot_sdk": "3252ed8",
   "robot_msgs": "1efa875",
@@ -16,7 +16,7 @@
   "robot_msg_viz": "39f526a",
   "sim2real": "7355462",
   "robot_diagnostics": "441cbb0",
-  "like_keras": "8f51ef2",
+  "like_keras": "72b4cfb",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "a4794e3",
   "robot_collision": "19aa8d0"
@@ -540,7 +540,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "fail",
+   "lint": "pass",
    "languages": [
     {
      "id": "python",
@@ -5364,7 +5364,7 @@
    "symbol": "like_keras.hardware_interface.serve_hardware_interface",
    "where": "src/like_keras/hardware_interface.py:150",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5374,7 +5374,7 @@
    "symbol": "like_keras.hardware_interface.attached_hardware_interface",
    "where": "src/like_keras/hardware_interface.py:278",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5384,7 +5384,7 @@
    "symbol": "like_keras.hardware_interface.AttachedBackend",
    "where": "src/like_keras/hardware_interface.py:192",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5394,7 +5394,7 @@
    "symbol": "like_keras.hardware_interface.identity_table",
    "where": "src/like_keras/hardware_interface.py:178",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5414,7 +5414,7 @@
    "symbol": "like_keras.hardware_interface.AttachedBackend.write",
    "where": "src/like_keras/hardware_interface.py:237",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5424,7 +5424,7 @@
    "symbol": "like_keras.hardware_interface.AttachedBackend.read",
    "where": "src/like_keras/hardware_interface.py:222",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
