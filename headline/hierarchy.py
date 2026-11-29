@@ -326,7 +326,7 @@ ROLE_BY_CLASS = {  # like_keras classes -> where they sit in the sense / decide 
 PLAIN = {  # plain words beside each like_keras child's own name
     "hw": "Hardware", "detector": "Item detector", "policy": "Policy", "controller": "Controller",
     "recorder": "Camera recorder", "trace": "Joint trace", "logger": "Logger", "servos": "Servos",
-    "overhead_cam": "Overhead camera", "front_cam": "Front camera", "joint_hwi": "Joint hardware interface",
+    "overhead_cam": "Overhead camera", "front_cam": "Front camera", "joint_hw": "Joint hardware interface", "joint_hwi": "Joint hardware interface",
     "bt": "Behaviour tree", "skills": "Skills",
 }
 
