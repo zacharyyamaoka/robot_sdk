@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-29T10:38:20+00:00",
- "graph_generated": "2026-11-29T10:38:00+00:00",
+ "generated": "2026-11-29T14:25:00+00:00",
+ "graph_generated": "2026-11-29T14:24:42+00:00",
  "checks": [
   {
    "id": "tests",
@@ -38,15 +38,15 @@
   {
    "id": "robot_msgs",
    "kind": "package",
-   "state": "pass",
+   "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 64789ef",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46251467394",
+     "state": "fail",
+     "detail": "test.yml failed on main 70ebbe6",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46264026454",
      "workflow": "test.yml",
-     "sha": "64789ef",
-     "at": "2026-11-29T10:16:02Z"
+     "sha": "70ebbe6",
+     "at": "2026-11-29T12:46:38Z"
     },
     "lint": {
      "state": "pass",
@@ -678,11 +678,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 98a9f1e",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46251707401",
+     "detail": "test.yml failed on main 70a8eae",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46260522011",
      "workflow": "test.yml",
-     "sha": "98a9f1e",
-     "at": "2026-11-29T10:19:00Z"
+     "sha": "70a8eae",
+     "at": "2026-11-29T12:06:15Z"
     },
     "lint": {
      "state": "pass",
@@ -835,9 +835,9 @@
   }
  ],
  "summary": {
-  "pass": 3,
+  "pass": 2,
   "warn": 4,
-  "fail": 10,
+  "fail": 11,
   "unknown": 0
  }
 }

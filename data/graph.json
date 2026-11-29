@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-29T10:38:00+00:00",
+ "generated": "2026-11-29T14:24:42+00:00",
  "sources": {
-  "robot_sdk": "013a1b4",
-  "robot_msgs": "64789ef",
+  "robot_sdk": "4146acc",
+  "robot_msgs": "70ebbe6",
   "robot_models": "8c53364",
   "robot_controllers": "f32ab2b",
   "robot_reach": "6d1fcba",
@@ -16,7 +16,7 @@
   "robot_msg_viz": "39f526a",
   "sim2real": "adf8d89",
   "robot_diagnostics": "441cbb0",
-  "like_keras": "98a9f1e",
+  "like_keras": "70a8eae",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "a4794e3",
   "robot_collision": "19aa8d0"
@@ -36,7 +36,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.9.0",
+   "version": "0.10.0",
    "deps": {
     "required": [],
     "extras": {
@@ -6680,7 +6680,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "imports",
    "symbol": "like_keras.backends.inproc",
-   "where": "src/like_keras/backends/inproc.py:718",
+   "where": "src/like_keras/backends/inproc.py:734",
    "public": false,
    "declared": false,
    "verified": true
@@ -6700,7 +6700,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "like_keras.backends.inproc",
-   "where": "src/like_keras/backends/inproc.py:718",
+   "where": "src/like_keras/backends/inproc.py:734",
    "public": false,
    "declared": false,
    "verified": true
@@ -6710,7 +6710,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "like_keras.component",
-   "where": "src/like_keras/component.py:766",
+   "where": "src/like_keras/component.py:833",
    "public": false,
    "declared": false,
    "verified": true
@@ -6740,7 +6740,7 @@
    "type": "robot_msgs.std.LogRecord",
    "kind": "imports",
    "symbol": "like_keras.component",
-   "where": "src/like_keras/component.py:766",
+   "where": "src/like_keras/component.py:833",
    "public": false,
    "declared": false,
    "verified": true
@@ -6760,7 +6760,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "imports",
    "symbol": "like_keras.backends.inproc",
-   "where": "src/like_keras/backends/inproc.py:718",
+   "where": "src/like_keras/backends/inproc.py:734",
    "public": false,
    "declared": false,
    "verified": true
