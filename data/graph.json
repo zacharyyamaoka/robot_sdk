@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-28T20:17:39+00:00",
+ "generated": "2026-11-29T01:26:03+00:00",
  "sources": {
   "robot_sdk": "013a1b4",
-  "robot_msgs": "a8c19e6",
-  "robot_models": "61b292c",
+  "robot_msgs": "06da7ad",
+  "robot_models": "2d65d4a",
   "robot_controllers": "f32ab2b",
   "robot_reach": "6d1fcba",
   "robot_thermal": "928622d",
@@ -12,11 +12,11 @@
   "robot_autonomy": "0f68b89",
   "robot_metrics": "f953427",
   "robot_activity": "2ebea6e",
-  "traj_compare": "2354975",
+  "traj_compare": "72c3197",
   "robot_msg_viz": "39f526a",
-  "sim2real": "c5b4483",
+  "sim2real": "90f97e0",
   "robot_diagnostics": "441cbb0",
-  "like_keras": "921b3ba",
+  "like_keras": "c9fae9f",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "a4794e3",
   "robot_collision": "19aa8d0"
@@ -56,7 +56,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "138 modules"
+     "evidence": "139 modules"
     }
    ]
   },
@@ -4356,7 +4356,7 @@
    "type": "robot_msgs.control.EffortStall",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.j1_home.effort_stall",
-   "where": "src/sim2real/sim/homing/j1_home.py:69",
+   "where": "src/sim2real/sim/homing/j1_home.py:75",
    "public": true,
    "declared": true,
    "verified": true
@@ -4526,7 +4526,7 @@
    "type": "robot_msgs.control.JointCommand",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.j1_home.back_command",
-   "where": "src/sim2real/sim/homing/j1_home.py:74",
+   "where": "src/sim2real/sim/homing/j1_home.py:80",
    "public": true,
    "declared": false,
    "verified": true
@@ -4716,7 +4716,7 @@
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.j1_home.j1_home_sequence",
-   "where": "src/sim2real/sim/homing/j1_home.py:80",
+   "where": "src/sim2real/sim/homing/j1_home.py:86",
    "public": true,
    "declared": true,
    "verified": true
@@ -5056,7 +5056,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.capped",
-   "where": "src/sim2real/hardware/commands.py:31",
+   "where": "src/sim2real/hardware/commands.py:50",
    "public": true,
    "declared": false,
    "verified": true
@@ -5066,7 +5066,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.servo_mode",
-   "where": "src/sim2real/hardware/commands.py:19",
+   "where": "src/sim2real/hardware/commands.py:38",
    "public": true,
    "declared": false,
    "verified": true
@@ -5076,7 +5076,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:327",
+   "where": "src/sim2real/hardware/mujoco.py:336",
    "public": true,
    "declared": false,
    "verified": true
@@ -5086,7 +5086,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:200",
+   "where": "src/sim2real/hardware/mujoco.py:205",
    "public": true,
    "declared": false,
    "verified": true
@@ -5096,7 +5096,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.real.RackBoardBackend.write",
-   "where": "src/sim2real/hardware/real.py:232",
+   "where": "src/sim2real/hardware/real.py:238",
    "public": true,
    "declared": false,
    "verified": true
@@ -5106,7 +5106,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
-   "where": "src/sim2real/hardware/simple.py:127",
+   "where": "src/sim2real/hardware/simple.py:142",
    "public": true,
    "declared": false,
    "verified": true
@@ -5116,7 +5116,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.KinematicBackend.write",
-   "where": "src/sim2real/hardware/simple.py:68",
+   "where": "src/sim2real/hardware/simple.py:79",
    "public": true,
    "declared": false,
    "verified": true
@@ -5126,7 +5126,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.tick",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:649",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:660",
    "public": true,
    "declared": false,
    "verified": true
@@ -5186,7 +5186,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:318",
+   "where": "src/sim2real/hardware/mujoco.py:327",
    "public": true,
    "declared": false,
    "verified": true
@@ -5196,7 +5196,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:179",
+   "where": "src/sim2real/hardware/mujoco.py:184",
    "public": true,
    "declared": false,
    "verified": true
@@ -5206,7 +5206,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.real.RackBoardBackend.read",
-   "where": "src/sim2real/hardware/real.py:210",
+   "where": "src/sim2real/hardware/real.py:216",
    "public": true,
    "declared": false,
    "verified": true
@@ -5446,7 +5446,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.reset",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:485",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:491",
    "public": true,
    "declared": false,
    "verified": true
@@ -5456,7 +5456,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.state",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:716",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:727",
    "public": true,
    "declared": false,
    "verified": true
@@ -5466,7 +5466,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.tick",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:649",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:660",
    "public": true,
    "declared": false,
    "verified": true
@@ -5936,7 +5936,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "imports",
    "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:378",
+   "where": "src/like_keras/attach.py:392",
    "public": false,
    "declared": false,
    "verified": true
@@ -5956,7 +5956,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:378",
+   "where": "src/like_keras/attach.py:383",
    "public": false,
    "declared": false,
    "verified": true
@@ -5995,6 +5995,16 @@
    "package": "like_keras",
    "type": "robot_msgs.std.LogRecord",
    "kind": "imports",
+   "symbol": "like_keras.attach",
+   "where": "src/like_keras/attach.py:383",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "imports",
    "symbol": "like_keras.component",
    "where": "src/like_keras/component.py:365",
    "public": false,
@@ -6006,7 +6016,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "imports",
    "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:378",
+   "where": "src/like_keras/attach.py:392",
    "public": false,
    "declared": false,
    "verified": true

@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-28T20:17:57+00:00",
- "graph_generated": "2026-11-28T20:17:39+00:00",
+ "generated": "2026-11-29T01:26:22+00:00",
+ "graph_generated": "2026-11-29T01:26:03+00:00",
  "checks": [
   {
    "id": "tests",
@@ -42,11 +42,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main a8c19e6",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46183693546",
+     "detail": "test.yml passed on main 06da7ad",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46204841282",
      "workflow": "test.yml",
-     "sha": "a8c19e6",
-     "at": "2026-11-28T19:55:43Z"
+     "sha": "06da7ad",
+     "at": "2026-11-29T00:07:11Z"
     },
     "lint": {
      "state": "pass",
@@ -90,11 +90,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 61b292c",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/45545267196",
+     "detail": "test.yml passed on main 2d65d4a",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46202316712",
      "workflow": "test.yml",
-     "sha": "61b292c",
-     "at": "2026-11-25T04:13:15Z"
+     "sha": "2d65d4a",
+     "at": "2026-11-28T23:35:14Z"
     },
     "lint": {
      "state": "pass",
@@ -473,11 +473,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 2354975",
-     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46183826259",
+     "detail": "test.yml failed on main 72c3197",
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46202427677",
      "workflow": "test.yml",
-     "sha": "2354975",
-     "at": "2026-11-28T19:57:20Z"
+     "sha": "72c3197",
+     "at": "2026-11-28T23:36:37Z"
     },
     "lint": {
      "state": "pass",
@@ -566,11 +566,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main c5b4483",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46183695922",
+     "detail": "test.yml passed on main 90f97e0",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46207825051",
      "workflow": "test.yml",
-     "sha": "c5b4483",
-     "at": "2026-11-28T19:55:45Z"
+     "sha": "90f97e0",
+     "at": "2026-11-29T00:44:17Z"
     },
     "lint": {
      "state": "fail",
@@ -578,7 +578,7 @@
      "failures": [
       "src/sim2real/hardware/tape.py:72: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/tape.py:41: public API sim2real.hardware.tape.commands produces robot_msgs.control.ServoCommand, which robot-sdk.toml doesn't declare",
-      "src/sim2real/hardware/mujoco.py:318: public API sim2real.hardware.mujoco.MjcfBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/mujoco.py:327: public API sim2real.hardware.mujoco.MjcfBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/tape.py:109: public API sim2real.hardware.tape.robot_config_for produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
@@ -665,11 +665,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 921b3ba",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46157398664",
+     "detail": "test.yml failed on main c9fae9f",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46204844619",
      "workflow": "test.yml",
-     "sha": "921b3ba",
-     "at": "2026-11-28T14:58:41Z"
+     "sha": "c9fae9f",
+     "at": "2026-11-29T00:07:14Z"
     },
     "lint": {
      "state": "pass",
@@ -679,9 +679,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "6 declared + verified · 12 found, not declared · 0 missing",
+     "detail": "6 declared + verified · 13 found, not declared · 0 missing",
      "verified": 6,
-     "found": 12,
+     "found": 13,
      "missing": 0
     },
     "release": {
