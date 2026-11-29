@@ -1,0 +1,863 @@
+{
+ "schema": "headline-like-keras/1",
+ "like_keras_commit": "70a8eae",
+ "systems": {
+  "bam_fb_arm": {
+   "name": "bam_fb_arm",
+   "class": "BamFBArm",
+   "is_system": true,
+   "doc": "One bam_fb_v2 arm, top level: hardware, perception, policy, controller. Swap the binding, not the wiring.",
+   "inputs": [
+    {
+     "name": "task",
+     "type": "Task"
+    },
+    {
+     "name": "tick",
+     "type": "Tick"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "state",
+     "type": "ServoState"
+    },
+    {
+     "name": "detections",
+     "type": "Detection3DArray"
+    },
+    {
+     "name": "status",
+     "type": "ControllerStatus"
+    },
+    {
+     "name": "result",
+     "type": "SequenceRun"
+    }
+   ],
+   "source": {
+    "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+    "line": 526,
+    "module": "examples.bam_fb_arm.arm",
+    "qualname": "BamFBArm"
+   },
+   "callbacks": [],
+   "children": [
+    {
+     "name": "hw",
+     "class": "BamFBHardware",
+     "is_system": true,
+     "doc": "Every part of one bam_fb_v2 copy, each its own component; the binding says which backend fills each slot.",
+     "inputs": [
+      {
+       "name": "command",
+       "type": "ServoCommand"
+      },
+      {
+       "name": "tick",
+       "type": "Tick"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "state",
+       "type": "ServoState"
+      },
+      {
+       "name": "overhead_image",
+       "type": "Image"
+      },
+      {
+       "name": "front_image",
+       "type": "Image"
+      }
+     ],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 297,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "BamFBHardware"
+     },
+     "callbacks": [],
+     "children": [
+      {
+       "name": "servos",
+       "class": "TwinServos",
+       "is_system": false,
+       "doc": "The seven servos in MuJoCo, opened the rig's way: HardwareInterface.from_robot_description(rd, BamFBMujocoConfig()). Each tick: the last command is written (the plant steps one period), then the servos are read.",
+       "inputs": [
+        {
+         "name": "command",
+         "type": "ServoCommand"
+        },
+        {
+         "name": "tick",
+         "type": "Tick"
+        }
+       ],
+       "outputs": [
+        {
+         "name": "state",
+         "type": "ServoState"
+        }
+       ],
+       "source": {
+        "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+        "line": 179,
+        "module": "examples.bam_fb_arm.arm",
+        "qualname": "TwinServos"
+       },
+       "callbacks": [
+        "on_command",
+        "on_tick"
+       ]
+      },
+      {
+       "name": "overhead_cam",
+       "class": "TwinCamera",
+       "is_system": false,
+       "doc": "A camera in the twin world. STAND-IN pixels: a dark frame with one bright blob per item where the pinhole sees it.",
+       "inputs": [
+        {
+         "name": "tick",
+         "type": "Tick"
+        }
+       ],
+       "outputs": [
+        {
+         "name": "image",
+         "type": "Image"
+        }
+       ],
+       "source": {
+        "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+        "line": 233,
+        "module": "examples.bam_fb_arm.arm",
+        "qualname": "TwinCamera"
+       },
+       "callbacks": [
+        "on_tick"
+       ]
+      },
+      {
+       "name": "front_cam",
+       "class": "TwinCamera",
+       "is_system": false,
+       "doc": "A camera in the twin world. STAND-IN pixels: a dark frame with one bright blob per item where the pinhole sees it.",
+       "inputs": [
+        {
+         "name": "tick",
+         "type": "Tick"
+        }
+       ],
+       "outputs": [
+        {
+         "name": "image",
+         "type": "Image"
+        }
+       ],
+       "source": {
+        "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+        "line": 233,
+        "module": "examples.bam_fb_arm.arm",
+        "qualname": "TwinCamera"
+       },
+       "callbacks": [
+        "on_tick"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "src": "",
+       "src_port": "tick",
+       "dst": "overhead_cam",
+       "dst_port": "tick"
+      },
+      {
+       "src": "",
+       "src_port": "tick",
+       "dst": "front_cam",
+       "dst_port": "tick"
+      },
+      {
+       "src": "",
+       "src_port": "command",
+       "dst": "servos",
+       "dst_port": "command"
+      },
+      {
+       "src": "",
+       "src_port": "tick",
+       "dst": "servos",
+       "dst_port": "tick"
+      },
+      {
+       "src": "servos",
+       "src_port": "state",
+       "dst": "",
+       "dst_port": "state"
+      },
+      {
+       "src": "overhead_cam",
+       "src_port": "image",
+       "dst": "",
+       "dst_port": "overhead_image"
+      },
+      {
+       "src": "front_cam",
+       "src_port": "image",
+       "dst": "",
+       "dst_port": "front_image"
+      }
+     ]
+    },
+    {
+     "name": "detector",
+     "class": "ItemDetector",
+     "is_system": false,
+     "doc": "Image -> Detection3DArray. STAND-IN: the bright blobs of the overhead frame, back-projected onto the table through the twin camera's pinhole (the real one: the overhead belt_look detector).",
+     "inputs": [
+      {
+       "name": "image",
+       "type": "Image"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "detections",
+       "type": "Detection3DArray"
+      }
+     ],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 324,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "ItemDetector"
+     },
+     "callbacks": [
+      "on_image"
+     ]
+    },
+    {
+     "name": "policy",
+     "class": "Policy",
+     "is_system": true,
+     "doc": "The mind's decision part: a behaviour tree over pure skills. Its outputs are the two plan types, nothing else.",
+     "inputs": [
+      {
+       "name": "task",
+       "type": "Task"
+      },
+      {
+       "name": "state",
+       "type": "ServoState"
+      },
+      {
+       "name": "detections",
+       "type": "Detection3DArray"
+      },
+      {
+       "name": "result",
+       "type": "SequenceRun"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "jcs",
+       "type": "JointCommandSequence"
+      },
+      {
+       "name": "jtc",
+       "type": "JointTrajectory"
+      }
+     ],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 422,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "Policy"
+     },
+     "callbacks": [],
+     "children": [
+      {
+       "name": "bt",
+       "class": "BehaviorTree",
+       "is_system": false,
+       "doc": "STAND-IN for robot_bt: picks the next skill. Behaviour changes live here and only here.",
+       "inputs": [
+        {
+         "name": "result",
+         "type": "SequenceRun"
+        },
+        {
+         "name": "task",
+         "type": "Task"
+        },
+        {
+         "name": "detections",
+         "type": "Detection3DArray"
+        }
+       ],
+       "outputs": [
+        {
+         "name": "skill",
+         "type": "SkillCall"
+        }
+       ],
+       "source": {
+        "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+        "line": 343,
+        "module": "examples.bam_fb_arm.arm",
+        "qualname": "BehaviorTree"
+       },
+       "callbacks": [
+        "on_detections",
+        "on_result",
+        "on_task"
+       ]
+      },
+      {
+       "name": "skills",
+       "class": "Skills",
+       "is_system": false,
+       "doc": "Calls the pure skill the tree picked and sends its plan out: a JointCommandSequence (jcs) or a JointTrajectory (jtc), however complex the skill is inside.",
+       "inputs": [
+        {
+         "name": "state",
+         "type": "ServoState"
+        },
+        {
+         "name": "skill",
+         "type": "SkillCall"
+        }
+       ],
+       "outputs": [
+        {
+         "name": "jcs",
+         "type": "JointCommandSequence"
+        },
+        {
+         "name": "jtc",
+         "type": "JointTrajectory"
+        }
+       ],
+       "source": {
+        "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+        "line": 392,
+        "module": "examples.bam_fb_arm.arm",
+        "qualname": "Skills"
+       },
+       "callbacks": [
+        "on_skill",
+        "on_state"
+       ]
+      }
+     ],
+     "edges": [
+      {
+       "src": "bt",
+       "src_port": "skill",
+       "dst": "skills",
+       "dst_port": "skill"
+      },
+      {
+       "src": "",
+       "src_port": "task",
+       "dst": "bt",
+       "dst_port": "task"
+      },
+      {
+       "src": "",
+       "src_port": "state",
+       "dst": "skills",
+       "dst_port": "state"
+      },
+      {
+       "src": "",
+       "src_port": "detections",
+       "dst": "bt",
+       "dst_port": "detections"
+      },
+      {
+       "src": "",
+       "src_port": "result",
+       "dst": "bt",
+       "dst_port": "result"
+      },
+      {
+       "src": "skills",
+       "src_port": "jcs",
+       "dst": "",
+       "dst_port": "jcs"
+      },
+      {
+       "src": "skills",
+       "src_port": "jtc",
+       "dst": "",
+       "dst_port": "jtc"
+      }
+     ]
+    },
+    {
+     "name": "controller",
+     "class": "Controller",
+     "is_system": false,
+     "doc": "robot_msgs ControllerManager with a JointCommandController (\"jcc\") and robot_controllers' JointTrajectoryController (\"jtc\"): the one writer to the servos. A trajectory is played as a jcc goal `follow(trajectory, via=\"jtc\")`, so both plan types end in one JointCommandResult. Reports each plan as a robot_msgs SequenceRun with the states it read.",
+     "inputs": [
+      {
+       "name": "jcs",
+       "type": "JointCommandSequence"
+      },
+      {
+       "name": "jtc",
+       "type": "JointTrajectory"
+      },
+      {
+       "name": "state",
+       "type": "ServoState"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "command",
+       "type": "ServoCommand"
+      },
+      {
+       "name": "result",
+       "type": "SequenceRun"
+      },
+      {
+       "name": "status",
+       "type": "ControllerStatus"
+      }
+     ],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 437,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "Controller"
+     },
+     "callbacks": [
+      "on_jcs",
+      "on_jtc",
+      "on_state"
+     ]
+    },
+    {
+     "name": "recorder",
+     "class": "Recorder",
+     "is_system": false,
+     "doc": "Keeps the camera frames it is fed, every camera into one input (the real one: like_keras records -> Rerun / the run ledger). Several writers into one queue input: each one's frames, in the order they were sent.",
+     "inputs": [
+      {
+       "name": "image",
+       "type": "Image"
+      }
+     ],
+     "outputs": [],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 485,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "Recorder"
+     },
+     "callbacks": [
+      "on_image"
+     ]
+    },
+    {
+     "name": "trace",
+     "class": "Trace",
+     "is_system": false,
+     "doc": "Keeps the joint positions of every servo state. WHY apart from the Recorder: a component steps when every queue input it has holds a message, and two frames arrive per state, so one component would starve its frames.",
+     "inputs": [
+      {
+       "name": "state",
+       "type": "ServoState"
+      }
+     ],
+     "outputs": [],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 498,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "Trace"
+     },
+     "callbacks": [
+      "on_state"
+     ]
+    },
+    {
+     "name": "logger",
+     "class": "Logger",
+     "is_system": false,
+     "doc": "Keeps (path, tick, level, message) of every log record fanned into it, the path below the arm's own.",
+     "inputs": [
+      {
+       "name": "record",
+       "type": "LogRecord"
+      }
+     ],
+     "outputs": [],
+     "source": {
+      "file": "/home/bam/like_keras/examples/bam_fb_arm/arm.py",
+      "line": 511,
+      "module": "examples.bam_fb_arm.arm",
+      "qualname": "Logger"
+     },
+     "callbacks": [
+      "on_record"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "src": "controller",
+     "src_port": "command",
+     "dst": "hw",
+     "dst_port": "command"
+    },
+    {
+     "src": "hw",
+     "src_port": "overhead_image",
+     "dst": "detector",
+     "dst_port": "image"
+    },
+    {
+     "src": "hw",
+     "src_port": "state",
+     "dst": "policy",
+     "dst_port": "state"
+    },
+    {
+     "src": "detector",
+     "src_port": "detections",
+     "dst": "policy",
+     "dst_port": "detections"
+    },
+    {
+     "src": "controller",
+     "src_port": "result",
+     "dst": "policy",
+     "dst_port": "result"
+    },
+    {
+     "src": "policy",
+     "src_port": "jcs",
+     "dst": "controller",
+     "dst_port": "jcs"
+    },
+    {
+     "src": "policy",
+     "src_port": "jtc",
+     "dst": "controller",
+     "dst_port": "jtc"
+    },
+    {
+     "src": "hw",
+     "src_port": "state",
+     "dst": "controller",
+     "dst_port": "state"
+    },
+    {
+     "src": "hw",
+     "src_port": "state",
+     "dst": "trace",
+     "dst_port": "state"
+    },
+    {
+     "src": "hw",
+     "src_port": "overhead_image",
+     "dst": "recorder",
+     "dst_port": "image"
+    },
+    {
+     "src": "hw",
+     "src_port": "front_image",
+     "dst": "recorder",
+     "dst_port": "image"
+    },
+    {
+     "src": "hw",
+     "src_port": "log",
+     "dst": "logger",
+     "dst_port": "record"
+    },
+    {
+     "src": "detector",
+     "src_port": "log",
+     "dst": "logger",
+     "dst_port": "record"
+    },
+    {
+     "src": "policy",
+     "src_port": "log",
+     "dst": "logger",
+     "dst_port": "record"
+    },
+    {
+     "src": "controller",
+     "src_port": "log",
+     "dst": "logger",
+     "dst_port": "record"
+    },
+    {
+     "src": "",
+     "src_port": "task",
+     "dst": "policy",
+     "dst_port": "task"
+    },
+    {
+     "src": "",
+     "src_port": "tick",
+     "dst": "hw",
+     "dst_port": "tick"
+    },
+    {
+     "src": "hw",
+     "src_port": "state",
+     "dst": "",
+     "dst_port": "state"
+    },
+    {
+     "src": "detector",
+     "src_port": "detections",
+     "dst": "",
+     "dst_port": "detections"
+    },
+    {
+     "src": "controller",
+     "src_port": "status",
+     "dst": "",
+     "dst_port": "status"
+    },
+    {
+     "src": "controller",
+     "src_port": "result",
+     "dst": "",
+     "dst_port": "result"
+    }
+   ]
+  },
+  "shoulder_servo_loop": {
+   "name": "shoulder_servo_loop",
+   "class": "ShoulderServoLoop",
+   "is_system": true,
+   "doc": "One joint's servo loop: a setpoint in, the joint's feedback and the command out.",
+   "inputs": [
+    {
+     "name": "joint_setpoint",
+     "type": "JointState"
+    },
+    {
+     "name": "tick",
+     "type": "Header"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "joint_feedback",
+     "type": "ServoState"
+    },
+    {
+     "name": "servo_command",
+     "type": "ServoCommand"
+    }
+   ],
+   "source": {
+    "file": "/home/bam/like_keras/examples/scenarios/pd_joint_servo.py",
+    "line": 148,
+    "module": "examples.scenarios.pd_joint_servo",
+    "qualname": "ShoulderServoLoop"
+   },
+   "callbacks": [],
+   "children": [
+    {
+     "name": "controller",
+     "class": "PdJointController",
+     "is_system": false,
+     "doc": "Sends the setpoint with its PD gains (the servo closes the PD on board, as a moteus does) and a friction feedforward in the direction of the error; tracks the error and says when the joint has settled. WHY PD + feedforward and no integrator (Zach, 2026-11-13): the real arm runs PD + FF only; friction is compensated by a calibrated feedforward (scenarios/calibrate_new_config.py fits it), never wound up.",
+     "inputs": [
+      {
+       "name": "joint_setpoint",
+       "type": "JointState"
+      },
+      {
+       "name": "joint_feedback",
+       "type": "ServoState"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "servo_command",
+       "type": "ServoCommand"
+      }
+     ],
+     "source": {
+      "file": "/home/bam/like_keras/examples/scenarios/pd_joint_servo.py",
+      "line": 105,
+      "module": "examples.scenarios.pd_joint_servo",
+      "qualname": "PdJointController"
+     },
+     "callbacks": [
+      "on_joint_feedback",
+      "on_joint_setpoint"
+     ]
+    },
+    {
+     "name": "joint_hwi",
+     "class": "TwinJointHwi",
+     "is_system": false,
+     "doc": "The shoulder joint's hardware interface, on the twin. As a moteus does, it runs the command's PD on board each tick: effort = stiffness x (position - measured) - damping x velocity + feedforward, capped at max effort.",
+     "inputs": [
+      {
+       "name": "servo_command",
+       "type": "ServoCommand"
+      },
+      {
+       "name": "tick",
+       "type": "Header"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "joint_feedback",
+       "type": "ServoState"
+      }
+     ],
+     "source": {
+      "file": "/home/bam/like_keras/examples/scenarios/pd_joint_servo.py",
+      "line": 32,
+      "module": "examples.scenarios.pd_joint_servo",
+      "qualname": "TwinJointHwi"
+     },
+     "callbacks": [
+      "on_servo_command",
+      "on_tick"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "src": "controller",
+     "src_port": "servo_command",
+     "dst": "joint_hwi",
+     "dst_port": "servo_command"
+    },
+    {
+     "src": "joint_hwi",
+     "src_port": "joint_feedback",
+     "dst": "controller",
+     "dst_port": "joint_feedback"
+    },
+    {
+     "src": "",
+     "src_port": "joint_setpoint",
+     "dst": "controller",
+     "dst_port": "joint_setpoint"
+    },
+    {
+     "src": "",
+     "src_port": "tick",
+     "dst": "joint_hwi",
+     "dst_port": "tick"
+    },
+    {
+     "src": "joint_hwi",
+     "src_port": "joint_feedback",
+     "dst": "",
+     "dst_port": "joint_feedback"
+    },
+    {
+     "src": "controller",
+     "src_port": "servo_command",
+     "dst": "",
+     "dst_port": "servo_command"
+    }
+   ]
+  }
+ },
+ "component": {
+  "name": "controller",
+  "class": "PdJointController",
+  "is_system": false,
+  "doc": "Sends the setpoint with its PD gains (the servo closes the PD on board, as a moteus does) and a friction feedforward in the direction of the error; tracks the error and says when the joint has settled. WHY PD + feedforward and no integrator (Zach, 2026-11-13): the real arm runs PD + FF only; friction is compensated by a calibrated feedforward (scenarios/calibrate_new_config.py fits it), never wound up.",
+  "inputs": [
+   {
+    "name": "joint_setpoint",
+    "type": "JointState"
+   },
+   {
+    "name": "joint_feedback",
+    "type": "ServoState"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "servo_command",
+    "type": "ServoCommand"
+   }
+  ],
+  "source": {
+   "file": "/home/bam/like_keras/examples/scenarios/pd_joint_servo.py",
+   "line": 105,
+   "module": "examples.scenarios.pd_joint_servo",
+   "qualname": "PdJointController"
+  },
+  "callbacks": [
+   "on_joint_feedback",
+   "on_joint_setpoint"
+  ],
+  "config": [
+   {
+    "name": "stiffness_nm_rad",
+    "type": "float",
+    "default": "4.0"
+   },
+   {
+    "name": "damping_nm_s_rad",
+    "type": "float",
+    "default": "0.4"
+   },
+   {
+    "name": "friction_ff_nm",
+    "type": "float",
+    "default": "0.0"
+   },
+   {
+    "name": "settle_tolerance_rad",
+    "type": "float",
+    "default": "0.004363323129985824"
+   }
+  ],
+  "state": [
+   {
+    "name": "setpoint_rad",
+    "type": "float",
+    "default": "0.0"
+   },
+   {
+    "name": "error_rad",
+    "type": "float",
+    "default": "0.0"
+   },
+   {
+    "name": "status",
+    "type": "str",
+    "default": "'idle'"
+   },
+   {
+    "name": "moving_ticks",
+    "type": "int",
+    "default": "0"
+   }
+  ]
+ },
+ "code": {
+  "file": "/home/bam/like_keras/examples/scenarios/pd_joint_servo.py",
+  "start_line": 132,
+  "qualname": "PdJointController.on_joint_feedback",
+  "source": "    def on_joint_feedback(self, joint_feedback: ServoState) -> CommandOut:\n        config, state = self.config, self.state\n        position, velocity = float(joint_feedback.position[0]), float(joint_feedback.velocity[0])\n        state.error_rad = state.setpoint_rad - position\n        feedforward = 0.0\n        if abs(state.error_rad) > config.settle_tolerance_rad / 4:\n            feedforward = math.copysign(config.friction_ff_nm, state.error_rad)\n        if state.status == \"moving\":\n            state.moving_ticks += 1\n            if abs(state.error_rad) < config.settle_tolerance_rad and abs(velocity) < 0.01:\n                state.status = \"settled\"\n        command = ServoCommand(name=(JOINT,), position=[state.setpoint_rad], feedforward_effort=[feedforward],\n                               stiffness=[config.stiffness_nm_rad], damping=[config.damping_nm_s_rad])\n        return self.CommandOut(servo_command=command)\n"
+ }
+}

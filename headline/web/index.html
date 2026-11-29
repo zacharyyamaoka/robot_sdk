@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot SDK Headline</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Robot SDK</div>
+  <nav class="crumbs" id="crumbs" aria-label="Zoom path"></nav>
+  <div class="step" id="step"></div>
+</header>
+<section class="lead" id="lead">
+  <div class="kind" id="kind"></div>
+  <div class="sentence" id="sentence"></div>
+</section>
+<main class="split" id="split">
+  <section class="pane pane-3d" id="pane3d">
+    <iframe id="viewer" title="3D view" loading="eager"></iframe>
+    <div class="pane-tag">3D</div>
+  </section>
+  <div class="divider" id="divider" role="separator" aria-orientation="vertical" title="Drag to resize; double-click to reset"></div>
+  <section class="pane pane-blocks" id="paneBlocks">
+    <div class="stage" id="stage"></div>
+    <footer class="prov" id="prov"></footer>
+  </section>
+</main>
+<div class="hint" id="hint">→ or scroll to zoom in · ← to zoom out</div>
+<script src="app.js"></script>
+</body>
+</html>

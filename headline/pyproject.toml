@@ -1,0 +1,22 @@
+# The Robot SDK headline view: 3D (left) and blocks (right), one zoom from the fleet of fleets down to a component's code.
+#   uv run --directory /home/bam/robot_sdk/headline python serve.py
+# Its own environment so robot_sdk's root (a distribution with no code) gains no dependency: viser and the mesh tools are
+# this prototype's. The like_keras systems are read by export_like_keras.py inside like_keras's own environment.
+[project]
+name = "robot-sdk-headline"
+version = "0.0.1"
+requires-python = ">=3.10"
+dependencies = [
+  "viser==1.1.1",  # WHY exact: viser-3d-viewer's shim reaches 1.1.1 client internals (its pyproject)
+  "viser-3d-viewer",
+  "yourdfpy",
+  "trimesh",
+  "fast-simplification",
+  "numpy",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+viser-3d-viewer = { path = "../../viser-3d-viewer", editable = true }

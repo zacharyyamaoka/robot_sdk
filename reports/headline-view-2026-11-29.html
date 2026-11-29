@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot SDK Headline</title>
+<style>
+:root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2128; --muted:#69707c; --line:#dfe2e7; --accent:#3874cb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15181d; --panel:#1c2027; --ink:#e6e8ec; --muted:#9aa1ad; --line:#2c313a; } }
+:root[data-theme="dark"] { --bg:#15181d; --panel:#1c2027; --ink:#e6e8ec; --muted:#9aa1ad; --line:#2c313a; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:18px; margin:34px 0 10px; }
+.verdict { font-size:16px; } .muted { color:var(--muted); font-size:13px; }
+video, .hero img { width:100%; border:1px solid var(--line); border-radius:10px; display:block; background:#fff; }
+pre { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; overflow-x:auto; font-size:13px; }
+table { border-collapse:collapse; width:100%; background:var(--panel); font-size:13.5px; }
+td, th { border-top:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { font-size:12px; color:var(--muted); font-weight:600; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:16px; }
+.still { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.still img { width:100%; display:block; border-bottom:1px solid var(--line); }
+.still figcaption { padding:8px 10px 10px; font-size:13.5px; }
+.chip { font-size:11.5px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 7px; }
+ul { padding-left:20px; } li { margin:3px 0; } code { font-size:12.5px; }
+</style></head><body><main>
+<h1>Robot SDK headline view: first working prototype</h1>
+<p class="verdict"><b>One page zooms from BAM's fleet of fleets down to a component's Python, 3D on the left and blocks
+on the right, both driven by one data file.</b> Real data from the arm down (like_keras Systems, the bam_fb_v2 mesh, the
+real callback source); above the rack the sizes are real (facility model, RobotDx) but the geometry and the fleet
+services are labelled stand-ins.</p>
+<p class="muted">robot_sdk @ 013a1b4 (this report's build) · like_keras @ 70a8eae · bam_ws
+facility model @ 3dfe2bcb6 · RobotDx frame bam-GPU 2026-10-22T17:41:29-07:00</p>
+
+<div class="hero">
+<video src="media/headline/hero.mp4" poster="media/headline/level-01-fleet_of_fleets.png" autoplay muted loop playsinline controls></video>
+<p class="muted">Hero: a 20 s recording of the real page in headless Chrome, pressing → ten times (1.1 s per zoom). No
+audio. <a href="media/headline/hero.gif">GIF fallback</a> · <a href="media/headline/mid-zoom.png">a mid-zoom frame</a>.</p>
+</div>
+
+<h2>Run it</h2>
+<pre>uv run --directory /home/bam/robot_sdk/headline python serve.py</pre>
+<p class="muted">Then open http://127.0.0.1:8890/ (viser takes 8891). → / ↓ / space or scroll down zooms in, ← / ↑ zooms
+out, the breadcrumb jumps, <code>?level=servo</code> opens a level directly. Drag the split; double-click it to reset.
+To rebuild the data: <code>export_like_keras.py</code> (in like_keras' environment), then <code>hierarchy.py</code>
+(<code>headline/README.md</code>).</p>
+
+<h2>Every level</h2>
+<p>Zach's ladder, as data: fleet of fleets and deployments → fleet of deployments → deployment = scene + robot →
+machine made from cells → sorting line → robot rack → robot arm → its hardware → one servo → one component → its code.
+The chip on each frame (systems and components, only components, ...) is computed from the children, never typed. The
+sense / decide / act band sits in the same place at every level, so the repetition Zach asked for is visible as you
+zoom: fleet health / update policy / fleet controls at the top, cameras / policy / controller at the arm.</p>
+<div class="grid">
+<figure class="still">
+  <a href="media/headline/level-01-fleet_of_fleets.png"><img loading="lazy" src="media/headline/level-01-fleet_of_fleets.png"
+     alt="Level 1: Fleet of fleets and deployments"></a>
+  <figcaption><b>1. Fleet of fleets and deployments</b> <span class="chip">systems and components</span><br>
+  The top fleet only takes updates and start / stop; whatever improves it sits outside and sends them in.<br><span class="muted">Real: Zach&#x27;s site list (names). Stand-in: schematic map, building shells; fleet services are modelled names.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-02-fleet.png"><img loading="lazy" src="media/headline/level-02-fleet.png"
+     alt="Level 2: Fleet of deployments"></a>
+  <figcaption><b>2. Fleet of deployments</b> <span class="chip">systems and components</span><br>
+  A fleet is a list of deployments with the same sense, decide, act loop around them.<br><span class="muted">Real: Zach&#x27;s three MRF sites (names). Stand-in: schematic map; rollout services are modelled names.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-03-deployment.png"><img loading="lazy" src="media/headline/level-03-deployment.png"
+     alt="Level 3: Deployment = scene + robot"></a>
+  <figcaption><b>3. Deployment = scene + robot</b> <span class="chip">scene + robot</span><br>
+  A deployment is a scene plus a robot system. The biggest one is a whole facility.<br><span class="muted">Real: North Shore 123,170 t, 234 arms / 13 lines from bam_facility_model F0, run at build. Stand-in: transfer-station building and MRF enclosure are shells.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-04-machine.png"><img loading="lazy" src="media/headline/level-04-machine.png"
+     alt="Level 4: Machine made from cells"></a>
+  <figcaption><b>4. Machine made from cells</b> <span class="chip">systems and components</span><br>
+  The machine is a robot system made of cells: sorting lines, each one a machine cell.<br><span class="muted">Real: 13 lines x 18 arms (F0); every arm is the real bam_fb_v2 mesh (instanced copy). Stand-in: infeed / balancer / gate services modelled; line pitch assumed.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-05-line.png"><img loading="lazy" src="media/headline/level-05-line.png"
+     alt="Level 5: Sorting line (machine cell)"></a>
+  <figcaption><b>5. Sorting line (machine cell)</b> <span class="chip">systems and components</span><br>
+  A sorting line: a belt, its racks of arms, and the line&#x27;s own sense, decide, act.<br><span class="muted">Real: rack layout from bam_pick_worlds mount_rack; belt 0.40 m (PEP 0032). Stand-in: line-scan camera, pick scheduler, belt drive named only; belt frame and rack frame are boxes.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-06-rack.png"><img loading="lazy" src="media/headline/level-06-rack.png"
+     alt="Level 6: Robot rack"></a>
+  <figcaption><b>6. Robot rack</b> <span class="chip">systems and components</span><br>
+  A rack: four arms on one frame, the rack PC&#x27;s cameras and its CAN bus.<br><span class="muted">Real: four arm mounts (mount_rack); D405 x2, webcam, fdcanusb, CAN bus and their health from a recorded RobotDx frame. Stand-in: rack frame (no CAD), camera frustum positions.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-07-arm.png"><img loading="lazy" src="media/headline/level-07-arm.png"
+     alt="Level 7: Robot arm: systems and components"></a>
+  <figcaption><b>7. Robot arm: systems and components</b> <span class="chip">systems and components</span><br>
+  The arm repeats the fleet&#x27;s pattern: cameras and a detector sense, a policy decides, one controller acts.<br><span class="muted">Real: like_keras BamFBArm traced live: 7 children, their ports, every binding; the focus arm&#x27;s real mesh. Stand-in: arm pose (zero config, J1 vertical).</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-08-hardware.png"><img loading="lazy" src="media/headline/level-08-hardware.png"
+     alt="Level 8: System of only components"></a>
+  <figcaption><b>8. System of only components</b> <span class="chip">only components</span><br>
+  The hardware is a system of parts; a binding fills each slot with a twin or a real device.<br><span class="muted">Real: like_keras BamFBHardware: servos + two cameras, exposed ports; servos lit on the real mesh. Stand-in: -.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-09-servo.png"><img loading="lazy" src="media/headline/level-09-servo.png"
+     alt="Level 9: Servo: system of only components"></a>
+  <figcaption><b>9. Servo: system of only components</b> <span class="chip">only components</span><br>
+  One joint&#x27;s servo loop: a PD controller and the joint&#x27;s hardware interface, nothing else.<br><span class="muted">Real: like_keras ShoulderServoLoop: PdJointController + TwinJointHwi; the J1 JMC 60ASM400 + moteus r4 drive mesh. Stand-in: -.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-10-component.png"><img loading="lazy" src="media/headline/level-10-component.png"
+     alt="Level 10: Component"></a>
+  <figcaption><b>10. Component</b> <span class="chip">one component</span><br>
+  A component is ports, a frozen config, the state it carries, and one callback per input.<br><span class="muted">Real: PdJointController: ports, Config and State fields, its two callbacks, read by introspection. Stand-in: -.</span></figcaption>
+</figure>
+<figure class="still">
+  <a href="media/headline/level-11-code.png"><img loading="lazy" src="media/headline/level-11-code.png"
+     alt="Level 11: Functional code inside a component"></a>
+  <figcaption><b>11. Functional code inside a component</b> <span class="chip">code</span><br>
+  At the bottom it is plain Python: read the feedback, compute the error, send the command.<br><span class="muted">Real: on_joint_feedback, read by inspect.getsource, tokenized by Python&#x27;s tokenize. Stand-in: -.</span></figcaption>
+</figure></div>
+
+<h2>What is real, level by level</h2>
+<table><tr><th>Level</th><th>Real (read from code, a model or a recorded frame)</th><th>Stand-in</th></tr><tr><td>1. Fleet of fleets and deployments</td><td>Zach&#x27;s site list (names)</td><td>schematic map, building shells; fleet services are modelled names</td></tr><tr><td>2. Fleet of deployments</td><td>Zach&#x27;s three MRF sites (names)</td><td>schematic map; rollout services are modelled names</td></tr><tr><td>3. Deployment = scene + robot</td><td>North Shore 123,170 t, 234 arms / 13 lines from bam_facility_model F0, run at build</td><td>transfer-station building and MRF enclosure are shells</td></tr><tr><td>4. Machine made from cells</td><td>13 lines x 18 arms (F0); every arm is the real bam_fb_v2 mesh (instanced copy)</td><td>infeed / balancer / gate services modelled; line pitch assumed</td></tr><tr><td>5. Sorting line (machine cell)</td><td>rack layout from bam_pick_worlds mount_rack; belt 0.40 m (PEP 0032)</td><td>line-scan camera, pick scheduler, belt drive named only; belt frame and rack frame are boxes</td></tr><tr><td>6. Robot rack</td><td>four arm mounts (mount_rack); D405 x2, webcam, fdcanusb, CAN bus and their health from a recorded RobotDx frame</td><td>rack frame (no CAD), camera frustum positions</td></tr><tr><td>7. Robot arm: systems and components</td><td>like_keras BamFBArm traced live: 7 children, their ports, every binding; the focus arm&#x27;s real mesh</td><td>arm pose (zero config, J1 vertical)</td></tr><tr><td>8. System of only components</td><td>like_keras BamFBHardware: servos + two cameras, exposed ports; servos lit on the real mesh</td><td>-</td></tr><tr><td>9. Servo: system of only components</td><td>like_keras ShoulderServoLoop: PdJointController + TwinJointHwi; the J1 JMC 60ASM400 + moteus r4 drive mesh</td><td>-</td></tr><tr><td>10. Component</td><td>PdJointController: ports, Config and State fields, its two callbacks, read by introspection</td><td>-</td></tr><tr><td>11. Functional code inside a component</td><td>on_joint_feedback, read by inspect.getsource, tokenized by Python&#x27;s tokenize</td><td>-</td></tr></table>
+
+<h2>Stock parts: reused vs built</h2>
+<table><tr><th>Element</th><th>Stock part used</th><th>Built here</th></tr><tr><td>3D renderer, camera, labels, instancing</td><td>viser 1.1.1 (scene API, batched meshes, labels, CameraHandle)</td><td>per-level camera flight (log-distance tween) in serve.py</td></tr><tr><td>House viewer chrome (no logo, ViewCube, hidden panel, embed URL)</td><td>viser_3d_viewer.Viewer (~/viser-3d-viewer)</td><td>nothing</td></tr><tr><td>BAM arm geometry</td><td>cad2robot bam_fb_v2 bundle (cad-exporter 09374d7), yourdfpy FK, trimesh</td><td>grouping into body / servos / J1 drive; per-part decimation (fast-simplification) in assets.py</td></tr><tr><td>Rack / line layout</td><td>bam_pick_worlds mount_rack constants, scene.DEFAULT_BELT_WIDTH_M</td><td>boxes for the frame</td></tr><tr><td>Facility size</td><td>bam_facility_model F0 evaluate(north_shore_case())</td><td>arms split evenly over lines</td></tr><tr><td>Rack devices and health</td><td>RobotDx (io-diagnostics) recorded live frame</td><td>a filter: cameras, adapter, bus</td></tr><tr><td>Arm / hardware / servo / component blocks</td><td>like_keras System tree (_children, _bindings, _exposed, port_of)</td><td>export_like_keras.py walker -&gt; like_keras.json</td></tr><tr><td>Code at the bottom</td><td>inspect.getsource + tokenize (stdlib)</td><td>span classes -&gt; page colours</td></tr><tr><td>Page and zoom</td><td>-</td><td>web/ (one HTML, one CSS, one JS, no framework): the shared zoom, the draggable split</td></tr><tr><td>Hero video</td><td>Playwright + installed Chrome (GPU via ANGLE/Vulkan), ffmpeg</td><td>docs/record_headline.py</td></tr></table>
+
+<h2>Placeholders</h2>
+<ul><li>MRF-in-a-box enclosure: no CAD</li><li>RA building: no survey, a shell</li><li>Ray&#x27;s facility: no survey, a shell</li><li>Vitacore building: no survey, a shell</li><li>belt frame: no CAD</li><li>bench: a stand-in</li><li>home lab: a shell</li><li>rack frame: no CAD (mount_rack: the v11 export has no rack bodies)</li><li>schematic map: site positions are not geographic</li><li>transfer station building: no survey, a shell</li><li>RA and Vitacore: one 18-arm line each (their real size is not modelled)</li><li>Ray&#x27;s pilot cell: one arm on a short belt</li><li>camera frustums at the rack: positions approximate</li><li>the other arms: GPU instances of a decimated copy of the real mesh (about 32 k triangles)</li><li>arm pose: the URDF&#x27;s zero configuration hung with J1 vertical; the real rack mounts J1 level (mount_rack)</li><li>left arms: the right arm turned 180 deg, not mirrored as rack_model mirrors them</li><li>belt height 0.80 m, rack pitch 1.30 m, line pitch 1.80 m: assumed</li><li>fleet, machine, line services (sense / decide / act) above the rack: modelled names, no code yet</li></ul>
+
+<h2>Decided for you</h2>
+<ul>
+<li><b>The fleet grouping.</b> Zach listed six sites; the top level groups them as a Home lab fleet (Mini PC + arm, the
+6 arms), Ray's pilot cell as a lone deployment, and an MRF-in-a-box fleet (RA, Vitacore, North Shore), so level 1 is a
+fleet of fleets <i>and</i> deployments. Undo: edit the three <code>kids</code> lists in <code>hierarchy.py</code>.</li>
+<li><b>North Shore is the deployment we zoom into</b>, sized by the facility model's every-item case (234 arms on 13
+lines, so 18 per line, 5 racks). Undo: change <code>level.zoom</code> or the case in <code>facility_size()</code>.</li>
+<li><b>An extra level</b> between arm and servo: the arm's hardware (BamFBHardware), because it is the real "system of
+only components" in like_keras. 11 levels in all.</li>
+<li><b>The servo is the shoulder J1 loop</b> (like_keras' <code>pd_joint_servo</code> example) and its J1 drive mesh,
+and the bottom is <code>PdJointController.on_joint_feedback</code>, as the brief suggested. The like_keras arm's own
+<code>TwinServos</code> is a seven-servo MuJoCo block, not a per-joint loop, so the servo level steps sideways into the
+per-joint example; the provenance line says so.</li>
+<li><b>Placed at <code>robot_sdk/headline/</code></b>. robot_sdk's README says GUIs live outside the SDK; this is
+its hero piece, like <code>site/landing.py</code>. Undo: <code>git mv headline</code> wherever it should live.</li>
+<li>Lit servos are blue, not orange: amber and red are kept for problems (the CAN bus's red dot is RobotDx's real,
+recorded error-passive state).</li>
+</ul>
+
+<h2>Recommendation: Clank plugin or standalone</h2>
+<p><b>Both, in that order: keep this page as the standalone hero for robotsdk.dev, and make the live tool a Clank
+plugin (<code>clank-headline</code>, a viewer of the hierarchy file) once the file format settles.</b> Clank's rule is
+"a new view of a file is a Clank plugin", and this is a view of one file (<code>hierarchy.json</code>); the 3D side
+already fits clank-viser's variant A wiring (the page drives Python over HTTP, Python drives viser), and clank-robot
+already embeds a viser app in a pane the same way. But the headline's first job is to be watched (a landing hero, a
+deck), which needs a page with no workbench around it, so the standalone stays. Do the plugin when the hierarchy file
+is a frozen contract, or two copies will drift.</p>
+
+<h2>Next steps</h2>
+<ul>
+<li><b>Real geometry above the rack</b>: the rack frame (the One Dof Test Rack export lists 23 frame bodies), a facility
+layout from WasteTycoon's facility / layout boxes, real site coordinates.</li>
+<li><b>like_keras Systems above the arm</b>: a rack System (four BamFBArm + the rack's cameras and Robot Activity)
+and a line System would let levels 4-6 come from code the way 7-11 do. That code belongs in like_keras or
+robot_fleet, not here.</li>
+<li><b>Live health</b>: read RobotDx and robot_activity live instead of a recorded frame; the fleet's sense blocks would
+then show real roll-ups.</li>
+<li><b>Arm pose</b>: hang the arm J1-level with a five-bar-consistent READY pose (sim2real's named pose through the
+twin) instead of the zero configuration.</li>
+<li><b>Static export</b> for robotsdk.dev: record each level's camera path and serve the page without Python, or keep
+viser and host it behind Cloudflare Access.</li>
+</ul>
+
+<h2>Not done, on purpose</h2>
+<ul>
+<li>No audit or second opinion (only on Zach's ask).</li>
+<li>No edits to robot_fleet, like_keras, viser-3d-viewer or the vault (sibling lanes; read-only use).</li>
+<li>No Clank plugin yet (see the recommendation).</li>
+</ul>
+</main></body></html>
