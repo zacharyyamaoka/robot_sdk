@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-29T14:40:09+00:00",
+ "generated": "2026-11-29T19:25:14+00:00",
  "sources": {
   "robot_sdk": "21691a9",
   "robot_msgs": "70ebbe6",
@@ -14,9 +14,9 @@
   "robot_activity": "2ebea6e",
   "traj_compare": "72c3197",
   "robot_msg_viz": "39f526a",
-  "sim2real": "ac45993",
+  "sim2real": "28258e8",
   "robot_diagnostics": "441cbb0",
-  "like_keras": "cfb83ef",
+  "like_keras": "633e717",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "a4794e3",
   "robot_collision": "19aa8d0"
@@ -4870,7 +4870,7 @@
    "type": "robot_msgs.control.Command",
    "kind": "imports",
    "symbol": "sim2real.hardware.tape",
-   "where": "src/sim2real/hardware/tape.py:204",
+   "where": "src/sim2real/hardware/tape.py:206",
    "public": false,
    "declared": false,
    "verified": true
@@ -4880,7 +4880,7 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "sim2real.hardware.tape",
-   "where": "src/sim2real/hardware/tape.py:203",
+   "where": "src/sim2real/hardware/tape.py:205",
    "public": false,
    "declared": false,
    "verified": true
@@ -4990,7 +4990,7 @@
    "type": "robot_msgs.control.FollowEnded",
    "kind": "imports",
    "symbol": "sim2real.hardware.tape",
-   "where": "src/sim2real/hardware/tape.py:203",
+   "where": "src/sim2real/hardware/tape.py:205",
    "public": false,
    "declared": false,
    "verified": true
@@ -5270,7 +5270,7 @@
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
    "symbol": "sim2real.hardware.tape.tape_sequence",
-   "where": "src/sim2real/hardware/tape.py:209",
+   "where": "src/sim2real/hardware/tape.py:211",
    "public": true,
    "declared": false,
    "verified": true
@@ -6550,7 +6550,7 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectory",
    "kind": "imports",
    "symbol": "sim2real.hardware.tape",
-   "where": "src/sim2real/hardware/tape.py:205",
+   "where": "src/sim2real/hardware/tape.py:207",
    "public": false,
    "declared": false,
    "verified": true
