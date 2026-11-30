@@ -1,0 +1,95 @@
+/* The Black boxes map (boxmap.js). Self-contained: every colour is a --bx-* variable with the docs' tokens as its
+   fallback, so the same file styles the docs page and a standalone report. Calm on purpose: neutral cards, colour
+   only for the link and for a problem. */
+.bx-map { --bx-ink: var(--ink, #1c1e21); --bx-muted: var(--muted, #606770); --bx-faint: var(--faint, #8d949e);
+  --bx-line: var(--line, #dadde1); --bx-card: var(--card, #fff); --bx-band: var(--band, #f5f6f7); --bx-link: var(--primary, #2e8555);
+  --bx-warn: #9a5b00; --bx-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  color: var(--bx-ink); font-size: 14px; line-height: 1.45; }
+.bx-map * { box-sizing: border-box; }
+.bx-place { border: 1px solid var(--bx-line); border-radius: 12px; background: var(--bx-band); padding: 12px 12px 10px; min-width: 0; }
+.bx-place .bx-place { background: var(--bx-card); border-radius: 10px; padding: 10px; }
+.bx-place .bx-place .bx-place { background: var(--bx-band); }
+.bx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 8px; }
+.bx-head h3, .bx-head h4 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+.bx-d0 > .bx-head h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.bx-head h4 { font-size: 14px; }
+.bx-count { font: 600 11px/1.5 var(--bx-mono); color: var(--bx-muted); border: 1px solid var(--bx-line); border-radius: 99px; padding: 0 7px; background: var(--bx-card); }
+.bx-is-empty > .bx-head .bx-count { color: var(--bx-faint); }
+.bx-what { flex-basis: 100%; margin: 0; color: var(--bx-muted); font-size: 12.5px; line-height: 1.45; }
+.bx-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.bx-kids { display: grid; gap: 8px; margin-top: 8px; }
+.bx-boxes + .bx-kids { margin-top: 10px; }
+.bx-box { background: var(--bx-card); border: 1px solid var(--bx-line); border-radius: 8px; padding: 7px 9px 8px; min-width: 0; }
+.bx-place .bx-place > .bx-boxes > .bx-box { background: var(--bx-band); }
+.bx-place .bx-place .bx-place > .bx-boxes > .bx-box { background: var(--bx-card); }
+.bx-box.bx-nocode { border-style: dashed; background: transparent !important; }
+.bx-name { font-weight: 600; font-size: 13.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.bx-nocode .bx-name { color: var(--bx-muted); }
+.bx-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 3px; }
+.bx-pkg { font: 600 12px/1.5 var(--bx-mono); color: var(--bx-link); text-decoration: none; overflow-wrap: anywhere; }
+a.bx-pkg:hover { text-decoration: underline; }
+span.bx-pkg { color: var(--bx-ink); }
+.bx-none { color: var(--bx-faint) !important; font-weight: 500; font-style: italic; }
+.bx-tag { font: 500 10.5px/1.6 var(--bx-mono); color: var(--bx-muted); border: 1px solid var(--bx-line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.bx-tier-core { background: var(--bx-ink); color: var(--bx-card); border-color: var(--bx-ink); }
+.bx-tier-agent-box { border-style: dashed; }
+.bx-tier-none { display: none; }
+.bx-bad { color: var(--bx-warn); border-color: var(--bx-warn); }
+.bx-sym { display: block; margin-top: 3px; font: 11px/1.4 var(--bx-mono); color: var(--bx-faint); overflow-wrap: anywhere; text-decoration: none; }
+a.bx-sym:hover { color: var(--bx-link); }
+.bx-note { margin-top: 4px; font-size: 12px; color: var(--bx-muted); }
+.bx-parts { list-style: none; margin: 6px 0 0; padding: 5px 0 0; border-top: 1px dashed var(--bx-line); display: grid; gap: 2px; }
+.bx-parts li { font-size: 12px; display: flex; flex-wrap: wrap; gap: 0 6px; }
+.bx-parts li span { font-weight: 500; } .bx-parts li em { font-style: normal; color: var(--bx-faint); }
+.bx-noparts { margin: 6px 0 0; padding-top: 5px; border-top: 1px dashed var(--bx-line); font-size: 12px; color: var(--bx-faint); font-style: italic; }
+.bx-empty { margin: 0; color: var(--bx-faint); font-size: 12.5px; font-style: italic; }
+
+/* body plan: sensors | mind | actuators, the hardware interface as the seam under them */
+.bx-layout-body { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 3.4fr) minmax(190px, 1fr); gap: 10px; align-items: start; }
+.bx-layout-body > .bx-p-sensors { grid-column: 1; grid-row: 1; }
+.bx-layout-body > .bx-p-mind { grid-column: 2; grid-row: 1; }
+.bx-layout-body > .bx-p-actuators { grid-column: 3; grid-row: 1; }
+.bx-layout-body > .bx-p-interface { grid-column: 1 / -1; grid-row: 2; }
+.bx-layout-body > .bx-p-sensors > .bx-boxes, .bx-layout-body > .bx-p-actuators > .bx-boxes { grid-template-columns: 1fr; }
+.bx-layout-body > .bx-p-mind > .bx-kids { grid-template-columns: 1fr 1fr; }
+.bx-layout-body .bx-p-mind-policy, .bx-layout-body .bx-p-mind-controllers { grid-column: 1 / -1; }
+/* policy reads top to bottom in the order a decision is made: mission and task, then the skills, then post-processing */
+.bx-layout-body .bx-p-mind-policy > .bx-kids { grid-template-columns: 1fr 1fr; align-items: start; }
+.bx-layout-body .bx-p-mind-policy-skill, .bx-layout-body .bx-p-mind-policy-post { grid-column: 1 / -1; }
+.bx-layout-body .bx-p-mind-policy-skill > .bx-kids { grid-template-columns: 1fr 1fr; align-items: start; }
+.bx-layout-body .bx-p-mind-controllers > .bx-boxes { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+/* stack: one band per place; the label sits in a left gutter, as on the Packages tree */
+.bx-layout-stack { display: grid; gap: 8px; }
+.bx-layout-stack .bx-d0 { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+.bx-layout-stack .bx-d0 > .bx-head { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; gap: 4px; }
+.bx-layout-stack .bx-d0 > .bx-boxes, .bx-layout-stack .bx-d0 > .bx-kids, .bx-layout-stack .bx-d0 > .bx-empty { grid-column: 2; margin-top: 0; }
+.bx-layout-stack .bx-d0 > .bx-boxes + .bx-kids { margin-top: 4px; }
+
+/* table */
+.bx-tablewrap { overflow-x: auto; }
+.bx-table { border-collapse: collapse; width: 100%; font-size: 13.5px; display: table; margin: 0; }
+.bx-table th, .bx-table td { border: 0; border-bottom: 1px solid var(--bx-line); padding: 6px 10px; text-align: left; vertical-align: top; background: none; }
+.bx-table th { color: var(--bx-muted); font-weight: 600; font-size: 12.5px; }
+.bx-table code { font: 12px var(--bx-mono); background: none; border: 0; padding: 0; }
+.bx-td-place { font-weight: 600; white-space: nowrap; }
+.bx-td-sym code { color: var(--bx-muted); overflow-wrap: anywhere; }
+.bx-td-parts { color: var(--bx-muted); font-size: 12px; }
+.bx-row-empty td { color: var(--bx-faint); font-style: italic; }
+
+.bx-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; color: var(--bx-muted, #606770); font-size: 12.5px; }
+.bx-switch { position: fixed; right: 14px; bottom: 14px; z-index: 50; display: flex; gap: 6px; align-items: center; font: 13px system-ui, sans-serif;
+  background: rgba(20, 22, 26, .92); color: #fff; border-radius: 10px; padding: 6px 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, .25); }
+.bx-switch span { opacity: .75; } .bx-switch select { font: inherit; border-radius: 6px; border: 0; padding: 3px 6px; }
+
+@media (max-width: 1100px) {
+  .bx-layout-body { grid-template-columns: 1fr; }
+  .bx-layout-body > .bx-place { grid-column: 1 !important; grid-row: auto !important; }
+  .bx-layout-body > .bx-p-sensors > .bx-boxes, .bx-layout-body > .bx-p-actuators > .bx-boxes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .bx-layout-body > .bx-p-mind > .bx-kids, .bx-layout-body .bx-p-mind-policy > .bx-kids, .bx-layout-body .bx-p-mind-policy-skill > .bx-kids { grid-template-columns: 1fr; }
+  .bx-layout-stack .bx-d0 { grid-template-columns: 1fr; }
+  .bx-layout-stack .bx-d0 > * { grid-column: 1 !important; grid-row: auto !important; }
+  .bx-switch { right: 8px; bottom: 8px; }
+}

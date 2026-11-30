@@ -149,3 +149,48 @@ snapshot in `versions.json`) has no `languages`; readers show nothing for it, ne
   finds (any of its public paths, re-exports included; an empty API never counts), and a listed symbol counts only if
   the test's own code names it. Otherwise the evidence says how far it got: `1 of 12 public symbols parity-tested`.
 - README.md's layers table and skill/SKILL.md's packages table carry it as a Languages column (`Py, C++ · partial`).
+
+## Additive fields: `places` and `boxes` (2026-11-30, still `robot-sdk-graph/1`)
+
+**WHY (Zach, 2026-11-30, Daily Note "System diagram"):** "From the outside we see Sensors, Mind, Actuators; inside the
+mind we see Perception, World Model, Policy, Controllers ... all the black boxes, and you can tag each black box by
+what package it lives in. We don't show wiring ... each deployment is just some subsection of it." The docs site's
+**Black boxes** page (`#/boxes`, beside Packages) draws exactly these two lists.
+
+```jsonc
+"places": [{                                   // robot_sdk's own hierarchy, in display order (tools/sdk_graph/places.py)
+  "id": "mind.controllers",                    // dotted; the parent is everything before the last dot
+  "label": "Controllers",
+  "parent": "mind",                            // or null at the top (sensors, mind, interface, actuators)
+  "what": "Achieve the target: the fast feedback loops with actuators and sensors.",
+  "holds_boxes": true                          // false = a pure group (mind): its children hold the boxes
+}],
+"boxes": [{                                    // one per [[boxes]] entry of a package's own robot-sdk.toml
+  "package": "robot_controllers",
+  "place": "mind.controllers",                 // one of places[].id with holds_boxes
+  "name": "Joint trajectory controller",
+  "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController",
+  "where": "src/robot_controllers/controllers/joint_trajectory.py:196",   // or null when not found
+  "verified": true                             // the symbol is a public module, class, function or constant of that package
+}]
+```
+
+- **Who owns what** (Zach, 2026-11-24: "its decentralized"): robot_sdk owns the places and keeps no fact about a
+  member. A package says which of its public symbols is a box and where it sits:
+
+      [[boxes]]
+      place = "mind.controllers"
+      name = "Joint trajectory controller"
+      symbol = "robot_controllers.controllers.joint_trajectory.JointTrajectoryController"
+
+- **The lint** (`python -m tools.sdk_graph check`, a package's `lint` state): the entry has exactly `place`, `name`,
+  `symbol`; the place is one of robot_sdk's and not a group; the symbol starts with the package's own name and is a
+  public path in its code (a module without an underscore, or a name bound at the top of one, honouring `__all__`;
+  read with `ast`, never imported). A miss fails the package's lint naming `robot-sdk.toml:<line>` and the row is kept
+  with `verified: false`. It is one-way: no scanner can tell which code is a black box, so a box nobody declared is
+  absent, and a place nobody declared a box for is drawn empty ("No package declares a box here yet").
+- **A box in two places** repeats the entry (trajectory generation is policy post-processing; a controller that
+  retimes online would declare its own box under controllers). Order inside a place: pin order, then the package's own.
+- **Only pinned packages** reach the public graph: the hourly refresh clones the pins from GitHub. A neighbour that is
+  not pinned (or not public) cannot declare a box on the page yet.
+- Agents declare no boxes (a box lives in a package). `tests/test_sdk_graph.py` has the mutation tests.

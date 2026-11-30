@@ -16,3 +16,5 @@ export { layoutTree, layoutPipeline, layoutPackages, pipelineLabel, roundedPath,
 export { TypeWorkspace, TypeActions, TypeLink, TypeText, TypeSearch, Signature } from "./types.jsx";
 export { narrowLayout, SW_NARROW_QUERY } from "./swnarrow.js";
 export { Pitch, RunPanel, AgentsPanel, SkillPanel, PITCH, PITCH_2, LAYER_RULE, AGENT_RULE, REPO_URL, SKILL_URL, Install, CopyCode, SkillBlock, Plots, PLOTS, AgentCard, PkgLinks } from "./panels.jsx";
+export { BoxMap, publicBoxes, BOX_LAYOUT_KEY } from "./boxes.jsx";
+export { renderBoxMap, BOX_LAYOUTS } from "./boxmap.js";

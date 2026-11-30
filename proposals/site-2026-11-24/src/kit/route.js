@@ -10,6 +10,7 @@ import { useMemo, useSyncExternalStore } from "react";
 export const WORKSPACES = [
   { id: "types", label: "Types" },
   { id: "packages", label: "Packages" },
+  { id: "boxes", label: "Black boxes" },
   { id: "directory", label: "Directory" },
   { id: "health", label: "Health" },
   { id: "agents", label: "Agents" },

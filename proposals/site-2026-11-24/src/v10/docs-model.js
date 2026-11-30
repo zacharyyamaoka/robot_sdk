@@ -5,10 +5,12 @@
 import { LAYER_LABEL, layersOf, typeCounts, healthOf } from "@kit";
 
 // The navbar's workspaces (gates look for data-ws="<id>"). Labels follow the brief: Types · Packages · Directory ·
-// Health · Agents · Run · For coding agents.
+// Health · Agents · Run · For coding agents. Black boxes (2026-11-30) sits beside Packages: the same packages, seen as
+// where their boxes sit in a robot.
 export const NAV = [
   { id: "types", label: "Types" },
   { id: "packages", label: "Packages" },
+  { id: "boxes", label: "Black boxes" },
   { id: "directory", label: "Directory" },
   { id: "health", label: "Health" },
   { id: "agents", label: "Agents" },
@@ -17,7 +19,7 @@ export const NAV = [
 ];
 
 export const PAGE_LABEL = {
-  overview: "Overview", types: "Types", packages: "Packages", directory: "Directory", health: "Health",
+  overview: "Overview", types: "Types", packages: "Packages", boxes: "Black boxes", directory: "Directory", health: "Health",
   agents: "Agents", run: "Pick and place run", skill: "For coding agents",
 };
 
@@ -44,6 +46,7 @@ export function sidebarTree(graph, health) {
     { kind: "cat", key: "packages/", id: "cat-packages", ws: "packages", label: "Packages", count: graph.packages.length,
       items: layersOf(graph).map((l) => ({ kind: "cat", key: "layer/" + l, id: "cat-layer-" + l, label: layerTitle(l),
         items: graph.packages.filter((p) => p.layer === l).map(pkgItem) })) },
+    { kind: "link", key: "boxes/", ws: "boxes", label: "Black boxes", count: (graph.boxes || []).length },
     { kind: "cat", key: "types/", id: "cat-types", ws: "types", label: "Types", count: graph.types.length,
       items: typesByModule(graph).map(([mod, list]) => ({ kind: "cat", key: "module/" + mod, id: "cat-mod-" + mod, label: mod, mono: true,
         items: list.map((t) => ({ kind: "link", key: "types/" + typeKeyOf(graph, t), ws: "types", arg: typeKeyOf(graph, t), label: t.name, mono: true, count: c[t.id]?.total || 0 })) })) },

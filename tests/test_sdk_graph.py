@@ -17,6 +17,7 @@ sys.path.insert(0, str(SDK))
 
 from tools.sdk_graph import declaration as decl  # noqa: E402
 from tools.sdk_graph import links as link_check  # noqa: E402
+from tools.sdk_graph import places  # noqa: E402
 from tools.sdk_graph import readme  # noqa: E402
 from tools.sdk_graph.graph import OUT, ROOT, SDK as SDK_ROOT, build, link_problems  # noqa: E402
 from tools.sdk_graph.scan import PackageScan, TypeIndex  # noqa: E402
@@ -189,7 +190,7 @@ def test_type_index_canonical_ids(index):
 def test_committed_graph_matches_the_schema():
     graph = json.loads(OUT.read_text())
     assert graph["schema"] == "robot-sdk-graph/1"
-    assert set(graph) == {"schema", "generated", "sources", "packages", "types", "uses", "agents"}
+    assert set(graph) == {"schema", "generated", "sources", "packages", "types", "uses", "agents", "places", "boxes"}
     ids = {p["id"] for p in graph["packages"]}
     types = {t["id"] for t in graph["types"]}
     for p in graph["packages"]:
@@ -216,6 +217,17 @@ def test_committed_graph_matches_the_schema():
                           "one_line", "summary", "links", "declaration", "lint"}  # fmt: skip
         assert set(a["builds_on"]) <= ids and a["id"] not in ids
         assert a["declaration"] == decl.FILE and "github" in a["links"]
+    # places + boxes (2026-11-30): the hierarchy is robot_sdk's own, every box is a package's own declaration, found in its code
+    assert graph["places"] == places.as_rows()
+    holds = {pl["id"] for pl in graph["places"] if pl["holds_boxes"]}
+    seen = set()
+    for b in graph["boxes"]:
+        assert set(b) == {"package", "place", "name", "symbol", "where", "verified"}
+        assert b["package"] in ids and b["place"] in holds and b["name"] and b["symbol"].startswith(b["package"] + ".")
+        assert b["verified"] is True and b["where"].startswith("src/") and ":" in b["where"], b
+        assert (b["place"], b["symbol"]) not in seen
+        seen.add((b["place"], b["symbol"]))
+    assert graph["boxes"], "no package declares a box: the Black boxes page would be empty"
     # WHY a subset, not equality: agents join by declaring themselves (role = "agent"), so the list grows without robot_sdk changing
     assert "trajectory_tracking_agent" in [a["id"] for a in graph["agents"]]  # found by its own declaration
 
@@ -321,3 +333,74 @@ def test_stale_readme_goes_red():
     graph = json.loads(OUT.read_text())
     graph["agents"][0]["objective"] = "a different objective"
     assert readme.stale(SDK_ROOT, graph) == ["README.md"]
+
+
+# ------------------------------------------------------------------------------------------------ boxes (2026-11-30)
+# WHY: a [[boxes]] entry is a claim ("this public symbol of mine is a black box, and it sits there"). The place must be
+# one of robot_sdk's and the symbol must be in the package's own public code, or `check` goes red naming the line.
+
+JTC = "robot_controllers.controllers.joint_trajectory.JointTrajectoryController"
+
+
+def boxes_of(repo):
+    """(rows, failures that are about boxes) for a temp copy of robot_controllers, through the same build `check` runs."""
+    built = build(overrides={"robot_controllers": repo})
+    rows = [b for b in built.graph["boxes"] if b["package"] == "robot_controllers"]
+    return rows, [f for f in built.lints["robot_controllers"].failures if "box" in f or "place" in f]
+
+
+def test_real_boxes_are_found_in_the_code(controllers):
+    rows, failures = boxes_of(controllers)
+    assert not failures, failures
+    assert rows and all(b["verified"] and b["place"] == "mind.controllers" for b in rows)
+    assert next(b for b in rows if b["symbol"] == JTC)["where"].startswith("src/robot_controllers/controllers/joint_trajectory.py:")
+
+
+def test_box_symbol_the_code_lacks_goes_red(controllers):
+    path = controllers / decl.FILE
+    path.write_text(path.read_text().replace(f'symbol = "{JTC}"', f'symbol = "{JTC}Nope"', 1))
+    rows, failures = boxes_of(controllers)
+    line = next(i for i, l in enumerate(path.read_text().splitlines(), 1) if "Nope" in l) - 3  # its [[boxes]] header
+    assert any(f.startswith(f"{decl.FILE}:{line}:") and "Nope" in f and "no public" in f for f in failures), failures
+    assert [b["verified"] for b in rows if b["symbol"].endswith("Nope")] == [False]
+
+
+def test_box_in_a_place_robot_sdk_does_not_have_goes_red(controllers):
+    path = controllers / decl.FILE
+    path.write_text(path.read_text().replace('place = "mind.controllers"', 'place = "mind.reflexes"', 1))
+    _, failures = boxes_of(controllers)
+    assert any("'mind.reflexes' is not one of robot_sdk's places" in f for f in failures), failures
+
+
+def test_box_in_a_group_goes_red(controllers):
+    path = controllers / decl.FILE
+    path.write_text(path.read_text().replace('place = "mind.controllers"', 'place = "mind"', 1))
+    _, failures = boxes_of(controllers)
+    assert any("'mind' is a group" in f and "mind.controllers" in f for f in failures), failures
+
+
+def test_box_of_another_package_goes_red(controllers):
+    path = controllers / decl.FILE
+    path.write_text(path.read_text().replace(f'symbol = "{JTC}"', 'symbol = "robot_msgs.control.JointCommandController"', 1))
+    _, failures = boxes_of(controllers)
+    assert any("not in robot_controllers" in f and "only its own boxes" in f for f in failures), failures
+
+
+def test_box_missing_its_name_goes_red(controllers):
+    path = controllers / decl.FILE
+    path.write_text(path.read_text().replace('name = "Joint trajectory controller"\n', "", 1))
+    _, failures = boxes_of(controllers)
+    assert any('a [[boxes]] entry needs name = "…"' in f for f in failures), failures
+
+
+def test_a_private_or_unlisted_name_is_not_a_box(tmp_path):
+    pkg = tmp_path / "toy" / "src" / "toy"
+    (pkg / "_hidden").mkdir(parents=True)
+    (pkg / "__init__.py").write_text("from toy.core import Runner\n")
+    (pkg / "core.py").write_text('__all__ = ["Runner", "STOCK"]\nSTOCK = ()\nclass Runner: ...\nclass Unlisted: ...\ndef _helper(): ...\n')
+    (pkg / "_hidden" / "__init__.py").write_text("class Secret: ...\n")
+    names = places.PublicNames(tmp_path / "toy", "toy")
+    assert {"toy", "toy.core", "toy.core.Runner", "toy.core.STOCK", "toy.Runner"} <= set(names.where)  # module, class, constant, re-export
+    assert not {"toy.core.Unlisted", "toy.core._helper", "toy._hidden", "toy._hidden.Secret"} & set(names.where)
+    rows, failures = places.lint("toy", [places.Box("mind.policy", "Hidden", "toy._hidden.Secret", 7)], names, decl.FILE)
+    assert rows[0]["verified"] is False and failures and failures[0].startswith(f"{decl.FILE}:7:")

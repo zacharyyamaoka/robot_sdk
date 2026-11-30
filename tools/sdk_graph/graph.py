@@ -13,6 +13,7 @@ import tomllib
 
 from . import declaration as decl
 from . import languages
+from . import places
 from .scan import SHARED_TYPES, PackageScan, TypeIndex
 
 SDK = pathlib.Path(__file__).resolve().parents[2]  # this robot_sdk checkout
@@ -125,7 +126,7 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
     index = TypeIndex(root)
     layers = sdk_layers(sdk)
 
-    packages, uses, lints, sources = [], [], {}, {}
+    packages, uses, lints, sources, boxes = [], [], {}, {}, []
     for pkg in ids:
         repo, meta = repo_of(pkg), metas[pkg]
         sources[pkg] = git_source(repo)
@@ -141,6 +142,11 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
             result.failures.append(f"{decl.FILE}: layer {declared.layer!r} disagrees with robot_sdk's LAYERS "
                                    f"({layers[pkg]!r}, src/robot_sdk/__init__.py)")  # fmt: skip
             result.status = "fail"
+        if declared and declared.boxes:
+            rows_of_boxes, failures = places.lint(pkg, declared.boxes, places.PublicNames(repo, pkg), decl.FILE)
+            boxes += rows_of_boxes
+            result.failures += failures
+            result.status = "fail" if result.failures else result.status
         lints[pkg] = result
         role = (declared and declared.role) or "library"
         packages.append({
@@ -233,6 +239,12 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
         "types": types,
         "uses": uses,
         "agents": agents,
+        # Where each black box sits in a robot (2026-11-30): `places` is this repo's hierarchy (places.py), `boxes` is
+        # every [[boxes]] entry of every package's own robot-sdk.toml, in place order then package order.
+        "places": places.as_rows(),
+        # (a stable sort: inside one place a package's boxes keep the order its own robot-sdk.toml lists them in)
+        "boxes": sorted(boxes, key=lambda b: (list(places.BY_ID).index(b["place"]) if b["place"] in places.BY_ID else 99,
+                                              order[b["package"]])),
     }
     return Built(graph, lints)
 

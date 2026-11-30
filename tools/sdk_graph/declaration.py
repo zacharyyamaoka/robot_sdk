@@ -23,10 +23,17 @@ against its pyproject) and optionally `status` (a JSON file in its repo, copied 
     [[produces]]                      # a public return (or an output record's field) of this type
     ...
 
+    [[boxes]]                         # optional: a black box this package owns, and where it sits in a robot
+    place = "mind.controllers"        # one of robot_sdk's places (tools/sdk_graph/places.py: the hub owns the list)
+    name = "Joint trajectory controller"
+    symbol = "robot_controllers.jtc.controller"   # the public module, class, function or constant that is the box
+
 The lint, both ways (Zach, 2026-11-24: "some linter that verifies it's true"):
 * every declared (type, symbol) must be a public signature the scanner finds, of that kind;
 * every shared type the public API consumes or produces must be declared for that kind (with at least one symbol).
 A declaration names the symbols that ARE the contract; other public hits of a declared type need not be listed.
+A `[[boxes]]` entry is checked one way (places.lint): its place is one of the hub's, its symbol is public code of this
+package. No scanner can tell which code is a black box, so an undeclared box is simply absent from the Black boxes page.
 """
 
 from __future__ import annotations
@@ -37,6 +44,7 @@ import re
 import tomllib
 import urllib.parse
 
+from . import places
 from .scan import Use
 
 FILE = "robot-sdk.toml"
@@ -66,6 +74,7 @@ class Declaration:
     entries: dict[tuple[str, str], list[str]]  # (kind, type) → symbols
     lines: dict[tuple[str, str, str | None], int]  # (kind, type, symbol | None for the type line) → line number
     problems: list[str]
+    boxes: list[places.Box] = dataclasses.field(default_factory=list)  # [[boxes]]: shape checked here, truth in places.lint
 
     @classmethod
     def read(cls, repo: pathlib.Path) -> Declaration | None:
@@ -118,8 +127,12 @@ class Declaration:
             if not (isinstance(agent["builds_on"], list) and all(isinstance(b, str) for b in agent["builds_on"])):
                 problems.append(f"{FILE}:{_line(text, 'builds_on')}: an agent needs builds_on = [\"robot_msgs\", …]")
                 agent["builds_on"] = []
+        boxes, box_problems = places.read(data, text, FILE)
+        problems += box_problems
+        if boxes and role == "agent":
+            problems.append(f"{FILE}:{boxes[0].line}: an agent declares no [[boxes]]; a box lives in a package")
         return cls(path, role, layer, data.get("one_line"), data.get("summary"), data.get("use_when"),
-                   {k: v for k, v in links.items() if isinstance(v, str)}, agent, entries, lines, problems)
+                   {k: v for k, v in links.items() if isinstance(v, str)}, agent, entries, lines, problems, boxes)
 
 
 def _table_line(text: str, table: str) -> int:

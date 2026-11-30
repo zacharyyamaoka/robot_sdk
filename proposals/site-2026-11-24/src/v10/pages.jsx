@@ -10,7 +10,7 @@ import {
   HealthPill, HealthDot, AgentsPanel, AgentCard, RunPanel, SkillPanel, Install, CopyCode, PkgLinks, PLOTS, PITCH, PITCH_2,
   LAYER_RULE, AGENT_RULE, LAYER_BLURB, LAYER_LABEL, layersOf, packageEdges, consumersOf, producersOf, importersOf, typeCounts,
   signatures, sortedMembers, healthOf, healthSummary, healthText, shortCheck, HEALTH_LABEL, resolveType, navigate, fmtShortDate,
-  REPO_URL,
+  REPO_URL, BoxMap,
 } from "@kit";
 import { Icon } from "./chrome.jsx";
 import { PAGE_LABEL, layerTitle, typesByModule, typeKeyOf } from "./docs-model.js";
@@ -564,6 +564,25 @@ export function resolvePage({ site, route }) {
         edit: p.repo_url && p.declaration ? { href: `${p.repo_url}/blob/${site.ref(p.id)}/${p.declaration}`, label: `Edit this page (${p.declaration})` } : null,
         updated: `graph.json generated ${fmtShortDate(graph.generated)}${src ? ` · scanned ${p.id} @ ${String(src).slice(0, 7)}` : ""}`,
         body: <PackagePage site={site} p={p} sym={route.params.sym} /> };
+    }
+    case "boxes": {
+      // Every number and name here is read from graph.json: `places` is robot_sdk's own hierarchy, `boxes` is what each
+      // package declared about itself in its robot-sdk.toml ([[boxes]]), checked against its code by the lint.
+      const boxes = graph.boxes || [], places = graph.places || [];
+      const declaring = new Set(boxes.map((b) => b.package));
+      const silent = graph.packages.filter((p) => !declaring.has(p.id));
+      const emptyPlaces = places.filter((pl) => pl.holds_boxes !== false && !boxes.some((b) => b.place === pl.id || b.place.startsWith(pl.id + ".")));
+      const pk = Object.fromEntries(graph.packages.map((p) => [p.id, p]));
+      const srcHref = (b) => (b.where && pk[b.package]?.repo_url ? `${pk[b.package].repo_url}/blob/${site.ref(b.package)}/${b.where.split(":")[0]}#L${b.where.split(":")[1] || 1}` : null);
+      return { ...base, key: "boxes/", kind: "boxes", title: "Black boxes", crumbs: [crumb("Black boxes")], wide: true,
+        edit: { href: `${REPO_URL}/blob/main/tools/sdk_graph/places.py`, label: "The places are robot_sdk's (tools/sdk_graph/places.py); each box is its package's own robot-sdk.toml" },
+        body: <div className="d-markdown" data-testid="d-boxes-page"><h1 className="d-h1">Black boxes</h1>
+          <p className="d-lead">{boxes.length} black {boxes.length === 1 ? "box" : "boxes"} from {declaring.size} packages, each in the place it sits in a robot. From the outside a robot is <b>sensors</b>, a <b>mind</b> and <b>actuators</b>; inside the mind are <b>perception</b>, a <b>world model</b>, a <b>policy</b> and <b>controllers</b>. No wiring is drawn: a deployment picks some of these and wires them.</p>
+          <BoxMap graph={graph} pkgHref={(b) => hrefOf("packages", b.package)} srcHref={srcHref} />
+          {places.length > 0 && <>
+            <p className="d-muted d-small">Each box is declared by its own package (<code>[[boxes]]</code> in its <code>robot-sdk.toml</code>: a place, a name, a public symbol) and checked against that package's code; the name opens the package, the grey path its source. {emptyPlaces.length > 0 && <>{emptyPlaces.length} of {places.filter((pl) => pl.holds_boxes !== false).length} places have no box from a robot-sdk package yet: {emptyPlaces.map((pl) => pl.label).join(", ")}.</>}</p>
+            {silent.length > 0 && <p className="d-muted d-small">Packages that declare no box (the vocabulary, comms, viewers and tools around a robot, or not placed yet): {silent.map((p) => <a key={p.id} className="d-pkgchip" href={hrefOf("packages", p.id)}><code>{p.id}</code></a>)}</p>}
+          </>}</div> };
     }
     case "directory":
       return { ...base, key: "directory/", kind: "directory", title: "Directory", crumbs: [crumb("Directory")], wide: true,
