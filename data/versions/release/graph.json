@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T01:36:12+00:00",
+ "generated": "2026-11-30T13:05:36+00:00",
  "sources": {
-  "robot_sdk": "28042d8",
+  "robot_sdk": "ef673da",
   "robot_msgs": "cc40339",
   "robot_models": "486ecc2",
   "robot_metrics": "2573912",
@@ -391,5 +391,106 @@
    "verified": true
   }
  ],
- "agents": []
+ "agents": [],
+ "places": [
+  {
+   "id": "sensors",
+   "label": "Sensors",
+   "parent": null,
+   "what": "What the robot reads. One part type per kind of sensor; the manufactured parts that implement it sit inside it.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind",
+   "label": "Mind",
+   "parent": null,
+   "what": "Everything between reading and acting.",
+   "holds_boxes": false
+  },
+  {
+   "id": "mind.perception",
+   "label": "Perception",
+   "parent": "mind",
+   "what": "One time step: an observation in, a detection or an estimate out. Close to preprocessing.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.world_model",
+   "label": "World model",
+   "parent": "mind",
+   "what": "Observations integrated over time into the state the policy reads.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy",
+   "label": "Policy",
+   "parent": "mind",
+   "what": "State in, a static description of an action out: a behaviour tree that ticks fast and never blocks. A box placed here is the tree engine itself.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.mission",
+   "label": "Mission",
+   "parent": "mind.policy",
+   "what": "What the machine is for, in its owner's terms.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.task",
+   "label": "Task",
+   "parent": "mind.policy",
+   "what": "A job with an end: bring up, calibrate, clear the belt.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.skill",
+   "label": "Skill",
+   "parent": "mind.policy",
+   "what": "One capability a task calls. It outputs a plan and never touches hardware.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.skill.motion",
+   "label": "Motion skills",
+   "parent": "mind.policy.skill",
+   "what": "Skills whose plan moves the robot to do the work.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.skill.calibration",
+   "label": "Calibration skills",
+   "parent": "mind.policy.skill",
+   "what": "Skills whose plan measures the robot itself: homing, hand-eye, kinematic calibration, tuning.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.post",
+   "label": "Post-processing",
+   "parent": "mind.policy",
+   "what": "Turns what a policy outputs into what a controller accepts, for example waypoints into a joint trajectory.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.controllers",
+   "label": "Controllers",
+   "parent": "mind",
+   "what": "Achieve the target: the fast feedback loops with actuators and sensors.",
+   "holds_boxes": true
+  },
+  {
+   "id": "interface",
+   "label": "Hardware interface",
+   "parent": null,
+   "what": "The one seam between the mind and the body: read the sensors, write the actuators. Swap the backend (real, simulated, mock) and nothing above it changes.",
+   "holds_boxes": true
+  },
+  {
+   "id": "actuators",
+   "label": "Actuators",
+   "parent": null,
+   "what": "What the robot drives. One part type per kind of actuator; the manufactured parts that implement it sit inside it.",
+   "holds_boxes": true
+  }
+ ],
+ "boxes": []
 }

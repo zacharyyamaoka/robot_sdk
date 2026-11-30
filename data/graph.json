@@ -1,25 +1,25 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T11:51:12+00:00",
+ "generated": "2026-11-30T13:05:12+00:00",
  "sources": {
-  "robot_sdk": "28042d8",
-  "robot_msgs": "029700e",
-  "robot_models": "26615d3",
-  "robot_controllers": "aafa586",
+  "robot_sdk": "ef673da",
+  "robot_msgs": "396dffd",
+  "robot_models": "5fd39f1",
+  "robot_controllers": "c4bf728",
   "robot_reach": "22542fb",
   "robot_thermal": "093007f",
-  "robot_trajectories": "3351a11",
+  "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "4815316",
   "traj_compare": "8f0fae2",
   "robot_msg_viz": "191dbae",
   "sim2real": "b630ea1",
-  "robot_diagnostics": "0f6991e",
+  "robot_diagnostics": "a899e98",
   "like_keras": "d0b3f26",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "a4794e3",
-  "robot_collision": "19aa8d0"
+  "robot_collision": "8928525"
  },
  "packages": [
   {
@@ -36,7 +36,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.11.0",
+   "version": "0.12.0",
    "deps": {
     "required": [],
     "extras": {
@@ -7177,6 +7177,268 @@
    },
    "declaration": "robot-sdk.toml",
    "lint": "pass"
+  }
+ ],
+ "places": [
+  {
+   "id": "sensors",
+   "label": "Sensors",
+   "parent": null,
+   "what": "What the robot reads. One part type per kind of sensor; the manufactured parts that implement it sit inside it.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind",
+   "label": "Mind",
+   "parent": null,
+   "what": "Everything between reading and acting.",
+   "holds_boxes": false
+  },
+  {
+   "id": "mind.perception",
+   "label": "Perception",
+   "parent": "mind",
+   "what": "One time step: an observation in, a detection or an estimate out. Close to preprocessing.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.world_model",
+   "label": "World model",
+   "parent": "mind",
+   "what": "Observations integrated over time into the state the policy reads.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy",
+   "label": "Policy",
+   "parent": "mind",
+   "what": "State in, a static description of an action out: a behaviour tree that ticks fast and never blocks. A box placed here is the tree engine itself.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.mission",
+   "label": "Mission",
+   "parent": "mind.policy",
+   "what": "What the machine is for, in its owner's terms.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.task",
+   "label": "Task",
+   "parent": "mind.policy",
+   "what": "A job with an end: bring up, calibrate, clear the belt.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.skill",
+   "label": "Skill",
+   "parent": "mind.policy",
+   "what": "One capability a task calls. It outputs a plan and never touches hardware.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.skill.motion",
+   "label": "Motion skills",
+   "parent": "mind.policy.skill",
+   "what": "Skills whose plan moves the robot to do the work.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.skill.calibration",
+   "label": "Calibration skills",
+   "parent": "mind.policy.skill",
+   "what": "Skills whose plan measures the robot itself: homing, hand-eye, kinematic calibration, tuning.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.policy.post",
+   "label": "Post-processing",
+   "parent": "mind.policy",
+   "what": "Turns what a policy outputs into what a controller accepts, for example waypoints into a joint trajectory.",
+   "holds_boxes": true
+  },
+  {
+   "id": "mind.controllers",
+   "label": "Controllers",
+   "parent": "mind",
+   "what": "Achieve the target: the fast feedback loops with actuators and sensors.",
+   "holds_boxes": true
+  },
+  {
+   "id": "interface",
+   "label": "Hardware interface",
+   "parent": null,
+   "what": "The one seam between the mind and the body: read the sensors, write the actuators. Swap the backend (real, simulated, mock) and nothing above it changes.",
+   "holds_boxes": true
+  },
+  {
+   "id": "actuators",
+   "label": "Actuators",
+   "parent": null,
+   "what": "What the robot drives. One part type per kind of actuator; the manufactured parts that implement it sit inside it.",
+   "holds_boxes": true
+  }
+ ],
+ "boxes": [
+  {
+   "package": "robot_models",
+   "place": "sensors",
+   "name": "Camera (a frame camera's colour image)",
+   "symbol": "robot_models.sensors.camera",
+   "where": "src/robot_models/sensors/camera/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "sensors",
+   "name": "Depth camera (stereo depth on top of a colour stream)",
+   "symbol": "robot_models.sensors.rgbd",
+   "where": "src/robot_models/sensors/rgbd/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "sensors",
+   "name": "Hyperspectral camera (a line-scan spectral camera over a belt)",
+   "symbol": "robot_models.sensors.hyperspectral_camera",
+   "where": "src/robot_models/sensors/hyperspectral_camera/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "sensors",
+   "name": "Encoder (an angle sensor on a shaft)",
+   "symbol": "robot_models.sensors.encoder",
+   "where": "src/robot_models/sensors/encoder/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "place": "mind.policy.post",
+   "name": "Waypoint trajectory generation (points and joint limits in, a JointTrajectory out)",
+   "symbol": "robot_trajectories.waypoint_trajectory_generator.WaypointTrajectoryGenerator",
+   "where": "src/robot_trajectories/waypoint_trajectory_generator.py:206",
+   "verified": true
+  },
+  {
+   "package": "robot_msgs",
+   "place": "mind.controllers",
+   "name": "Joint command sequence controller",
+   "symbol": "robot_msgs.control.sequence_controller.JointCommandSequenceController",
+   "where": "src/robot_msgs/control/sequence_controller.py:71",
+   "verified": true
+  },
+  {
+   "package": "robot_msgs",
+   "place": "mind.controllers",
+   "name": "Joint command controller (the one writer to the servos)",
+   "symbol": "robot_msgs.control.joint_command_controller.JointCommandController",
+   "where": "src/robot_msgs/control/joint_command_controller.py:1462",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Joint trajectory controller",
+   "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:196",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Joint trajectory controller, C++",
+   "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:150",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Tape feeder (one trajectory sample per tick)",
+   "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:234",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Layout controller (a feed-forward and a feedback model on one trajectory)",
+   "symbol": "robot_controllers.controllers.layout.LayoutController",
+   "where": "src/robot_controllers/controllers/layout.py:169",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Joint impedance controller",
+   "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController",
+   "where": "src/robot_controllers/controllers/joint_impedance.py:101",
+   "verified": true
+  },
+  {
+   "package": "robot_diagnostics",
+   "place": "mind.controllers",
+   "name": "Collision detection (the per-tick monitor of a joint trajectory controller)",
+   "symbol": "robot_diagnostics.stock.jtc.JtcMonitor",
+   "where": "src/robot_diagnostics/stock/jtc.py:170",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Integrated servo (motor, drive, reducer and encoder in one housing)",
+   "symbol": "robot_models.actuators.servo",
+   "where": "src/robot_models/actuators/servo/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Brushless motor",
+   "symbol": "robot_models.actuators.servo.bldc",
+   "where": "src/robot_models/actuators/servo/bldc/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Motor drive board (field-oriented control)",
+   "symbol": "robot_models.actuators.servo.foc_controller",
+   "where": "src/robot_models/actuators/servo/foc_controller/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Gearbox",
+   "symbol": "robot_models.actuators.servo.gearbox",
+   "where": "src/robot_models/actuators/servo/gearbox/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Conveyor (a belt driven through a drum)",
+   "symbol": "robot_models.conveyors.conveyor",
+   "where": "src/robot_models/conveyors/conveyor/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Gripper",
+   "symbol": "robot_models.end_effectors.gripper",
+   "where": "src/robot_models/end_effectors/gripper/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "place": "actuators",
+   "name": "Arm (a chain of rigid links and joints, open or closed)",
+   "symbol": "robot_models.arms.rigid_body_chain",
+   "where": "src/robot_models/arms/rigid_body_chain/__init__.py:1",
+   "verified": true
   }
  ]
 }
