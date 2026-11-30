@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-30T01:36:11+00:00",
- "graph_generated": "2026-11-30T01:35:54+00:00",
+ "generated": "2026-11-30T02:00:34+00:00",
+ "graph_generated": "2026-11-30T02:00:14+00:00",
  "checks": [
   {
    "id": "tests",
@@ -56,7 +56,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 111 shared types; uses none of them",
+     "detail": "defines 112 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -90,30 +90,41 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 8c53364",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46235695225",
+     "detail": "test.yml failed on main 1347de9",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46336066183",
      "workflow": "test.yml",
-     "sha": "8c53364",
-     "at": "2026-11-29T06:56:08Z"
+     "sha": "1347de9",
+     "at": "2026-11-30T01:38:19Z"
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_models/results/as_built.py:15: public API robot_models.results.as_built.AsBuilt.sticker_poses consumes robot_msgs.geometry.PoseStamped, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_models/interfaces/gripper.py:42: public API robot_models.interfaces.gripper.Gripper.command produces robot_msgs.control.GripperCommand, which robot-sdk.toml doesn't declare",
      "failures": [
+      "src/robot_models/interfaces/gripper.py:42: public API robot_models.interfaces.gripper.Gripper.command produces robot_msgs.control.GripperCommand, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/adapters.py:161: public API robot_models.interfaces.adapters.HardwareInterfaceCamera consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/servo.py:44: public API robot_models.interfaces.servo.Servo.read consumes robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
       "src/robot_models/results/as_built.py:15: public API robot_models.results.as_built.AsBuilt.sticker_poses consumes robot_msgs.geometry.PoseStamped, which robot-sdk.toml doesn't declare",
       "src/robot_models/homing/frames.py:31: public API robot_models.homing.frames.frame_check consumes robot_msgs.robot.ObservedState, which robot-sdk.toml doesn't declare",
       "src/robot_models/homing/frames.py:97: public API robot_models.homing.frames.carry_frame consumes robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
       "src/robot_models/homing/frames.py:97: public API robot_models.homing.frames.carry_frame produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/adapters.py:161: public API robot_models.interfaces.adapters.HardwareInterfaceCamera consumes robot_msgs.sensor.CameraInfo, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/adapters.py:178: public API robot_models.interfaces.adapters.HardwareInterfaceCamera.camera_info produces robot_msgs.sensor.CameraInfo, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:92: public API robot_models.interfaces.camera.Camera.configure consumes robot_msgs.sensor.CameraSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:92: public API robot_models.interfaces.camera.Camera.configure produces robot_msgs.sensor.CameraSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:37: public API robot_models.interfaces.camera.RgbdFrame.color consumes robot_msgs.sensor.Image, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/encoder.py:39: public API robot_models.interfaces.encoder.Encoder.read produces robot_msgs.sensor.JointState, which robot-sdk.toml doesn't declare",
       "src/robot_models/results/belt_plane.py:13: public API robot_models.results.belt_plane.BeltPlane.plane consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/base.py:63: public API robot_models.interfaces.base.PartBase.diagnostics produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:39: public API robot_models.interfaces.camera.RgbdFrame.header consumes robot_msgs.std.Header, which robot-sdk.toml doesn't declare",
       "src/robot_models/results/joint_limits_report.py:15: public API robot_models.results.joint_limits_report.JointLimitsReport.limits consumes robot_msgs.trajectory.JointLimits, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_models/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "5 declared + verified · 45 found, not declared · 0 missing",
+     "detail": "5 declared + verified · 67 found, not declared · 0 missing",
      "verified": 5,
-     "found": 45,
+     "found": 67,
      "missing": 0
     },
     "release": {
@@ -194,8 +205,8 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main 22542fb",
+     "state": "pass",
+     "detail": "test.yml passed on main 22542fb",
      "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46335711901",
      "workflow": "test.yml",
      "sha": "22542fb",
@@ -241,8 +252,8 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main 093007f",
+     "state": "pass",
+     "detail": "test.yml passed on main 093007f",
      "url": "https://github.com/zacharyyamaoka/robot_thermal/actions/runs/46335788614",
      "workflow": "test.yml",
      "sha": "093007f",
@@ -677,8 +688,8 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main c8b1b36",
+     "state": "fail",
+     "detail": "test.yml failed on main c8b1b36",
      "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46335749249",
      "workflow": "test.yml",
      "sha": "c8b1b36",
