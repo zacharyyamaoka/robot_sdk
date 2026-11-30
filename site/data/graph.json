@@ -19,7 +19,8 @@
   "robot_diagnostics": "a899e98",
   "like_keras": "d0b3f26",
   "robot_sdk_agent": "f0027b9",
-  "trajectory_tracking_agent": "a4794e3"
+  "trajectory_tracking_agent": "a4794e3",
+  "cad2robot": "9b9eecb"
  },
  "packages": [
   {
@@ -591,6 +592,32 @@
      "evidence": "6 headers: abi, lk, msgs/control, msgs/sensor +2 more"
     }
    ]
+  },
+  {
+   "id": "cad2robot",
+   "pypi": "cad2robot",
+   "repo_url": "https://github.com/zacharyyamaoka/cad-exporter",
+   "role": "library",
+   "layer": "leaf",
+   "one_line": "CAD in, a robot out: Fusion assembly to a CadDescription rigid-body chain, then URDF + MuJoCo + robot.json",
+   "summary": "Two halves, one export folder between them. The CAD exporter (CADExporter/, a Fusion 360 add-in with the Cockpit palette and a Fusion-only command bar) reads an assembly and writes its CadDescription: a rigid-body chain of links and joints, geometry only, as fusion360_data.json + URDF + meshes + design.step. cad2robot/ reads that folder, sweeps every joint to its hard stop, and writes a cad2robot/1 payload (robot.json, a URDF with the swept limits, a MuJoCo scene) that simulates headless or in the viewer. The CadDescription viewer and step_mesher read the same export on any OS.",
+   "use_when": "Turning a CAD assembly into a URDF, a MuJoCo scene or robot.json; viewing an export's links and joints; checking joint limits and hard stops from geometry.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/cad-exporter",
+    "pypi": "https://pypi.org/project/cad2robot/",
+    "site": "https://cad2robot.com/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [],
+    "extras": {
+     "hardstops": [],
+     "step": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": []
   }
  ],
  "types": [

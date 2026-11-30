@@ -21,5 +21,6 @@ LAYERS = {
     "sim2real": "outer",
     "robot_diagnostics": "checks",
     "like_keras": "comms",
+    "cad2robot": "leaf",
 }
 # robot-sdk:layers end
