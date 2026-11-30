@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-30T13:53:36+00:00",
- "graph_generated": "2026-11-30T13:53:15+00:00",
+ "generated": "2026-11-30T14:03:38+00:00",
+ "graph_generated": "2026-11-30T14:03:14+00:00",
  "checks": [
   {
    "id": "tests",
@@ -42,11 +42,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 396dffd",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46423653369",
+     "detail": "test.yml passed on main c276988",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46433430264",
      "workflow": "test.yml",
-     "sha": "396dffd",
-     "at": "2026-11-30T12:57:54Z"
+     "sha": "c276988",
+     "at": "2026-11-30T13:55:53Z"
     },
     "lint": {
      "state": "pass",
@@ -90,11 +90,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 5fd39f1",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46423643655",
+     "detail": "test.yml failed on main d252134",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46433441478",
      "workflow": "test.yml",
-     "sha": "5fd39f1",
-     "at": "2026-11-30T12:57:50Z"
+     "sha": "d252134",
+     "at": "2026-11-30T13:55:57Z"
     },
     "lint": {
      "state": "fail",
@@ -584,11 +584,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main d5f3b06",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46428981330",
+     "detail": "test.yml passed on main a2c56b6",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46433518658",
      "workflow": "test.yml",
-     "sha": "d5f3b06",
-     "at": "2026-11-30T13:29:52Z"
+     "sha": "a2c56b6",
+     "at": "2026-11-30T13:56:23Z"
     },
     "lint": {
      "state": "fail",
@@ -601,7 +601,7 @@
       "src/sim2real/hardware/mock.py:142: public API sim2real.hardware.mock.MockBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/camera_twin.py:47: public API sim2real.hardware.camera_twin.CameraWorld.markers consumes robot_msgs.fiducial.FiducialMount, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/camera_twin.py:45: public API sim2real.hardware.camera_twin.CameraWorld.camera_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
-      "src/sim2real/hardware/tape.py:113: public API sim2real.hardware.tape.robot_config_for produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
+      "src/sim2real/generic/description.py:48: public API sim2real.generic.description.GenericDescription.robot_config produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/camera_twin.py:46: public API sim2real.hardware.camera_twin.CameraWorld.intrinsics consumes robot_msgs.sensor.CameraInfo, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/camera_settings.py:58: public API sim2real.hardware.camera_settings.locked_settings produces robot_msgs.sensor.CameraSettings, which robot-sdk.toml doesn't declare"
      ],
@@ -609,9 +609,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "20 declared + verified · 174 found, not declared · 0 missing",
+     "detail": "20 declared + verified · 177 found, not declared · 0 missing",
      "verified": 20,
-     "found": 174,
+     "found": 177,
      "missing": 0
     },
     "release": {

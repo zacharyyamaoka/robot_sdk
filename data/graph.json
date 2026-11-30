@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T13:53:15+00:00",
+ "generated": "2026-11-30T14:03:14+00:00",
  "sources": {
-  "robot_sdk": "f97345b",
-  "robot_msgs": "396dffd",
-  "robot_models": "5fd39f1",
+  "robot_sdk": "58d774b",
+  "robot_msgs": "c276988",
+  "robot_models": "d252134",
   "robot_controllers": "c4bf728",
   "robot_reach": "22542fb",
   "robot_thermal_performance": "f623b3d",
@@ -14,7 +14,7 @@
   "robot_activity": "4815316",
   "traj_compare": "8f0fae2",
   "robot_msg_viz": "191dbae",
-  "sim2real": "d5f3b06",
+  "sim2real": "a2c56b6",
   "robot_diagnostics": "a899e98",
   "like_keras": "d0b3f26",
   "robot_sdk_agent": "f0027b9",
@@ -92,7 +92,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_models",
-     "evidence": "95 modules"
+     "evidence": "113 modules"
     }
    ]
   },
@@ -476,7 +476,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "133 modules"
+     "evidence": "137 modules"
     }
    ]
   },
@@ -5955,6 +5955,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
+   "symbol": "sim2real.generic.description",
+   "where": "src/sim2real/generic/description.py:7",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "imports",
    "symbol": "sim2real.hardware.pendulum",
    "where": "src/sim2real/hardware/pendulum.py:18",
    "public": false,
@@ -6007,6 +6017,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
    "where": "src/sim2real/hardware/mock.py:236",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "sim2real.generic.description",
+   "where": "src/sim2real/generic/description.py:7",
    "public": false,
    "declared": false,
    "verified": true
@@ -6529,6 +6549,16 @@
    "where": "src/sim2real/named_poses/__init__.py:36",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.robot.RobotConfig",
+   "kind": "produces",
+   "symbol": "sim2real.generic.description.GenericDescription.robot_config",
+   "where": "src/sim2real/generic/description.py:48",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -7475,6 +7505,10 @@
    "place": "sensors",
    "name": "Camera (a frame camera's colour image)",
    "symbol": "robot_models.sensors.camera",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/sensors/camera/__init__.py:1",
    "verified": true
   },
@@ -7483,6 +7517,10 @@
    "place": "sensors",
    "name": "Depth camera (stereo depth on top of a colour stream)",
    "symbol": "robot_models.sensors.rgbd",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/sensors/rgbd/__init__.py:1",
    "verified": true
   },
@@ -7491,6 +7529,10 @@
    "place": "sensors",
    "name": "Hyperspectral camera (a line-scan spectral camera over a belt)",
    "symbol": "robot_models.sensors.hyperspectral_camera",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/sensors/hyperspectral_camera/__init__.py:1",
    "verified": true
   },
@@ -7499,7 +7541,35 @@
    "place": "sensors",
    "name": "Encoder (an angle sensor on a shaft)",
    "symbol": "robot_models.sensors.encoder",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/sensors/encoder/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "mind.perception",
+   "name": "ArUco marker detection",
+   "symbol": "sim2real.fit.aruco",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/fit/aruco.py:1",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "mind.world_model",
+   "name": "ArUco marker bundle adjustment",
+   "symbol": "sim2real.fit.aruco.bundle_adjust",
+   "path": null,
+   "kind": "function",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/fit/aruco.py:224",
    "verified": true
   },
   {
@@ -7507,6 +7577,10 @@
    "place": "mind.policy.post",
    "name": "Waypoint trajectory generation (points and joint limits in, a JointTrajectory out)",
    "symbol": "robot_trajectories.waypoint_trajectory_generator.WaypointTrajectoryGenerator",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_trajectories/waypoint_trajectory_generator.py:206",
    "verified": true
   },
@@ -7515,6 +7589,10 @@
    "place": "mind.controllers",
    "name": "Joint command sequence controller",
    "symbol": "robot_msgs.control.sequence_controller.JointCommandSequenceController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_msgs/control/sequence_controller.py:71",
    "verified": true
   },
@@ -7523,6 +7601,10 @@
    "place": "mind.controllers",
    "name": "Joint command controller (the one writer to the servos)",
    "symbol": "robot_msgs.control.joint_command_controller.JointCommandController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_msgs/control/joint_command_controller.py:1462",
    "verified": true
   },
@@ -7531,6 +7613,10 @@
    "place": "mind.controllers",
    "name": "Joint trajectory controller",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_controllers/controllers/joint_trajectory.py:196",
    "verified": true
   },
@@ -7539,6 +7625,10 @@
    "place": "mind.controllers",
    "name": "Joint trajectory controller, C++",
    "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:150",
    "verified": true
   },
@@ -7547,6 +7637,10 @@
    "place": "mind.controllers",
    "name": "Tape feeder (one trajectory sample per tick)",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_controllers/controllers/joint_trajectory.py:234",
    "verified": true
   },
@@ -7555,6 +7649,10 @@
    "place": "mind.controllers",
    "name": "Layout controller (a feed-forward and a feedback model on one trajectory)",
    "symbol": "robot_controllers.controllers.layout.LayoutController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_controllers/controllers/layout.py:169",
    "verified": true
   },
@@ -7563,6 +7661,10 @@
    "place": "mind.controllers",
    "name": "Joint impedance controller",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_controllers/controllers/joint_impedance.py:101",
    "verified": true
   },
@@ -7571,7 +7673,83 @@
    "place": "mind.controllers",
    "name": "Collision detection (the per-tick monitor of a joint trajectory controller)",
    "symbol": "robot_diagnostics.stock.jtc.JtcMonitor",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
    "where": "src/robot_diagnostics/stock/jtc.py:170",
+   "verified": true
+  },
+  {
+   "package": "robot_msgs",
+   "place": "interface",
+   "name": "Hardware interface",
+   "symbol": "robot_msgs.control.hardware_interface.HardwareInterface",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_msgs/control/hardware_interface.py:116",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "interface",
+   "name": "Real backend (one board over CAN)",
+   "symbol": "sim2real.hardware.real.RackBoardBackend",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/hardware/real.py:127",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "interface",
+   "name": "MuJoCo backend",
+   "symbol": "sim2real.hardware.mujoco.MjcfBackend",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/hardware/mujoco.py:323",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "interface",
+   "name": "Kinematic backend",
+   "symbol": "sim2real.hardware.simple.KinematicBackend",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/hardware/simple.py:79",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "interface",
+   "name": "Analytical backend",
+   "symbol": "sim2real.hardware.simple.AnalyticalBackend",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/hardware/simple.py:133",
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "place": "interface",
+   "name": "Mock backend (a plan played in one jump of the clock)",
+   "symbol": "sim2real.hardware.mock.MockBackend",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/sim2real/hardware/mock.py:119",
    "verified": true
   },
   {
@@ -7579,6 +7757,10 @@
    "place": "actuators",
    "name": "Integrated servo (motor, drive, reducer and encoder in one housing)",
    "symbol": "robot_models.actuators.servo",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/actuators/servo/__init__.py:1",
    "verified": true
   },
@@ -7587,6 +7769,10 @@
    "place": "actuators",
    "name": "Brushless motor",
    "symbol": "robot_models.actuators.servo.bldc",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/actuators/servo/bldc/__init__.py:1",
    "verified": true
   },
@@ -7595,6 +7781,10 @@
    "place": "actuators",
    "name": "Motor drive board (field-oriented control)",
    "symbol": "robot_models.actuators.servo.foc_controller",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/actuators/servo/foc_controller/__init__.py:1",
    "verified": true
   },
@@ -7603,6 +7793,10 @@
    "place": "actuators",
    "name": "Gearbox",
    "symbol": "robot_models.actuators.servo.gearbox",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/actuators/servo/gearbox/__init__.py:1",
    "verified": true
   },
@@ -7611,6 +7805,10 @@
    "place": "actuators",
    "name": "Conveyor (a belt driven through a drum)",
    "symbol": "robot_models.conveyors.conveyor",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/conveyors/conveyor/__init__.py:1",
    "verified": true
   },
@@ -7619,6 +7817,10 @@
    "place": "actuators",
    "name": "Gripper",
    "symbol": "robot_models.end_effectors.gripper",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/end_effectors/gripper/__init__.py:1",
    "verified": true
   },
@@ -7627,8 +7829,26 @@
    "place": "actuators",
    "name": "Arm (a chain of rigid links and joints, open or closed)",
    "symbol": "robot_models.arms.rigid_body_chain",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": null,
    "where": "src/robot_models/arms/rigid_body_chain/__init__.py:1",
    "verified": true
+  }
+ ],
+ "slots": [
+  {
+   "place": "mind.perception",
+   "name": "Stereo depth model",
+   "what": "Depth from a learned stereo model, one frame pair in.",
+   "owner": "robot_sdk"
+  },
+  {
+   "place": "mind.controllers",
+   "name": "Trajectory generation inside a controller",
+   "what": "Retiming or replanning online, inside the control loop. No controller here does it yet.",
+   "owner": "robot_sdk"
   }
  ]
 }

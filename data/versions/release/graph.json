@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T13:53:37+00:00",
+ "generated": "2026-11-30T14:03:39+00:00",
  "sources": {
-  "robot_sdk": "f97345b",
+  "robot_sdk": "58d774b",
   "robot_msgs": "cc40339",
   "robot_models": "486ecc2",
   "robot_metrics": "2573912",
@@ -492,5 +492,19 @@
    "holds_boxes": true
   }
  ],
- "boxes": []
+ "boxes": [],
+ "slots": [
+  {
+   "place": "mind.perception",
+   "name": "Stereo depth model",
+   "what": "Depth from a learned stereo model, one frame pair in.",
+   "owner": "robot_sdk"
+  },
+  {
+   "place": "mind.controllers",
+   "name": "Trajectory generation inside a controller",
+   "what": "Retiming or replanning online, inside the control loop. No controller here does it yet.",
+   "owner": "robot_sdk"
+  }
+ ]
 }
