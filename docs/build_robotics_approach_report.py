@@ -126,7 +126,7 @@ def domain_map() -> str:
         (272, 84, "Agent", ["AI agents, incl. the Vibe Track black-box", "agent repos (~/…_agent): each owns one",
                             "box and its ruler"]),
         (368, 106, "Improver loops", ["object detection · hyperspectral oracle", "grasping · preventive maintenance",
-                                      "(robot_company: in progress)", "fleet_improver.Improver: fits its sim from",
+                                      "(robot_tycoon: in progress)", "fleet_improver.Improver: fits its sim from",
                                       "clips, searches, sends an update (V3)"]),
         (486, 66, "Simulated branches", ["what-if versions of the Ecosystem", "merging one is the decision"]),
         (562, 66, "Scoreboard", ["DORA keys + improvement yield", "% of improvements with no human"]),
@@ -286,7 +286,7 @@ def domain_map() -> str:
     s += [rect(593, 111, 604, 1366, "sdk", 12), rect(606, 101, 318, 20, "sdk-tab", 10),
           txt(765, 115, "ROBOT SDK: the Fleet and everything inside it", "tl c-sdk", "middle"),
           rect(43, 111, 344, 1366, "co", 12), rect(56, 101, 250, 20, "co-tab", 10),
-          txt(181, 115, "COMPANY DOMAIN · robot_company", "tl c-co", "middle")]
+          txt(181, 115, "TYCOON DOMAIN · robot_tycoon", "tl c-co", "middle")]
     return svg(1240, 1510, "".join(s), "Domain map: WasteTycoon, Ecosystem, Company and Fleet, Deployment, Robot body "
                                        "and mind, with the data path at every level")
 
@@ -568,7 +568,7 @@ class WasteTycoon:                                  # proposed: the wastetycoon_
      '''
 class Ecosystem(lk.System):                         # proposed class; the name is Zach's (2026-11-30)
     company: Company                                # the agents: decide WHICH update to try. NOT Robot SDK:
-                                                    # the company domain (robot_company, later a company-sdk)
+                                                    # the tycoon domain (robot_tycoon)
     fleet: Fleet                                    # the environment: decides HOW it lands. Robot SDK ends here
 
     def tick(self) -> None:
@@ -581,7 +581,7 @@ class Ecosystem(lk.System):                         # proposed class; the name i
 
 class Person: ...                                   # a human developer; may hold a lease on one robot
 class Agent: ...                                    # an AI agent; a Vibe Track black-box agent repo is one
-class ImproverLoop: ...                             # robot_company (in progress): object detection, hyperspectral
+class ImproverLoop: ...                             # robot_tycoon (in progress): object detection, hyperspectral
                                                     # oracle, grasping, preventive maintenance
 
 
@@ -825,9 +825,9 @@ def built_rows():
         ("Cloud store, index and query; LeRobot export", "company side", badge("prop"), "—"),
         ("Company members: about 60 Vibe Track black-box agent repos, each one box with a ruler", "~/…_agent (blackbox_agent "
          "format)", badge("built") + " as repos; not yet typed as <code>Agent</code> members", at("blackbox_agent")),
-        ("The company domain as its own package, outside Robot SDK (a company-sdk later)", "robot_company",
+        ("The tycoon domain (robot_tycoon) as its own package, outside Robot SDK", "robot_tycoon",
          badge("part") + " in progress in another session; no commit yet", "—"),
-        ("Improver loops: object detection, hyperspectral oracle, grasping, preventive maintenance", "robot_company",
+        ("Improver loops: object detection, hyperspectral oracle, grasping, preventive maintenance", "robot_tycoon",
          badge("part") + " in progress in another session; no commit yet", "—"),
         ("Ecosystem, Company, Person and Agent as named types; every update attributed to its author; rollouts targeted by a selector (<code>site=…</code>)",
          "like_keras + robot_fleet", badge("prop"), "—"),
@@ -1018,7 +1018,7 @@ the robot level on the real arm; the data path is typed end to end but nothing l
 <li><b>Four nested levels.</b> WasteTycoon › Ecosystem (Company ⟷ Fleet) › Fleet (Deployments and Fleets) ›
 Deployment = Robot (body + mind) + Scene.</li>
 <li><b>Robot SDK ends at the Fleet.</b> Fleet › Deployment › Robot › parts is Robot SDK. The company around it
-(people, AI agents, improver loops) is a different domain, for now in <code>robot_company</code>.</li>
+(people, AI agents, improver loops) is a different domain, for now in <code>robot_tycoon</code>.</li>
 <li><b>The same ports at every boundary.</b> In: software update, hardware update, control, lease. Out: receipts,
 KPIs, health, data. A person and the automatic loop send the same messages.</li>
 <li><b>Simulation is the ruler.</b> One hardware interface, six backends; the mind's code does not change. The
@@ -1050,10 +1050,10 @@ home.</p>
 <span><i style="color:var(--data)"></i>data: recording, storage, offload</span>
 <span><i style="color:var(--mute)"></i>the robot's own loop</span>
 <span><i style="color:var(--ink)"></i>where Robot SDK ends</span>
-<span><i style="color:var(--warn);border-top-style:dashed"></i>the company domain</span></div>
+<span><i style="color:var(--warn);border-top-style:dashed"></i>the tycoon domain (robot_tycoon)</span></div>
 <p><b>Robot SDK ends at the Fleet.</b> The Fleet and everything inside it (Deployment, Robot, parts) is one language:
 ports, messages, descriptions. Outside it is a different domain, a company that works on robots and whose data is
-all robot data. For now that lives in <code>robot_company</code> (in progress); it may become its own company-sdk.
+all robot data. For now that lives in <code>robot_tycoon</code> (in progress).
 The Fleet's ports are the whole seam between the two.</p>
 {domain_map()}
 {fig("fleet")}{fig("arm")}
