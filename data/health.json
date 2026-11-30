@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-30T15:55:22+00:00",
- "graph_generated": "2026-11-30T15:55:03+00:00",
+ "generated": "2026-11-30T21:09:28+00:00",
+ "graph_generated": "2026-11-30T21:09:10+00:00",
  "checks": [
   {
    "id": "tests",
@@ -42,11 +42,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 18c611a",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46452924840",
+     "detail": "test.yml passed on main 1579470",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46462516980",
      "workflow": "test.yml",
-     "sha": "18c611a",
-     "at": "2026-11-30T15:39:56Z"
+     "sha": "1579470",
+     "at": "2026-11-30T16:29:42Z"
     },
     "lint": {
      "state": "pass",
@@ -491,11 +491,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 8f0fae2",
-     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46335751955",
+     "detail": "test.yml failed on main 4bfa52d",
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46484018949",
      "workflow": "test.yml",
-     "sha": "8f0fae2",
-     "at": "2026-11-30T01:35:13Z"
+     "sha": "4bfa52d",
+     "at": "2026-11-30T18:24:54Z"
     },
     "lint": {
      "state": "pass",
@@ -584,11 +584,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main a2c56b6",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46433518658",
+     "detail": "test.yml passed on main 7ef18eb",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46513522329",
      "workflow": "test.yml",
-     "sha": "a2c56b6",
-     "at": "2026-11-30T13:56:23Z"
+     "sha": "7ef18eb",
+     "at": "2026-11-30T21:08:25Z"
     },
     "lint": {
      "state": "fail",
@@ -689,11 +689,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main ca93704",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46455468772",
+     "detail": "test.yml failed on main 953f74c",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46462796350",
      "workflow": "test.yml",
-     "sha": "ca93704",
-     "at": "2026-11-30T15:53:17Z"
+     "sha": "953f74c",
+     "at": "2026-11-30T16:31:04Z"
     },
     "lint": {
      "state": "pass",
@@ -703,9 +703,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "6 declared + verified · 15 found, not declared · 0 missing",
+     "detail": "6 declared + verified · 6 found, not declared · 0 missing",
      "verified": 6,
-     "found": 15,
+     "found": 6,
      "missing": 0
     },
     "release": {
@@ -768,6 +768,48 @@
      "url": "https://zacharyyamaoka.github.io/robot_collision/",
      "readme": null,
      "http": 404
+    }
+   }
+  },
+  {
+   "id": "cad2robot",
+   "kind": "package",
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code (from the last good graph)",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "no type uses",
+     "verified": 0,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/cad2robot/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "landing": {
+     "state": "unknown",
+     "detail": "README not read; https://cad2robot.com/ answers 200 with a real page (Cad2Robot: one click from Fusion 360 CAD to URDF and MuJoCo simulation)",
+     "url": "https://cad2robot.com/",
+     "readme": null,
+     "http": 200
     }
    }
   },
@@ -848,7 +890,7 @@
  "summary": {
   "pass": 3,
   "warn": 4,
-  "fail": 10,
+  "fail": 11,
   "unknown": 0
  }
 }

@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T16:08:46+00:00",
+ "generated": "2026-11-30T21:09:10+00:00",
  "sources": {
-  "robot_sdk": "9dea255",
-  "robot_msgs": "18c611a",
+  "robot_sdk": "947bfb4",
+  "robot_msgs": "1579470",
   "robot_models": "d252134",
   "robot_controllers": "c4bf728",
   "robot_reach": "22542fb",
@@ -12,14 +12,15 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "4815316",
-  "traj_compare": "8f0fae2",
+  "traj_compare": "4bfa52d",
   "robot_msg_viz": "191dbae",
-  "sim2real": "a2c56b6",
+  "sim2real": "7ef18eb",
   "robot_diagnostics": "a899e98",
-  "like_keras": "ca93704",
+  "like_keras": "953f74c",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "c08e223",
-  "robot_collision": "8928525"
+  "robot_collision": "8928525",
+  "cad2robot": "9b9eecb"
  },
  "packages": [
   {
@@ -56,7 +57,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "164 modules"
+     "evidence": "165 modules"
     }
    ]
   },
@@ -531,10 +532,12 @@
    },
    "version": "0.1.0",
    "deps": {
-    "required": [
-     "robot_msgs"
-    ],
+    "required": [],
     "extras": {
+     "robot": [
+      "robot_msgs"
+     ],
+     "wire": [],
      "dora": [],
      "test": []
     }
@@ -546,7 +549,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "18 modules"
+     "evidence": "20 modules"
     },
     {
      "id": "cpp",
@@ -591,6 +594,33 @@
      "evidence": "12 modules"
     }
    ],
+   "upstream": "missing"
+  },
+  {
+   "id": "cad2robot",
+   "pypi": "cad2robot",
+   "repo_url": "https://github.com/zacharyyamaoka/cad-exporter",
+   "role": "library",
+   "layer": "leaf",
+   "one_line": "CAD in, a robot out: Fusion assembly to a CadDescription rigid-body chain, then URDF + MuJoCo + robot.json",
+   "summary": "Two halves, one export folder between them. The CAD exporter (CADExporter/, a Fusion 360 add-in with the Cockpit palette and a Fusion-only command bar) reads an assembly and writes its CadDescription: a rigid-body chain of links and joints, geometry only, as fusion360_data.json + URDF + meshes + design.step. cad2robot/ reads that folder, sweeps every joint to its hard stop, and writes a cad2robot/1 payload (robot.json, a URDF with the swept limits, a MuJoCo scene) that simulates headless or in the viewer. The CadDescription viewer and step_mesher read the same export on any OS.",
+   "use_when": "Turning a CAD assembly into a URDF, a MuJoCo scene or robot.json; viewing an export's links and joints; checking joint limits and hard stops from geometry.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/cad-exporter",
+    "pypi": "https://pypi.org/project/cad2robot/",
+    "site": "https://cad2robot.com/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [],
+    "extras": {
+     "hardstops": [],
+     "step": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": [],
    "upstream": "missing"
   }
  ],
@@ -3376,7 +3406,7 @@
    "type": "robot_msgs.compare.Tolerances",
    "kind": "consumes",
    "symbol": "traj_compare.dataset.write_dataset_report",
-   "where": "src/traj_compare/dataset.py:2112",
+   "where": "src/traj_compare/dataset.py:2117",
    "public": true,
    "declared": false,
    "verified": true
@@ -7045,8 +7075,8 @@
    "package": "like_keras",
    "type": "robot_msgs.Msg",
    "kind": "imports",
-   "symbol": "like_keras.codec",
-   "where": "src/like_keras/codec.py:206",
+   "symbol": "like_keras.catalogue",
+   "where": "src/like_keras/catalogue.py:183",
    "public": false,
    "declared": false,
    "verified": true
@@ -7056,7 +7086,7 @@
    "type": "robot_msgs.control.HardwareInterface",
    "kind": "consumes",
    "symbol": "like_keras.hardware_interface.serve_hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:150",
+   "where": "src/like_keras/hardware_interface.py:154",
    "public": true,
    "declared": true,
    "verified": true
@@ -7066,7 +7096,7 @@
    "type": "robot_msgs.control.HardwareInterface",
    "kind": "produces",
    "symbol": "like_keras.hardware_interface.attached_hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:278",
+   "where": "src/like_keras/hardware_interface.py:282",
    "public": true,
    "declared": true,
    "verified": true
@@ -7076,7 +7106,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "consumes",
    "symbol": "like_keras.hardware_interface.AttachedBackend",
-   "where": "src/like_keras/hardware_interface.py:192",
+   "where": "src/like_keras/hardware_interface.py:196",
    "public": true,
    "declared": true,
    "verified": true
@@ -7086,7 +7116,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "produces",
    "symbol": "like_keras.hardware_interface.identity_table",
-   "where": "src/like_keras/hardware_interface.py:178",
+   "where": "src/like_keras/hardware_interface.py:182",
    "public": true,
    "declared": true,
    "verified": true
@@ -7096,7 +7126,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "like_keras.hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:64",
+   "where": "src/like_keras/hardware_interface.py:65",
    "public": false,
    "declared": false,
    "verified": true
@@ -7106,7 +7136,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "like_keras.hardware_interface.AttachedBackend.write",
-   "where": "src/like_keras/hardware_interface.py:237",
+   "where": "src/like_keras/hardware_interface.py:241",
    "public": true,
    "declared": true,
    "verified": true
@@ -7116,7 +7146,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "like_keras.hardware_interface.AttachedBackend.read",
-   "where": "src/like_keras/hardware_interface.py:222",
+   "where": "src/like_keras/hardware_interface.py:226",
    "public": true,
    "declared": true,
    "verified": true
@@ -7126,7 +7156,7 @@
    "type": "robot_msgs.interaction.UserResponse",
    "kind": "imports",
    "symbol": "like_keras.part",
-   "where": "src/like_keras/part.py:164",
+   "where": "src/like_keras/part.py:165",
    "public": false,
    "declared": false,
    "verified": true
@@ -7134,66 +7164,6 @@
   {
    "package": "like_keras",
    "type": "robot_msgs.sensor.JointState",
-   "kind": "imports",
-   "symbol": "like_keras.hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:65",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.DiagnosticRecord",
-   "kind": "imports",
-   "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:392",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.DiagnosticRecord",
-   "kind": "imports",
-   "symbol": "like_keras.backends.inproc",
-   "where": "src/like_keras/backends/inproc.py:734",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:383",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "like_keras.backends.inproc",
-   "where": "src/like_keras/backends/inproc.py:734",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "like_keras.component",
-   "where": "src/like_keras/component.py:838",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "like_keras.hardware_interface",
    "where": "src/like_keras/hardware_interface.py:66",
@@ -7205,48 +7175,18 @@
    "package": "like_keras",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "like_keras.hardware_interface",
+   "where": "src/like_keras/hardware_interface.py:67",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "like_keras",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "like_keras.part",
-   "where": "src/like_keras/part.py:165",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.LogRecord",
-   "kind": "imports",
-   "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:383",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.LogRecord",
-   "kind": "imports",
-   "symbol": "like_keras.component",
-   "where": "src/like_keras/component.py:838",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Metrics",
-   "kind": "imports",
-   "symbol": "like_keras.attach",
-   "where": "src/like_keras/attach.py:392",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "like_keras",
-   "type": "robot_msgs.std.Metrics",
-   "kind": "imports",
-   "symbol": "like_keras.backends.inproc",
-   "where": "src/like_keras/backends/inproc.py:734",
+   "where": "src/like_keras/part.py:166",
    "public": false,
    "declared": false,
    "verified": true

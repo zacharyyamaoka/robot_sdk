@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-29T01:26:22+00:00",
- "graph_generated": "2026-11-29T01:26:03+00:00",
+ "generated": "2026-11-30T15:55:22+00:00",
+ "graph_generated": "2026-11-30T15:55:03+00:00",
  "checks": [
   {
    "id": "tests",
@@ -42,11 +42,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 06da7ad",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46204841282",
+     "detail": "test.yml passed on main 18c611a",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46452924840",
      "workflow": "test.yml",
-     "sha": "06da7ad",
-     "at": "2026-11-29T00:07:11Z"
+     "sha": "18c611a",
+     "at": "2026-11-30T15:39:56Z"
     },
     "lint": {
      "state": "pass",
@@ -56,7 +56,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 103 shared types; uses none of them",
+     "detail": "defines 118 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -89,24 +89,42 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 2d65d4a",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46202316712",
+     "state": "fail",
+     "detail": "test.yml failed on main d252134",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46433441478",
      "workflow": "test.yml",
-     "sha": "2d65d4a",
-     "at": "2026-11-28T23:35:14Z"
+     "sha": "d252134",
+     "at": "2026-11-30T13:55:57Z"
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_models/interfaces/gripper.py:42: public API robot_models.interfaces.gripper.Gripper.command produces robot_msgs.control.GripperCommand, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/robot_models/interfaces/gripper.py:42: public API robot_models.interfaces.gripper.Gripper.command produces robot_msgs.control.GripperCommand, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/adapters.py:161: public API robot_models.interfaces.adapters.HardwareInterfaceCamera consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/servo.py:44: public API robot_models.interfaces.servo.Servo.read consumes robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
+      "src/robot_models/results/as_built.py:15: public API robot_models.results.as_built.AsBuilt.sticker_poses consumes robot_msgs.geometry.PoseStamped, which robot-sdk.toml doesn't declare",
+      "src/robot_models/homing/frames.py:31: public API robot_models.homing.frames.frame_check consumes robot_msgs.robot.ObservedState, which robot-sdk.toml doesn't declare",
+      "src/robot_models/homing/frames.py:97: public API robot_models.homing.frames.carry_frame consumes robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
+      "src/robot_models/homing/frames.py:97: public API robot_models.homing.frames.carry_frame produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/adapters.py:161: public API robot_models.interfaces.adapters.HardwareInterfaceCamera consumes robot_msgs.sensor.CameraInfo, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/adapters.py:178: public API robot_models.interfaces.adapters.HardwareInterfaceCamera.camera_info produces robot_msgs.sensor.CameraInfo, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:92: public API robot_models.interfaces.camera.Camera.configure consumes robot_msgs.sensor.CameraSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:92: public API robot_models.interfaces.camera.Camera.configure produces robot_msgs.sensor.CameraSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:37: public API robot_models.interfaces.camera.RgbdFrame.color consumes robot_msgs.sensor.Image, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/encoder.py:39: public API robot_models.interfaces.encoder.Encoder.read produces robot_msgs.sensor.JointState, which robot-sdk.toml doesn't declare",
+      "src/robot_models/results/belt_plane.py:13: public API robot_models.results.belt_plane.BeltPlane.plane consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/base.py:63: public API robot_models.interfaces.base.PartBase.diagnostics produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera.py:39: public API robot_models.interfaces.camera.RgbdFrame.header consumes robot_msgs.std.Header, which robot-sdk.toml doesn't declare",
+      "src/robot_models/results/joint_limits_report.py:15: public API robot_models.results.joint_limits_report.JointLimitsReport.limits consumes robot_msgs.trajectory.JointLimits, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_models/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "5 declared + verified · 2 found, not declared · 0 missing",
+     "detail": "5 declared + verified · 67 found, not declared · 0 missing",
      "verified": 5,
-     "found": 2,
+     "found": 67,
      "missing": 0
     },
     "release": {
@@ -137,11 +155,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f32ab2b",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46156965929",
+     "detail": "test.yml passed on main c4bf728",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46423638318",
      "workflow": "test.yml",
-     "sha": "f32ab2b",
-     "at": "2026-11-28T14:53:24Z"
+     "sha": "c4bf728",
+     "at": "2026-11-30T12:57:48Z"
     },
     "lint": {
      "state": "fail",
@@ -188,11 +206,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6d1fcba",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/45741406634",
+     "detail": "test.yml passed on main 22542fb",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46335711901",
      "workflow": "test.yml",
-     "sha": "6d1fcba",
-     "at": "2026-11-26T02:17:20Z"
+     "sha": "22542fb",
+     "at": "2026-11-30T01:34:50Z"
     },
     "lint": {
      "state": "pass",
@@ -229,23 +247,23 @@
    }
   },
   {
-   "id": "robot_thermal",
+   "id": "robot_thermal_performance",
    "kind": "package",
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 928622d",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal/actions/runs/45545275156",
+     "detail": "test.yml passed on main f623b3d",
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/46431329161",
      "workflow": "test.yml",
-     "sha": "928622d",
-     "at": "2026-11-25T04:13:19Z"
+     "sha": "f623b3d",
+     "at": "2026-11-30T13:43:43Z"
     },
     "lint": {
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
      "failures": [],
-     "url": "https://github.com/zacharyyamaoka/robot_thermal/blob/main/robot-sdk.toml"
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "none",
@@ -260,12 +278,12 @@
      "pinned": "~=0.1.0",
      "pypi_latest": null,
      "satisfied": false,
-     "url": "https://pypi.org/project/robot-thermal/"
+     "url": "https://pypi.org/project/robot-thermal-performance/"
     },
     "upstream": {
      "state": "pass",
      "detail": "public on GitHub",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal"
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance"
     },
     "landing": {
      "state": "fail",
@@ -282,11 +300,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 3351a11",
-     "url": "https://github.com/zacharyyamaoka/robot_trajectories/actions/runs/45740800169",
+     "detail": "test.yml passed on main 880e099",
+     "url": "https://github.com/zacharyyamaoka/robot_trajectories/actions/runs/46423701723",
      "workflow": "test.yml",
-     "sha": "3351a11",
-     "at": "2026-11-26T02:11:56Z"
+     "sha": "880e099",
+     "at": "2026-11-30T12:58:12Z"
     },
     "lint": {
      "state": "pass",
@@ -330,11 +348,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0f68b89",
-     "url": "https://github.com/zacharyyamaoka/robot_autonomy/actions/runs/45571469033",
+     "detail": "test.yml passed on main 2503682",
+     "url": "https://github.com/zacharyyamaoka/robot_autonomy/actions/runs/46335721840",
      "workflow": "test.yml",
-     "sha": "0f68b89",
-     "at": "2026-11-25T07:51:54Z"
+     "sha": "2503682",
+     "at": "2026-11-30T01:34:56Z"
     },
     "lint": {
      "state": "pass",
@@ -377,11 +395,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f953427",
-     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/45545284704",
+     "detail": "test.yml passed on main fb0179a",
+     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/46335714326",
      "workflow": "test.yml",
-     "sha": "f953427",
-     "at": "2026-11-25T04:13:24Z"
+     "sha": "fb0179a",
+     "at": "2026-11-30T01:34:52Z"
     },
     "lint": {
      "state": "pass",
@@ -425,11 +443,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 2ebea6e",
-     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/45553094059",
+     "detail": "test.yml passed on main 4815316",
+     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/46335717736",
      "workflow": "test.yml",
-     "sha": "2ebea6e",
-     "at": "2026-11-25T05:22:12Z"
+     "sha": "4815316",
+     "at": "2026-11-30T01:34:54Z"
     },
     "lint": {
      "state": "pass",
@@ -473,11 +491,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 72c3197",
-     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46202427677",
+     "detail": "test.yml failed on main 8f0fae2",
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46335751955",
      "workflow": "test.yml",
-     "sha": "72c3197",
-     "at": "2026-11-28T23:36:37Z"
+     "sha": "8f0fae2",
+     "at": "2026-11-30T01:35:13Z"
     },
     "lint": {
      "state": "pass",
@@ -566,28 +584,34 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 90f97e0",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46207825051",
+     "detail": "test.yml passed on main a2c56b6",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46433518658",
      "workflow": "test.yml",
-     "sha": "90f97e0",
-     "at": "2026-11-29T00:44:17Z"
+     "sha": "a2c56b6",
+     "at": "2026-11-30T13:56:23Z"
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/hardware/tape.py:72: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/hardware/tape.py:76: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/sim2real/hardware/tape.py:72: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/tape.py:76: public API sim2real.hardware.tape.play consumes robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/camera_settings.py:29: public API sim2real.hardware.camera_settings.exposure_probe_sequence produces robot_msgs.control.HwCommandSequence, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/camera_settings.py:58: public API sim2real.hardware.camera_settings.locked_settings consumes robot_msgs.control.Recording, which robot-sdk.toml doesn't declare",
       "src/sim2real/hardware/tape.py:41: public API sim2real.hardware.tape.commands produces robot_msgs.control.ServoCommand, which robot-sdk.toml doesn't declare",
-      "src/sim2real/hardware/mujoco.py:327: public API sim2real.hardware.mujoco.MjcfBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
-      "src/sim2real/hardware/tape.py:109: public API sim2real.hardware.tape.robot_config_for produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare"
+      "src/sim2real/hardware/mock.py:142: public API sim2real.hardware.mock.MockBackend.read produces robot_msgs.control.ServoState, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/camera_twin.py:47: public API sim2real.hardware.camera_twin.CameraWorld.markers consumes robot_msgs.fiducial.FiducialMount, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/camera_twin.py:45: public API sim2real.hardware.camera_twin.CameraWorld.camera_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/sim2real/generic/description.py:48: public API sim2real.generic.description.GenericDescription.robot_config produces robot_msgs.robot.RobotConfig, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/camera_twin.py:46: public API sim2real.hardware.camera_twin.CameraWorld.intrinsics consumes robot_msgs.sensor.CameraInfo, which robot-sdk.toml doesn't declare",
+      "src/sim2real/hardware/camera_settings.py:58: public API sim2real.hardware.camera_settings.locked_settings produces robot_msgs.sensor.CameraSettings, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "20 declared + verified · 134 found, not declared · 0 missing",
+     "detail": "20 declared + verified · 177 found, not declared · 0 missing",
      "verified": 20,
-     "found": 134,
+     "found": 177,
      "missing": 0
     },
     "release": {
@@ -618,11 +642,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 441cbb0",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46067355472",
+     "detail": "test.yml passed on main a899e98",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46423647905",
      "workflow": "test.yml",
-     "sha": "441cbb0",
-     "at": "2026-11-27T21:00:05Z"
+     "sha": "a899e98",
+     "at": "2026-11-30T12:57:52Z"
     },
     "lint": {
      "state": "pass",
@@ -665,11 +689,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c9fae9f",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46204844619",
+     "detail": "test.yml failed on main ca93704",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46455468772",
      "workflow": "test.yml",
-     "sha": "c9fae9f",
-     "at": "2026-11-29T00:07:14Z"
+     "sha": "ca93704",
+     "at": "2026-11-30T15:53:17Z"
     },
     "lint": {
      "state": "pass",
@@ -679,9 +703,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "6 declared + verified · 13 found, not declared · 0 missing",
+     "detail": "6 declared + verified · 15 found, not declared · 0 missing",
      "verified": 6,
-     "found": 13,
+     "found": 15,
      "missing": 0
     },
     "release": {
