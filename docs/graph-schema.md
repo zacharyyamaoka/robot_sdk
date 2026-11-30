@@ -194,3 +194,47 @@ what package it lives in. We don't show wiring ... each deployment is just some 
 - **Only pinned packages** reach the public graph: the hourly refresh clones the pins from GitHub. A neighbour that is
   not pinned (or not public) cannot declare a box on the page yet.
 - Agents declare no boxes (a box lives in a package). `tests/test_sdk_graph.py` has the mutation tests.
+
+## Additive, same day: a box's kind, path, part-of and note; `slots`; agents; the local run; the layer table
+
+**WHY (Zach, 2026-11-30, on the first Black boxes page):** "each package in robot sdk ... should in the spirit of the
+other things have the information itself. so it can tell you what layer it lives in, it can also declare the
+components/systems it has perhaps? and where they live in those major areas of perception, world_model, policy,
+sensors, actuators ... that way we can always autogenerate that overview view."
+
+```jsonc
+"boxes": [{
+  // … package, place, name, where, verified as above, and now always all of:
+  "symbol": "robot_bt.lk.components.BtExecutor",   // or null when the box is given by a path
+  "path": null,                                    // "subtrees/Bringup.xml": a file or folder of the member's repo
+  "kind": "component",       // what the code is: module | class | function | constant | component | system | file | folder
+  "implements": null,        // the symbol of another declared box this one is a make of (a part of a part type)
+  "note": null               // one line the owner wants read beside it
+}],
+"slots": [{                  // planned boxes: named in the outline, written by nobody yet
+  "place": "mind.perception", "name": "Stereo depth model", "what": "…",
+  "owner": "robot_sdk"       // the hub that owns the slot; never a package
+}]
+```
+
+- **`kind` is read from the code** and always present. A member may also state it (`kind = "component"`), and then the
+  lint fails when the code disagrees. `component` and `system` mean a class that derives from `like_keras.Component` or
+  `like_keras.System`, directly or through the member's own classes (read with `ast`; a System is also a Component, so
+  it reads as `system`). Stating `class` is accepted for either.
+- **`path`** is for a box that is not a Python symbol: a behaviour-tree XML, a C++ library, a solution file inside an
+  agent box. Exactly one of `symbol` and `path`. A path must exist inside the repo; its kind is `file` or `folder`.
+- **`implements`** must name a box some member declared, in the same place. The page draws the part inside its type.
+- **`package`** may now be an agent's id: code that lives only inside an agent box is that box's own fact until it
+  moves into a package. (The earlier "an agent declares no boxes" rule is gone.)
+- **Slots are the hub's**, not a member's fact (nobody can declare code that does not exist): `tools/sdk_graph/places.py`
+  `SLOTS`. The page draws them dashed and labelled planned.
+- **The local run** (`python -m tools.sdk_graph boxes --root DIR … [--slots FILE.toml] [--out FILE]`,
+  `tools/sdk_graph/local.py`) builds the same map over any folders on a machine, private ones included: every
+  `robot-sdk.toml` under a root is a member (its id is its folder's name), a symbol may sit in any import package of
+  that folder, and a `--slots` file adds planned boxes owned by another hub. It writes `robot-sdk-boxes/1`
+  (`places`, `slots`, `members`, `boxes`, `failures`) and is never published: the public graph holds the pins only.
+- **A member's layer is its own word.** `layer` in a package's `robot-sdk.toml` is the fact; `LAYERS` in
+  `src/robot_sdk/__init__.py` is now a generated copy (`python -m tools.sdk_graph readme`, stale = a failing test), and
+  the old lint failure "layer disagrees with robot_sdk's LAYERS" is gone. What holds a layer true is the dependency
+  rule (`tools/check_layers.py`): a package cannot claim a layer its own imports contradict. The layer names, their
+  order and that rule stay robot_sdk's.

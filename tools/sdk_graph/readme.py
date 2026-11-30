@@ -84,9 +84,28 @@ def render(text: str, graph: dict, blocks: list) -> str:
     return text
 
 
+LAYERS_FILE = "src/robot_sdk/__init__.py"
+# The table with its marker lines, or (a file from before 2026-11-30) the bare `LAYERS = {…}` literal.
+LAYERS_BLOCK = re.compile(r"(?:# robot-sdk:layers begin[^\n]*\n)?LAYERS = \{.*?\n\}\n(?:# robot-sdk:layers end\n)?", re.S)
+
+
+def render_layers(text: str, graph: dict) -> str:
+    """`LAYERS` in src/robot_sdk/__init__.py: each pinned package's own `layer`, in pin order.
+    WHY generated (Zach, 2026-11-30: each package "can tell you what layer it lives in"): robot_sdk owns the layer
+    names and their order (declaration.LAYERS) and the rule between them; which layer a package is in is that
+    package's word, copied here so `import robot_sdk` and tools/check_layers.py can read it without the checkouts."""
+    if not LAYERS_BLOCK.search(text):
+        raise ValueError(f"no `LAYERS = {{…}}` table in {LAYERS_FILE}")
+    rows = "".join(f'    "{p["id"]}": "{p["layer"]}",\n' for p in graph["packages"])
+    block = f"# robot-sdk:layers begin ({NOTE})\nLAYERS = {{\n{rows}}}\n# robot-sdk:layers end\n"
+    return LAYERS_BLOCK.sub(lambda _: block, text, count=1)
+
+
 def stale(sdk: pathlib.Path, graph: dict) -> list[str]:
     """Files whose generated blocks don't match graph.json."""
     out = []
+    if render_layers((sdk / LAYERS_FILE).read_text(encoding="utf-8"), graph) != (sdk / LAYERS_FILE).read_text(encoding="utf-8"):
+        out.append(LAYERS_FILE)
     for relative, blocks in BLOCKS.items():
         text = (sdk / relative).read_text(encoding="utf-8")
         if render(text, graph, blocks) != text:
@@ -96,6 +115,11 @@ def stale(sdk: pathlib.Path, graph: dict) -> list[str]:
 
 def write(sdk: pathlib.Path, graph: dict) -> list[str]:
     changed = []
+    layers_path = sdk / LAYERS_FILE
+    layers_text = layers_path.read_text(encoding="utf-8")
+    if (new_layers := render_layers(layers_text, graph)) != layers_text:
+        layers_path.write_text(new_layers, encoding="utf-8")
+        changed.append(LAYERS_FILE)
     for relative, blocks in BLOCKS.items():
         path = sdk / relative
         text = path.read_text(encoding="utf-8")

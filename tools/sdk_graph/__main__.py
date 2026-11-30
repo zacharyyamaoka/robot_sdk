@@ -11,6 +11,9 @@
     --graph PATH   read this graph.json instead (tools/refresh passes the published one)   --out PATH  write here
   versions         write site/data/versions.json + versions/<id>/: live, latest release (v* tags), gh-pages snapshots
     --data DIR     the data folder to read graph.json/health.json from and write into (default site/data)
+  boxes --root DIR [--root DIR …] [--slots FILE.toml] [--out FILE]
+                   the black-box map of any folders on this machine, private ones included: every robot-sdk.toml under
+                   the roots is a member, linted the same way; never published (tools/sdk_graph/local.py)
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from . import declaration as decl
 from . import health as health_doc
 from . import landing
 from . import links as link_check
+from . import local
 from . import readme
 from . import versions as versions_doc
 from .graph import OUT, ROOT, SDK, build, sdk_layers, write
@@ -99,6 +103,8 @@ def main(argv: list[str]) -> int:
         for version in doc["versions"]:
             print(f"  {version['id']:16} {version['label']:22} {version['summary']}")
         return 0
+    if command == "boxes":
+        return local.main(argv[1:])
     if command == "draft" and len(argv) == 2:
         package = argv[1]
         rows = PackageScan(ROOT / package, package, TypeIndex(ROOT)).rows()

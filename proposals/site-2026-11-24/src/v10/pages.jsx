@@ -573,14 +573,19 @@ export function resolvePage({ site, route }) {
       const silent = graph.packages.filter((p) => !declaring.has(p.id));
       const emptyPlaces = places.filter((pl) => pl.holds_boxes !== false && !boxes.some((b) => b.place === pl.id || b.place.startsWith(pl.id + ".")));
       const pk = Object.fromEntries(graph.packages.map((p) => [p.id, p]));
-      const srcHref = (b) => (b.where && pk[b.package]?.repo_url ? `${pk[b.package].repo_url}/blob/${site.ref(b.package)}/${b.where.split(":")[0]}#L${b.where.split(":")[1] || 1}` : null);
+      const slots = graph.slots || [];
+      const srcHref = (b) => {
+        if (!b.where || !pk[b.package]?.repo_url) return null;
+        const [file, line] = b.where.split(":");
+        return `${pk[b.package].repo_url}/${b.kind === "folder" ? "tree" : "blob"}/${site.ref(b.package)}/${file}${line ? "#L" + line : ""}`;
+      };
       return { ...base, key: "boxes/", kind: "boxes", title: "Black boxes", crumbs: [crumb("Black boxes")], wide: true,
         edit: { href: `${REPO_URL}/blob/main/tools/sdk_graph/places.py`, label: "The places are robot_sdk's (tools/sdk_graph/places.py); each box is its package's own robot-sdk.toml" },
         body: <div className="d-markdown" data-testid="d-boxes-page"><h1 className="d-h1">Black boxes</h1>
           <p className="d-lead">{boxes.length} black {boxes.length === 1 ? "box" : "boxes"} from {declaring.size} packages, each in the place it sits in a robot. From the outside a robot is <b>sensors</b>, a <b>mind</b> and <b>actuators</b>; inside the mind are <b>perception</b>, a <b>world model</b>, a <b>policy</b> and <b>controllers</b>. No wiring is drawn: a deployment picks some of these and wires them.</p>
           <BoxMap graph={graph} pkgHref={(b) => hrefOf("packages", b.package)} srcHref={srcHref} />
           {places.length > 0 && <>
-            <p className="d-muted d-small">Each box is declared by its own package (<code>[[boxes]]</code> in its <code>robot-sdk.toml</code>: a place, a name, a public symbol) and checked against that package's code; the name opens the package, the grey path its source. {emptyPlaces.length > 0 && <>{emptyPlaces.length} of {places.filter((pl) => pl.holds_boxes !== false).length} places have no box from a robot-sdk package yet: {emptyPlaces.map((pl) => pl.label).join(", ")}.</>}</p>
+            <p className="d-muted d-small">Each box is declared by its own package (<code>[[boxes]]</code> in its <code>robot-sdk.toml</code>: a place, a name, a public symbol) and checked against that package's code; the name opens the package, the grey path its source. A box may also say what kind of thing it is (a like_keras component or system is checked to be one). {slots.length > 0 && <>{slots.length} dashed {slots.length === 1 ? "box is a planned slot" : "boxes are planned slots"}: named in the outline, written by nobody yet, and owned by this site, never by a package. </>}{emptyPlaces.length > 0 && <>{emptyPlaces.length} of {places.filter((pl) => pl.holds_boxes !== false).length} places have no box from a robot-sdk package yet: {emptyPlaces.map((pl) => pl.label).join(", ")}.</>}</p>
             {silent.length > 0 && <p className="d-muted d-small">Packages that declare no box (the vocabulary, comms, viewers and tools around a robot, or not placed yet): {silent.map((p) => <a key={p.id} className="d-pkgchip" href={hrefOf("packages", p.id)}><code>{p.id}</code></a>)}</p>}
           </>}</div> };
     }

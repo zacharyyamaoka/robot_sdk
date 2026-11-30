@@ -4,9 +4,11 @@
 // the same picture, so both call this file. Styles: boxmap.css beside it.
 //
 //   places  graph.json `places`: [{ id, label, parent, what, holds_boxes }] in display order (robot_sdk owns these)
-//   boxes   graph.json `boxes`:  [{ package, place, name, symbol, where, verified }] (each package declares its own)
-//           optional per box, used only by richer callers: tier, visibility, source ("declared" | "hand"), note,
-//           nocode (true = nothing implements it yet), home (text shown instead of a package id), parts [{ name, note }]
+//   boxes   graph.json `boxes`:  [{ package, place, name, symbol | path, kind, implements, note, where, verified }]
+//           (each member declares its own). Optional per box, set by a caller: tier, visibility, home (text shown
+//           instead of a package id), parts [{ name, note }], nocode + planned (a slot: see withSlots)
+//   slots   graph.json `slots`:  [{ place, name, what, owner }] planned boxes the hub owns; withSlots() turns them into
+//           dashed boxes. nestParts() moves every box that `implements` another under it, as that box's parts.
 //   layout  "body" | "stack" | "table"
 //   pkgHref(box) / srcHref(box)  -> a URL or null
 // Nothing here knows a package or invents a box: an empty place says so.
@@ -20,6 +22,26 @@ export const BOX_LAYOUTS = [
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cls = (id) => "bx-p-" + String(id).replace(/[^a-z0-9]+/gi, "-");
 
+// Planned boxes are the hub's own (never a member's fact): drawn dashed, labelled planned, with who owns the slot.
+export function withSlots(boxes, slots) {
+  return boxes.concat((slots || []).map((s) => ({ place: s.place, name: s.name, note: s.what, nocode: true, planned: true, owner: s.owner, package: "" })));
+}
+
+// A box that `implements` another box (a manufactured part of a part type) is drawn inside it, not beside it.
+// emptyFor(box) -> true marks a box that should say so when nothing implements it yet.
+export function nestParts(boxes, emptyFor) {
+  const bySymbol = new Map(boxes.filter((b) => b.symbol).map((b) => [b.symbol, b]));
+  const parts = new Map();
+  const rest = [];
+  for (const b of boxes) {
+    if (b.implements && bySymbol.has(b.implements)) {
+      if (!parts.has(b.implements)) parts.set(b.implements, []);
+      parts.get(b.implements).push({ name: b.name, note: [b.home || b.package, b.note].filter(Boolean).join(" · ") });
+    } else rest.push(b);
+  }
+  return rest.map((b) => (parts.has(b.symbol) ? { ...b, parts: parts.get(b.symbol) } : emptyFor && emptyFor(b) ? { ...b, parts: [] } : b));
+}
+
 function tree(places) {
   const kids = new Map();
   for (const p of places) { const k = p.parent ?? ""; if (!kids.has(k)) kids.set(k, []); kids.get(k).push(p); }
@@ -28,6 +50,8 @@ function tree(places) {
 
 function tags(box) {
   const out = [];
+  if (box.kind === "component" || box.kind === "system") out.push(`<span class="bx-tag bx-kind" title="A like_keras ${box.kind}: checked against the code">like_keras ${box.kind}</span>`);
+  if (box.planned) out.push(`<span class="bx-tag bx-planned" title="A planned box: named in the outline, written by nobody yet. Owned by ${esc(box.owner || "the hub")}, not by a package">planned${box.owner ? " · " + esc(box.owner) : ""}</span>`);
   if (box.tier) out.push(`<span class="bx-tag bx-tier-${esc(String(box.tier).replace(/\s+/g, "-"))}">${esc(box.tier)}</span>`);
   if (box.visibility === "private") out.push('<span class="bx-tag bx-private">private</span>');
   if (box.source === "hand") out.push('<span class="bx-tag bx-hand" title="Placed by hand: no package declares this box yet">hand-placed</span>');
@@ -44,7 +68,8 @@ function boxHtml(box, opt) {
   const parts = (box.parts || []).length
     ? `<ul class="bx-parts">${box.parts.map((p) => `<li><span>${esc(p.name)}</span>${p.note ? `<em>${esc(p.note)}</em>` : ""}</li>`).join("")}</ul>`
     : box.parts ? '<p class="bx-noparts">no manufactured part implemented</p>' : "";
-  const symbol = box.symbol ? (src ? `<a class="bx-sym" href="${esc(src)}" title="Open the source">${esc(box.symbol)}</a>` : `<span class="bx-sym">${esc(box.symbol)}</span>`) : "";
+  const at = box.symbol || box.path || "";
+  const symbol = at ? (src ? `<a class="bx-sym" href="${esc(src)}" title="Open the source">${esc(at)}</a>` : `<span class="bx-sym">${esc(at)}</span>`) : "";
   return `<div class="bx-box${box.nocode ? " bx-nocode" : ""}" data-package="${esc(box.package || "")}">
     <div class="bx-name">${esc(box.name)}</div>
     <div class="bx-meta">${home}${tags(box)}</div>${symbol}
@@ -84,7 +109,8 @@ function tableHtml(places, by, opt) {
     own.forEach((b, i) => {
       const href = opt.pkgHref ? opt.pkgHref(b) : null, src = opt.srcHref ? opt.srcHref(b) : null;
       const pkg = b.nocode ? '<span class="bx-none">no code yet</span>' : href ? `<a href="${esc(href)}"><code>${esc(b.home || b.package)}</code></a>` : `<code>${esc(b.home || b.package || "")}</code>`;
-      const sym = b.symbol ? (src ? `<a href="${esc(src)}"><code>${esc(b.symbol)}</code></a>` : `<code>${esc(b.symbol)}</code>`) : esc(b.note || "");
+      const at = b.symbol || b.path;
+      const sym = at ? (src ? `<a href="${esc(src)}"><code>${esc(at)}</code></a>` : `<code>${esc(at)}</code>`) + (b.note ? `<div class="bx-td-parts">${esc(b.note)}</div>` : "") : esc(b.note || "");
       rows.push(`<tr>${i === 0 ? `<td rowspan="${own.length}" class="bx-td-place">${esc(path(p))}</td>` : ""}<td>${esc(b.name)}${
         (b.parts || []).length ? `<div class="bx-td-parts">${b.parts.map((x) => esc(x.name)).join(" · ")}</div>` : ""}</td><td>${pkg} ${tags(b)}</td><td class="bx-td-sym">${sym}</td></tr>`);
     });

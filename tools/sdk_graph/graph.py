@@ -138,10 +138,10 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
             if declared.role == "agent":
                 result.failures.append(f"{decl.FILE}: role 'agent' on a pinned package; an agent is not a package")
             result.status = "fail" if result.failures else result.status
-        if declared and pkg in layers and declared.layer != layers[pkg]:
-            result.failures.append(f"{decl.FILE}: layer {declared.layer!r} disagrees with robot_sdk's LAYERS "
-                                   f"({layers[pkg]!r}, src/robot_sdk/__init__.py)")  # fmt: skip
-            result.status = "fail"
+        # WHY no "disagrees with robot_sdk's LAYERS" failure any more (Zach, 2026-11-30: "each package ... should have
+        # the information itself. so it can tell you what layer it lives in"): the package's own `layer` is the fact;
+        # src/robot_sdk/__init__.py's LAYERS is generated from it (readme.py). The dependency rule is what holds a
+        # layer true (tools/check_layers.py): a package cannot claim a layer its own imports contradict.
         if declared and declared.boxes:
             rows_of_boxes, failures = places.lint(pkg, declared.boxes, places.PublicNames(repo, pkg), decl.FILE)
             boxes += rows_of_boxes
@@ -193,6 +193,11 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
                             f"{sorted(builds_on)}")  # fmt: skip
         if declared.entries:
             failures.append(f"{decl.FILE}: an agent declares no [[consumes]]/[[produces]]; those are a package's API")
+        if declared.boxes:  # code that lives only inside an agent box is the box's own fact (2026-11-30)
+            rows_of_boxes, box_failures = places.lint(folder, declared.boxes,
+                                                      places.PublicNames(repo, places.import_packages(repo)), decl.FILE)
+            boxes += rows_of_boxes
+            failures += box_failures
         lints[folder] = decl.Lint("fail" if failures else "pass", failures, set(), [])
         status_name = declared.agent.get("status") or "status.json"
         status_file = repo / status_name
@@ -213,6 +218,12 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
             "lint": lints[folder].status,
         })  # fmt: skip
 
+    for member, failures in places.implements_failures(boxes, decl.FILE).items():
+        lints[member].failures += failures
+        lints[member].status = "fail"
+        for row in (*packages, *agents):
+            if row["id"] == member:
+                row["lint"] = "fail"
     order = {pkg: i for i, pkg in enumerate(ids)}
     kind_order = {"consumes": 0, "produces": 1, "imports": 2}
     uses.sort(key=lambda u: (order[u["package"]], u["type"], kind_order[u["kind"]], u["symbol"]))
@@ -244,7 +255,9 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
         "places": places.as_rows(),
         # (a stable sort: inside one place a package's boxes keep the order its own robot-sdk.toml lists them in)
         "boxes": sorted(boxes, key=lambda b: (list(places.BY_ID).index(b["place"]) if b["place"] in places.BY_ID else 99,
-                                              order[b["package"]])),
+                                              order.get(b["package"], len(order)))),
+        # planned boxes: named in the outline, written by nobody. The hub's own (places.SLOTS), never a member's fact.
+        "slots": places.slot_rows(),
     }
     return Built(graph, lints)
 

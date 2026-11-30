@@ -2,16 +2,18 @@
 // WHY a bottom-right drop-down (Zach's standing rule for variants he has not picked between yet): three layouts of the
 // same data ship behind one switch that remembers the pick in this browser; once he settles, keep one and drop it.
 import { useMemo } from "react";
-import { renderBoxMap, BOX_LAYOUTS } from "./boxmap.js";
+import { renderBoxMap, withSlots, nestParts, BOX_LAYOUTS } from "./boxmap.js";
 import { useStoredState } from "./directory.jsx";
 import "./boxmap.css";
 
 export const BOX_LAYOUT_KEY = "robot-sdk-boxes-layout";
 
-// Public boxes carry only what their package declared; the page adds the package's layer (also declared) as the tag.
+// Public boxes carry only what their member declared; the page adds the package's layer (also declared) as the tag,
+// draws the hub's planned slots as dashed boxes, and puts a box that implements another inside it.
 export function publicBoxes(graph) {
   const layer = Object.fromEntries((graph.packages || []).map((p) => [p.id, p.layer]));
-  return (graph.boxes || []).map((b) => ({ ...b, tier: layer[b.package] === "leaf" ? "" : layer[b.package] || "" }));
+  const boxes = (graph.boxes || []).map((b) => ({ ...b, tier: layer[b.package] === "leaf" ? "" : layer[b.package] || "" }));
+  return nestParts(withSlots(boxes, graph.slots));
 }
 
 export function BoxMap({ graph, pkgHref, srcHref }) {

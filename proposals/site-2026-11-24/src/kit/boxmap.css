@@ -31,6 +31,8 @@ a.bx-pkg:hover { text-decoration: underline; }
 span.bx-pkg { color: var(--bx-ink); }
 .bx-none { color: var(--bx-faint) !important; font-weight: 500; font-style: italic; }
 .bx-tag { font: 500 10.5px/1.6 var(--bx-mono); color: var(--bx-muted); border: 1px solid var(--bx-line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.bx-kind { color: var(--bx-link); border-color: var(--bx-link); }
+.bx-planned { border-style: dashed; }
 .bx-tier-core { background: var(--bx-ink); color: var(--bx-card); border-color: var(--bx-ink); }
 .bx-tier-agent-box { border-style: dashed; }
 .bx-tier-none { display: none; }
