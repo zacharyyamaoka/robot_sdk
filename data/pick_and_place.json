@@ -47,7 +47,7 @@
   ],
   "skipped": [
     {
-      "package": "robot_thermal",
+      "package": "robot_thermal_performance",
       "why": "its burst budget needs a per-drive rule (I_cont, I_peak, kt) from a datasheet; no package has one for the UR5e's drives, and inventing one is an artificial guard"
     },
     {

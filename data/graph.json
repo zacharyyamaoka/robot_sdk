@@ -1,20 +1,20 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T13:05:12+00:00",
+ "generated": "2026-11-30T13:53:15+00:00",
  "sources": {
-  "robot_sdk": "ef673da",
+  "robot_sdk": "f97345b",
   "robot_msgs": "396dffd",
   "robot_models": "5fd39f1",
   "robot_controllers": "c4bf728",
   "robot_reach": "22542fb",
-  "robot_thermal": "093007f",
+  "robot_thermal_performance": "f623b3d",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "4815316",
   "traj_compare": "8f0fae2",
   "robot_msg_viz": "191dbae",
-  "sim2real": "b630ea1",
+  "sim2real": "d5f3b06",
   "robot_diagnostics": "a899e98",
   "like_keras": "d0b3f26",
   "robot_sdk_agent": "f0027b9",
@@ -176,17 +176,17 @@
    ]
   },
   {
-   "id": "robot_thermal",
-   "pypi": "robot-thermal",
-   "repo_url": "https://github.com/zacharyyamaoka/robot_thermal",
+   "id": "robot_thermal_performance",
+   "pypi": "robot-thermal-performance",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_thermal_performance",
    "role": "library",
    "layer": "leaf",
    "one_line": "Motor and board heat tracking with burst-limit decisions",
    "summary": "Running servo motors above their continuous rating in short bursts, safely. v1: an I²t burst budget per drive plus a hard cut on board temperature. v2: a lumped thermal network per drive, fed by logged current, with a Kalman observer. Standard library at runtime.",
    "use_when": "Motor or board heat, burst limits, duty cycles, how hard a joint may be pushed.",
    "links": {
-    "github": "https://github.com/zacharyyamaoka/robot_thermal",
-    "pypi": "https://pypi.org/project/robot-thermal/"
+    "github": "https://github.com/zacharyyamaoka/robot_thermal_performance",
+    "pypi": "https://pypi.org/project/robot-thermal-performance/"
    },
    "version": "0.1.0",
    "deps": {
@@ -207,7 +207,7 @@
     {
      "id": "python",
      "status": "full",
-     "where": "src/robot_thermal",
+     "where": "src/robot_thermal_performance",
      "evidence": "22 modules"
     }
    ]
@@ -476,7 +476,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "132 modules"
+     "evidence": "133 modules"
     }
    ]
   },
@@ -756,6 +756,14 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.control.Delay",
+   "name": "Delay",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Wait `seconds`",
+   "docs_url": "https://robotmsgs.com/types/control/Delay/"
+  },
+  {
    "id": "robot_msgs.control.EffortStall",
    "name": "EffortStall",
    "package": "robot_msgs",
@@ -770,6 +778,14 @@
    "module": "robot_msgs.control",
    "what": "Done when the step has run `duration` seconds",
    "docs_url": "https://robotmsgs.com/types/control/Elapsed/"
+  },
+  {
+   "id": "robot_msgs.control.Event",
+   "name": "Event",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Something the command log should show: `kind` is `condition`, `timeout`, `guard`, `fault`, ",
+   "docs_url": null
   },
   {
    "id": "robot_msgs.control.FollowEnded",
@@ -820,6 +836,14 @@
    "docs_url": "https://robotmsgs.com/types/control/HwStep/"
   },
   {
+   "id": "robot_msgs.control.InCollision",
+   "name": "InCollision",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "`is_in_collision(joint)`: the joint is pressing on something and at rest against it",
+   "docs_url": "https://robotmsgs.com/types/control/InCollision/"
+  },
+  {
    "id": "robot_msgs.control.JointCommand",
    "name": "JointCommand",
    "package": "robot_msgs",
@@ -833,6 +857,14 @@
    "package": "robot_msgs",
    "module": "robot_msgs.control",
    "what": "The one writer to `joint_names`; see the module docstring",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.JointCommandResult",
+   "name": "JointCommandResult",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "How a sequence ended and what it measured",
    "docs_url": null
   },
   {
@@ -881,6 +913,14 @@
    "package": "robot_msgs",
    "module": "robot_msgs.control",
    "what": "Evidence retained through the last completed step, including a failed joint run",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.SequenceRun",
+   "name": "SequenceRun",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "One sequence played to its end: `status` the controller's (\"done\" | \"fault\", or \"timeout\" when `max_seconds` of the state's own clock ran out first), its `result`, every state read (the first before any write), the step names as they started",
    "docs_url": null
   },
   {
@@ -5035,6 +5075,16 @@
    "package": "sim2real",
    "type": "robot_msgs.behavior.bt_state.FrozenDict",
    "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:41",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "kind": "imports",
    "symbol": "sim2real.hardware.ur5e_twin",
    "where": "src/sim2real/hardware/ur5e_twin.py:9",
    "public": false,
@@ -5105,8 +5155,28 @@
    "package": "sim2real",
    "type": "robot_msgs.control.Command",
    "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:379",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Command",
+   "kind": "imports",
    "symbol": "sim2real.hardware.tape",
    "where": "src/sim2real/hardware/tape.py:210",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Condition",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:379",
    "public": false,
    "declared": false,
    "verified": true
@@ -5133,12 +5203,32 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.Delay",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:379",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.EffortStall",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.j1_home.effort_stall",
    "where": "src/sim2real/sim/homing/j1_home.py:75",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Elapsed",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:372",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -5223,6 +5313,16 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.Event",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:373",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.FollowEnded",
    "kind": "imports",
    "symbol": "sim2real.hardware.tape",
@@ -5257,6 +5357,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.fullarm_twin",
    "where": "src/sim2real/hardware/fullarm_twin.py:14",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.GroundTruth",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:42",
    "public": false,
    "declared": false,
    "verified": true
@@ -5307,6 +5417,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.camera_settings",
    "where": "src/sim2real/hardware/camera_settings.py:31",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.InCollision",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:379",
    "public": false,
    "declared": false,
    "verified": true
@@ -5369,6 +5489,16 @@
    "where": "src/sim2real/sim/homing/j1_home.py:64",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointCommandResult",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:235",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -5873,6 +6003,16 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.SequenceRun",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:236",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum",
@@ -5907,6 +6047,16 @@
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.servo_mode",
    "where": "src/sim2real/hardware/commands.py:45",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.mock.MockBackend.write",
+   "where": "src/sim2real/hardware/mock.py:151",
    "public": true,
    "declared": false,
    "verified": true
@@ -6025,6 +6175,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
+   "symbol": "sim2real.hardware.mock.MockBackend.read",
+   "where": "src/sim2real/hardware/mock.py:142",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
    "where": "src/sim2real/hardware/mujoco.py:348",
    "public": true,
@@ -6055,6 +6215,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:372",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Settled",
+   "kind": "imports",
    "symbol": "sim2real.sim.homing.real_plant",
    "where": "src/sim2real/sim/homing/real_plant.py:42",
    "public": false,
@@ -6067,6 +6237,16 @@
    "kind": "imports",
    "symbol": "sim2real.sim.homing.sag_proof",
    "where": "src/sim2real/sim/homing/sag_proof.py:48",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Stall",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:379",
    "public": false,
    "declared": false,
    "verified": true
@@ -6607,6 +6787,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.claw_twin",
    "where": "src/sim2real/hardware/claw_twin.py:13",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mock",
+   "where": "src/sim2real/hardware/mock.py:43",
    "public": false,
    "declared": false,
    "verified": true
