@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T14:03:14+00:00",
+ "generated": "2026-11-30T15:55:03+00:00",
  "sources": {
-  "robot_sdk": "58d774b",
-  "robot_msgs": "c276988",
+  "robot_sdk": "b421f87",
+  "robot_msgs": "18c611a",
   "robot_models": "d252134",
   "robot_controllers": "c4bf728",
   "robot_reach": "22542fb",
@@ -16,9 +16,9 @@
   "robot_msg_viz": "191dbae",
   "sim2real": "a2c56b6",
   "robot_diagnostics": "a899e98",
-  "like_keras": "d0b3f26",
+  "like_keras": "ca93704",
   "robot_sdk_agent": "f0027b9",
-  "trajectory_tracking_agent": "a4794e3",
+  "trajectory_tracking_agent": "c08e223",
   "robot_collision": "8928525"
  },
  "packages": [
@@ -56,7 +56,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "152 modules"
+     "evidence": "164 modules"
     }
    ]
   },
@@ -546,7 +546,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "17 modules"
+     "evidence": "18 modules"
     },
     {
      "id": "cpp",
@@ -7186,7 +7186,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "like_keras.component",
-   "where": "src/like_keras/component.py:833",
+   "where": "src/like_keras/component.py:838",
    "public": false,
    "declared": false,
    "verified": true
@@ -7226,7 +7226,7 @@
    "type": "robot_msgs.std.LogRecord",
    "kind": "imports",
    "symbol": "like_keras.component",
-   "where": "src/like_keras/component.py:833",
+   "where": "src/like_keras/component.py:838",
    "public": false,
    "declared": false,
    "verified": true
@@ -7384,9 +7384,10 @@
      "repo": "https://github.com/zacharyyamaoka/trajectory_tracking_agent",
      "report": "PROGRESS.md",
      "wandb": "Trajectory Tracking",
-     "vault": null
+     "vault": null,
+     "hardware_dev_pilot": "experiments/physical_tracking/bam_fb_real_dev_pilot_1129_evidence.json"
     },
-    "updated_t": 1795654929.9414792
+    "updated_t": 1796013649.6529539
    },
    "one_line": "Makes a robot track a given trajectory more accurately, with a scored population of every controller it tried",
    "summary": null,
