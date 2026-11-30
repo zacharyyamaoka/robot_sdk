@@ -9,7 +9,7 @@ LAYERS = {
     "robot_controllers": "leaf",
     "robot_reach": "leaf",
     "robot_collision": "leaf",
-    "robot_thermal": "leaf",
+    "robot_thermal_performance": "leaf",
     "robot_trajectories": "leaf",
     "robot_autonomy": "leaf",
     "robot_metrics": "leaf",

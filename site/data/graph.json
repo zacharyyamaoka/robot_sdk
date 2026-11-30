@@ -8,7 +8,7 @@
   "robot_controllers": "c4bf728",
   "robot_reach": "22542fb",
   "robot_collision": "8928525",
-  "robot_thermal": "093007f",
+  "robot_thermal_performance": "093007f",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
@@ -212,17 +212,17 @@
    ]
   },
   {
-   "id": "robot_thermal",
-   "pypi": "robot-thermal",
-   "repo_url": "https://github.com/zacharyyamaoka/robot_thermal",
+   "id": "robot_thermal_performance",
+   "pypi": "robot-thermal-performance",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_thermal_performance",
    "role": "library",
    "layer": "leaf",
    "one_line": "Motor and board heat tracking with burst-limit decisions",
    "summary": "Running servo motors above their continuous rating in short bursts, safely. v1: an I²t burst budget per drive plus a hard cut on board temperature. v2: a lumped thermal network per drive, fed by logged current, with a Kalman observer. Standard library at runtime.",
    "use_when": "Motor or board heat, burst limits, duty cycles, how hard a joint may be pushed.",
    "links": {
-    "github": "https://github.com/zacharyyamaoka/robot_thermal",
-    "pypi": "https://pypi.org/project/robot-thermal/"
+    "github": "https://github.com/zacharyyamaoka/robot_thermal_performance",
+    "pypi": "https://pypi.org/project/robot-thermal-performance/"
    },
    "version": "0.1.0",
    "deps": {
@@ -243,7 +243,7 @@
     {
      "id": "python",
      "status": "full",
-     "where": "src/robot_thermal",
+     "where": "src/robot_thermal_performance",
      "evidence": "22 modules"
     }
    ]

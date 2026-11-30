@@ -1497,7 +1497,7 @@ dependencies = [
     { name = "robot-msg-viz" },
     { name = "robot-msgs" },
     { name = "robot-reach" },
-    { name = "robot-thermal" },
+    { name = "robot-thermal-performance" },
     { name = "robot-trajectories" },
     { name = "sim2real" },
     { name = "traj-compare" },
@@ -1525,7 +1525,7 @@ requires-dist = [
     { name = "robot-msg-viz", editable = "../robot_msg_viz" },
     { name = "robot-msgs", editable = "../robot_msgs" },
     { name = "robot-reach", editable = "../robot_reach" },
-    { name = "robot-thermal", editable = "../robot_thermal" },
+    { name = "robot-thermal-performance", editable = "../robot_thermal_performance" },
     { name = "robot-trajectories", editable = "../robot_trajectories" },
     { name = "sim2real", editable = "../sim2real" },
     { name = "traj-compare", editable = "../traj_compare" },
@@ -1539,9 +1539,9 @@ examples = [
 ]
 
 [[package]]
-name = "robot-thermal"
+name = "robot-thermal-performance"
 version = "0.1.0"
-source = { editable = "../robot_thermal" }
+source = { editable = "../robot_thermal_performance" }
 
 [package.metadata]
 requires-dist = [

@@ -269,14 +269,14 @@
    }
   },
   {
-   "id": "robot_thermal",
+   "id": "robot_thermal_performance",
    "kind": "package",
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
      "detail": "test.yml passed on main 928622d",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal/actions/runs/45545275156",
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/45545275156",
      "workflow": "test.yml",
      "sha": "928622d",
      "at": "2026-11-25T04:13:19Z"
@@ -285,7 +285,7 @@
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
      "failures": [],
-     "url": "https://github.com/zacharyyamaoka/robot_thermal/blob/main/robot-sdk.toml"
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "none",
@@ -300,12 +300,12 @@
      "pinned": "~=0.1.0",
      "pypi_latest": null,
      "satisfied": false,
-     "url": "https://pypi.org/project/robot-thermal/"
+     "url": "https://pypi.org/project/robot-thermal-performance/"
     },
     "upstream": {
      "state": "pass",
      "detail": "public on GitHub",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal"
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance"
     },
     "landing": {
      "state": "fail",

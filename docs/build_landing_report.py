@@ -205,7 +205,7 @@ robot_controllers plays its clip), the layer diagram traced, the run, then Docs 
 <ul>
 <li>Docs moved from <code>/</code> to <code>/docs/</code>; the landing forwards <code>/#/…</code> and <code>/v1…/v10/</code> forward to <code>/docs/#/…</code>. Undo: <code>git revert 455bd81</code> on main and re-publish.</li>
 <li>The docs' logo now returns to the landing page (Docusaurus convention); the sidebar's Overview stays the docs home.</li>
-<li>Package media are stills + 3 s clips cut from each package's own recordings (<code>site/landing_media.py</code>, sources in <code>site/media/landing/manifest.json</code>); robot_thermal has no recording, so its card says so; robot_diagnostics uses robot-sdk's own pick-and-place plot it scored.</li>
+<li>Package media are stills + 3 s clips cut from each package's own recordings (<code>site/landing_media.py</code>, sources in <code>site/media/landing/manifest.json</code>); robot_thermal_performance has no recording, so its card says so; robot_diagnostics uses robot-sdk's own pick-and-place plot it scored.</li>
 <li>One card grid ordered bottom to top with the layer on each card, rather than a block per layer (most layers hold one package).</li>
 </ul>
 <h2>Not done</h2>

@@ -49,7 +49,7 @@
        {"type": "ServoCommand", "via": "Controller.tick -> (ServoCommand, defines mapping)", "evidence": "src/robot_controllers/core.py:62"}],
      "declared_deps": ["numpy", "robot-msgs"], "extras": {"bench": ["mujoco"], "tracking": ["wandb", "wandb-workspaces", "weave"], "site": ["matplotlib", "pillow"]}},
 
-    {"repo": "robot_thermal", "layer": "leaf", "one_line": "Motor and board heat tracking with burst-limit decisions",
+    {"repo": "robot_thermal_performance", "layer": "leaf", "one_line": "Motor and board heat tracking with burst-limit decisions",
      "consumes": [],
      "produces": [],
      "declared_deps": [], "extras": {"msgs": ["robot-msgs"], "report": ["numpy", "scipy", "matplotlib", "pytest"]}},
@@ -94,5 +94,5 @@
      "produces": [],
      "declared_deps": [], "extras": {"stock": ["numpy", "Pillow", "robot-metrics", "sim2real"]}}
   ],
-  "edges_note": "An edge exists only where a public signature, return annotation, README/docstring statement, or import-with-use names the type; evidence is file:line in that repo. Empty consumes/produces means no robot_msgs type appears in the public API (verified by grepping src for robot_msgs imports): robot_thermal has no robot_msgs import at all (stdlib core with its own BurstState/ThermalEstimate; the 'msgs' extra is declared but unused in src); robot_diagnostics uses its own data.Trajectory (arrays, src/robot_diagnostics/data.py:36) and reaches robot_metrics and sim2real only lazily via the stock extra; robot_metrics outputs its own records (records.py:7 says a robot_msgs message comes later). robot_msgs and robot_models are not drawn as consumers of anything beyond the listed items; no tests were run."
+  "edges_note": "An edge exists only where a public signature, return annotation, README/docstring statement, or import-with-use names the type; evidence is file:line in that repo. Empty consumes/produces means no robot_msgs type appears in the public API (verified by grepping src for robot_msgs imports): robot_thermal_performance has no robot_msgs import at all (stdlib core with its own BurstState/ThermalEstimate; the 'msgs' extra is declared but unused in src); robot_diagnostics uses its own data.Trajectory (arrays, src/robot_diagnostics/data.py:36) and reaches robot_metrics and sim2real only lazily via the stock extra; robot_metrics outputs its own records (records.py:7 says a robot_msgs message comes later). robot_msgs and robot_models are not drawn as consumers of anything beyond the listed items; no tests were run."
 }

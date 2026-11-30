@@ -298,7 +298,7 @@ summary = {
     "plant": SIM_LABEL + ": MuJoCo Menagerie universal_robots_ur5e/ur5e.xml, its own PD position servos",
     "stages": stages,
     "skipped": [
-        {"package": "robot_thermal", "why": "its burst budget needs a per-drive rule (I_cont, I_peak, kt) from a datasheet; "
+        {"package": "robot_thermal_performance", "why": "its burst budget needs a per-drive rule (I_cont, I_peak, kt) from a datasheet; "
                                             "no package has one for the UR5e's drives, and inventing one is an artificial guard"},
         {"package": "sim2real", "why": "a RobotTwin is calibrated against recorded hardware runs; there are none for a UR5e"},
     ],

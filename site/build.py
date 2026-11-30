@@ -35,7 +35,7 @@ LANG_NAME = {"python": "Python", "cpp": "C++", "rust": "Rust"}
 # runtime imports are drawn dashed, from domain.json's own notes.
 # Order found by exhaustive search over type orders (packages by barycentre): zero crossings for the typed arrows.
 TYPE_ORDER = ["NamedPose", "JointLimits", "JointTrajectory", "ServoCommand", "JointState", "JointCommandSequence", "DiagnosticRecord"]
-TOP = ["robot_reach", "robot_trajectories", "robot_metrics", "robot_controllers", "robot_activity", "robot_autonomy", "robot_thermal"]
+TOP = ["robot_reach", "robot_trajectories", "robot_metrics", "robot_controllers", "robot_activity", "robot_autonomy", "robot_thermal_performance"]
 BOTTOM = ["sim2real", "robot_models", "like_keras", "robot_diagnostics"]
 LIBRARY_EDGES = [  # (from, to, label) — optional or runtime imports between packages, each stated in domain.json
     ("robot_diagnostics", "robot_metrics", "stock extra"),
