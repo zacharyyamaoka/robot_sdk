@@ -220,7 +220,10 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8890, help="the page; viser takes the next port")
     args = parser.parse_args()
     headline = json.loads((DATA / "hierarchy.json").read_text())
-    viewer = Viewer(ViewerConfig(title="Robot SDK headline", port=args.port + 1, dark_mode=False, grid=False,
+    # WHY dark_mode="auto": the page around this iframe follows prefers-color-scheme (web/style.css); a light-pinned 3D pane
+    # sat white inside the dark page (Zach, 2026-11-30: viewers switch light/dark). The iframe is another origin, so the
+    # page's <html data-theme> pin does not reach it; the OS scheme does.
+    viewer = Viewer(ViewerConfig(title="Robot SDK headline", port=args.port + 1, dark_mode="auto", grid=False,
                                  orientation="cube", orientation_size=72, panel="hidden"))
     scene = Scene(viewer, headline)
     handler = functools.partial(type("H", (Handler,), {"scene": scene, "viewer": viewer}), directory=str(WEB))
