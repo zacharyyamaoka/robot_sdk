@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T06:22:40+00:00",
+ "generated": "2026-12-01T14:34:25+00:00",
  "sources": {
-  "robot_sdk": "04a2f5e",
+  "robot_sdk": "a1509b9",
   "robot_msgs": "9a3ef7a",
   "robot_models": "35f0dff",
   "robot_controllers": "661dfbf",
@@ -17,11 +17,11 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "420e45e",
-  "sim2real": "75aa7c3",
+  "robot_dashboards": "bf9688d",
+  "sim2real": "fea05d0",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "5995863",
+  "data_recorder": "132c406",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -728,7 +728,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "51 modules"
+     "evidence": "52 modules"
     }
    ],
    "category": "core",
@@ -9381,6 +9381,26 @@
    "package": "sim2real",
    "type": "robot_msgs.behavior.bt_state.FrozenDict",
    "kind": "imports",
+   "symbol": "sim2real.hardware.mujoco",
+   "where": "src/sim2real/hardware/mujoco.py:398",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.simple",
+   "where": "src/sim2real/hardware/simple.py:22",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "kind": "imports",
    "symbol": "sim2real.hardware.ur5e_twin",
    "where": "src/sim2real/hardware/ur5e_twin.py:9",
    "public": false,
@@ -9432,7 +9452,7 @@
    "type": "robot_msgs.control.BackendUnavailable",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:22",
+   "where": "src/sim2real/hardware/simple.py:23",
    "public": false,
    "declared": false,
    "verified": true
@@ -9692,7 +9712,7 @@
    "type": "robot_msgs.control.GroundTruth",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:22",
+   "where": "src/sim2real/hardware/simple.py:23",
    "public": false,
    "declared": false,
    "verified": true
@@ -10392,7 +10412,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:428",
+   "where": "src/sim2real/hardware/mujoco.py:507",
    "public": true,
    "declared": false,
    "verified": true
@@ -10422,7 +10442,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
-   "where": "src/sim2real/hardware/simple.py:154",
+   "where": "src/sim2real/hardware/simple.py:216",
    "public": true,
    "declared": false,
    "verified": true
@@ -10432,7 +10452,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.KinematicBackend.write",
-   "where": "src/sim2real/hardware/simple.py:83",
+   "where": "src/sim2real/hardware/simple.py:133",
    "public": true,
    "declared": false,
    "verified": true
@@ -10512,7 +10532,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:419",
+   "where": "src/sim2real/hardware/mujoco.py:497",
    "public": true,
    "declared": true,
    "verified": true
@@ -10535,6 +10555,16 @@
    "where": "src/sim2real/hardware/real.py:252",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.simple.KinematicBackend.read",
+   "where": "src/sim2real/hardware/simple.py:125",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -11162,7 +11192,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:23",
+   "where": "src/sim2real/hardware/simple.py:24",
    "public": false,
    "declared": false,
    "verified": true
@@ -11472,7 +11502,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1315",
+   "where": "src/data_recorder/runs.py:1419",
    "public": false,
    "declared": false,
    "verified": true
@@ -11482,7 +11512,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:713",
+   "where": "src/data_recorder/runs.py:783",
    "public": true,
    "declared": false,
    "verified": true
@@ -11492,7 +11522,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:754",
+   "where": "src/data_recorder/runs.py:824",
    "public": false,
    "declared": false,
    "verified": true
@@ -12672,7 +12702,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mujoco.py:394",
+   "where": "src/sim2real/hardware/mujoco.py:426",
    "verified": true
   },
   {
@@ -12684,7 +12714,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:79",
+   "where": "src/sim2real/hardware/simple.py:101",
    "verified": true
   },
   {
@@ -12696,7 +12726,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:133",
+   "where": "src/sim2real/hardware/simple.py:195",
    "verified": true
   },
   {
