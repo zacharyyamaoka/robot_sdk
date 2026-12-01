@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T18:35:05+00:00",
- "graph_generated": "2026-12-01T18:34:28+00:00",
+ "generated": "2026-12-01T21:01:42+00:00",
+ "graph_generated": "2026-12-01T21:01:13+00:00",
  "checks": [
   {
    "id": "tests",
@@ -627,16 +627,18 @@
      "issues": 4
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/loop.py:104: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/robot_skills/pick_loop/loop.py:104: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "102 declared + verified · 142 found, not declared · 0 missing",
+     "detail": "102 declared + verified · 143 found, not declared · 0 missing",
      "verified": 102,
-     "found": 142,
+     "found": 143,
      "missing": 0
     },
     "release": {
@@ -860,15 +862,16 @@
       "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
-      "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:109: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
+      "src/robot_dashboards/dashboards/homing_repeatability.py:80: public API robot_dashboards.dashboards.homing_repeatability.log consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_calibration.py:120: public API robot_dashboards.dashboards.belt_calibration.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_dashboards/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 86 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 101 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 86,
+     "found": 101,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },
@@ -963,11 +966,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 8cb7c83",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46716034178",
+     "detail": "test.yml passed on main 89935a0",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46721054458",
      "workflow": "test.yml",
-     "sha": "8cb7c83",
-     "at": "2026-12-01T18:32:54Z"
+     "sha": "89935a0",
+     "at": "2026-12-01T18:59:03Z"
     },
     "conform": {
      "state": "pass",
