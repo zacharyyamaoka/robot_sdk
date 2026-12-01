@@ -30,9 +30,22 @@ dependencies = [
   "robot-autonomy~=0.1.0",
   "robot-metrics~=0.1.0",
   "robot-activity~=0.1.1",
+  # WHY these four (2026-11-30, Zach on the Health page: "we have way more packages now that are not in robot SDK.
+  # please add them"): core packages that declare themselves robot-sdk packages in their own robot-sdk.toml. A pin is
+  # how the distribution lists them; pidtuna and robot_skills have no GitHub repo yet, so the hourly refresh keeps
+  # them from main's graph.json (Repo column: missing) until they do.
+  # WHY data_recorder is NOT pinned (same day): PyPI's `data-recorder` is someone else's project, so a pin by that
+  # name would install a stranger's package with `--no-sources`. It is listed by its own declaration (core, not
+  # pinned: the linter's pinned-core warning) until its distribution name is one Zach owns.
+  "robot-bt~=0.1.0",
+  "robot-fleet~=0.1.0",
+  "robot-skills~=0.1.0",
+  "pidtuna~=0.1.0",
   # viewers - views of robot_msgs data; depend on robot_msgs (and leaves, or another viewer), and no library depends on them
   "traj-compare~=0.1.0",
   "robot-msg-viz~=0.1.0",
+  "robot-dashboards~=0.1.0",
+  "robot-model-viz~=0.1.0",
   # outer API - may import everything below
   "sim2real~=0.1.0",
   # checks - diagnostics on top of metrics and sim2real (those two only via its `stock` extra)
@@ -78,8 +91,14 @@ robot-trajectories = { path = "../robot_trajectories", editable = true }
 robot-autonomy = { path = "../robot_autonomy", editable = true }
 robot-metrics = { path = "../robot_metrics", editable = true }
 robot-activity = { path = "../robot_activity", editable = true }
+robot-bt = { path = "../robot_bt", editable = true }
+robot-fleet = { path = "../robot_fleet", editable = true }
+robot-skills = { path = "../robot_skills", editable = true }
+pidtuna = { path = "../pidtuna", editable = true }
 traj-compare = { path = "../traj_compare", editable = true }
 robot-msg-viz = { path = "../robot_msg_viz", editable = true }
+robot-dashboards = { path = "../robot_dashboards", editable = true }
+robot-model-viz = { path = "../robot_model_viz", editable = true }
 sim2real = { path = "../sim2real", editable = true }
 robot-diagnostics = { path = "../robot_diagnostics", editable = true }
 like_keras = { path = "../like_keras", editable = true }

@@ -11,6 +11,7 @@ import re
 import subprocess
 import tomllib
 
+from . import conformance
 from . import declaration as decl
 from . import languages
 from . import places
@@ -36,10 +37,46 @@ def pyproject(repo: pathlib.Path) -> dict:
     return tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))
 
 
+# bam_ws keeps each repo at src/<category>/<name> (its own ws.toml says which; ~/bam_ws/tools/workspace/ws.py).
+CATEGORIES = ("core", "dev", "deployments", "external")
+
+
+def checkouts(root: pathlib.Path) -> dict[str, pathlib.Path]:
+    """Every sibling checkout by folder name: `root`'s own children first (links included: robot_sdk's uv sources name
+    them, e.g. ../cad2robot), then, when `root` is a bam_ws category folder, the real folders of the other categories.
+    WHY the other categories (2026-11-30): bam_ws split the flat folder into core/ dev/ …, and agents and dev packages
+    declare themselves from dev/; a link there (dev/robot_msgs -> ../core/robot_msgs, ws.py's compat links) is the same
+    checkout again and is skipped. A flat clone (CI) has no categories, so it reads `root` alone, as before."""
+    found = {p.name: p for p in sorted(root.iterdir()) if p.is_dir()} if root.is_dir() else {}
+    if root.name in CATEGORIES:
+        seen = {p.resolve() for p in found.values()}
+        for category in CATEGORIES:
+            folder = root.parent / category
+            if category == root.name or not folder.is_dir():
+                continue
+            for p in sorted(folder.iterdir()):
+                if p.is_dir() and not p.is_symlink() and p.name not in found and p.resolve() not in seen:
+                    found[p.name] = p
+                    seen.add(p.resolve())
+    return found
+
+
+def category_of(repo: pathlib.Path) -> str:
+    """The package's own word (`category` in its ws.toml), else the bam_ws folder it sits in, else dev (ws.py's rule)."""
+    try:
+        said = tomllib.loads((repo / "ws.toml").read_text(encoding="utf-8")).get("category")
+    except (OSError, tomllib.TOMLDecodeError):
+        said = None
+    if said in CATEGORIES:
+        return said
+    parent = repo.resolve().parent.name
+    return parent if parent in CATEGORIES else "dev"
+
+
 def sdk_packages(root: pathlib.Path, sdk: pathlib.Path) -> list[str]:
     """Import names (== repo names) of robot_sdk's pins, in pin order (viewers are pinned like any package)."""
     by_pypi = {}
-    for repo in sorted(p for p in root.iterdir() if (p / "pyproject.toml").exists()):
+    for repo in [p for p in checkouts(root).values() if (p / "pyproject.toml").exists()]:
         try:
             by_pypi[normalize(pyproject(repo)["project"]["name"])] = repo.name
         except (KeyError, tomllib.TOMLDecodeError):
@@ -48,17 +85,48 @@ def sdk_packages(root: pathlib.Path, sdk: pathlib.Path) -> list[str]:
     return list(dict.fromkeys(ids))
 
 
+def declared_role(repo: pathlib.Path) -> str | None:
+    try:
+        return tomllib.loads((repo / decl.FILE).read_text(encoding="utf-8")).get("role")
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+
+
 def agent_repos(root: pathlib.Path) -> list[str]:
     """Sibling checkouts whose own robot-sdk.toml says role = "agent". WHY discovered, not listed: an agent joins the
     directory by declaring itself in its repo; robot_sdk keeps no list of agents (Zach, 2026-11-24: "its decentralized")."""
-    found = []
-    for path in sorted(root.glob(f"*/{decl.FILE}")):
-        try:
-            if tomllib.loads(path.read_text(encoding="utf-8")).get("role") == "agent":
-                found.append(path.parent.name)
-        except tomllib.TOMLDecodeError:
+    return sorted(name for name, repo in checkouts(root).items() if declared_role(repo) == "agent")
+
+
+def declared_packages(root: pathlib.Path, pinned: list[str]) -> list[str]:
+    """Sibling checkouts that declare themselves a package (role library or viewer) but robot_sdk does not pin: the
+    directory's unpinned members, usually dev packages. WHY (Zach, 2026-11-30: "we have way more packages now that are
+    not in robot SDK. please add them"; "a filter between core and dev packages"): a package joins the directory by its
+    own robot-sdk.toml, like an agent; a pin only says it is in the installable set. A second checkout of a pinned
+    package (another branch's folder, an alias link) has the same PyPI name or folder and is not a second member."""
+    found = checkouts(root)
+    taken_pypi, taken_dirs = set(), set()
+    for pkg in pinned:
+        if pkg in found and (found[pkg] / "pyproject.toml").is_file():
+            taken_dirs.add(found[pkg].resolve())
+            try:
+                taken_pypi.add(normalize(pyproject(found[pkg])["project"]["name"]))
+            except (KeyError, tomllib.TOMLDecodeError):
+                pass
+    out = []
+    for name, repo in found.items():
+        if name in pinned or declared_role(repo) not in ("library", "viewer") or not (repo / "pyproject.toml").is_file():
             continue
-    return found
+        try:
+            pypi = normalize(pyproject(repo)["project"]["name"])
+        except (KeyError, tomllib.TOMLDecodeError):
+            continue
+        if pypi in taken_pypi or repo.resolve() in taken_dirs:
+            continue
+        taken_pypi.add(pypi)
+        taken_dirs.add(repo.resolve())
+        out.append(name)
+    return sorted(out)
 
 
 def link_problems(declared: decl.Declaration, meta: dict, folder: str) -> list[str]:
@@ -119,8 +187,11 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
     `ids` names the package folders to scan instead of robot_sdk's pins (versions.py's Latest release: the tagged trees,
     whose pyproject may carry an older PyPI name than the pin, e.g. robot_models v0.2.0 = robot-model-ladders)."""
     overrides = overrides or {}
-    repo_of = lambda pkg: overrides.get(pkg, root / pkg)  # noqa: E731
-    ids = list(ids) if ids is not None else sdk_packages(root, sdk)
+    found = checkouts(root)
+    repo_of = lambda pkg: overrides.get(pkg, found.get(pkg, root / pkg))  # noqa: E731
+    live = ids is None  # the live directory; a release graph (versions.py) names its tagged trees and lints no repo
+    pinned = sdk_packages(root, sdk) if live else list(ids)
+    ids = pinned + (declared_packages(root, pinned) if live else [])
     metas = {pkg: pyproject(repo_of(pkg)) for pkg in ids}
     pypi_to_id = {normalize(m["project"]["name"]): pkg for pkg, m in metas.items()}
     index = TypeIndex(root)
@@ -131,7 +202,8 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
         repo, meta = repo_of(pkg), metas[pkg]
         sources[pkg] = git_source(repo)
         declared = decl.Declaration.read(repo)
-        rows = [] if pkg in SHARED_TYPES else PackageScan(repo, pkg, index).rows()
+        # the import name: a repo named with dashes (gripper-collision-tuner) imports with underscores
+        rows = [] if pkg in SHARED_TYPES else PackageScan(repo, pkg.replace("-", "_"), index).rows()
         result = decl.lint(pkg, rows, declared)
         if declared:
             result.failures += link_problems(declared, meta, pkg)
@@ -143,7 +215,8 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
         # src/robot_sdk/__init__.py's LAYERS is generated from it (readme.py). The dependency rule is what holds a
         # layer true (tools/check_layers.py): a package cannot claim a layer its own imports contradict.
         if declared and declared.boxes:
-            rows_of_boxes, failures = places.lint(pkg, declared.boxes, places.PublicNames(repo, pkg), decl.FILE)
+            rows_of_boxes, failures = places.lint(pkg, declared.boxes, places.PublicNames(repo, pkg.replace("-", "_")),
+                                                  decl.FILE)  # fmt: skip
             boxes += rows_of_boxes
             result.failures += failures
             result.status = "fail" if result.failures else result.status
@@ -164,6 +237,10 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
             "declaration": decl.FILE if declared else None,
             "lint": result.status,
             "languages": languages.detect(repo, pkg),
+            # 2026-11-30 (Zach: "a filter between core and dev packages"): where the package says it lives, and
+            # whether robot-sdk pins it (in the installable set) or it joined by its own declaration only.
+            "category": category_of(repo),
+            "pinned": pkg in pinned,
         })  # fmt: skip
         for use in rows:
             uses.append({
@@ -216,6 +293,7 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
             "links": dict(declared.links),
             "declaration": decl.FILE,
             "lint": lints[folder].status,
+            "category": category_of(repo),
         })  # fmt: skip
 
     for member, failures in places.implements_failures(boxes, decl.FILE).items():
@@ -242,6 +320,10 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
     types += [{"id": t, "name": t.rsplit(".", 1)[-1], "package": t.split(".")[0], "module": t.rsplit(".", 1)[0],
                "what": "", "docs_url": None} for t in unknown]  # fmt: skip
     sources = {"robot_sdk": git_source(sdk), **sources}
+    # The conformance linter (2026-11-30, tools/sdk_graph/conformance.py): every member's repo against robot-sdk's
+    # rules. Only for the live directory: a release graph is read from `git archive` trees, which have no remote.
+    if live:
+        conformance.annotate(packages, agents, repo_of)
     graph = {
         "schema": SCHEMA,
         "generated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -258,6 +340,8 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
                                               order.get(b["package"], len(order)))),
         # planned boxes: named in the outline, written by nobody. The hub's own (places.SLOTS), never a member's fact.
         "slots": places.slot_rows(),
+        # the linter's rules (the docs' Linter page): robot_sdk's own, like the places
+        "lint_rules": conformance.rule_rows(),
     }
     return Built(graph, lints)
 

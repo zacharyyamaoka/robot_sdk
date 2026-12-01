@@ -1,12 +1,17 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-25T19:19:47-07:00",
- "graph_generated": "2026-11-25T08:07:14-07:00",
+ "generated": "2026-11-30T19:35:21-07:00",
+ "graph_generated": "2026-11-30T19:35:15-07:00",
  "checks": [
   {
    "id": "tests",
    "label": "Tests",
    "what": "the package's test workflow on main (GitHub Actions)"
+  },
+  {
+   "id": "conform",
+   "label": "Lint",
+   "what": "the repo follows robot-sdk's conformance rules: declaration, ws.toml category, GitHub remote, tests and CI, license, declared imports, the layer rule (python -m tools.sdk_graph check; the Linter page)"
   },
   {
    "id": "lint",
@@ -38,15 +43,23 @@
   {
    "id": "robot_msgs",
    "kind": "package",
-   "state": "warn",
+   "category": "core",
+   "pinned": true,
+   "state": "pass",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main cc40339",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/45740818681",
+     "detail": "test.yml passed on main 35a42b3",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46542903419",
      "workflow": "test.yml",
-     "sha": "cc40339",
-     "at": "2026-11-26T02:12:05Z"
+     "sha": "35a42b3",
+     "at": "2026-12-01T00:10:01Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -56,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 67 shared types; uses none of them",
+     "detail": "defines 130 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -75,10 +88,10 @@
      "url": "https://github.com/zacharyyamaoka/robot_msgs"
     },
     "landing": {
-     "state": "warn",
-     "detail": "README does not link to it; https://robotmsgs.com answers 200 with a real page (robot_msgs — the standard vocabulary for robot data)",
+     "state": "pass",
+     "detail": "https://robotmsgs.com answers 200 with a real page (robot_msgs — the standard vocabulary for robot data); README links to it",
      "url": "https://robotmsgs.com",
-     "readme": false,
+     "readme": true,
      "http": 200
     }
    }
@@ -86,15 +99,23 @@
   {
    "id": "robot_models",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 61b292c",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/45545267196",
+     "state": "fail",
+     "detail": "test.yml failed on main 35f0dff",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46561485265",
      "workflow": "test.yml",
-     "sha": "61b292c",
-     "at": "2026-11-25T04:13:15Z"
+     "sha": "35f0dff",
+     "at": "2026-12-01T02:29:43Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -104,9 +125,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "5 declared + verified · 2 found, not declared · 0 missing",
-     "verified": 5,
-     "found": 2,
+     "detail": "33 declared + verified · 39 found, not declared · 0 missing",
+     "verified": 33,
+     "found": 39,
      "missing": 0
     },
     "release": {
@@ -133,15 +154,23 @@
   {
    "id": "robot_controllers",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 3159fe9",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/45545268965",
+     "detail": "test.yml passed on main 661dfbf",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46561489012",
      "workflow": "test.yml",
-     "sha": "3159fe9",
-     "at": "2026-11-25T04:13:16Z"
+     "sha": "661dfbf",
+     "at": "2026-12-01T02:29:44Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -151,9 +180,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "8 declared + verified · 26 found, not declared · 0 missing",
-     "verified": 8,
-     "found": 26,
+     "detail": "11 declared + verified · 33 found, not declared · 0 missing",
+     "verified": 11,
+     "found": 33,
      "missing": 0
     },
     "release": {
@@ -170,10 +199,10 @@
      "url": "https://github.com/zacharyyamaoka/robot_controllers"
     },
     "landing": {
-     "state": "warn",
-     "detail": "README does not link to it; https://zacharyyamaoka.github.io/robot-controllers/ answers 200 with a real page (robot_controllers)",
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/robot-controllers/ answers 200 with a real page (robot_controllers); README links to it",
      "url": "https://zacharyyamaoka.github.io/robot-controllers/",
-     "readme": false,
+     "readme": true,
      "http": 200
     }
    }
@@ -181,15 +210,23 @@
   {
    "id": "robot_reach",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6d1fcba",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/45741406634",
+     "detail": "test.yml passed on main 6f7f720",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46536509558",
      "workflow": "test.yml",
-     "sha": "6d1fcba",
-     "at": "2026-11-26T02:17:20Z"
+     "sha": "6f7f720",
+     "at": "2026-11-30T23:25:38Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -228,11 +265,22 @@
   {
    "id": "robot_collision",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
      "state": "unknown",
      "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/robot_collision (404)"
+    },
+    "conform": {
+     "state": "fail",
+     "detail": "1 failing · 1 warning: ci-tests; github-remote",
+     "failures": [
+      "github-remote (fail): no `origin` remote: the repo is only on this machine",
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 2
     },
     "lint": {
      "state": "pass",
@@ -271,15 +319,23 @@
   {
    "id": "robot_thermal_performance",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 928622d",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/45545275156",
+     "detail": "test.yml passed on main 5891741",
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/46532902956",
      "workflow": "test.yml",
-     "sha": "928622d",
-     "at": "2026-11-25T04:13:19Z"
+     "sha": "5891741",
+     "at": "2026-11-30T23:02:32Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -318,15 +374,23 @@
   {
    "id": "robot_trajectories",
    "kind": "package",
-   "state": "fail",
+   "category": "core",
+   "pinned": true,
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 3351a11",
-     "url": "https://github.com/zacharyyamaoka/robot_trajectories/actions/runs/45740800169",
+     "detail": "test.yml passed on main 880e099",
+     "url": "https://github.com/zacharyyamaoka/robot_trajectories/actions/runs/46423701723",
      "workflow": "test.yml",
-     "sha": "3351a11",
-     "at": "2026-11-26T02:11:56Z"
+     "sha": "880e099",
+     "at": "2026-11-30T12:58:12Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -336,9 +400,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "13 declared + verified · 33 found, not declared · 0 missing",
+     "detail": "13 declared + verified · 36 found, not declared · 0 missing",
      "verified": 13,
-     "found": 33,
+     "found": 36,
      "missing": 0
     },
     "release": {
@@ -355,25 +419,34 @@
      "url": "https://github.com/zacharyyamaoka/robot_trajectories"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/robot_trajectories/ answers 200 with a real page (robot_trajectories); README links to it",
+     "url": "https://zacharyyamaoka.github.io/robot_trajectories/",
+     "readme": true,
+     "http": 200
     }
    }
   },
   {
    "id": "robot_autonomy",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0f68b89",
-     "url": "https://github.com/zacharyyamaoka/robot_autonomy/actions/runs/45571469033",
+     "detail": "test.yml passed on main 2503682",
+     "url": "https://github.com/zacharyyamaoka/robot_autonomy/actions/runs/46335721840",
      "workflow": "test.yml",
-     "sha": "0f68b89",
-     "at": "2026-11-25T07:51:54Z"
+     "sha": "2503682",
+     "at": "2026-11-30T01:34:56Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -412,15 +485,23 @@
   {
    "id": "robot_metrics",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f953427",
-     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/45545284704",
+     "detail": "test.yml passed on main fb0179a",
+     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/46335714326",
      "workflow": "test.yml",
-     "sha": "f953427",
-     "at": "2026-11-25T04:13:24Z"
+     "sha": "fb0179a",
+     "at": "2026-11-30T01:34:52Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -460,15 +541,23 @@
   {
    "id": "robot_activity",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 2ebea6e",
-     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/45553094059",
+     "detail": "test.yml passed on main 396d5fd",
+     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/46529473304",
      "workflow": "test.yml",
-     "sha": "2ebea6e",
-     "at": "2026-11-25T05:22:12Z"
+     "sha": "396d5fd",
+     "at": "2026-11-30T22:40:51Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -506,29 +595,255 @@
    }
   },
   {
-   "id": "traj_compare",
+   "id": "robot_bt",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main a85557c",
-     "url": "https://github.com/zacharyyamaoka/traj_compare/actions/runs/45741417897",
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_bt is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "2 warnings: ci-tests; license",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "license (warn): no LICENSE file"
+     ],
+     "issues": 2
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "24 declared + verified · 3 found, not declared · 0 missing",
+     "verified": 24,
+     "found": 3,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-bt/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/robot_bt is private"
+    },
+    "landing": {
+     "state": "fail",
+     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
+     "url": null,
+     "readme": null
+    }
+   }
+  },
+  {
+   "id": "robot_fleet",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_fleet is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "2 warnings: ci-tests; license",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "license (warn): no LICENSE file"
+     ],
+     "issues": 2
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "2 declared + verified · 0 found, not declared · 0 missing",
+     "verified": 2,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-fleet/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/robot_fleet is private"
+    },
+    "landing": {
+     "state": "fail",
+     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
+     "url": null,
+     "readme": null
+    }
+   }
+  },
+  {
+   "id": "robot_skills",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/robot_skills (404)"
+    },
+    "conform": {
+     "state": "fail",
+     "detail": "1 failing · 6 warnings: ci-tests; github-remote; lazy-deps-declared; license; robot-msgs",
+     "failures": [
+      "github-remote (fail): no `origin` remote: the repo is only on this machine",
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "license (warn): no LICENSE file",
+      "lazy-deps-declared (warn): a function imports robot_models, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_msgs, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares",
+      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
+     ],
+     "issues": 7
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "97 declared + verified · 130 found, not declared · 0 missing",
+     "verified": 97,
+     "found": 130,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-skills/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "no public repo at github.com/zacharyyamaoka/robot_skills (404)",
+     "url": "https://github.com/zacharyyamaoka/robot_skills"
+    },
+    "landing": {
+     "state": "fail",
+     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
+     "url": null,
+     "readme": null
+    }
+   }
+  },
+  {
+   "id": "pidtuna",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/pidtuna (404)"
+    },
+    "conform": {
+     "state": "fail",
+     "detail": "1 failing · 3 warnings: ci-tests; github-remote; license; robot-msgs",
+     "failures": [
+      "github-remote (fail): no `origin` remote: the repo is only on this machine",
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "license (warn): no LICENSE file",
+      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
+     ],
+     "issues": 4
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "no type uses",
+     "verified": 0,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/pidtuna/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "no public repo at github.com/zacharyyamaoka/pidtuna (404)",
+     "url": "https://github.com/zacharyyamaoka/pidtuna"
+    },
+    "landing": {
+     "state": "unknown",
+     "detail": "README not read; https://pidtuna.com answers 200 with a real page (pidtuna | Robot joint PID auto-tuner)",
+     "url": "https://pidtuna.com",
+     "readme": null,
+     "http": 200
+    }
+   }
+  },
+  {
+   "id": "traj_compare",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "fail",
+     "detail": "test.yml failed on main 45eb710",
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46545814478",
      "workflow": "test.yml",
-     "sha": "a85557c",
-     "at": "2026-11-26T02:17:25Z"
+     "sha": "45eb710",
+     "at": "2026-12-01T00:30:46Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
      "failures": [],
-     "url": "https://github.com/zacharyyamaoka/traj_compare/blob/main/robot-sdk.toml"
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "10 declared + verified · 7 found, not declared · 0 missing",
+     "detail": "10 declared + verified · 17 found, not declared · 0 missing",
      "verified": 10,
-     "found": 7,
+     "found": 17,
      "missing": 0
     },
     "release": {
@@ -542,25 +857,36 @@
     "upstream": {
      "state": "pass",
      "detail": "public on GitHub",
-     "url": "https://github.com/zacharyyamaoka/traj_compare"
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/trajectory_comparison_viewer/ answers 200 with a real page (traj_compare); README links to it",
+     "url": "https://zacharyyamaoka.github.io/trajectory_comparison_viewer/",
+     "readme": true,
+     "http": 200
     }
    }
   },
   {
    "id": "robot_msg_viz",
    "kind": "package",
-   "state": "fail",
+   "category": "core",
+   "pinned": true,
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "none",
      "detail": "the repo has no test workflow",
      "url": "https://github.com/zacharyyamaoka/robot_msg_viz/actions"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
     },
     "lint": {
      "state": "pass",
@@ -570,9 +896,9 @@
     },
     "types": {
      "state": "warn",
-     "detail": "0 declared + verified · 82 found, not declared · 0 missing: none of its type uses are declared",
+     "detail": "0 declared + verified · 145 found, not declared · 0 missing: none of its type uses are declared",
      "verified": 0,
-     "found": 82,
+     "found": 145,
      "missing": 0
     },
     "release": {
@@ -589,6 +915,113 @@
      "url": "https://github.com/zacharyyamaoka/robot_msg_viz"
     },
     "landing": {
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/robot_msg_viz/ answers 200 with a real page (robot_msg_viz — a ready-made Rerun view for every robot message); README links to it",
+     "url": "https://zacharyyamaoka.github.io/robot_msg_viz/",
+     "readme": true,
+     "http": 200
+    }
+   }
+  },
+  {
+   "id": "robot_dashboards",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "warn",
+   "checks": {
+    "tests": {
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/robot_dashboards/actions"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/robot_dashboards/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "pass",
+     "detail": "55 declared + verified · 57 found, not declared · 0 missing",
+     "verified": 55,
+     "found": 57,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-dashboards/"
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_dashboards"
+    },
+    "landing": {
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/robot_dashboards/ answers 200 with a real page (robot_dashboards — stock dashboards for common robotics use cases); README links to it",
+     "url": "https://zacharyyamaoka.github.io/robot_dashboards/",
+     "readme": true,
+     "http": 200
+    }
+   }
+  },
+  {
+   "id": "robot_model_viz",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_model_viz is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "11 declared + verified · 12 found, not declared · 0 missing",
+     "verified": 11,
+     "found": 12,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-model-viz/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/robot_model_viz is private"
+    },
+    "landing": {
      "state": "fail",
      "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
      "url": null,
@@ -599,15 +1032,28 @@
   {
    "id": "sim2real",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 7355462",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/45582384039",
+     "detail": "test.yml passed on main 6ad9f4d",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46561498983",
      "workflow": "test.yml",
-     "sha": "7355462",
-     "at": "2026-11-25T09:07:20Z"
+     "sha": "6ad9f4d",
+     "at": "2026-12-01T02:29:49Z"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "4 warnings: lazy-deps-declared",
+     "failures": [
+      "lazy-deps-declared (warn): a function imports data_recorder, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports like_keras, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_controllers, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares"
+     ],
+     "issues": 4
     },
     "lint": {
      "state": "pass",
@@ -617,9 +1063,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "20 declared + verified · 101 found, not declared · 0 missing",
-     "verified": 20,
-     "found": 101,
+     "detail": "35 declared + verified · 163 found, not declared · 0 missing",
+     "verified": 35,
+     "found": 163,
      "missing": 0
     },
     "release": {
@@ -646,15 +1092,23 @@
   {
    "id": "robot_diagnostics",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 2ab15cb",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/45545298969",
+     "detail": "test.yml passed on main 524f7d5",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46561505939",
      "workflow": "test.yml",
-     "sha": "2ab15cb",
-     "at": "2026-11-25T04:13:32Z"
+     "sha": "524f7d5",
+     "at": "2026-12-01T02:29:52Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -693,15 +1147,25 @@
   {
    "id": "like_keras",
    "kind": "package",
+   "category": "core",
+   "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 7d942f9",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/45699121243",
+     "state": "fail",
+     "detail": "test.yml failed on main dc84781",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46523535176",
      "workflow": "test.yml",
-     "sha": "7d942f9",
-     "at": "2026-11-25T20:52:42Z"
+     "sha": "dc84781",
+     "at": "2026-11-30T22:05:43Z"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: lazy-deps-declared",
+     "failures": [
+      "lazy-deps-declared (warn): a function imports robot_models, which no dependency or extra declares"
+     ],
+     "issues": 1
     },
     "lint": {
      "state": "pass",
@@ -710,10 +1174,10 @@
      "url": "https://github.com/zacharyyamaoka/like_keras/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "warn",
-     "detail": "0 declared + verified · 10 found, not declared · 0 missing: none of its type uses are declared",
-     "verified": 0,
-     "found": 10,
+     "state": "pass",
+     "detail": "6 declared + verified · 6 found, not declared · 0 missing",
+     "verified": 6,
+     "found": 6,
      "missing": 0
     },
     "release": {
@@ -738,17 +1202,266 @@
    }
   },
   {
+   "id": "cad2robot",
+   "kind": "package",
+   "category": "dev",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/cad-exporter is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "5 warnings: ci-tests; lazy-deps-declared; license; pinned-core; robot-msgs",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "license (warn): no LICENSE file",
+      "lazy-deps-declared (warn): a function imports robot_msgs, which no dependency or extra declares",
+      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs",
+      "pinned-core (warn): robot-sdk pins it, but its category is dev"
+     ],
+     "issues": 5
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "warn",
+     "detail": "0 declared + verified · 3 found, not declared · 0 missing: none of its type uses are declared",
+     "verified": 0,
+     "found": 3,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/cad2robot/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/cad-exporter is private"
+    },
+    "landing": {
+     "state": "unknown",
+     "detail": "README not read; https://cad2robot.com/ answers 200 with a real page (Cad2Robot: one click from Fusion 360 CAD to URDF and MuJoCo simulation)",
+     "url": "https://cad2robot.com/",
+     "readme": null,
+     "http": 200
+    }
+   }
+  },
+  {
+   "id": "data_recorder",
+   "kind": "package",
+   "category": "core",
+   "pinned": false,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/data_recorder (404)"
+    },
+    "conform": {
+     "state": "fail",
+     "detail": "1 failing · 3 warnings: ci-tests; github-remote; license; pinned-core",
+     "failures": [
+      "github-remote (fail): no `origin` remote: the repo is only on this machine",
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "license (warn): no LICENSE file",
+      "pinned-core (warn): ws.toml says core, but robot-sdk does not pin it"
+     ],
+     "issues": 4
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "no type uses",
+     "verified": 0,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "none",
+     "detail": "robot-sdk does not pin it",
+     "url": "https://pypi.org/project/data-recorder/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "no public repo at github.com/zacharyyamaoka/data_recorder (404)",
+     "url": "https://github.com/zacharyyamaoka/data_recorder"
+    },
+    "landing": {
+     "state": "fail",
+     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
+     "url": null,
+     "readme": null
+    }
+   }
+  },
+  {
+   "id": "gripper-collision-tuner",
+   "kind": "package",
+   "category": "dev",
+   "pinned": false,
+   "state": "warn",
+   "checks": {
+    "tests": {
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/gripper-collision-tuner/actions"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/gripper-collision-tuner/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "pass",
+     "detail": "7 declared + verified · 1 found, not declared · 0 missing",
+     "verified": 7,
+     "found": 1,
+     "missing": 0
+    },
+    "release": {
+     "state": "none",
+     "detail": "robot-sdk does not pin it",
+     "url": "https://pypi.org/project/gripper-collision-tuner/"
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/gripper-collision-tuner"
+    },
+    "landing": {
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/gripper-collision-tuner/ answers 200 with a real page (Gripper Collision Tuner); README links to it",
+     "url": "https://zacharyyamaoka.github.io/gripper-collision-tuner/",
+     "readme": true,
+     "http": 200
+    }
+   }
+  },
+  {
+   "id": "like_keras_agent",
+   "kind": "agent",
+   "category": "dev",
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/like_keras_agent is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "an agent declares no types; it builds on packages"
+    },
+    "release": {
+     "state": "none",
+     "detail": "an agent is not released on PyPI"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/like_keras_agent is private"
+    },
+    "landing": {
+     "state": "none",
+     "detail": "an agent needs no landing page; its packages do"
+    }
+   }
+  },
+  {
+   "id": "lk_dora_rs_agent",
+   "kind": "agent",
+   "category": "dev",
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/lk_dora_rs_agent is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "an agent declares no types; it builds on packages"
+    },
+    "release": {
+     "state": "none",
+     "detail": "an agent is not released on PyPI"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/lk_dora_rs_agent is private"
+    },
+    "landing": {
+     "state": "none",
+     "detail": "an agent needs no landing page; its packages do"
+    }
+   }
+  },
+  {
    "id": "robot_sdk_agent",
    "kind": "agent",
+   "category": "dev",
    "state": "pass",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 706387f",
-     "url": "https://github.com/zacharyyamaoka/robot_sdk_agent/actions/runs/45555249741",
+     "detail": "test.yml passed on main c8ac088",
+     "url": "https://github.com/zacharyyamaoka/robot_sdk_agent/actions/runs/46561522448",
      "workflow": "test.yml",
-     "sha": "706387f",
-     "at": "2026-11-25T05:40:50Z"
+     "sha": "c8ac088",
+     "at": "2026-12-01T02:30:00Z"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -776,14 +1489,64 @@
    }
   },
   {
+   "id": "robot_sdk_cpp_agent",
+   "kind": "agent",
+   "category": "dev",
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_sdk_cpp_agent is private"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "an agent declares no types; it builds on packages"
+    },
+    "release": {
+     "state": "none",
+     "detail": "an agent is not released on PyPI"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/robot_sdk_cpp_agent is private"
+    },
+    "landing": {
+     "state": "none",
+     "detail": "an agent needs no landing page; its packages do"
+    }
+   }
+  },
+  {
    "id": "trajectory_tracking_agent",
    "kind": "agent",
-   "state": "pass",
+   "category": "dev",
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "none",
      "detail": "the repo has no test workflow",
      "url": "https://github.com/zacharyyamaoka/trajectory_tracking_agent/actions"
+    },
+    "conform": {
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
     },
     "lint": {
      "state": "pass",
@@ -813,8 +1576,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 4,
-  "fail": 11,
+  "warn": 8,
+  "fail": 19,
   "unknown": 0
  }
 }

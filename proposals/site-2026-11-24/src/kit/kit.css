@@ -126,6 +126,7 @@ button.k-hpill { cursor: pointer; } button.k-hpill:hover { border-color: var(--m
 .k-hb-member { font: inherit; border: 0; background: none; padding: 0; color: var(--ink); cursor: pointer; text-align: left; }
 .k-hb-member code { background: none; padding: 0; font-weight: 600; font-size: 12.5px; }
 button.k-hb-member:hover code, button.k-hb-member:hover { color: var(--accent); text-decoration: underline; }
+.k-hb-cat { margin-left: 6px; font-size: 10.5px; line-height: 1; padding: 2px 5px; border-radius: 4px; border: 1px solid var(--line, #d0d7de); color: var(--muted, #57606a); text-transform: lowercase; }
 .k-hb-btn { font: inherit; font-size: 12.5px; display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; color: var(--ink); padding: 7px 10px; cursor: pointer; text-decoration: none; white-space: nowrap; text-align: left; }
 .k-hb-btn:hover { background: var(--band); }
 .k-hb-cell.k-st-fail .k-hb-txt { color: var(--k-fail); font-weight: 600; }

@@ -86,7 +86,8 @@ def pages(readme: str = f"# pkg\n\n[Landing page]({SITE})\n") -> dict:
 
 def graph(**package) -> dict:
     p = {"id": "pkg", "pypi": "pkg", "repo_url": "https://github.com/o/pkg", "lint": "pass",
-         "links": {"github": "https://github.com/o/pkg", "site": SITE}, **package}  # fmt: skip
+         "links": {"github": "https://github.com/o/pkg", "site": SITE}, "conformance": {"state": "pass", "issues": []},
+         **package}  # fmt: skip
     return {
         "schema": "robot-sdk-graph/1", "generated": "2026-11-24T21:00:00-07:00", "sources": {"pkg": "248f9f1"},
         "packages": [p], "types": [{"id": "robot_msgs.T", "package": "robot_msgs"}],
@@ -116,8 +117,30 @@ def doc_for(table: dict, g: dict | None = None, pins: dict | None = None, **kw) 
 def test_all_green_is_pass():
     doc = doc_for(online())
     assert {k: c["state"] for k, c in checks_of(doc).items()} == {
-        "tests": "pass", "lint": "pass", "types": "pass", "release": "pass", "upstream": "pass", "landing": "pass"}  # fmt: skip
+        "tests": "pass", "conform": "pass", "lint": "pass", "types": "pass", "release": "pass", "upstream": "pass",
+        "landing": "pass"}  # fmt: skip
     assert member(doc)["state"] == "pass" and doc["summary"] == {"pass": 1, "warn": 0, "fail": 0, "unknown": 0}
+
+
+def test_lint_column_reads_the_graphs_conformance():
+    # 2026-11-30: the Lint column is graph.json's `conformance`; a fail rule fails the member, a warn rule only warns,
+    # and a graph from before the linter is unknown (never a pass it did not earn)
+    fail = {"state": "fail", "issues": [{"rule": "ws-category", "severity": "fail", "message": "no ws.toml"},
+                                        {"rule": "license", "severity": "warn", "message": "no LICENSE file"}]}  # fmt: skip
+    doc = doc_for(online(), g=graph(conformance=fail))
+    cell = checks_of(doc)["conform"]
+    assert cell["state"] == "fail" and member(doc)["state"] == "fail" and cell["issues"] == 2
+    assert cell["failures"] == ["ws-category (fail): no ws.toml", "license (warn): no LICENSE file"]
+    warn = {"state": "warn", "issues": [fail["issues"][1]]}
+    assert checks_of(doc_for(online(), g=graph(conformance=warn)))["conform"]["state"] == "warn"
+    old = graph()
+    del old["packages"][0]["conformance"]
+    assert checks_of(doc_for(online(), g=old))["conform"]["state"] == "unknown"
+
+
+def test_members_carry_their_category():
+    doc = doc_for(online(), g=graph(category="dev", pinned=False))
+    assert member(doc)["category"] == "dev" and member(doc)["pinned"] is False
 
 
 def test_failed_ci_run_makes_the_member_fail():
@@ -428,10 +451,12 @@ def test_committed_health_matches_the_schema():
     doc, g = json.loads(path.read_text()), json.loads((DATA / "graph.json").read_text())
     assert doc["schema"] == "robot-sdk-health/1"
     assert set(doc) == {"schema", "generated", "graph_generated", "checks", "members", "summary"}
-    assert [c["id"] for c in doc["checks"]] == ["tests", "lint", "types", "release", "upstream", "landing"]
+    assert [c["id"] for c in doc["checks"]] == ["tests", "conform", "lint", "types", "release", "upstream", "landing"]
     assert [m["id"] for m in doc["members"]] == [p["id"] for p in g["packages"]] + [a["id"] for a in g["agents"]]
     for m in doc["members"]:
-        assert set(m) == {"id", "kind", "state", "checks"} and m["kind"] in {"package", "agent"}
+        # category (+ pinned for a package): 2026-11-30, the Health page's Core / Dev filter
+        assert set(m) == {"id", "kind", "category", "state", "checks"} | ({"pinned"} if m["kind"] == "package" else set())
+        assert m["kind"] in {"package", "agent"} and m["category"] in {"core", "dev", "deployments", "external"}
         assert set(m["checks"]) == {c["id"] for c in doc["checks"]}
         for check in m["checks"].values():
             assert check["state"] in STATES and isinstance(check["detail"], str) and check["detail"]

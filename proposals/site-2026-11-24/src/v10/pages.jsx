@@ -520,7 +520,44 @@ function AgentPage({ site, a }) {
 // ---- the resolver -----------------------------------------------------------------------------------------------------
 const crumb = (label, href) => ({ label, href });
 
-export function resolvePage({ site, route }) {
+// The Linter page (2026-11-30, Zach: "Please add a page on the Linter to the documentation that explains the various
+// things it checks"): every rule from graph.json's `lint_rules` (robot_sdk's tools/sdk_graph/conformance.py), with who
+// breaks it right now from each member's `conformance`, so the page is never a stale copy of the code.
+// A rule's prose: `code` spans as code, nothing else linked (a word like "Run" is also a type name; a rule never means it).
+const Plain = ({ text }) => <>{String(text || "").split(/(`[^`]+`)/g).map((p, i) => p.startsWith("`") && p.endsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p)}</>;
+
+function LintPage({ site }) {
+  const { graph } = site;
+  const rules = graph.lint_rules || [];
+  const members = [...graph.packages.map((p) => ({ ...p, kind: "package" })), ...(graph.agents || []).map((a) => ({ ...a, kind: "agent" }))];
+  const breaking = (id) => members.filter((m) => (m.conformance?.issues || []).some((i) => i.rule === id));
+  const linted = members.filter((m) => m.conformance);
+  const clean = linted.filter((m) => m.conformance.state === "pass").length;
+  if (!rules.length) return <div className="d-markdown"><h1 className="d-h1">Linter</h1><Admonition type="note" title="Not in this version">This version's graph.json predates the linter (2026-11-30). Switch to Live.</Admonition></div>;
+  return (
+    <div className="d-markdown" data-testid="d-lint-page">
+      <h1 className="d-h1">Linter</h1>
+      <p className="d-lead">{rules.length} rules every robot-sdk package and agent is held to, beyond its declaration matching its code. {linted.length ? <>Right now {clean} of {linted.length} members follow every rule that applies to them; the Health page's <a href={hrefOf("health")}>Lint column</a> lists each member's issues.</> : null}</p>
+      <p>Run it on your machine from a robot_sdk checkout with its siblings next to it: <code>python -m tools.sdk_graph check</code>. It prints each member's issues by rule and exits 1 on any <b>fail</b> rule; a <b>warn</b> rule is reported and never fails the run. Every rule is something an existing robot-sdk tool or a stated rule already depends on: no style rules. The source is <a href={`${REPO_URL}/blob/main/tools/sdk_graph/conformance.py`} target="_blank" rel="noreferrer"><code>tools/sdk_graph/conformance.py</code></a>; its tests break each rule once (<code>tests/test_conformance.py</code>).</p>
+      {rules.map((r) => {
+        const who = breaking(r.id);
+        return (
+          <section key={r.id} className="d-lint-rule" id={"rule-" + r.id} data-testid={"d-lint-rule-" + r.id}>
+            <h3><span className="d-lint-id">{r.id}</span> {r.title} <span className={"d-lint-sev " + r.severity}>{r.severity}</span> <span className="d-lint-applies">{r.applies.join(" · ")}</span></h3>
+            <dl>
+              <dt>Checks</dt><dd><Plain text={r.what} /></dd>
+              <dt>Why</dt><dd><Plain text={r.why} /></dd>
+              <dt>Fix</dt><dd><Plain text={r.fix} /></dd>
+            </dl>
+            <div className="d-lint-now">{who.length ? <>Breaking it now: {who.map((m) => <a key={m.id} className="d-pkgchip" href={m.kind === "agent" ? hrefOf("agents", m.id) : hrefOf("packages", m.id)} title={(m.conformance.issues.find((i) => i.rule === r.id) || {}).message}><HealthDot state={r.severity} /><code>{m.id}</code></a>)}</> : <span className="d-muted">Every member follows it.</span>}</div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+export function resolvePage({ site, route, cat = "all", setCat }) {
   const { graph, health } = site;
   const ws = route.ws, arg = route.arg;
   const base = { active: ws, wide: false, toc: [], edit: null, updated: `graph.json generated ${fmtShortDate(graph.generated)}` };
@@ -598,8 +635,14 @@ export function resolvePage({ site, route }) {
       return { ...base, key: "health/", kind: "health", title: "Health", crumbs: [crumb("Health")], wide: true,
         body: <div className="d-markdown d-hide-kit-title" data-testid="d-health-page"><h1 className="d-h1">Health</h1>
           <p className="d-lead">{health ? <>{healthText(healthSummary(health))} across {(health.members || []).length} packages and agents. Failing first; click a cell for its evidence (the CI run, the PyPI page, the lint lines), a name for its page.</> : site.healthNote}</p>
-          <HealthBoard health={health} graph={graph} note={site.healthNote} onOpenPackage={openPkg} onOpenAgent={openAgent} onBackToLive={() => site.setVersion("live")} />
-          {health && <><H2 id="checks">The checks</H2><dl className="d-dl">{(health.checks || []).map((c) => <div key={c.id}><dt>{c.label}</dt><dd>{c.what}</dd></div>)}</dl></>}</div> };
+          <HealthBoard health={health} graph={graph} note={site.healthNote} onOpenPackage={openPkg} onOpenAgent={openAgent} onBackToLive={() => site.setVersion("live")}
+            category={cat} onCategory={setCat} lintHref={hrefOf("lint")} />
+          {health && <><H2 id="checks">The checks</H2><dl className="d-dl">{(health.checks || []).map((c) => <div key={c.id}><dt>{c.label}</dt><dd>{c.what}{c.id === "conform" && <> · <a href={hrefOf("lint")} data-testid="d-checks-linter-link">the Linter page lists every rule, why it exists and how to fix it →</a></>}</dd></div>)}</dl></>}</div> };
+    case "lint":
+      return { ...base, key: "lint/", kind: "lint", title: "Linter", crumbs: [crumb("Linter")],
+        toc: (graph.lint_rules || []).map((r) => ({ id: "rule-" + r.id, label: r.id })),
+        edit: { href: `${REPO_URL}/blob/main/tools/sdk_graph/conformance.py`, label: "Edit the rules (tools/sdk_graph/conformance.py)" },
+        body: <LintPage site={site} /> };
     case "agents": {
       if (!arg) return { ...base, key: "agents/", kind: "agents", title: "Agents", crumbs: [crumb("Agents")], wide: true,
         body: <div className="d-markdown" data-testid="d-agents-page"><h1 className="d-h1">Agents</h1>

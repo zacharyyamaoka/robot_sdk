@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   TopRight, HealthDot, healthSummary, healthText, typeSearch, matchTypes, signatures, signatureText, typeKey, navigate,
-  REPO_URL, SKILL_URL, TAGS_URL, dataBase, fmtShortDate, LAYER_LABEL,
+  REPO_URL, SKILL_URL, TAGS_URL, dataBase, fmtShortDate, LAYER_LABEL, inCategory, CATEGORY_FILTERS,
 } from "@kit";
 import { NAV, PAGE_LABEL, ancestorsOf } from "./docs-model.js";
 
@@ -119,6 +119,7 @@ function SbItem({ it, depth, current, open, toggle, route, onNavigate }) {
     {it.state && <HealthDot state={it.state} />}
     {it.count != null && it.kind === "link" && <span className="d-sb-n">{it.count}</span>}
     {it.viewer && <span className="d-sb-tag">viewer</span>}
+    {it.tag && <span className="d-sb-tag d-sb-tag-cat">{it.tag}</span>}
   </>;
   if (it.kind === "link") {
     return (
@@ -184,6 +185,21 @@ export function useSidebarState() {
     setWidth: (x, save) => { const v = Math.round(Math.min(SB_MAX, Math.max(SB_MIN, x))); setW(v); if (save) store.set("rsdk-v10-sb-w", String(v)); },
     setFolded: (f) => { setFolded(f); store.set("rsdk-v10-sb-folded", f ? "1" : "0"); },
   };
+}
+
+// The sidebar's Core / Dev / All switch (2026-11-30): filters the Packages and Agents lists; the Health board shares it.
+export function CategorySwitch({ graph, cat, setCat }) {
+  const members = [...(graph.packages || []).map((p) => p.category || "core"), ...(graph.agents || []).map((a) => a.category || "dev")];
+  const n = (id) => members.filter((c) => inCategory(id, c)).length;
+  return (
+    <div className="d-sb-cats" data-testid="d-sb-cats">
+      <div className="k-seg" role="group" aria-label="Show core or dev packages" title="Where each package says it lives (its ws.toml): core sub-assemblies or dev">
+        {CATEGORY_FILTERS.map(([id, lab]) => (
+          <button key={id} className={"k-seg-btn" + (cat === id ? " on" : "")} aria-pressed={cat === id} onClick={() => setCat(id)} data-testid={"d-sb-cat-" + id}>{lab} <span className="d-sb-cats-n">{n(id)}</span></button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function Sidebar({ sb, children }) {

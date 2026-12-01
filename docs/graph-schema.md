@@ -238,3 +238,45 @@ sensors, actuators ... that way we can always autogenerate that overview view."
   the old lint failure "layer disagrees with robot_sdk's LAYERS" is gone. What holds a layer true is the dependency
   rule (`tools/check_layers.py`): a package cannot claim a layer its own imports contradict. The layer names, their
   order and that rule stay robot_sdk's.
+
+## Additive fields: membership by declaration, `category`, `pinned`, `conformance`, `lint_rules` (2026-11-30, still `robot-sdk-graph/1`)
+
+**WHY (Zach, 2026-11-30, on the Health page):** "I feel we have way more packages now that are not in robot SDK.
+please add them." · "Please add a filter between core and dev packages." · "Please improve the robot sdk linter to make
+sure all the packages are conforming ... Please add a page on the Linter to the documentation that explains the various
+things it checks. I guess its almost like another column?"
+
+```jsonc
+"packages": [{
+  // … the fields above, plus:
+  "category": "core",          // the package's own ws.toml `category` (core | dev | deployments | external); else the bam_ws
+                               // folder it sits in; else dev (bam_ws tools/workspace/ws.py's rule)
+  "pinned": true,              // robot-sdk's pyproject pins it (the installable set); false = it joined by its declaration alone
+  "conformance": {             // the linter (tools/sdk_graph/conformance.py) over the member's repo
+    "state": "warn",           // pass | warn | fail: the worst severity among its issues
+    "issues": [{"rule": "ci-tests", "severity": "warn", "message": "no .github/workflows/test.yml (…)"}]
+  }
+}],
+"agents": [{ /* … plus */ "category": "dev", "conformance": {"state": "pass", "issues": []} }],
+"lint_rules": [{               // robot_sdk's own rules, like `places` (the docs' Linter page renders them)
+  "id": "ws-category", "applies": ["package", "agent"], "severity": "fail",
+  "title": "Says where it lives", "what": "…", "why": "…", "fix": "…"
+}]
+```
+
+- **Members** are robot-sdk's pins, in pin order, then every sibling checkout whose own `robot-sdk.toml` says
+  `role = "library"` or `"viewer"` and that robot-sdk does not pin (`pinned: false`), by folder name. A second checkout of
+  a pinned package (an alias link, another branch's folder) shares its PyPI name or folder and is not a second member.
+  Agents are found the same way (`role = "agent"`). Under bam_ws the siblings are every category folder
+  (`src/core`, `src/dev`, …; ws.py's compat links such as `src/dev/robot_msgs -> ../core/robot_msgs` are skipped); a
+  flat clone (CI) reads its own folder. `graph.checkouts()`.
+- `src/robot_sdk/__init__.py`'s `LAYERS` stays the pinned packages only (the installable set); README's table lists
+  every member with a Category column (`dev, not pinned` for a member that joined by its declaration).
+- `conformance` and `lint_rules` are the live directory's only: a release graph (versions.py, `git archive` trees with
+  no remote) carries neither, and its health has no Lint column. A release graph's `category` is read from the live
+  checkout.
+- The hourly refresh (`tools/refresh/refresh.py`) now also clones every public repo declaring role library/viewer, and
+  tries every package main's committed graph.json lists: one it cannot clone (private, or no GitHub repo yet) is kept from
+  that graph marked `upstream: "missing"`, exactly as a pinned one was.
+- A flat layout (`<repo>/<package>/__init__.py`, no `src/`) is now scanned, and a repo named with dashes
+  (`gripper-collision-tuner`) is scanned under its import name (`gripper_collision_tuner`).

@@ -15,11 +15,12 @@ import pytest
 SDK = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SDK))
 
+from tools.sdk_graph import conformance  # noqa: E402
 from tools.sdk_graph import declaration as decl  # noqa: E402
 from tools.sdk_graph import links as link_check  # noqa: E402
 from tools.sdk_graph import places  # noqa: E402
 from tools.sdk_graph import readme  # noqa: E402
-from tools.sdk_graph.graph import OUT, ROOT, SDK as SDK_ROOT, build, link_problems  # noqa: E402
+from tools.sdk_graph.graph import OUT, ROOT, SDK as SDK_ROOT, build, checkouts, link_problems  # noqa: E402
 from tools.sdk_graph.scan import PackageScan, TypeIndex  # noqa: E402
 
 needs_checkouts = pytest.mark.skipif(
@@ -190,14 +191,20 @@ def test_type_index_canonical_ids(index):
 def test_committed_graph_matches_the_schema():
     graph = json.loads(OUT.read_text())
     assert graph["schema"] == "robot-sdk-graph/1"
-    assert set(graph) == {"schema", "generated", "sources", "packages", "types", "uses", "agents", "places", "boxes", "slots"}
+    assert set(graph) == {"schema", "generated", "sources", "packages", "types", "uses", "agents", "places", "boxes", "slots",
+                          "lint_rules"}  # fmt: skip
+    assert graph["lint_rules"] == conformance.rule_rows()
     ids = {p["id"] for p in graph["packages"]}
     types = {t["id"] for t in graph["types"]}
     for p in graph["packages"]:
         # graph/1 fields, plus the additive ones of 2026-11-24 (summary, use_when, links from each robot-sdk.toml) and
         # 2026-11-25 (languages, read from the repo's files: tests/test_languages.py)
+        # … and 2026-11-30 (category from the package's ws.toml, pinned, the conformance linter's result)
         assert set(p) == {"id", "pypi", "repo_url", "role", "layer", "one_line", "version", "deps", "declaration", "lint",
-                          "summary", "use_when", "links", "languages"}  # fmt: skip
+                          "summary", "use_when", "links", "languages", "category", "pinned", "conformance"}  # fmt: skip
+        assert p["category"] in conformance.CATEGORIES and isinstance(p["pinned"], bool)
+        assert p["conformance"]["state"] in {"pass", "warn", "fail"}
+        assert all(i["rule"] in conformance.BY_ID for i in p["conformance"]["issues"])
         assert p["role"] in decl.ROLES and p["layer"] in decl.LAYERS and p["lint"] in {"pass", "fail", "undeclared"}
         assert set(p["deps"]["required"]) <= ids
         assert {"github", "pypi"} <= set(p["links"]) and all(decl.well_formed(u) for u in p["links"].values())
@@ -214,7 +221,7 @@ def test_committed_graph_matches_the_schema():
         keys.add(key)
     for a in graph["agents"]:
         assert set(a) == {"id", "name", "repo_url", "objective", "builds_on", "status",
-                          "one_line", "summary", "links", "declaration", "lint"}  # fmt: skip
+                          "one_line", "summary", "links", "declaration", "lint", "category", "conformance"}  # fmt: skip
         assert set(a["builds_on"]) <= ids and a["id"] not in ids
         assert a["declaration"] == decl.FILE and "github" in a["links"]
     # places + boxes + slots (2026-11-30): the hierarchy and the planned slots are robot_sdk's own, every box is a
@@ -302,7 +309,7 @@ def agent(tmp_path):
     repo = tmp_path / "trajectory_tracking_agent"
     repo.mkdir()
     for name in ("pyproject.toml", decl.FILE, "status.json"):
-        shutil.copy(ROOT / "trajectory_tracking_agent" / name, repo / name)
+        shutil.copy(checkouts(ROOT)["trajectory_tracking_agent"] / name, repo / name)  # in dev/ under bam_ws
     return repo
 
 

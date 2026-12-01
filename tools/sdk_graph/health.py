@@ -39,6 +39,9 @@ API = "https://api.github.com"
 
 CHECKS = [
     {"id": "tests", "label": "Tests", "what": "the package's test workflow on main (GitHub Actions)"},
+    {"id": "conform", "label": "Lint", "what": "the repo follows robot-sdk's conformance rules: declaration, ws.toml "
+                                               "category, GitHub remote, tests and CI, license, declared imports, the "
+                                               "layer rule (python -m tools.sdk_graph check; the Linter page)"},
     {"id": "lint", "label": "Declaration", "what": "robot-sdk.toml matches the code (python -m tools.sdk_graph check)"},
     {"id": "types", "label": "Types", "what": "declared type uses are found in the code"},
     {"id": "release", "label": "Release", "what": "the version robot-sdk pins is published on PyPI"},
@@ -235,6 +238,23 @@ def lint_check(member: dict, failures: list[str] | None, repo: dict | None) -> d
     return check
 
 
+def conform_check(member: dict) -> dict:
+    """The Lint column (2026-11-30): graph.json's `conformance` for the member, its issues as `failures` lines."""
+    found = member.get("conformance")
+    if not found:
+        carried = " (kept from a graph that predates the linter)" if member.get("upstream") == "missing" else ""
+        return {"state": "unknown", "detail": f"graph.json has no conformance result{carried}", "failures": []}
+    issues = found.get("issues") or []
+    fails = sum(1 for i in issues if i["severity"] == "fail")
+    warns = len(issues) - fails
+    if not issues:
+        return {"state": "pass", "detail": "follows every rule that applies to it", "failures": [], "issues": 0}
+    parts = [f"{fails} failing" if fails else "", f"{warns} warning{'s' if warns != 1 else ''}" if warns else ""]
+    return {"state": found.get("state") or ("fail" if fails else "warn"),
+            "detail": " · ".join(p for p in parts if p) + ": " + "; ".join(sorted({i["rule"] for i in issues})),
+            "failures": [f"{i['rule']} ({i['severity']}): {i['message']}" for i in issues], "issues": len(issues)}  # fmt: skip
+
+
 def types_check(package: str, uses: list[dict], defines: int) -> dict:
     mine = [u for u in uses if u["package"] == package]
     verified = sum(1 for u in mine if u["declared"] and u["verified"])
@@ -413,6 +433,7 @@ def build_health(
             release = release_check(p["pypi"], pins.get(normalize(p["pypi"])), src)
         checks = {
             "tests": tests,
+            **({} if tags is not None else {"conform": conform_check(p)}),
             "lint": lint_check(p, lint_failures.get(p["id"]), repo),
             "types": types_check(p["id"], uses, defines.get(p["id"], 0)),
             "release": release,
@@ -420,12 +441,14 @@ def build_health(
         }
         if tags is None:
             checks["landing"] = landing_cell(p, repo, src)
-        return {"id": p["id"], "kind": "package", "state": member_state(checks), "checks": checks}
+        return {"id": p["id"], "kind": "package", "category": p.get("category") or "core", "pinned": p.get("pinned", True),
+                "state": member_state(checks), "checks": checks}  # fmt: skip
 
     def agent_row(a: dict) -> dict:
         upstream, repo = upstream_check(a, src)
         checks = {
             "tests": tests_check(repo, upstream, src),
+            **({} if tags is not None else {"conform": conform_check(a)}),
             "lint": lint_check(a, lint_failures.get(a["id"]), repo),
             "types": {"state": "none", "detail": "an agent declares no types; it builds on packages"},
             "release": {"state": "none", "detail": "an agent is not released on PyPI"},
@@ -433,7 +456,8 @@ def build_health(
         }
         if tags is None:
             checks["landing"] = {"state": "none", "detail": "an agent needs no landing page; its packages do"}
-        return {"id": a["id"], "kind": "agent", "state": member_state(checks), "checks": checks}
+        return {"id": a["id"], "kind": "agent", "category": a.get("category") or "dev", "state": member_state(checks),
+                "checks": checks}  # fmt: skip
 
     jobs = [(package_row, p) for p in graph.get("packages", [])] + [(agent_row, a) for a in graph.get("agents", [])]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:

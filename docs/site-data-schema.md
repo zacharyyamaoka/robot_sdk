@@ -144,3 +144,13 @@ network). Where the rules above were silent, this is what the files do:
 - `site/data/versions/` is generated and gitignored; `health.json` and `versions.json` are tracked beside graph.json.
   `tools/refresh` builds all three into `site/_build/data/` from the published graph, keeps the published bytes when
   only timestamps changed (so an unchanged hour commits nothing), and leaves out a file whose build failed.
+
+## Additive: the Lint column and each member's category (2026-11-30, still `robot-sdk-health/1`)
+
+- `checks` gains `{"id": "conform", "label": "Lint", …}` right after Tests: graph.json's `conformance` for the member.
+  `pass` = no issue; `fail` = at least one `fail` rule broken; `warn` = only `warn` rules. `failures` holds one line per
+  issue, `"<rule> (<severity>): <message>"`, and `issues` the count; the site links each rule id to the Linter page
+  (`#/lint?s=rule-<id>`). A graph from before the linter gives `unknown`. Latest release health has no Lint column.
+- Each member gains `category` (core | dev | deployments | external, from graph.json) and a package `pinned`. The
+  Health board's Core / Dev / All switch and the sidebar's (one shared pick, remembered in localStorage) read them;
+  Dev means anything not core.

@@ -8,7 +8,7 @@ export { useSite, loadSite, markReady, dataBase } from "./data.js";
 export { useRoute, navigate, hrefTo, setParams, setVersion, parseHash, buildHash, WORKSPACES } from "./route.js";
 export * from "./model.js";
 export { VersionPicker, GitHubButton, GitHubMark, BranchIcon, TopRight, VersionBanner, VersionDiff, TAGS_URL } from "./top.jsx";
-export { HealthDot, HealthPill, HealthBoard, HealthInline, shortCheck } from "./health.jsx";
+export { HealthDot, HealthPill, HealthBoard, HealthInline, shortCheck, memberCategory, inCategory, CATEGORY_FILTERS } from "./health.jsx";
 export { Directory, DirModeToggle, useStoredState, store, pagePathKey } from "./directory.jsx";
 export { LanguageChips, languageLabel, languageTitle } from "./languages.jsx";
 export { PackageMap, PackageMapToolbar, PM_DEFAULTS, PM_MODE_DEFAULTS, PM_NARROW, PM_FIT_MAX_ZOOM, pmOptions, switchMode } from "./packagemap.jsx";

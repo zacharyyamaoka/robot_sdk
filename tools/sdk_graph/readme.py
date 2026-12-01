@@ -39,10 +39,16 @@ def by_layer(graph: dict) -> list[dict]:
     return sorted(graph["packages"], key=lambda p: rank.get(p["layer"], len(rank)))  # stable: pin order inside a layer
 
 
+def category_cell(package: dict) -> str:
+    """core / dev (the package's ws.toml), and "not pinned" for a member that joined by its declaration alone."""
+    category = package.get("category") or "core"
+    return category if package.get("pinned", True) else f"{category}, not pinned"
+
+
 def packages_table(graph: dict) -> str:
-    rows = ["| Layer | Package (PyPI) | Repo | What it is | Languages | Links |", "|---|---|---|---|---|---|"]
-    rows += [f"| {p['layer']} | `{p['pypi']}` | `../{p['id']}` | {cell(p['one_line'])} | {languages_cell(p)} | "
-             f"{link_list(p['links'])} |" for p in by_layer(graph)]  # fmt: skip
+    rows = ["| Layer | Package (PyPI) | Repo | Category | What it is | Languages | Links |", "|---|---|---|---|---|---|---|"]
+    rows += [f"| {p['layer']} | `{p['pypi']}` | `../{p['id']}` | {category_cell(p)} | {cell(p['one_line'])} | "
+             f"{languages_cell(p)} | {link_list(p['links'])} |" for p in by_layer(graph)]  # fmt: skip
     return "\n".join(rows)
 
 
@@ -96,7 +102,9 @@ def render_layers(text: str, graph: dict) -> str:
     package's word, copied here so `import robot_sdk` and tools/check_layers.py can read it without the checkouts."""
     if not LAYERS_BLOCK.search(text):
         raise ValueError(f"no `LAYERS = {{…}}` table in {LAYERS_FILE}")
-    rows = "".join(f'    "{p["id"]}": "{p["layer"]}",\n' for p in graph["packages"])
+    # pinned packages only (2026-11-30): `import robot_sdk` describes the installable set; an unpinned member that
+    # declared itself (a dev package) is in the directory, not in the distribution.
+    rows = "".join(f'    "{p["id"]}": "{p["layer"]}",\n' for p in graph["packages"] if p.get("pinned", True))
     block = f"# robot-sdk:layers begin ({NOTE})\nLAYERS = {{\n{rows}}}\n# robot-sdk:layers end\n"
     return LAYERS_BLOCK.sub(lambda _: block, text, count=1)
 

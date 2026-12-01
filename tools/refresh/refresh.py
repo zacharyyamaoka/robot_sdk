@@ -65,15 +65,18 @@ def _get(url: str) -> bytes | None:
         return None
 
 
-def agent_repos() -> list[str]:
-    """The agents: the owner's public repos whose own robot-sdk.toml says role = "agent". WHY discovered on GitHub:
-    tools.sdk_graph finds agents among sibling checkouts (robot_sdk keeps no list of them), so CI must clone them first."""
+def declared_repos() -> dict[str, list[str]]:
+    """The owner's public repos that declare themselves in their own robot-sdk.toml, by role: "agent" (the agents) and
+    "package" (role library or viewer: a member robot_sdk need not pin, e.g. a dev package). WHY discovered on GitHub:
+    tools.sdk_graph finds members among sibling checkouts (robot_sdk keeps no list of them), so CI must clone them first.
+    WHY packages too (2026-11-30, Zach: "we have way more packages now that are not in robot SDK. please add them"):
+    a package joins the directory by declaring itself, like an agent; a pin only puts it in the installable set."""
     repos, page = [], 1
     while True:
         body = _get(f"https://api.github.com/users/{OWNER.rsplit('/', 1)[1]}/repos?type=owner&per_page=100&page={page}")
-        if body is None:  # the API is down or rate-limited: fall back to the agents the last good graph names
-            print("could not list the owner's repos; agents from the last good graph instead", file=sys.stderr)
-            return fallback_agents()
+        if body is None:  # the API is down or rate-limited: fall back to the members the last good graph names
+            print("could not list the owner's repos; members from the last good graph instead", file=sys.stderr)
+            return {"agent": fallback_agents(), "package": []}
         batch = json.loads(body)
         repos += [r for r in batch if not r.get("fork") and not r.get("archived") and not r.get("private")]
         if len(batch) < 100:
@@ -89,7 +92,17 @@ def agent_repos() -> list[str]:
 
     with ThreadPoolExecutor(16) as pool:
         roles = list(pool.map(role, repos))
-    return sorted(r["name"] for r, found in zip(repos, roles) if found == "agent")
+    found = {"agent": [], "package": []}
+    for repo, said in zip(repos, roles):
+        if said == "agent":
+            found["agent"].append(repo["name"])
+        elif said in ("library", "viewer"):
+            found["package"].append(repo["name"])
+    return {k: sorted(v) for k, v in found.items()}
+
+
+def agent_repos() -> list[str]:
+    return declared_repos()["agent"]
 
 
 def fallback_agents() -> list[str]:
@@ -99,8 +112,18 @@ def fallback_agents() -> list[str]:
         return []
 
 
+def last_good_packages() -> list[str]:
+    """Every package main's committed graph.json lists: a member that is not public (a private or local-only repo) is
+    tried, found missing, and kept from that graph, the way a pinned one is (carry_over)."""
+    try:
+        return [p["id"] for p in json.loads(GRAPH.read_text(encoding="utf-8")).get("packages", [])]
+    except (OSError, json.JSONDecodeError, KeyError):
+        return []
+
+
 def listed_repos() -> list[str]:
-    return list(dict.fromkeys(pinned_repos() + agent_repos()))
+    declared = declared_repos()
+    return list(dict.fromkeys(pinned_repos() + declared["package"] + last_good_packages() + declared["agent"]))
 
 
 def clone(repos: list[str]) -> tuple[dict[str, str], list[str]]:
@@ -122,7 +145,7 @@ def clone(repos: list[str]) -> tuple[dict[str, str], list[str]]:
 
 
 def carry_over(graph: dict, last_good: dict | None, missing: list[str]) -> list[str]:
-    """Keep each pinned package whose repo can't be cloned from the last good graph, marked `upstream: "missing"`.
+    """Keep each listed package whose repo can't be cloned from the last good graph, marked `upstream: "missing"`.
     WHY (coordinator, 2026-11-24): a package can be pinned before its first public push (Zach's call); the directory
     keeps listing it, says so, and the run stays green. Returns the ids it carried."""
     if not last_good:

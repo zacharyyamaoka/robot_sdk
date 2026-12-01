@@ -24,7 +24,14 @@ export function HealthPill({ summary, health, note, onClick, className = "" }) {
   );
 }
 
-const SHORT = { tests: "Test", lint: "Decl", types: "Type", release: "Rel", upstream: "Repo" };
+const SHORT = { tests: "Test", conform: "Lint", lint: "Decl", types: "Type", release: "Rel", upstream: "Repo" };
+
+// Core / Dev (2026-11-30, Zach: "Please add a filter between core and dev packages"): each member's own ws.toml word,
+// carried through graph.json into health.json. A health.json from before then has none: a package reads core (every
+// member then was pinned core), an agent dev.
+export const memberCategory = (m) => m?.category || (m?.kind === "agent" ? "dev" : "core");
+export const CATEGORY_FILTERS = [["all", "All"], ["core", "Core"], ["dev", "Dev"]];
+export const inCategory = (cat, category) => !cat || cat === "all" || (cat === "dev" ? category !== "core" : category === cat);
 
 // One short word or number per check cell; the full detail is in the cell's title and its expanded row.
 export function shortCheck(id, c) {
@@ -34,6 +41,10 @@ export function shortCheck(id, c) {
   if (st === "unknown") return "unknown";
   if (st === "running") return "running";
   if (id === "tests") return st === "pass" ? "passing" : st === "fail" ? "failing" : HEALTH_LABEL[st] || st;
+  if (id === "conform") {  // the Lint column: "pass", or how many rules it breaks (click for the list)
+    const n = c.issues ?? (c.failures || []).length;
+    return st === "pass" ? "pass" : `${n} ${n === 1 ? "issue" : "issues"}`;
+  }
   if (id === "lint") return st === "fail" ? `${(c.failures || []).length || ""} fail`.trim() : st === "warn" ? "undeclared" : "matches";
   if (id === "types") {
     if (st === "fail") return `${c.missing ?? "?"} missing`;
@@ -45,17 +56,23 @@ export function shortCheck(id, c) {
   return HEALTH_LABEL[st] || st;
 }
 
-function CheckDetail({ check, c, member }) {
+function CheckDetail({ check, c, member, lintHref }) {
   const fails = c.failures || [];
   return (
     <div className="k-hb-detail" data-testid={`health-detail-${member.id}-${check.id}`}>
       <div><HealthDot state={c.state} /> <b>{check.label}</b> <span className="k-muted">· {check.what}</span></div>
       <div className="k-hb-detail-text">{c.detail || HEALTH_LABEL[c.state]}</div>
-      {fails.length > 0 && <ul className="k-hb-fails">{fails.map((f, i) => <li key={i}><code>{typeof f === "string" ? f : JSON.stringify(f)}</code></li>)}</ul>}
+      {fails.length > 0 && <ul className="k-hb-fails">{fails.map((f, i) => {
+        const text = typeof f === "string" ? f : JSON.stringify(f);
+        // the Lint column's lines start with a rule id: link it to that rule on the Linter page (?s= deep-links a heading)
+        const rule = check.id === "conform" && lintHref ? /^([a-z-]+) \(/.exec(text)?.[1] : null;
+        return <li key={i}>{rule ? <><a href={lintHref + (lintHref.includes("?") ? "&" : "?") + "s=rule-" + rule}><code>{rule}</code></a><code>{text.slice(rule.length)}</code></> : <code>{text}</code>}</li>;
+      })}</ul>}
       {(c.pinned || c.sha || c.at || c.workflow) && <div className="k-muted k-small">
         {c.workflow && <>workflow <code>{c.workflow}</code> </>}{c.sha && <>at <code>{c.sha}</code> </>}{c.at && <>· {fmtShortDate(c.at)} </>}{c.pinned && <>· pinned <code>{c.pinned}</code></>}{c.pypi_latest && <> · PyPI {c.pypi_latest}</>}
       </div>}
       {c.url && <a href={c.url} target="_blank" rel="noreferrer">Open the evidence ↗</a>}
+      {check.id === "conform" && lintHref && <a href={lintHref} data-testid="health-lint-rules-link">Every rule, why it exists and how to fix it →</a>}
     </div>
   );
 }
@@ -81,10 +98,13 @@ function Cell({ check, c, member, open, onToggle }) {
 // members × checks, failing first, packages then agents. Each cell: hover = detail; click = its url (CI run, PyPI) or
 // the detail row (lint failures). Props: health (robot-sdk-health/1 or null), graph, note (why health is null),
 // onOpenPackage(id), onOpenAgent(id), onBackToLive(), filter/onFilter (optional, "all" | "fail" | "warn").
-export function HealthBoard({ health, graph, note, onOpenPackage, onOpenAgent, onBackToLive, filter: filterProp, onFilter, title = "Health", className = "" }) {
+export function HealthBoard({ health, graph, note, onOpenPackage, onOpenAgent, onBackToLive, filter: filterProp, onFilter, category: categoryProp, onCategory, lintHref, title = "Health", className = "" }) {
   const [filterState, setFilterState] = useState("all");
   const filter = filterProp ?? filterState;
   const setFilter = onFilter ?? setFilterState;
+  const [categoryState, setCategoryState] = useState("all");
+  const category = categoryProp ?? categoryState;
+  const setCategory = onCategory ?? setCategoryState;
   const [openCell, setOpenCell] = useState(null);
   const members = useMemo(() => sortedMembers(health), [health]);
   if (!health) {
@@ -99,17 +119,25 @@ export function HealthBoard({ health, graph, note, onOpenPackage, onOpenAgent, o
   const checks = health.checks || [];
   const summary = healthSummary(health);
   const names = Object.fromEntries([...(graph?.packages || []).map((p) => [p.id, p.id]), ...(graph?.agents || []).map((a) => [a.id, a.name])]);
-  const keep = (m) => filter === "all" || (filter === "fail" ? m.state === "fail" : filter === "warn" ? m.state === "warn" : true);
+  const inCat = (m) => inCategory(category, memberCategory(m));
+  const shown = members.filter(inCat);
+  const keep = (m) => inCat(m) && (filter === "all" || (filter === "fail" ? m.state === "fail" : filter === "warn" ? m.state === "warn" : true));
   const groups = [["package", "Packages"], ["agent", "Agents"]].map(([k, lab]) => [lab, members.filter((m) => (m.kind || "package") === k && keep(m))]).filter(([, l]) => l.length);
-  const n = (st) => members.filter((m) => m.state === st).length;
+  const n = (st) => shown.filter((m) => m.state === st).length;
+  const nCat = (id) => members.filter((m) => inCategory(id, memberCategory(m))).length;
   return (
     <section className={"k-hb " + className} data-testid="health-board">
       <div className="k-hb-head">
         <h3>{title}</h3>
-        <HealthPill summary={summary} />
+        <HealthPill summary={category === "all" ? summary : { pass: n("pass"), warn: n("warn"), fail: n("fail"), running: 0, unknown: n("unknown") }} />
         <span className="k-grow" />
+        <div className="k-seg" role="group" aria-label="Category" title="Where each member says it lives (its ws.toml): core sub-assemblies or dev">
+          {CATEGORY_FILTERS.map(([id, lab]) => (
+            <button key={id} className={"k-seg-btn" + (category === id ? " on" : "")} aria-pressed={category === id} onClick={() => setCategory(id)} data-testid={"health-cat-" + id}>{lab} {nCat(id)}</button>
+          ))}
+        </div>
         <div className="k-seg" role="group" aria-label="Filter">
-          {[["all", `All ${members.length}`], ["fail", `Failing ${n("fail")}`], ["warn", `Warnings ${n("warn")}`]].map(([id, lab]) => (
+          {[["all", `All ${shown.length}`], ["fail", `Failing ${n("fail")}`], ["warn", `Warnings ${n("warn")}`]].map(([id, lab]) => (
             <button key={id} className={"k-seg-btn" + (filter === id ? " on" : "")} aria-pressed={filter === id} onClick={() => setFilter(id)} data-testid={"health-filter-" + id}>{lab}</button>
           ))}
         </div>
@@ -127,22 +155,23 @@ export function HealthBoard({ health, graph, note, onOpenPackage, onOpenAgent, o
                   const openMember = isAgent ? onOpenAgent : onOpenPackage;
                   return (
                     <Fragment key={m.id}>
-                      <tr className={"k-hb-row k-st-" + m.state} data-testid={"health-row-" + m.id}>
+                      <tr className={"k-hb-row k-st-" + m.state} data-testid={"health-row-" + m.id} data-category={memberCategory(m)}>
                         <th className="k-hb-name" scope="row"><div className="k-hb-namein">
                           <HealthDot state={m.state} />
                           {openMember ? <button className="k-hb-member" onClick={() => openMember(m.id)} title={`open ${names[m.id] || m.id}`}>{isAgent ? names[m.id] || m.id : <code>{m.id}</code>}</button>
                             : <span className="k-hb-member">{isAgent ? names[m.id] || m.id : <code>{m.id}</code>}</span>}
+                          {!isAgent && memberCategory(m) !== "core" && <span className="k-hb-cat" title={`ws.toml category: ${memberCategory(m)}${m.pinned === false ? "; robot-sdk does not pin it" : ""}`}>{memberCategory(m)}</span>}
                         </div></th>
                         {checks.map((c) => <Cell key={c.id} check={c} c={m.checks?.[c.id]} member={m} open={openCell === m.id + "|" + c.id}
                           onToggle={() => setOpenCell(openCell === m.id + "|" + c.id ? null : m.id + "|" + c.id)} />)}
                       </tr>
-                      {open && <tr className="k-hb-x"><td colSpan={checks.length + 1}><CheckDetail check={open} c={m.checks[open.id]} member={m} /></td></tr>}
+                      {open && <tr className="k-hb-x"><td colSpan={checks.length + 1}><CheckDetail check={open} c={m.checks[open.id]} member={m} lintHref={lintHref} /></td></tr>}
                     </Fragment>
                   );
                 })}
               </Fragment>
             ))}
-            {!groups.length && <tr><td colSpan={checks.length + 1} className="k-muted">Nothing {filter === "fail" ? "failing" : "with a warning"}.</td></tr>}
+            {!groups.length && <tr><td colSpan={checks.length + 1} className="k-muted">Nothing {filter === "fail" ? "failing" : filter === "warn" ? "with a warning" : "here"}{category !== "all" ? ` in ${category}` : ""}.</td></tr>}
           </tbody>
         </table>
       </div>

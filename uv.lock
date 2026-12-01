@@ -25,6 +25,27 @@ wheels = [
 ]
 
 [[package]]
+name = "cad2robot"
+version = "0.1.0"
+source = { editable = "../cad2robot" }
+dependencies = [
+    { name = "mujoco" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "trimesh" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cadquery-ocp", marker = "extra == 'step'", specifier = "==7.9.3.1.1" },
+    { name = "mujoco", specifier = ">=3.3" },
+    { name = "numpy", specifier = ">=2" },
+    { name = "python-fcl", marker = "extra == 'hardstops'" },
+    { name = "trimesh", specifier = ">=4" },
+]
+provides-extras = ["hardstops", "step"]
+
+[[package]]
 name = "cmeel"
 version = "0.62.0"
 source = { registry = "https://pypi.org/simple" }
@@ -688,9 +709,6 @@ wheels = [
 name = "like-keras"
 version = "0.1.0"
 source = { editable = "../like_keras" }
-dependencies = [
-    { name = "robot-msgs" },
-]
 
 [package.metadata]
 requires-dist = [
@@ -699,14 +717,18 @@ requires-dist = [
     { name = "dora-rs-cli", marker = "extra == 'dora'", specifier = "==0.5.0" },
     { name = "dora-rs-cli", marker = "extra == 'test'", specifier = "==0.5.0" },
     { name = "import-linter", marker = "extra == 'test'", specifier = ">=2.1" },
+    { name = "numpy", marker = "extra == 'wire'", specifier = ">=1.26" },
     { name = "pyarrow", marker = "extra == 'dora'" },
     { name = "pyarrow", marker = "extra == 'test'" },
     { name = "pyperf", marker = "extra == 'test'", specifier = ">=2.6" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
-    { name = "robot-msgs", editable = "../robot_msgs" },
+    { name = "robot-msgs", marker = "extra == 'robot'", editable = "../robot_msgs" },
     { name = "ruff", marker = "extra == 'test'", specifier = ">=0.8" },
 ]
-provides-extras = ["dora", "test"]
+provides-extras = ["robot", "wire", "dora", "test"]
+
+[package.metadata.requires-dev]
+dev = [{ name = "robot-msgs", editable = "../robot_msgs" }]
 
 [[package]]
 name = "matplotlib"
@@ -983,6 +1005,24 @@ sdist = { url = "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce89
 wheels = [
     { url = "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl", hash = "sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", size = 129956, upload-time = "2026-08-04T18:15:27.159Z" },
 ]
+
+[[package]]
+name = "pidtuna"
+version = "0.1.0"
+source = { editable = "../pidtuna" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mujoco", marker = "extra == 'arm'", specifier = ">=3.11" },
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "pidtuna", extras = ["arm"], marker = "extra == 'test'" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+]
+provides-extras = ["arm", "test"]
 
 [[package]]
 name = "pillow"
@@ -1278,6 +1318,22 @@ requires-dist = [
 provides-extras = ["wandb", "test", "oracle"]
 
 [[package]]
+name = "robot-bt"
+version = "0.1.0"
+source = { editable = "../robot_bt" }
+dependencies = [
+    { name = "robot-msgs" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "like-keras", marker = "extra == 'lk'", editable = "../like_keras" },
+    { name = "rerun-sdk", marker = "extra == 'rerun'", specifier = ">=0.44" },
+    { name = "robot-msgs", editable = "../robot_msgs" },
+]
+provides-extras = ["rerun", "lk"]
+
+[[package]]
 name = "robot-collision"
 version = "0.1.0"
 source = { editable = "../robot_collision" }
@@ -1332,6 +1388,32 @@ requires-dist = [
 provides-extras = ["bench", "tracking", "site", "test"]
 
 [[package]]
+name = "robot-dashboards"
+version = "0.1.0"
+source = { editable = "../robot_dashboards" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "rerun-sdk" },
+    { name = "robot-msg-viz" },
+    { name = "robot-msgs" },
+    { name = "traj-compare", extra = ["rerun"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+    { name = "rerun-sdk", specifier = "==0.40.0" },
+    { name = "robot-msg-viz", editable = "/home/bam/robot_msg_viz" },
+    { name = "robot-msgs", editable = "/home/bam/robot_msgs" },
+    { name = "robot-msgs", extras = ["ros"], marker = "extra == 'ros'", editable = "/home/bam/robot_msgs" },
+    { name = "robot-msgs", extras = ["ros"], marker = "extra == 'test'", editable = "/home/bam/robot_msgs" },
+    { name = "traj-compare", extras = ["rerun"], editable = "/home/bam/traj_compare" },
+]
+provides-extras = ["ros", "test"]
+
+[[package]]
 name = "robot-diagnostics"
 version = "0.1.0"
 source = { editable = "../robot_diagnostics" }
@@ -1343,9 +1425,29 @@ requires-dist = [
     { name = "pillow", marker = "extra == 'stock'", specifier = ">=10" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "robot-metrics", marker = "extra == 'stock'", editable = "/home/bam/robot_metrics" },
+    { name = "robot-msgs", marker = "extra == 'stock'", specifier = ">=0.3.0" },
     { name = "sim2real", marker = "extra == 'stock'", editable = "/home/bam/sim2real" },
 ]
 provides-extras = ["stock", "test"]
+
+[[package]]
+name = "robot-fleet"
+version = "0.1.0"
+source = { editable = "../robot_fleet" }
+dependencies = [
+    { name = "robot-msgs" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "gymnasium", marker = "extra == 'test'", specifier = ">=1.0" },
+    { name = "like-keras", marker = "extra == 'lk'", git = "https://github.com/zacharyyamaoka/like_keras?rev=ca93704e792e9064f2439680d1177ad438b1bc32" },
+    { name = "like-keras", marker = "extra == 'test'", git = "https://github.com/zacharyyamaoka/like_keras?rev=ca93704e792e9064f2439680d1177ad438b1bc32" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+    { name = "robot-msgs", specifier = ">=0.3.0" },
+    { name = "wandb", marker = "extra == 'wandb'", specifier = ">=0.19" },
+]
+provides-extras = ["wandb", "lk", "test"]
 
 [[package]]
 name = "robot-metrics"
@@ -1373,8 +1475,30 @@ requires-dist = [
 provides-extras = ["viz", "wandb", "rerun", "test", "site"]
 
 [[package]]
+name = "robot-model-viz"
+version = "0.1.0"
+source = { editable = "../robot_model_viz" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "rerun-sdk" },
+    { name = "robot-msg-viz" },
+    { name = "robot-msgs" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+    { name = "rerun-sdk", specifier = "==0.40.0" },
+    { name = "robot-msg-viz", editable = "/home/bam/robot_msg_viz" },
+    { name = "robot-msgs", editable = "/home/bam/robot_msgs" },
+]
+provides-extras = ["test"]
+
+[[package]]
 name = "robot-models-lib"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "../robot_models" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1397,7 +1521,7 @@ provides-extras = ["contact", "test"]
 [[package]]
 name = "robot-msg-viz"
 version = "0.1.0"
-source = { editable = "../robot_msg_viz" }
+source = { editable = "/home/bam/robot_msg_viz" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
@@ -1419,7 +1543,7 @@ site = [{ name = "robot-dashboards", editable = "/home/bam/robot_dashboards" }]
 
 [[package]]
 name = "robot-msgs"
-version = "0.3.1"
+version = "0.12.0"
 source = { editable = "/home/bam/robot_msgs" }
 dependencies = [
     { name = "dataclass-values" },
@@ -1442,6 +1566,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'test'", specifier = ">=3.8" },
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.8" },
     { name = "numpy", specifier = ">=1.26" },
+    { name = "opencv-python-headless", marker = "extra == 'test'", specifier = ">=4.8" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "rerun-sdk", marker = "extra == 'rerun'", specifier = "==0.40.0" },
     { name = "rerun-sdk", marker = "extra == 'test'", specifier = "==0.40.0" },
@@ -1486,17 +1611,24 @@ name = "robot-sdk"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "cad2robot" },
     { name = "like-keras" },
+    { name = "pidtuna" },
     { name = "robot-activity" },
     { name = "robot-autonomy" },
+    { name = "robot-bt" },
     { name = "robot-collision" },
     { name = "robot-controllers" },
+    { name = "robot-dashboards" },
     { name = "robot-diagnostics" },
+    { name = "robot-fleet" },
     { name = "robot-metrics" },
+    { name = "robot-model-viz" },
     { name = "robot-models-lib" },
     { name = "robot-msg-viz" },
     { name = "robot-msgs" },
     { name = "robot-reach" },
+    { name = "robot-skills" },
     { name = "robot-thermal-performance" },
     { name = "robot-trajectories" },
     { name = "sim2real" },
@@ -1514,17 +1646,24 @@ examples = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cad2robot", editable = "../cad2robot" },
     { name = "like-keras", editable = "../like_keras" },
+    { name = "pidtuna", editable = "../pidtuna" },
     { name = "robot-activity", editable = "../robot_activity" },
     { name = "robot-autonomy", editable = "../robot_autonomy" },
+    { name = "robot-bt", editable = "../robot_bt" },
     { name = "robot-collision", editable = "../robot_collision" },
     { name = "robot-controllers", editable = "../robot_controllers" },
+    { name = "robot-dashboards", editable = "../robot_dashboards" },
     { name = "robot-diagnostics", editable = "../robot_diagnostics" },
+    { name = "robot-fleet", editable = "../robot_fleet" },
     { name = "robot-metrics", editable = "../robot_metrics" },
+    { name = "robot-model-viz", editable = "../robot_model_viz" },
     { name = "robot-models-lib", editable = "../robot_models" },
     { name = "robot-msg-viz", editable = "../robot_msg_viz" },
     { name = "robot-msgs", editable = "../robot_msgs" },
     { name = "robot-reach", editable = "../robot_reach" },
+    { name = "robot-skills", editable = "../robot_skills" },
     { name = "robot-thermal-performance", editable = "../robot_thermal_performance" },
     { name = "robot-trajectories", editable = "../robot_trajectories" },
     { name = "sim2real", editable = "../sim2real" },
@@ -1537,6 +1676,11 @@ examples = [
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "mujoco", specifier = "==3.11.0" },
 ]
+
+[[package]]
+name = "robot-skills"
+version = "0.1.0"
+source = { editable = "../robot_skills" }
 
 [[package]]
 name = "robot-thermal-performance"
@@ -1587,6 +1731,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "gymnasium", marker = "extra == 'gym'", specifier = ">=1.0" },
     { name = "mujoco", marker = "extra == 'sim'", specifier = "==3.11.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "opencv-python-headless", marker = "extra == 'vision'", specifier = "==4.11.0.86" },
@@ -1603,16 +1748,22 @@ requires-dist = [
     { name = "wandb-workspaces", marker = "extra == 'tracking'", specifier = "==0.4.13" },
     { name = "weave", marker = "extra == 'tracking'", specifier = "==0.54.1" },
 ]
-provides-extras = ["sim", "vision", "tracking", "homing", "trajectories", "test"]
+provides-extras = ["sim", "vision", "tracking", "homing", "trajectories", "gym", "test"]
 
 [[package]]
 name = "traj-compare"
 version = "0.1.0"
-source = { editable = "../traj_compare" }
+source = { editable = "/home/bam/traj_compare" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "robot-msgs" },
+]
+
+[package.optional-dependencies]
+rerun = [
+    { name = "rerun-sdk" },
+    { name = "robot-msgs", extra = ["rerun"] },
 ]
 
 [package.metadata]
@@ -1630,6 +1781,19 @@ requires-dist = [
     { name = "wandb", marker = "extra == 'wandb'", specifier = ">=0.19" },
 ]
 provides-extras = ["test", "rerun", "export", "plot", "viser", "wandb"]
+
+[[package]]
+name = "trimesh"
+version = "5.2.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/98/38/e6dfd38aec853a6699a1fd765c68d47fdacdb562761d80a5dd0cef85f6d1/trimesh-5.2.2.tar.gz", hash = "sha256:720b37ba1c72617c96fa1906cfd8beccd7abab808dbd63799d8600a0e95a891a", size = 894423, upload-time = "2026-11-22T02:23:11.48Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/65/6a/b762dba087a749a45db73b0dde30c00661f9181dbe3ca4cba1cab28fcdae/trimesh-5.2.2-py3-none-any.whl", hash = "sha256:579ab2cf8e4eef32d15b2915843f16dac87c8142530c833309c28c3e54dee7c9", size = 755355, upload-time = "2026-11-22T02:23:09.474Z" },
+]
 
 [[package]]
 name = "typing-extensions"

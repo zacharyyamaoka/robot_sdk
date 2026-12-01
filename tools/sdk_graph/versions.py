@@ -29,7 +29,7 @@ import tempfile
 import tomllib
 
 from . import health as health_doc
-from .graph import ROOT, SDK, build, normalize, sdk_packages
+from .graph import ROOT, SDK, build, category_of, checkouts, normalize, sdk_packages
 
 SCHEMA = "robot-sdk-versions/1"
 DATA = SDK / "site" / "data"
@@ -147,8 +147,10 @@ def release(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, src: health_doc.
     graph = built.graph
     graph["sources"] = {"robot_sdk": graph["sources"].get("robot_sdk"), **{p: t["sha"] for p, t in tagged.items()}}
     graph["agents"] = []  # agents are never tagged releases
+    found = checkouts(root)
     for p in graph["packages"]:
         tagged[p["id"]]["version"] = p.get("version") or tagged[p["id"]]["version"]
+        p["category"] = category_of(found.get(p["id"], root / p["id"]))  # the live checkout's word, not the archive's
     sdk_tag = newest_tag(sdk)
     itself = f"robot-sdk itself is at {sdk_tag}" if sdk_tag else "robot-sdk itself is not released yet"
     health = None

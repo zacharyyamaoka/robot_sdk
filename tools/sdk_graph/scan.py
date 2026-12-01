@@ -260,7 +260,9 @@ class PackageScan:
 
     def __init__(self, repo: pathlib.Path, package: str, index: TypeIndex) -> None:
         self.repo, self.package, self.index = repo, package, index
-        src = repo / "src"
+        # WHY the repo root as a fallback (2026-11-30): a flat layout (cad-exporter's cad2robot/, gripper-collision-tuner)
+        # scanned only src/ found nothing, so its declared uses all read "not found" and its API was never checked.
+        src = repo / "src" if (repo / "src" / package).is_dir() or not (repo / package).is_dir() else repo
         self.modules: dict[str, Module] = {}
         for name, path in modules_of(src, package):
             tree = parse(path)

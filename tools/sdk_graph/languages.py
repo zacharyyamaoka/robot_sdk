@@ -154,8 +154,10 @@ def proof(repo: pathlib.Path, package: str, files: list[str], language: str) -> 
 
 
 def python(files: list[str], package: str) -> dict | None:
-    for base in ("src", "python/src", "python"):
-        root = f"{base}/{package}"
+    package = package.replace("-", "_")  # a repo named with dashes (gripper-collision-tuner) imports with underscores
+    # WHY "" last (2026-11-30): a flat layout (cad-exporter's cad2robot/, gripper-collision-tuner's package) is Python too
+    for base in ("src", "python/src", "python", ""):
+        root = f"{base}/{package}" if base else package
         modules = [p for p in files if under(p, root) and suffix(p) == ".py"
                    and not NOT_PACKAGE.intersection(p[len(root) + 1:].split("/")[:-1])]  # fmt: skip
         if modules:

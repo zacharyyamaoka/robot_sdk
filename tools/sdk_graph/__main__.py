@@ -1,8 +1,10 @@
 """python -m tools.sdk_graph [build|check [--online]|readme|draft <package>|health|versions]
 
   build (default)  scan the sibling checkouts and write site/data/graph.json
-  check            lint every robot-sdk.toml against the code; exit 1 naming file:line on any mismatch; then each
-                   package's landing page: [links] site declared + the README links to it (reported, never exit 1)
+  check            lint every robot-sdk.toml against the code; exit 1 naming file:line on any mismatch; then the
+                   conformance linter over every member's repo (tools/sdk_graph/conformance.py: exit 1 on any `fail`
+                   rule, warnings reported); then each package's landing page: [links] site declared + the README
+                   links to it (reported, never exit 1)
     --online       also fetch every declared link; exit 1 on any that doesn't answer 200 (a PyPI 404 = unpublished),
                    and fetch each landing page (200, real HTML, not a placeholder or GitHub; Access = private)
   readme           rewrite README.md's and skill/SKILL.md's generated tables from site/data/graph.json
@@ -22,6 +24,7 @@ import json
 import pathlib
 import sys
 
+from . import conformance
 from . import declaration as decl
 from . import health as health_doc
 from . import landing
@@ -41,6 +44,13 @@ def check(online: bool = False) -> int:
         for failure in result.failures:
             print(f"           {package}/{failure}")
         bad += result.status == "fail"
+    print("\nconformance (the Linter page lists every rule):")
+    for row in (*built.graph["packages"], *built.graph["agents"]):
+        state = (row.get("conformance") or {}).get("state", "unknown")
+        print(f"{state:10} {row['id']}  [{row.get('category', '?')}{'' if row.get('pinned', True) else ', not pinned'}]")
+        for line in conformance.lines(row):
+            print(f"           {line}")
+        bad += state == "fail"
     if online:
         owners = {p["id"]: p["links"] for p in built.graph["packages"]} | {a["id"]: a["links"] for a in built.graph["agents"]}
         print("\nlinks:")

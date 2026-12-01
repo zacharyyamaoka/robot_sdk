@@ -9,7 +9,8 @@
 import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useSite, useRoute, setParams, VersionBanner, navigate } from "@kit";
-import { AnnouncementBar, Navbar, Sidebar, SidebarTree, Drawer, Toc, MobileToc, SearchModal, Footer, Icon, tocTarget, useSidebarState } from "./chrome.jsx";
+import { AnnouncementBar, Navbar, Sidebar, SidebarTree, CategorySwitch, Drawer, Toc, MobileToc, SearchModal, Footer, Icon, tocTarget, useSidebarState } from "./chrome.jsx";
+import { useCategory } from "./category.js";
 import { resolvePage } from "./pages.jsx";
 import { sidebarTree, pageOrder } from "./docs-model.js";
 import "./v10.css";
@@ -69,9 +70,10 @@ function App() {
     return () => window.removeEventListener("keydown", k);
   }, []);
 
-  const tree = useMemo(() => (site.graph ? sidebarTree(site.graph, site.health) : []), [site.graph, site.health]);
+  const [cat, setCat] = useCategory();
+  const tree = useMemo(() => (site.graph ? sidebarTree(site.graph, site.health, cat) : []), [site.graph, site.health, cat]);
   const order = useMemo(() => pageOrder(tree), [tree]);
-  const page = site.ready ? resolvePage({ site, route }) : null;
+  const page = site.ready ? resolvePage({ site, route, cat, setCat }) : null;
   const tocItems = page && !page.wide ? page.toc : [];
   const tocSig = tocItems.map((t) => t.id || t.sel).join("|");
   const scroller = () => (mobile ? window : mainRef.current);
@@ -119,7 +121,7 @@ function App() {
   if (!site.ready) return <div className="d-fatal d-muted">Loading graph.json, health.json, versions.json…</div>;
 
   const tocCol = !mobile && !page.wide && tocItems.length > 0;
-  const sidebar = <SidebarTree tree={tree} current={page.key} route={route} onNavigate={() => setDrawer(false)} />;
+  const sidebar = <><CategorySwitch graph={site.graph} cat={cat} setCat={setCat} /><SidebarTree tree={tree} current={page.key} route={route} onNavigate={() => setDrawer(false)} /></>;
   return (
     <div className={"d-app" + (mobile ? " d-mobile" : " d-desktop")} data-version={site.versionId}>
       <AnnouncementBar site={site} route={route} compact={mobile} />
