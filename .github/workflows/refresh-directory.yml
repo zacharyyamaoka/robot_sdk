@@ -2,7 +2,11 @@
 # lint every robot-sdk.toml, rebuild the landing page, and publish both to gh-pages when anything changed.
 # Solution 0 of the robot-sdk agent (github.com/zacharyyamaoka/robot_sdk_agent, solutions/s0); its frozen scorer
 # measures how stale, true and complete the live https://zacharyyamaoka.github.io/robot_sdk/data/graph.json is.
-# Never writes to main (other lanes own site/data/graph.json there); a red run = a lint failure, published anyway.
+# Never writes to main (other lanes own site/data/graph.json there).
+# A red run = the refresh or the publish broke. A lint failure is a warning annotation: lint state is published data
+# (graph.json, the Health page), not a run outcome (s1, 2026-11-30).
+# Triggers: hourly backstop; a push here; detect-member-pushes.yml (every 10 min) dispatches it when a member's main
+# moved; a member's own push once Zach adds the dispatch token (docs/freshness.md, notify-robot-sdk.yml).
 name: refresh-directory
 on:
   schedule:

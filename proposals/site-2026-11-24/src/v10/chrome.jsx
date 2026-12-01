@@ -10,6 +10,7 @@ import {
   REPO_URL, SKILL_URL, TAGS_URL, dataBase, fmtShortDate, LAYER_LABEL, inCategory, CATEGORY_FILTERS,
 } from "@kit";
 import { NAV, PAGE_LABEL, ancestorsOf } from "./docs-model.js";
+import { useFreshness, FreshnessLine } from "./freshness.jsx";
 
 // ---- small icons (Docusaurus' own glyphs, drawn inline) ------------------------------------------------------------
 export const Icon = {
@@ -398,6 +399,7 @@ export function SearchModal({ open, onClose, graph, mobile }) {
 export function Footer({ site, route }) {
   const base = dataBase();
   const g = site.graph, h = site.health;
+  const fresh = useFreshness();
   return (
     <footer className="d-footer" data-testid="d-footer">
       <div className="d-footer-cols">
@@ -410,9 +412,11 @@ export function Footer({ site, route }) {
         <div><div className="d-footer-title">Data</div>
           <a href={base + (site.version?.graph || "graph.json")} target="_blank" rel="noreferrer">graph.json</a>
           <a href={base + (site.version?.health || "health.json")} target="_blank" rel="noreferrer">health.json</a>
-          <a href={base + "versions.json"} target="_blank" rel="noreferrer">versions.json</a></div>
+          <a href={base + "versions.json"} target="_blank" rel="noreferrer">versions.json</a>
+          <a href={base + "freshness.json"} target="_blank" rel="noreferrer">freshness.json</a></div>
       </div>
-      <div className="d-footer-copy">{site.version?.label || "Live"} · graph.json generated {fmtShortDate(g?.generated)}{h ? ` · health.json ${fmtShortDate(h.generated)}` : ""} · every page is generated from these files</div>
+      <div className="d-footer-copy">{site.version?.label || "Live"} · graph.json generated {fmtShortDate(g?.generated)}{h ? ` · health.json ${fmtShortDate(h.generated)}` : ""} · every page is generated from these files
+        {site.isLive && fresh != null && <div data-testid="d-footer-freshness"><FreshnessLine fresh={fresh} /></div>}</div>
     </footer>
   );
 }

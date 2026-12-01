@@ -1,0 +1,38 @@
+# Reusable: a member repo calls this on every push to its main, and robot_sdk rebuilds the directory within ~2 minutes
+# instead of waiting for the 10-minute detector (detect-member-pushes.yml). Solution 1 of the robot-sdk agent.
+#
+# In the member repo, .github/workflows/notify-robot-sdk.yml (tools/refresh/install_push_hook.py writes it):
+#   name: notify-robot-sdk
+#   on: {push: {branches: [main]}}
+#   jobs:
+#     notify:
+#       uses: zacharyyamaoka/robot_sdk/.github/workflows/notify-robot-sdk.yml@main
+#       secrets: inherit
+#
+# Needs the member secret ROBOT_SDK_DISPATCH_TOKEN: a fine-grained token, repository robot_sdk only, permission
+# Actions: Read and write (it can start and cancel robot_sdk's workflows; it cannot read or push code). One-time setup:
+# docs/freshness.md. Without the secret this job is a green no-op and the detector still catches the push.
+name: notify-robot-sdk
+on:
+  workflow_call:
+    secrets:
+      ROBOT_SDK_DISPATCH_TOKEN:
+        required: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Dispatch robot_sdk's refresh-directory
+        env:
+          TOKEN: ${{ secrets.ROBOT_SDK_DISPATCH_TOKEN }}
+          PUSHED: ${{ github.repository }}@${{ github.sha }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::ROBOT_SDK_DISPATCH_TOKEN is not set here: robot_sdk's 10-minute detector will pick up $PUSHED"
+            exit 0
+          fi
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/zacharyyamaoka/robot_sdk/actions/workflows/refresh-directory.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "dispatched robot_sdk refresh-directory for $PUSHED"

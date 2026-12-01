@@ -4,6 +4,8 @@ and publish it to gh-pages when anything changed. Solution 0 of the robot-sdk ag
     python3 tools/refresh/refresh.py              # clone siblings, build, lint, rebuild site/_build (no publish)
     python3 tools/refresh/refresh.py --publish    # ... and commit site/_build to gh-pages + push, if it changed
 
+Exit status: non-zero only when the refresh or the publish broke; lint failures are published data, not a red run.
+
 Run by .github/workflows/refresh-directory.yml (hourly + on demand). Locally, run it from a FRESH clone of robot_sdk in an
 empty directory: it clones the siblings next to it, and a sibling that already exists (your own, maybe dirty, checkout)
 is used as is, which the graph then records as `<sha>-dirty`.
@@ -31,6 +33,9 @@ import sys
 import tempfile
 import tomllib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # loaded by path from tests too
+from freshness import freshness as freshness_doc, now, run_url  # noqa: E402  tools/refresh/freshness.py (s1)
 
 SDK = Path(__file__).resolve().parents[2]
 ROOT = SDK.parent
@@ -273,6 +278,16 @@ def main(argv: list[str]) -> int:
         out.write_text(json.dumps(graph, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (BUILD / ".nojekyll").touch()
     data_lines = site_data(out.parent)
+    # WHY (s1, 2026-11-30): freshness.json says when this data was confirmed and which members can't refresh; it is
+    # checked against the graph being published, so a push that lands mid-run shows up as stale (and the detector
+    # dispatches the next refresh). It changes every run, so the hourly backstop always commits (one small file).
+    try:
+        fresh = freshness_doc(json.loads(out.read_text(encoding="utf-8")), now(), run_url())
+        (out.parent / "freshness.json").write_text(json.dumps(fresh, indent=1) + "\n", encoding="utf-8")
+        data_lines.append(f"wrote site/_build/data/freshness.json: " + ", ".join(f"{k} {v}" for k, v in fresh["summary"].items()))
+    except Exception as error:  # noqa: BLE001  never stops the publish; the site then shows the data as unconfirmed
+        data_lines.append(f"freshness.json left out: {error}")
+        print(f"::warning title=freshness.json left out::{error}")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     lines = [f"lint exit {lint.returncode}", *data_lines, *(f"- {r} `{s}`" for r, s in heads.items())]
@@ -283,9 +298,13 @@ def main(argv: list[str]) -> int:
     if summary:
         Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    # WHY red on a lint failure, after publishing: the published graph still carries each package's lint status,
-    # so readers see the truth either way; the red run is the alarm.
-    return lint.returncode
+    # WHY green on a lint failure (s1, 2026-11-30; s0 turned the run red): lint state is data, published in graph.json
+    # and on the Health page; a red run every hour hid the runs where the refresh or the publish itself broke. Now red
+    # means exactly that (a SystemExit above: build, clone of robot_sdk, or push); a lint failure is a warning annotation.
+    if lint.returncode:
+        failing = [line.split()[1] for line in lint.stdout.splitlines() if line.strip().startswith("fail ") and len(line.split()) > 1]
+        print(f"::warning title=lint::{len(failing)} members fail the lint (published; see the Health page): {', '.join(failing)}")
+    return 0
 
 
 def publish(source: str, attempts: int = 3) -> str:

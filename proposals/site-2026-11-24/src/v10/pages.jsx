@@ -14,6 +14,7 @@ import {
 } from "@kit";
 import { Icon } from "./chrome.jsx";
 import { PAGE_LABEL, layerTitle, typesByModule, typeKeyOf } from "./docs-model.js";
+import { useFreshness, FreshnessPanel, FreshnessMark } from "./freshness.jsx";
 
 const openType = (k) => navigate({ ws: "types", args: [k] });
 const openPkg = (id) => navigate({ ws: "packages", args: [id] });
@@ -456,7 +457,7 @@ function PackagePage({ site, p, sym }) {
   const chips = (list) => <p className="d-chips">{list.map(([id, n]) => <span key={id} className="d-tchip"><TypeLink graph={graph} id={id} /> <span className="d-faint">×{n}</span></span>)}</p>;
   return (
     <div className="d-markdown" data-testid="d-package-page">
-      <div className="d-titlerow"><h1 className="d-h1 mono" data-testid="d-pkg-title">{p.id}</h1>
+      <div className="d-titlerow"><h1 className="d-h1 mono" data-testid="d-pkg-title">{p.id}</h1>{site.isLive && <LiveFreshnessMark id={p.id} />}
         <span className="d-badge">v{p.version}{liveP && liveP.version !== p.version ? <span className="d-vs"> (Live: v{liveP.version})</span> : null}</span>
         <span className="d-badge d-badge-soft">{layerTitle(p.layer)}</span>{p.role === "viewer" && <span className="k-tag k-tag-viewer">viewer</span>}
         {!site.isLive && pin?.ref && pin.ref !== "main" && <span className="d-badge d-badge-soft" title={`sha ${pin.sha}`}>tag {pin.ref}</span>}</div>
@@ -498,7 +499,7 @@ function AgentPage({ site, a }) {
   const { graph, health } = site;
   return (
     <div className="d-markdown" data-testid="d-agent-page">
-      <div className="d-titlerow"><h1 className="d-h1">{a.name}</h1><span className="d-badge d-badge-agent">agent</span></div>
+      <div className="d-titlerow"><h1 className="d-h1">{a.name}</h1><span className="d-badge d-badge-agent">agent</span>{site.isLive && <LiveFreshnessMark id={a.id} />}</div>
       <p className="d-lead">{a.one_line || a.objective}</p>
       <div className="d-shieldrow"><Shields health={health} id={a.id} /></div>
       <div className="d-linkrow"><PkgLinks agent={a} /></div>
@@ -556,6 +557,10 @@ function LintPage({ site }) {
     </div>
   );
 }
+
+// Freshness of the Live data (data/freshness.json): when it was confirmed, and which members are stale or can't refresh.
+function LiveFreshnessPanel() { return <FreshnessPanel fresh={useFreshness()} onOpenPackage={openPkg} onOpenAgent={openAgent} />; }
+function LiveFreshnessMark({ id }) { return <FreshnessMark fresh={useFreshness()} id={id} />; }
 
 export function resolvePage({ site, route, cat = "all", setCat }) {
   const { graph, health } = site;
@@ -635,6 +640,7 @@ export function resolvePage({ site, route, cat = "all", setCat }) {
       return { ...base, key: "health/", kind: "health", title: "Health", crumbs: [crumb("Health")], wide: true,
         body: <div className="d-markdown d-hide-kit-title" data-testid="d-health-page"><h1 className="d-h1">Health</h1>
           <p className="d-lead">{health ? <>{healthText(healthSummary(health))} across {(health.members || []).length} packages and agents. Failing first; click a cell for its evidence (the CI run, the PyPI page, the lint lines), a name for its page.</> : site.healthNote}</p>
+          {site.isLive && <LiveFreshnessPanel />}
           <HealthBoard health={health} graph={graph} note={site.healthNote} onOpenPackage={openPkg} onOpenAgent={openAgent} onBackToLive={() => site.setVersion("live")}
             category={cat} onCategory={setCat} lintHref={hrefOf("lint")} />
           {health && <><H2 id="checks">The checks</H2><dl className="d-dl">{(health.checks || []).map((c) => <div key={c.id}><dt>{c.label}</dt><dd>{c.what}{c.id === "conform" && <> · <a href={hrefOf("lint")} data-testid="d-checks-linter-link">the Linter page lists every rule, why it exists and how to fix it →</a></>}</dd></div>)}</dl></>}</div> };
