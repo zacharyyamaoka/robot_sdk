@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T14:52:32+00:00",
+ "generated": "2026-12-01T15:45:22+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "9a3ef7a",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "bf9688d",
+  "robot_dashboards": "729e561",
   "sim2real": "fea05d0",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
@@ -724,7 +724,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
@@ -8474,7 +8474,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
-   "where": "src/robot_dashboards/dashboards/grasping.py:35",
+   "where": "src/robot_dashboards/dashboards/grasping.py:52",
    "public": false,
    "declared": false,
    "verified": true
@@ -8543,6 +8543,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:52",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.rgbd_camera",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:34",
    "public": false,
@@ -8557,6 +8567,16 @@
    "where": "src/robot_dashboards/dashboards/detection_3d.py:75",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:174",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8604,9 +8624,19 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.draw_candidate",
-   "where": "src/robot_dashboards/dashboards/grasping.py:116",
+   "where": "robot-sdk.toml:46",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.grasp_arrays",
+   "where": "src/robot_dashboards/dashboards/grasping.py:130",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8614,7 +8644,7 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
-   "where": "src/robot_dashboards/dashboards/grasping.py:78",
+   "where": "src/robot_dashboards/dashboards/grasping.py:178",
    "public": true,
    "declared": true,
    "verified": true
@@ -8624,50 +8654,50 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log_scores",
-   "where": "src/robot_dashboards/dashboards/grasping.py:137",
+   "where": "robot-sdk.toml:48",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.ranked",
-   "where": "src/robot_dashboards/dashboards/grasping.py:61",
+   "where": "robot-sdk.toml:49",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.same",
-   "where": "src/robot_dashboards/dashboards/grasping.py:67",
+   "where": "robot-sdk.toml:50",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.score_text",
-   "where": "src/robot_dashboards/dashboards/grasping.py:71",
+   "where": "robot-sdk.toml:51",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.verdict_card",
-   "where": "src/robot_dashboards/dashboards/grasping.py:150",
+   "where": "robot-sdk.toml:52",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
@@ -8714,10 +8744,10 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "produces",
    "symbol": "robot_dashboards.dashboards.grasping.ranked",
-   "where": "src/robot_dashboards/dashboards/grasping.py:61",
+   "where": "robot-sdk.toml:159",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
@@ -8833,6 +8863,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:173",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:63",
    "public": true,
@@ -8847,6 +8887,16 @@
    "where": "src/robot_dashboards/dashboards/detection_3d.py:74",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:171",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8904,7 +8954,7 @@
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
-   "where": "src/robot_dashboards/dashboards/grasping.py:78",
+   "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
    "declared": true,
    "verified": true
@@ -8944,7 +8994,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
-   "where": "src/robot_dashboards/dashboards/grasping.py:38",
+   "where": "src/robot_dashboards/dashboards/grasping.py:55",
    "public": false,
    "declared": false,
    "verified": true
@@ -9066,6 +9116,16 @@
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:409",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:182",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9373,6 +9433,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.vision.BoundingBox2D",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.BoundingBox2D",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.object_detection",
    "where": "src/robot_dashboards/dashboards/object_detection.py:37",
    "public": false,
@@ -9393,9 +9463,29 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.vision.Detection2D",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.Detection2D",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.object_detection",
    "where": "src/robot_dashboards/dashboards/object_detection.py:37",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.Detection2DArray",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:177",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9443,6 +9533,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.vision.ObjectHypothesis",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.ObjectHypothesis",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.object_detection",
    "where": "src/robot_dashboards/dashboards/object_detection.py:37",
    "public": false,
@@ -9455,6 +9555,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.detection_3d",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:35",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.ObjectHypothesisWithPose",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
    "public": false,
    "declared": false,
    "verified": true
