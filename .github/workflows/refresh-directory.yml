@@ -38,3 +38,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python tools/refresh/refresh.py --publish
+      - name: Windows file names (robot_sdk + every pinned package at the commit just built)
+        # WHY after the publish and even when the lint went red: it reads the clones the refresh just made, and a name
+        # Windows cannot check out is its own alarm, never a reason to hold back the directory.
+        if: ${{ !cancelled() }}
+        run: python tools/check_windows_names.py --packages
