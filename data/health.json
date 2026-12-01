@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T02:41:11+00:00",
- "graph_generated": "2026-12-01T02:40:39+00:00",
+ "generated": "2026-12-01T02:46:21+00:00",
+ "graph_generated": "2026-12-01T02:46:04+00:00",
  "checks": [
   {
    "id": "tests",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 129 shared types; uses none of them",
+     "detail": "defines 130 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -544,7 +544,7 @@
    }
   },
   {
-   "id": "trajectory_comparison_viewer",
+   "id": "traj_compare",
    "kind": "package",
    "category": "core",
    "pinned": true,
@@ -560,36 +560,24 @@
     },
     "conform": {
      "state": "fail",
-     "detail": "1 failing: import-package",
+     "detail": "1 failing: github-remote",
      "failures": [
-      "import-package (fail): no Python package trajectory_comparison_viewer/ under src/, the repo root or python/"
+      "github-remote (fail): [links] github is https://github.com/zacharyyamaoka/trajectory_comparison_viewer, but origin is https://github.com/zacharyyamaoka/traj_compare"
      ],
      "issues": 1
     },
     "lint": {
-     "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:21: declares traj_compare.model.Comparison.tolerances consumes robot_msgs.compare.Tolerances, but the code doesn't (no public signature of that name names the type)",
-     "failures": [
-      "robot-sdk.toml:21: declares traj_compare.model.Comparison.tolerances consumes robot_msgs.compare.Tolerances, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:27: declares traj_compare.grasp_coverage.analysis.grasp_values consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:33: declares traj_compare.coverage.analysis.analyze consumes robot_msgs.trajectory.JointLimits, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:39: declares traj_compare.dataset.Run.reference consumes robot_msgs.trajectory.JointTrajectory, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:40: declares traj_compare.dataset.Run.measured consumes robot_msgs.trajectory.JointTrajectory, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:41: declares traj_compare.data_ui.write_tables consumes robot_msgs.trajectory.JointTrajectory, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:54: declares traj_compare.data_ui.write_tables consumes robot_msgs.trajectory.PoseTrajectory, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:47: declares traj_compare.dataset.Run.series produces robot_msgs.trajectory.JointTrajectory, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:48: declares traj_compare.data_ui.links_from_robot produces robot_msgs.trajectory.JointTrajectory, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:60: declares traj_compare.data_ui.links_from_robot produces robot_msgs.trajectory.PoseTrajectory, but the code doesn't (no public signature of that name names the type)"
-     ],
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
      "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "fail",
-     "detail": "0 declared + verified · 0 found, not declared · 10 missing: traj_compare.model.Comparison.tolerances (consumes robot_msgs.compare.Tolerances) not found",
-     "verified": 0,
-     "found": 0,
-     "missing": 10,
-     "where": "robot-sdk.toml:21"
+     "state": "pass",
+     "detail": "10 declared + verified · 17 found, not declared · 0 missing",
+     "verified": 10,
+     "found": 17,
+     "missing": 0
     },
     "release": {
      "state": "warn",
