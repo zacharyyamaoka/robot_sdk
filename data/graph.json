@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T04:00:41+00:00",
+ "generated": "2026-12-01T04:10:39+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "35a42b3",
@@ -23,7 +23,7 @@
   "like_keras": "dc84781",
   "data_recorder": "48849ed",
   "gripper-collision-tuner": "74d6d65",
-  "robot_sdk_agent": "51630d0",
+  "robot_sdk_agent": "6cf5ddb",
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "07ba94b-dirty",
   "robot_fleet": "8f5cbdc",
@@ -12136,7 +12136,7 @@
      "wandb": null,
      "vault": null
     },
-    "updated_t": 1796095477.9422145
+    "updated_t": 1796097986.7859914
    },
    "one_line": "Keeps robot-sdk a true, current directory of the robot-* packages",
    "summary": "A black-box agent: a frozen scorer measures how stale, true and complete the live robot-sdk directory is (freshness against each repo's main, the declaration lint, coverage of robot_msgs repos, dead links, CI and PyPI health, the live site), and a scored population of refresh mechanisms competes to keep every gate green.",

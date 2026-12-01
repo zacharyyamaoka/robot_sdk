@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T04:01:18+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572501008",
- "checked": "2026-12-01T04:01:19+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572501008",
- "graph_generated": "2026-12-01T04:00:41+00:00",
+ "refreshed": "2026-12-01T04:11:18+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46573722403",
+ "checked": "2026-12-01T04:11:19+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46573722403",
+ "graph_generated": "2026-12-01T04:10:39+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -246,10 +246,10 @@
    "id": "robot_sdk_agent",
    "kind": "agent",
    "repo": "robot_sdk_agent",
-   "recorded": "51630d0",
-   "live": "51630d0",
+   "recorded": "6cf5ddb",
+   "live": "6cf5ddb",
    "state": "current",
-   "detail": "main is 51630d0"
+   "detail": "main is 6cf5ddb"
   },
   {
    "id": "trajectory_tracking_agent",
