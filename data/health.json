@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T07:30:33+00:00",
- "graph_generated": "2026-12-01T07:30:00+00:00",
+ "generated": "2026-12-01T07:48:45+00:00",
+ "graph_generated": "2026-12-01T07:48:10+00:00",
  "checks": [
   {
    "id": "tests",
@@ -1074,9 +1074,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:780: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/data_recorder/runs.py:780: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+      "src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },

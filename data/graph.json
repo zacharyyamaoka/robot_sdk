@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T07:30:00+00:00",
+ "generated": "2026-12-01T07:48:10+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "9a3ef7a",
@@ -21,7 +21,7 @@
   "sim2real": "75aa7c3",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "a6168ee",
+  "data_recorder": "501d57b",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -11472,7 +11472,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1402",
+   "where": "src/data_recorder/runs.py:1420",
    "public": false,
    "declared": false,
    "verified": true
@@ -11482,7 +11482,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:780",
+   "where": "src/data_recorder/runs.py:783",
    "public": true,
    "declared": false,
    "verified": true
@@ -11492,7 +11492,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:821",
+   "where": "src/data_recorder/runs.py:824",
    "public": false,
    "declared": false,
    "verified": true
