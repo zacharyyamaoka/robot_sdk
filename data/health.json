@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T22:07:18+00:00",
- "graph_generated": "2026-12-01T22:06:37+00:00",
+ "generated": "2026-12-01T22:19:07+00:00",
+ "graph_generated": "2026-12-01T22:18:36+00:00",
  "checks": [
   {
    "id": "tests",
@@ -906,11 +906,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main fea05d0",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46650240647",
+     "detail": "test.yml passed on main fc2e246",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46758094864",
      "workflow": "test.yml",
-     "sha": "fea05d0",
-     "at": "2026-12-01T12:50:57Z"
+     "sha": "fc2e246",
+     "at": "2026-12-01T22:17:18Z"
     },
     "conform": {
      "state": "warn",
@@ -924,16 +924,18 @@
      "issues": 4
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/fit/conveyor_model.py:456: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/sim2real/fit/conveyor_model.py:456: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 166 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 167 found, not declared · 0 missing",
      "verified": 35,
-     "found": 166,
+     "found": 167,
      "missing": 0
     },
     "release": {
