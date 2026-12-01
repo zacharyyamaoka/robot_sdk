@@ -81,6 +81,15 @@ def sdk_packages(root: pathlib.Path, sdk: pathlib.Path) -> list[str]:
             by_pypi[normalize(pyproject(repo)["project"]["name"])] = repo.name
         except (KeyError, tomllib.TOMLDecodeError):
             continue
+    # WHY the uv source's folder wins (2026-11-30, the first CI run with declared members): two checkouts with one PyPI
+    # name (traj_compare and its renamed GitHub repo trajectory_comparison_viewer, both cloned) must resolve to the
+    # folder robot_sdk's own [tool.uv.sources] names, never to whichever sorted last.
+    sources = pyproject(sdk).get("tool", {}).get("uv", {}).get("sources", {})
+    found = checkouts(root)
+    for name, source in sources.items():
+        folder = pathlib.Path(source["path"]).name if isinstance(source, dict) and "path" in source else None
+        if folder in found and (found[folder] / "pyproject.toml").exists():
+            by_pypi[normalize(name)] = folder
     ids = [by_pypi[normalize(d)] for d in pyproject(sdk)["project"]["dependencies"] if normalize(d) in by_pypi]
     return list(dict.fromkeys(ids))
 

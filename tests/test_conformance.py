@@ -207,3 +207,26 @@ def test_state_is_the_worst_severity():
     assert conformance.state_of([]) == "pass"
     assert conformance.state_of([conformance.issue("license", "x")]) == "warn"
     assert conformance.state_of([conformance.issue("license", "x"), conformance.issue("tests", "y")]) == "fail"
+
+
+# ------------------------------------------------------------------------------------------------ membership (2026-11-30)
+
+
+def test_pins_resolve_to_the_uv_source_folder_and_declared_duplicates_are_not_members(tmp_path):
+    # CI clones traj_compare (the pin's folder) and, as a declared public repo, trajectory_comparison_viewer: same PyPI
+    # name. The pin must stay traj_compare, and the second checkout must not become a second member.
+    from tools.sdk_graph.graph import declared_packages, sdk_packages
+
+    root = tmp_path / "root"
+    sdk = root / "robot_sdk"
+    sdk.mkdir(parents=True)
+    (sdk / "pyproject.toml").write_text('[project]\nname = "robot-sdk"\ndependencies = ["traj-compare~=0.1.0"]\n'
+                                        '[tool.uv.sources]\ntraj-compare = { path = "../traj_compare", editable = true }\n')
+    for folder in ("traj_compare", "trajectory_comparison_viewer", "toy_dev"):
+        (root / folder).mkdir()
+        name = "toy-dev" if folder == "toy_dev" else "traj-compare"
+        (root / folder / "pyproject.toml").write_text(f'[project]\nname = "{name}"\n')
+        (root / folder / decl.FILE).write_text('role = "viewer"\n')
+    pinned = sdk_packages(root, sdk)
+    assert pinned == ["traj_compare"]
+    assert declared_packages(root, pinned) == ["toy_dev"]
