@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-30T21:09:28+00:00",
- "graph_generated": "2026-11-30T21:09:10+00:00",
+ "generated": "2026-12-01T00:31:52+00:00",
+ "graph_generated": "2026-12-01T00:31:27+00:00",
  "checks": [
   {
    "id": "tests",
@@ -42,11 +42,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 1579470",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46462516980",
+     "detail": "test.yml passed on main 35a42b3",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46542903419",
      "workflow": "test.yml",
-     "sha": "1579470",
-     "at": "2026-11-30T16:29:42Z"
+     "sha": "35a42b3",
+     "at": "2026-12-01T00:10:01Z"
     },
     "lint": {
      "state": "pass",
@@ -90,11 +90,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main d252134",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46433441478",
+     "detail": "test.yml failed on main 91f42d1",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46532895133",
      "workflow": "test.yml",
-     "sha": "d252134",
-     "at": "2026-11-30T13:55:57Z"
+     "sha": "91f42d1",
+     "at": "2026-11-30T23:02:29Z"
     },
     "lint": {
      "state": "fail",
@@ -155,11 +155,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main c4bf728",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46423638318",
+     "detail": "test.yml passed on main e8c3a5b",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46542920552",
      "workflow": "test.yml",
-     "sha": "c4bf728",
-     "at": "2026-11-30T12:57:48Z"
+     "sha": "e8c3a5b",
+     "at": "2026-12-01T00:10:08Z"
     },
     "lint": {
      "state": "fail",
@@ -206,11 +206,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 22542fb",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46335711901",
+     "detail": "test.yml passed on main 6f7f720",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46536509558",
      "workflow": "test.yml",
-     "sha": "22542fb",
-     "at": "2026-11-30T01:34:50Z"
+     "sha": "6f7f720",
+     "at": "2026-11-30T23:25:38Z"
     },
     "lint": {
      "state": "pass",
@@ -253,11 +253,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f623b3d",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/46431329161",
+     "detail": "test.yml passed on main 5891741",
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/46532902956",
      "workflow": "test.yml",
-     "sha": "f623b3d",
-     "at": "2026-11-30T13:43:43Z"
+     "sha": "5891741",
+     "at": "2026-11-30T23:02:32Z"
     },
     "lint": {
      "state": "pass",
@@ -443,11 +443,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 4815316",
-     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/46335717736",
+     "detail": "test.yml passed on main 396d5fd",
+     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/46529473304",
      "workflow": "test.yml",
-     "sha": "4815316",
-     "at": "2026-11-30T01:34:54Z"
+     "sha": "396d5fd",
+     "at": "2026-11-30T22:40:51Z"
     },
     "lint": {
      "state": "pass",
@@ -491,11 +491,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 4bfa52d",
-     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46484018949",
+     "detail": "test.yml failed on main 45eb710",
+     "url": "https://github.com/zacharyyamaoka/trajectory_comparison_viewer/actions/runs/46545814478",
      "workflow": "test.yml",
-     "sha": "4bfa52d",
-     "at": "2026-11-30T18:24:54Z"
+     "sha": "45eb710",
+     "at": "2026-12-01T00:30:46Z"
     },
     "lint": {
      "state": "pass",
@@ -584,11 +584,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 7ef18eb",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46513522329",
+     "detail": "test.yml passed on main a1faafa",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46536700786",
      "workflow": "test.yml",
-     "sha": "7ef18eb",
-     "at": "2026-11-30T21:08:25Z"
+     "sha": "a1faafa",
+     "at": "2026-11-30T23:26:56Z"
     },
     "lint": {
      "state": "fail",
@@ -609,9 +609,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "20 declared + verified · 177 found, not declared · 0 missing",
+     "detail": "20 declared + verified · 178 found, not declared · 0 missing",
      "verified": 20,
-     "found": 177,
+     "found": 178,
      "missing": 0
     },
     "release": {
@@ -642,11 +642,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main a899e98",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46423647905",
+     "detail": "test.yml passed on main bf4c955",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46545337003",
      "workflow": "test.yml",
-     "sha": "a899e98",
-     "at": "2026-11-30T12:57:52Z"
+     "sha": "bf4c955",
+     "at": "2026-12-01T00:27:22Z"
     },
     "lint": {
      "state": "pass",
@@ -689,11 +689,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 953f74c",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46462796350",
+     "detail": "test.yml failed on main dc84781",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46523535176",
      "workflow": "test.yml",
-     "sha": "953f74c",
-     "at": "2026-11-30T16:31:04Z"
+     "sha": "dc84781",
+     "at": "2026-11-30T22:05:43Z"
     },
     "lint": {
      "state": "pass",

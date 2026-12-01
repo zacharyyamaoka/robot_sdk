@@ -1,22 +1,22 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-11-30T21:09:10+00:00",
+ "generated": "2026-12-01T00:31:27+00:00",
  "sources": {
-  "robot_sdk": "947bfb4",
-  "robot_msgs": "1579470",
-  "robot_models": "d252134",
-  "robot_controllers": "c4bf728",
-  "robot_reach": "22542fb",
-  "robot_thermal_performance": "f623b3d",
+  "robot_sdk": "dac380f",
+  "robot_msgs": "35a42b3",
+  "robot_models": "91f42d1",
+  "robot_controllers": "e8c3a5b",
+  "robot_reach": "6f7f720",
+  "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
-  "robot_activity": "4815316",
-  "traj_compare": "4bfa52d",
-  "robot_msg_viz": "191dbae",
-  "sim2real": "7ef18eb",
-  "robot_diagnostics": "a899e98",
-  "like_keras": "953f74c",
+  "robot_activity": "396d5fd",
+  "traj_compare": "45eb710",
+  "robot_msg_viz": "b7c2491",
+  "sim2real": "a1faafa",
+  "robot_diagnostics": "bf4c955",
+  "like_keras": "dc84781",
   "robot_sdk_agent": "f0027b9",
   "trajectory_tracking_agent": "c08e223",
   "robot_collision": "8928525",
@@ -68,8 +68,8 @@
    "role": "library",
    "layer": "models",
    "one_line": "Generic models by type: actuators, arms, sensors, homing procedures",
-   "summary": "Generic physical models of part *types* (servos, arms, conveyors, end effectors, sensors), each a ladder of models from ideal to learned (M0 ideal → M1 datasheet → M2 Coulomb + viscous → M3 friction …). Every rung states its parameters, equation and references. No maker, no SKU. Imports robot_msgs and numpy only.",
-   "use_when": "What parameters a model of an actuator or arm needs, which friction or dynamics model to use, how parameter names map.",
+   "summary": "Generic physical models of part *types* (servos, arms, conveyors, end effectors, sensors, cables), each a ladder of models from ideal to learned (M0 ideal → M1 datasheet → M2 Coulomb + viscous → M3 friction …). Every rung states its parameters, equation and references. No maker, no SKU. Imports robot_msgs and numpy only.",
+   "use_when": "What parameters a model of an actuator or arm needs, which friction or dynamics model to use, how parameter names map. Wires and cables: resistance vs temperature, voltage drop, loop inductance (L·di/dt), cited ampacity with bundling derate, CAN/USB/Ethernet length limits.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_models",
     "pypi": "https://pypi.org/project/robot-models-lib/",
@@ -93,7 +93,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_models",
-     "evidence": "113 modules"
+     "evidence": "122 modules"
     }
    ]
   },
@@ -183,8 +183,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Motor and board heat tracking with burst-limit decisions",
-   "summary": "Running servo motors above their continuous rating in short bursts, safely. v1: an I²t burst budget per drive plus a hard cut on board temperature. v2: a lumped thermal network per drive, fed by logged current, with a Kalman observer. Standard library at runtime.",
-   "use_when": "Motor or board heat, burst limits, duty cycles, how hard a joint may be pushed.",
+   "summary": "Running servo motors above their continuous rating in short bursts, safely. v1: an I²t burst budget per drive plus a hard cut on board temperature. v2: a lumped thermal network per drive, fed by logged current, with a Kalman observer. Wires: conductor I²R heating against its insulation and the free air (Churchill–Chu convection + radiation), burst pass/fail, ampacity for any ambient and bundling. Standard library at runtime.",
+   "use_when": "Motor or board heat, burst limits, duty cycles, how hard a joint may be pushed; how hot a wire gets under a current burst.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_thermal_performance",
     "pypi": "https://pypi.org/project/robot-thermal-performance/"
@@ -209,7 +209,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_thermal_performance",
-     "evidence": "22 modules"
+     "evidence": "25 modules"
     }
    ]
   },
@@ -443,8 +443,8 @@
    "role": "library",
    "layer": "outer",
    "one_line": "RobotTwin, calibrate() and fit/replay over real or simulated runs",
-   "summary": "The outer API on top of everything: digital twins (`RobotTwin`), one-click `.calibrate()` (configure → fit → tune → measure routines), MuJoCo simulation, and dashboards of how close each twin is to its real hardware. May import every package above.",
-   "use_when": "Twins, calibration, system identification, sim-vs-real comparison, the one-call API over a whole robot.",
+   "summary": "The outer API on top of everything: digital twins (`RobotTwin`), one-click `.calibrate()` (configure → fit → tune → measure routines), MuJoCo simulation, HardwareInterface backends (MuJoCo, analytical, real) that connect straight to a design robot description, a gymnasium Env over any HardwareInterface (`sim2real.gym`), and dashboards of how close each twin is to its real hardware. May import every package above.",
+   "use_when": "Twins, calibration, system identification, sim-vs-real comparison, the one-call API over a whole robot, a gym environment for a robot.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/sim2real",
     "pypi": "https://pypi.org/project/sim2real/",
@@ -465,6 +465,7 @@
      "trajectories": [
       "robot_trajectories"
      ],
+     "gym": [],
      "test": [
       "robot_models"
      ]
@@ -477,7 +478,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "137 modules"
+     "evidence": "139 modules"
     }
    ]
   },
@@ -512,7 +513,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_diagnostics",
-     "evidence": "29 modules"
+     "evidence": "30 modules"
     }
    ]
   },
@@ -3516,7 +3517,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "traj_compare.coverage.workbench.write_trajectory_rrd",
-   "where": "src/traj_compare/coverage/workbench.py:871",
+   "where": "src/traj_compare/coverage/workbench.py:883",
    "public": true,
    "declared": false,
    "verified": true
@@ -5125,6 +5126,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.BackendUnavailable",
    "kind": "imports",
+   "symbol": "sim2real.hardware.design",
+   "where": "src/sim2real/hardware/design.py:116",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
    "symbol": "sim2real.hardware.mujoco",
    "where": "src/sim2real/hardware/mujoco.py:35",
    "public": false,
@@ -6116,7 +6127,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:357",
+   "where": "src/sim2real/hardware/mujoco.py:368",
    "public": true,
    "declared": false,
    "verified": true
@@ -6236,7 +6247,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:348",
+   "where": "src/sim2real/hardware/mujoco.py:359",
    "public": true,
    "declared": false,
    "verified": true
@@ -7654,7 +7665,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mujoco.py:323",
+   "where": "src/sim2real/hardware/mujoco.py:334",
    "verified": true
   },
   {
