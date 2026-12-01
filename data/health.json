@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T22:23:30+00:00",
- "graph_generated": "2026-12-01T22:22:49+00:00",
+ "generated": "2026-12-01T22:31:46+00:00",
+ "graph_generated": "2026-12-01T22:31:06+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main e600596",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46690895005",
+     "detail": "test.yml passed on main ec5d59a",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46760039669",
      "workflow": "test.yml",
-     "sha": "e600596",
-     "at": "2026-12-01T16:25:03Z"
+     "sha": "ec5d59a",
+     "at": "2026-12-01T22:28:13Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 137 shared types; uses none of them",
+     "detail": "defines 141 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -174,10 +174,10 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:237: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
      "failures": [
+      "src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:237: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
-      "src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.trajectory.SignalCondition, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:288: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:123: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
      ],
@@ -636,9 +636,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "102 declared + verified · 143 found, not declared · 0 missing",
+     "detail": "102 declared + verified · 153 found, not declared · 0 missing",
      "verified": 102,
-     "found": 143,
+     "found": 153,
      "missing": 0
     },
     "release": {
