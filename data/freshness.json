@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T05:46:45+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46585257848",
- "checked": "2026-12-01T05:46:46+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46585257848",
- "graph_generated": "2026-12-01T05:46:11+00:00",
+ "refreshed": "2026-12-01T06:01:02+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46586996355",
+ "checked": "2026-12-01T06:01:02+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46586996355",
+ "graph_generated": "2026-12-01T06:00:21+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 4
  },
  "members": [
@@ -147,19 +147,19 @@
    "id": "robot_msg_viz",
    "kind": "package",
    "repo": "robot_msg_viz",
-   "recorded": "aa6bc7e",
-   "live": "aa6bc7e",
+   "recorded": "b014480",
+   "live": "b014480",
    "state": "current",
-   "detail": "main is aa6bc7e"
+   "detail": "main is b014480"
   },
   {
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "b2e1cbc",
-   "live": "b2e1cbc",
+   "recorded": "7170969",
+   "live": "7170969",
    "state": "current",
-   "detail": "main is b2e1cbc"
+   "detail": "main is 7170969"
   },
   {
    "id": "sim2real",
@@ -193,9 +193,9 @@
    "kind": "package",
    "repo": "data_recorder",
    "recorded": "6604f50",
-   "live": "6604f50",
-   "state": "current",
-   "detail": "main is 6604f50"
+   "live": "bb42d14",
+   "state": "stale",
+   "detail": "recorded 6604f50, main is bb42d14"
   },
   {
    "id": "gripper-collision-tuner",
