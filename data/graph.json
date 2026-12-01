@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T00:31:27+00:00",
+ "generated": "2026-12-01T02:32:54+00:00",
  "sources": {
   "robot_sdk": "dac380f",
   "robot_msgs": "35a42b3",
-  "robot_models": "91f42d1",
-  "robot_controllers": "e8c3a5b",
+  "robot_models": "35f0dff",
+  "robot_controllers": "661dfbf",
   "robot_reach": "6f7f720",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -14,11 +14,11 @@
   "robot_activity": "396d5fd",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b7c2491",
-  "sim2real": "a1faafa",
-  "robot_diagnostics": "bf4c955",
+  "sim2real": "6ad9f4d",
+  "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "robot_sdk_agent": "f0027b9",
-  "trajectory_tracking_agent": "c08e223",
+  "robot_sdk_agent": "c8ac088",
+  "trajectory_tracking_agent": "72bdbd4",
   "robot_collision": "8928525",
   "cad2robot": "9b9eecb"
  },
@@ -87,7 +87,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "fail",
+   "lint": "pass",
    "languages": [
     {
      "id": "python",
@@ -125,7 +125,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "fail",
+   "lint": "pass",
    "languages": [
     {
      "id": "python",
@@ -472,7 +472,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "fail",
+   "lint": "pass",
    "languages": [
     {
      "id": "python",
@@ -500,6 +500,7 @@
     "required": [],
     "extras": {
      "stock": [
+      "robot_msgs",
       "robot_metrics",
       "sim2real"
      ],
@@ -1919,7 +1920,7 @@
    "symbol": "robot_models.interfaces.gripper.Gripper.command",
    "where": "src/robot_models/interfaces/gripper.py:42",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -1929,7 +1930,7 @@
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceCamera",
    "where": "src/robot_models/interfaces/adapters.py:161",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -1939,7 +1940,7 @@
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceServo",
    "where": "src/robot_models/interfaces/adapters.py:114",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -1999,7 +2000,7 @@
    "symbol": "robot_models.interfaces.servo.Servo.read",
    "where": "src/robot_models/interfaces/servo.py:44",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2009,7 +2010,7 @@
    "symbol": "robot_models.results.as_built.AsBuilt.sticker_poses",
    "where": "src/robot_models/results/as_built.py:15",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2019,7 +2020,7 @@
    "symbol": "robot_models.results.camera_pose.CameraPose.pose",
    "where": "src/robot_models/results/camera_pose.py:13",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2029,7 +2030,7 @@
    "symbol": "robot_models.homing.frames.frame_check",
    "where": "src/robot_models/homing/frames.py:31",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2039,7 +2040,7 @@
    "symbol": "robot_models.homing.frames.carry_frame",
    "where": "src/robot_models/homing/frames.py:97",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2049,7 +2050,7 @@
    "symbol": "robot_models.homing.frames.frame_check",
    "where": "src/robot_models/homing/frames.py:31",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2059,7 +2060,7 @@
    "symbol": "robot_models.homing.frames.shift_zero",
    "where": "src/robot_models/homing/frames.py:102",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2069,7 +2070,7 @@
    "symbol": "robot_models.homing.frames.carry_frame",
    "where": "src/robot_models/homing/frames.py:97",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2079,7 +2080,7 @@
    "symbol": "robot_models.homing.frames.shift_zero",
    "where": "src/robot_models/homing/frames.py:102",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2089,7 +2090,7 @@
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceCamera",
    "where": "src/robot_models/interfaces/adapters.py:161",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2099,7 +2100,7 @@
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceCamera.camera_info",
    "where": "src/robot_models/interfaces/adapters.py:178",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2109,7 +2110,7 @@
    "symbol": "robot_models.interfaces.camera.Camera.camera_info",
    "where": "src/robot_models/interfaces/camera.py:88",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2119,7 +2120,7 @@
    "symbol": "robot_models.interfaces.ideal.IdealCamera.camera_info",
    "where": "src/robot_models/interfaces/ideal.py:140",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2129,7 +2130,7 @@
    "symbol": "robot_models.interfaces.camera.Camera.configure",
    "where": "src/robot_models/interfaces/camera.py:92",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2139,7 +2140,7 @@
    "symbol": "robot_models.interfaces.camera.Camera.configure",
    "where": "src/robot_models/interfaces/camera.py:92",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2149,7 +2150,7 @@
    "symbol": "robot_models.interfaces.camera.Camera.settings",
    "where": "src/robot_models/interfaces/camera.py:90",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2159,7 +2160,7 @@
    "symbol": "robot_models.interfaces.camera.RgbdFrame.color",
    "where": "src/robot_models/interfaces/camera.py:37",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2169,7 +2170,7 @@
    "symbol": "robot_models.interfaces.camera.RgbdFrame.depth",
    "where": "src/robot_models/interfaces/camera.py:38",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2229,7 +2230,7 @@
    "symbol": "robot_models.interfaces.encoder.Encoder.read",
    "where": "src/robot_models/interfaces/encoder.py:39",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2239,7 +2240,7 @@
    "symbol": "robot_models.results.belt_plane.BeltPlane.plane",
    "where": "src/robot_models/results/belt_plane.py:13",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2249,7 +2250,7 @@
    "symbol": "robot_models.interfaces.base.PartBase.diagnostics",
    "where": "src/robot_models/interfaces/base.py:63",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2259,7 +2260,7 @@
    "symbol": "robot_models.interfaces.core.Part.diagnostics",
    "where": "src/robot_models/interfaces/core.py:86",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2269,7 +2270,7 @@
    "symbol": "robot_models.interfaces.camera.RgbdFrame.header",
    "where": "src/robot_models/interfaces/camera.py:39",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2279,7 +2280,7 @@
    "symbol": "robot_models.interfaces.camera.SpectralFrame.header",
    "where": "src/robot_models/interfaces/camera.py:56",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2289,7 +2290,7 @@
    "symbol": "robot_models.results.joint_limits_report.JointLimitsReport.limits",
    "where": "src/robot_models/results/joint_limits_report.py:15",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2369,7 +2370,7 @@
    "symbol": "robot_controllers.bench.stack_replay.PlantBackend",
    "where": "src/robot_controllers/bench/stack_replay.py:87",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2709,7 +2710,7 @@
    "symbol": "robot_controllers.bench.stack_replay.load_bundle_task",
    "where": "src/robot_controllers/bench/stack_replay.py:54",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -2719,7 +2720,7 @@
    "symbol": "robot_controllers.bench.stack_replay.trajectory_from_samples",
    "where": "src/robot_controllers/bench/stack_replay.py:73",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5439,7 +5440,7 @@
    "symbol": "sim2real.hardware.tape.play",
    "where": "src/sim2real/hardware/tape.py:76",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -5449,7 +5450,7 @@
    "symbol": "sim2real.hardware.camera_settings.exposure_probe_sequence",
    "where": "src/sim2real/hardware/camera_settings.py:29",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6049,7 +6050,7 @@
    "symbol": "sim2real.hardware.camera_settings.locked_settings",
    "where": "src/sim2real/hardware/camera_settings.py:58",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6229,7 +6230,7 @@
    "symbol": "sim2real.hardware.tape.commands",
    "where": "src/sim2real/hardware/tape.py:41",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6239,7 +6240,7 @@
    "symbol": "sim2real.hardware.mock.MockBackend.read",
    "where": "src/sim2real/hardware/mock.py:142",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6249,7 +6250,7 @@
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
    "where": "src/sim2real/hardware/mujoco.py:359",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6259,7 +6260,7 @@
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.read",
    "where": "src/sim2real/hardware/mujoco.py:199",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6269,7 +6270,7 @@
    "symbol": "sim2real.hardware.real.RackBoardBackend.read",
    "where": "src/sim2real/hardware/real.py:252",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6509,7 +6510,7 @@
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.markers",
    "where": "src/sim2real/hardware/camera_twin.py:47",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6529,7 +6530,7 @@
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.camera_pose",
    "where": "src/sim2real/hardware/camera_twin.py:45",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6539,7 +6540,7 @@
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.tool_pose",
    "where": "src/sim2real/hardware/camera_twin.py:48",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6599,7 +6600,7 @@
    "symbol": "sim2real.generic.description.GenericDescription.robot_config",
    "where": "src/sim2real/generic/description.py:48",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6609,7 +6610,7 @@
    "symbol": "sim2real.hardware.tape.robot_config_for",
    "where": "src/sim2real/hardware/tape.py:113",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6619,7 +6620,7 @@
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.intrinsics",
    "where": "src/sim2real/hardware/camera_twin.py:46",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -6629,7 +6630,7 @@
    "symbol": "sim2real.hardware.camera_settings.locked_settings",
    "where": "src/sim2real/hardware/camera_settings.py:58",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
