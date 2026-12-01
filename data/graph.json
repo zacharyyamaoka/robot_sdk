@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T19:54:03+00:00",
+ "generated": "2026-12-01T20:12:25+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e600596",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "e1f4688",
+  "robot_dashboards": "e8c67f7",
   "sim2real": "fea05d0",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
@@ -730,7 +730,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "54 modules"
+     "evidence": "58 modules"
     }
    ],
    "category": "core",
@@ -8775,6 +8775,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.calibration_evidence",
+   "where": "src/robot_dashboards/calibration_evidence.py:369",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.detection_3d",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:32",
    "public": false,
@@ -8808,6 +8818,16 @@
    "symbol": "robot_dashboards.dashboards.rgbd_camera",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:34",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_calibration.log",
+   "where": "src/robot_dashboards/dashboards/belt_calibration.py:126",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9115,6 +9135,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_calibration.log",
+   "where": "src/robot_dashboards/dashboards/belt_calibration.py:124",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.detection_3d.log",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:73",
    "public": true,
@@ -9149,6 +9179,16 @@
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:63",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_calibration.log",
+   "where": "src/robot_dashboards/dashboards/belt_calibration.py:121",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -9233,6 +9273,26 @@
   },
   {
    "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:65",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_calibration.log",
+   "where": "src/robot_dashboards/dashboards/belt_calibration.py:129",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.detection_3d.log",
@@ -9263,10 +9323,30 @@
   },
   {
    "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:67",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
    "type": "robot_msgs.shape.Plane",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
    "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:69",
    "public": true,
    "declared": false,
    "verified": true
@@ -9278,6 +9358,16 @@
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:80",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_dashboards.calibration_evidence",
+   "where": "src/robot_dashboards/calibration_evidence.py:371",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -9415,6 +9505,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:43",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.trajectory_comparison",
    "where": "src/robot_dashboards/dashboards/trajectory_comparison.py:42",
    "public": false,
@@ -9455,6 +9555,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_calibration.log",
+   "where": "src/robot_dashboards/dashboards/belt_calibration.py:120",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
    "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:109",
    "public": true,
@@ -9477,6 +9587,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:79",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:66",
    "public": true,
    "declared": false,
    "verified": true
