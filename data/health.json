@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T18:59:41+00:00",
- "graph_generated": "2026-12-01T18:59:00+00:00",
+ "generated": "2026-12-01T19:10:10+00:00",
+ "graph_generated": "2026-12-01T19:09:31+00:00",
  "checks": [
   {
    "id": "tests",
@@ -628,9 +628,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/loop.py:81: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/loop.py:83: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/loop.py:81: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/loop.py:83: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },

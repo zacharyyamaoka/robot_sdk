@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T19:01:15+00:00",
+ "generated": "2026-12-01T19:09:31+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e600596",
@@ -13,7 +13,7 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "b52946c",
+  "robot_skills": "40b6dfd",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
@@ -510,7 +510,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "114 modules"
+     "evidence": "113 modules"
     }
    ],
    "category": "core",
@@ -6146,7 +6146,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:45",
+   "where": "src/robot_skills/pick_loop/loop.py:46",
    "public": false,
    "declared": false,
    "verified": true
@@ -6546,7 +6546,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.loop.BranchingController.predicted_state",
-   "where": "src/robot_skills/pick_loop/loop.py:72",
+   "where": "src/robot_skills/pick_loop/loop.py:74",
    "public": true,
    "declared": false,
    "verified": true
@@ -6556,7 +6556,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.loop.PickLoop.start",
-   "where": "src/robot_skills/pick_loop/loop.py:230",
+   "where": "src/robot_skills/pick_loop/loop.py:233",
    "public": true,
    "declared": false,
    "verified": true
@@ -6566,7 +6566,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.loop.PickLoop.tick",
-   "where": "src/robot_skills/pick_loop/loop.py:238",
+   "where": "src/robot_skills/pick_loop/loop.py:241",
    "public": true,
    "declared": false,
    "verified": true
@@ -6606,7 +6606,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.PickPlanner.plan_pick",
-   "where": "src/robot_skills/pick_loop/loop.py:98",
+   "where": "src/robot_skills/pick_loop/loop.py:100",
    "public": true,
    "declared": true,
    "verified": true
@@ -6616,7 +6616,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.PickPlanner.plan_ready",
-   "where": "src/robot_skills/pick_loop/loop.py:99",
+   "where": "src/robot_skills/pick_loop/loop.py:101",
    "public": true,
    "declared": false,
    "verified": true
@@ -6656,7 +6656,7 @@
    "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:47",
+   "where": "src/robot_skills/pick_loop/loop.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -6696,7 +6696,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.PickPlan.trajectory",
-   "where": "src/robot_skills/pick_loop/loop.py:81",
+   "where": "src/robot_skills/pick_loop/loop.py:83",
    "public": true,
    "declared": false,
    "verified": true
@@ -6706,7 +6706,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.ReadyPlan.trajectory",
-   "where": "src/robot_skills/pick_loop/loop.py:93",
+   "where": "src/robot_skills/pick_loop/loop.py:95",
    "public": true,
    "declared": false,
    "verified": true
@@ -6716,7 +6716,7 @@
    "type": "robot_msgs.trajectory.SignalCondition",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:47",
+   "where": "src/robot_skills/pick_loop/loop.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -6726,7 +6726,7 @@
    "type": "robot_msgs.trajectory.TrajectoryBranch",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:47",
+   "where": "src/robot_skills/pick_loop/loop.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -6736,7 +6736,7 @@
    "type": "robot_msgs.trajectory.TrajectoryTrigger",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:47",
+   "where": "src/robot_skills/pick_loop/loop.py:48",
    "public": false,
    "declared": false,
    "verified": true
