@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T03:27:20+00:00",
+ "generated": "2026-12-01T05:33:51+00:00",
  "sources": {
-  "robot_sdk": "bbab98a",
-  "robot_msgs": "35a42b3",
+  "robot_sdk": "04a2f5e",
+  "robot_msgs": "9a3ef7a",
   "robot_models": "35f0dff",
   "robot_controllers": "661dfbf",
   "robot_reach": "6f7f720",
@@ -13,17 +13,17 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "3e55924",
+  "robot_skills": "4faf027",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "b7c2491",
-  "robot_dashboards": "1831aa1",
-  "sim2real": "6ad9f4d",
+  "robot_msg_viz": "aa6bc7e",
+  "robot_dashboards": "470ba09",
+  "sim2real": "75aa7c3",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "97f0baa",
+  "data_recorder": "6604f50",
   "gripper-collision-tuner": "74d6d65",
-  "robot_sdk_agent": "c8ac088",
+  "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "07ba94b-dirty",
   "robot_fleet": "8f5cbdc",
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "165 modules"
+     "evidence": "171 modules"
     }
    ],
    "category": "core",
@@ -496,7 +496,9 @@
    },
    "version": "0.1.0",
    "deps": {
-    "required": [],
+    "required": [
+     "robot_msgs"
+    ],
     "extras": {}
    },
    "declaration": "robot-sdk.toml",
@@ -506,7 +508,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "56 modules"
+     "evidence": "65 modules"
     }
    ],
    "category": "core",
@@ -532,17 +534,7 @@
      {
       "rule": "lazy-deps-declared",
       "severity": "warn",
-      "message": "a function imports robot_msgs, which no dependency or extra declares"
-     },
-     {
-      "rule": "lazy-deps-declared",
-      "severity": "warn",
       "message": "a function imports sim2real, which no dependency or extra declares"
-     },
-     {
-      "rule": "robot-msgs",
-      "severity": "warn",
-      "message": "pyproject.toml does not depend on robot-msgs"
      }
     ]
    }
@@ -682,7 +674,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msg_viz",
-     "evidence": "30 modules"
+     "evidence": "31 modules"
     }
    ],
    "category": "core",
@@ -736,7 +728,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "39 modules"
+     "evidence": "49 modules"
     }
    ],
    "category": "core",
@@ -1258,6 +1250,14 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.behavior.BTState",
+   "name": "BTState",
+   "package": "robot_msgs",
+   "module": "robot_msgs.behavior",
+   "what": "Everything a behaviour tree needs to carry on from where it was",
+   "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
+  },
+  {
    "id": "robot_msgs.behavior.bt_state.FrozenDict",
    "name": "FrozenDict",
    "package": "robot_msgs",
@@ -1690,12 +1690,28 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.data.Clip",
+   "name": "Clip",
+   "package": "robot_msgs",
+   "module": "robot_msgs.data",
+   "what": "The span `start`..`end` (s) of run `run_id` that a `Query` selected, around `event` (None for a plain window)",
+   "docs_url": "https://robotmsgs.com/types/data/Clip/"
+  },
+  {
    "id": "robot_msgs.data.Event",
    "name": "Event",
    "package": "robot_msgs",
    "module": "robot_msgs.data",
-   "what": "Trigger `trigger_id` held from `start` to `end` (s on the robot's clock; epoch for the daily budget), with `labels` as ``(key, value)`` string pairs",
+   "what": "Trigger `trigger_id` held from `start` to `end` (s on the robot's clock; epoch for the daily budget), with `labels` as ``(key, value)`` string pairs and `values` as ``(key, number)`` pairs",
    "docs_url": "https://robotmsgs.com/types/data/Event/"
+  },
+  {
+   "id": "robot_msgs.data.TimeRange",
+   "name": "TimeRange",
+   "package": "robot_msgs",
+   "module": "robot_msgs.data",
+   "what": "From `start` to `end` inclusive (s; epoch on the fleet clock, or the producer's clock inside one run)",
+   "docs_url": "https://robotmsgs.com/types/data/TimeRange/"
   },
   {
    "id": "robot_msgs.fiducial.FiducialArray",
@@ -2272,14 +2288,6 @@
    "module": "robot_msgs.vision",
    "what": "Item and named refusal records from one look, in their observed order",
    "docs_url": "https://robotmsgs.com/types/vision/Sighting/"
-  },
-  {
-   "id": "robot_msgs.behavior.BTState",
-   "name": "BTState",
-   "package": "robot_msgs",
-   "module": "robot_msgs.behavior",
-   "what": "Everything a behaviour tree needs to carry on from where it was",
-   "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
   },
   {
    "id": "robot_msgs.robot.RobotCopy",
@@ -4115,6 +4123,16 @@
    "kind": "imports",
    "symbol": "robot_metrics.stock",
    "where": "src/robot_metrics/stock.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.behavior.BTState",
+   "kind": "imports",
+   "symbol": "robot_skills.tasks.acceptance.run",
+   "where": "src/robot_skills/tasks/acceptance/run.py:200",
    "public": false,
    "declared": false,
    "verified": true
@@ -8233,6 +8251,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.compare.Run",
    "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:97",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.compare.Run",
+   "kind": "imports",
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:408",
    "public": false,
@@ -8254,7 +8282,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:154",
+   "where": "src/robot_dashboards/dashboard/catalog.py:229",
    "public": false,
    "declared": false,
    "verified": true
@@ -8264,7 +8292,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:154",
+   "where": "src/robot_dashboards/dashboard/catalog.py:229",
    "public": false,
    "declared": false,
    "verified": true
@@ -8275,6 +8303,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.robot_state",
    "where": "src/robot_dashboards/dashboards/robot_state.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:79",
    "public": false,
    "declared": false,
    "verified": true
@@ -8893,6 +8931,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:98",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:409",
    "public": false,
@@ -9094,7 +9142,17 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:156",
+   "where": "src/robot_dashboards/dashboard/catalog.py:231",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -9114,7 +9172,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:156",
+   "where": "src/robot_dashboards/dashboard/catalog.py:231",
    "public": false,
    "declared": false,
    "verified": true
@@ -9163,6 +9221,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:39",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.ServoStateTrajectory",
+   "kind": "imports",
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:115",
    "public": false,
@@ -9174,7 +9242,7 @@
    "type": "robot_msgs.trajectory.Trajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:156",
+   "where": "src/robot_dashboards/dashboard/catalog.py:231",
    "public": false,
    "declared": false,
    "verified": true
@@ -10324,7 +10392,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:368",
+   "where": "src/sim2real/hardware/mujoco.py:428",
    "public": true,
    "declared": false,
    "verified": true
@@ -10334,7 +10402,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:218",
+   "where": "src/sim2real/hardware/mujoco.py:278",
    "public": true,
    "declared": false,
    "verified": true
@@ -10444,7 +10512,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:359",
+   "where": "src/sim2real/hardware/mujoco.py:419",
    "public": true,
    "declared": true,
    "verified": true
@@ -10454,7 +10522,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:199",
+   "where": "src/sim2real/hardware/mujoco.py:259",
    "public": true,
    "declared": true,
    "verified": true
@@ -11401,11 +11469,31 @@
   },
   {
    "package": "data_recorder",
+   "type": "robot_msgs.data.Clip",
+   "kind": "imports",
+   "symbol": "data_recorder.runs",
+   "where": "src/data_recorder/runs.py:1148",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "data_recorder",
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:472",
+   "where": "src/data_recorder/runs.py:551",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "data_recorder",
+   "type": "robot_msgs.data.TimeRange",
+   "kind": "imports",
+   "symbol": "data_recorder.runs",
+   "where": "src/data_recorder/runs.py:592",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -12054,18 +12142,18 @@
     "remit": "keep robot-sdk a true, current directory of the robot-* packages, inside the gates (ruler v2, OBJECTIVES.md)",
     "kpi": {
      "name": "max_stale_hours (worst listed repo: hours since the first push the live graph missed)",
-     "value": 0.0,
+     "value": 0.06833333333333333,
      "unit": "h",
      "direction": "down",
      "target": 24,
-     "level": "5 of 10 gates",
+     "level": "3 of 10 gates",
      "level_name": "ruler v2 · live directory",
      "next_gate": "ci_green",
      "on_track": true
     },
     "counter_kpi": {
      "name": "gates failed by the best solution",
-     "value": 5,
+     "value": 7,
      "unit": "gates",
      "owner": "Robot SDK Agent"
     },
@@ -12086,7 +12174,7 @@
      "wandb": null,
      "vault": null
     },
-    "updated_t": 1795581936.5558994
+    "updated_t": 1796097986.7859914
    },
    "one_line": "Keeps robot-sdk a true, current directory of the robot-* packages",
    "summary": "A black-box agent: a frozen scorer measures how stale, true and complete the live robot-sdk directory is (freshness against each repo's main, the declaration lint, coverage of robot_msgs repos, dead links, CI and PyPI health, the live site), and a scored population of refresh mechanisms competes to keep every gate green.",
@@ -12349,6 +12437,18 @@
   },
   {
    "package": "robot_skills",
+   "place": "mind.policy.task",
+   "name": "Deployment acceptance test",
+   "symbol": "robot_skills.tasks.acceptance",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": "gates per model type (servo ... facility), a generated robot_bt tree, run_acceptance_test -> robot_acceptance/1 file",
+   "where": "src/robot_skills/tasks/acceptance/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "place": "mind.policy.skill.motion",
    "name": "Pick and place",
    "symbol": "robot_skills.pick_place",
@@ -12572,7 +12672,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mujoco.py:334",
+   "where": "src/sim2real/hardware/mujoco.py:394",
    "verified": true
   },
   {
