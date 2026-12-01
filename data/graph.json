@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T22:20:34+00:00",
+ "generated": "2026-12-01T22:22:49+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e600596",
@@ -17,8 +17,8 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "78acc46",
-  "sim2real": "bda8364",
+  "robot_dashboards": "1d7f76c",
+  "sim2real": "dfc7327",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
   "data_recorder": "132c406",
