@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T07:30:33+00:00",
- "graph_generated": "2026-12-01T07:30:00+00:00",
+ "generated": "2026-12-01T15:45:50+00:00",
+ "graph_generated": "2026-12-01T15:45:22+00:00",
  "checks": [
   {
    "id": "tests",
@@ -629,9 +629,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "97 declared + verified · 131 found, not declared · 0 missing",
-     "verified": 97,
-     "found": 131,
+     "detail": "102 declared + verified · 138 found, not declared · 0 missing",
+     "verified": 102,
+     "found": 138,
      "missing": 0
     },
     "release": {
@@ -828,7 +828,7 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "none",
@@ -844,17 +844,27 @@
      "issues": 1
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:46: declares robot_dashboards.dashboards.grasping.draw_candidate consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+     "failures": [
+      "robot-sdk.toml:46: declares robot_dashboards.dashboards.grasping.draw_candidate consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:48: declares robot_dashboards.dashboards.grasping.log_scores consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:49: declares robot_dashboards.dashboards.grasping.ranked consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:50: declares robot_dashboards.dashboards.grasping.same consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:51: declares robot_dashboards.dashboards.grasping.score_text consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_dashboards/dashboards/grasping.py:182: public API robot_dashboards.dashboards.grasping.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_dashboards/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "pass",
-     "detail": "55 declared + verified · 67 found, not declared · 0 missing",
-     "verified": 55,
-     "found": 67,
-     "missing": 0
+     "state": "fail",
+     "detail": "48 declared + verified · 78 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "verified": 48,
+     "found": 78,
+     "missing": 7,
+     "where": "robot-sdk.toml:46"
     },
     "release": {
      "state": "warn",
@@ -887,11 +897,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 75aa7c3",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46578825806",
+     "detail": "test.yml passed on main fea05d0",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46650240647",
      "workflow": "test.yml",
-     "sha": "75aa7c3",
-     "at": "2026-12-01T04:52:05Z"
+     "sha": "fea05d0",
+     "at": "2026-12-01T12:50:57Z"
     },
     "conform": {
      "state": "warn",
@@ -912,9 +922,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 163 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 166 found, not declared · 0 missing",
      "verified": 35,
-     "found": 163,
+     "found": 166,
      "missing": 0
     },
     "release": {
@@ -1074,9 +1084,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:780: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/data_recorder/runs.py:780: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+      "src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },
@@ -1460,8 +1470,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 8,
-  "fail": 16,
+  "warn": 7,
+  "fail": 17,
   "unknown": 0
  }
 }
