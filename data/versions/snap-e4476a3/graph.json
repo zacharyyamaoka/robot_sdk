@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T05:46:11+00:00",
+ "generated": "2026-12-01T09:07:32+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "9a3ef7a",
@@ -16,12 +16,12 @@
   "robot_skills": "4faf027",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "aa6bc7e",
-  "robot_dashboards": "b2e1cbc",
-  "sim2real": "75aa7c3",
+  "robot_msg_viz": "b014480",
+  "robot_dashboards": "5741038",
+  "sim2real": "0180edb",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "6604f50",
+  "data_recorder": "132c406",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -728,7 +728,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "49 modules"
+     "evidence": "51 modules"
     }
    ],
    "category": "core",
@@ -11472,7 +11472,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1148",
+   "where": "src/data_recorder/runs.py:1419",
    "public": false,
    "declared": false,
    "verified": true
@@ -11482,7 +11482,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:551",
+   "where": "src/data_recorder/runs.py:783",
    "public": true,
    "declared": false,
    "verified": true
@@ -11492,7 +11492,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:592",
+   "where": "src/data_recorder/runs.py:824",
    "public": false,
    "declared": false,
    "verified": true
