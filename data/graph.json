@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T22:18:36+00:00",
+ "generated": "2026-12-01T22:20:34+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e600596",
@@ -18,7 +18,7 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "78acc46",
-  "sim2real": "fc2e246",
+  "sim2real": "bda8364",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
   "data_recorder": "132c406",
@@ -11826,7 +11826,7 @@
    "type": "robot_msgs.shape.Plane",
    "kind": "produces",
    "symbol": "sim2real.fit.conveyor_model.BoardFit.plane",
-   "where": "src/sim2real/fit/conveyor_model.py:456",
+   "where": "src/sim2real/fit/conveyor_model.py:466",
    "public": true,
    "declared": false,
    "verified": true

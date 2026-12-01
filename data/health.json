@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T22:19:07+00:00",
- "graph_generated": "2026-12-01T22:18:36+00:00",
+ "generated": "2026-12-01T22:21:11+00:00",
+ "graph_generated": "2026-12-01T22:20:34+00:00",
  "checks": [
   {
    "id": "tests",
@@ -906,11 +906,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main fc2e246",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46758094864",
+     "detail": "test.yml passed on main bda8364",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46758491711",
      "workflow": "test.yml",
-     "sha": "fc2e246",
-     "at": "2026-12-01T22:17:18Z"
+     "sha": "bda8364",
+     "at": "2026-12-01T22:19:32Z"
     },
     "conform": {
      "state": "warn",
@@ -925,9 +925,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/fit/conveyor_model.py:456: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/fit/conveyor_model.py:466: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/sim2real/fit/conveyor_model.py:456: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare"
+      "src/sim2real/fit/conveyor_model.py:466: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
