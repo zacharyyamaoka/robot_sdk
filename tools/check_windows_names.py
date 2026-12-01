@@ -13,8 +13,11 @@ Rules, on every component of every path (a folder is reported once, at the folde
 - reserved-character: < > : " \\ | ? * or a control character (0 to 31). One such name and git aborts the WHOLE
   checkout on Windows, not just that file.
 - trailing-dot-or-space: a component ending in "." or " " (Windows strips them, so the name it writes is not git's).
-- reserved-name: CON PRN AUX NUL COM1-9 LPT1-9 (and the superscript COM¹²³ LPT¹²³ Windows also reserves), any case,
-  with or without an extension: aux.txt and nul.tar.gz are both the device.
+- reserved-name: CON PRN AUX NUL CONIN$ CONOUT$ COM1-9 LPT0-9, any case, with or without an extension, and with
+  spaces before the extension: aux.txt, nul.tar.gz and "con .txt" are all the device. This is the list Git for
+  Windows refuses at checkout (is_valid_win32_path() in compat/mingw.c): LPT takes any digit (isdigit), COM only 1-9,
+  so LPT0 is an error and COM0 is not. The superscript COM¹²³ LPT¹²³ are flagged too, as pre-commit-hooks' regex
+  does; Windows reserves them but Git for Windows does not refuse them, so they are a harmless extra.
 - case-conflict: two names in one folder that differ only by case (files or folders); Windows keeps one of them.
 - path-too-long: a path over --max-path (default 200) UTF-16 units. WHY 200: Windows' limit is 260 with the checkout
   folder in front of the path, and UTF-16 units because that is what Windows counts.
@@ -32,12 +35,14 @@ Stock parts first. What each rule has off the shelf, and why this is still a sma
 | case-conflict | pre-commit-hooks `check-case-conflict` | reads `git ls-files` (the index of a checkout), not a tree by ref |
 | path-too-long | none (git's `core.longpaths` only lifts the limit on the Windows machine) | the whole rule |
 | symlink | pre-commit-hooks `check-symlinks` (broken links on disk) and `destroyed-symlinks` (links turned into files) | neither flags a link as such, both need a checkout |
-| (all) | git's `core.protectNTFS` | refuses only NTFS tricks on `.git` at checkout time; it is the abort, not a lint |
+| (all) | git's `core.protectNTFS` | in Git for Windows it turns on the whole name check at checkout (`is_valid_win32_path()` in `compat/mingw.c`: reserved and control characters, a trailing dot or space, device names; `verify_path` in `read-cache.c` also refuses a backslash); on Linux it does none of that, so it is the abort on the Windows machine, not a lint you can run before checkout or on a tree by ref |
 
 The deciding constraint is that the check has to run on a git TREE without a checkout (a repo Windows cannot check out,
 a package at its pinned commit) and over many repos in one command; the hooks need a working tree and the pre-commit
-framework, so they cannot. This tool keeps the hooks' rules (the regex's device names, superscripts included, and
-check-case-conflict's folder-aware comparison) and reads them from `git ls-tree` instead.
+framework, so they cannot. This tool keeps check-case-conflict's folder-aware comparison and the regex's characters
+and trailing dot or space, but takes its device names from what aborts a real Git for Windows checkout rather than
+from the regex: it adds CONIN$, CONOUT$ and "con .txt" (which the regex passes) and leaves COM0 clean (which the regex
+flags). It reads everything from `git ls-tree` instead of a working tree.
 """
 from __future__ import annotations
 
@@ -56,8 +61,12 @@ SYMLINK_MODE = "120000"
 DEFAULT_MAX_PATH = 200
 
 RESERVED_CHARACTERS = set('<>:"\\|?*') | {chr(code) for code in range(32)}
-# WHY the superscripts: Windows reserves COM¹ COM² COM³ LPT¹ LPT² LPT³ too, as pre-commit-hooks' regex does.
-RESERVED_NAME = re.compile(r"(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(\..*)?", re.IGNORECASE)
+# WHY this list: it is what Git for Windows refuses at checkout (is_valid_win32_path() in compat/mingw.c), and one
+# refused name aborts the whole checkout. There LPT takes isdigit (LPT0-9) but COM only '1'-'9', so COM0 is NOT a
+# device to git and stays clean (pre-commit-hooks' regex flags it). CONIN$/CONOUT$ are console devices, and mingw.c
+# skips spaces after the name before the extension, so "con .txt" is CON. The superscripts COM¹²³ LPT¹²³ are reserved
+# by Windows and flagged by the hooks' regex, but git does not refuse them: kept as a harmless extra.
+RESERVED_NAME = re.compile(r"(CONIN\$|CONOUT\$|CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[0-9¹²³]) *(\..*)?", re.IGNORECASE)
 
 
 class UsageError(Exception):
@@ -120,8 +129,8 @@ def component_problems(path: str) -> list[Problem]:
         found.append(Problem("error", "reserved-character", path, "holds " + " ".join(shown(c) for c in bad)))
     if name.endswith((".", " ")):
         found.append(Problem("error", "trailing-dot-or-space", path, f"ends in {name[-1]!r}"))
-    if RESERVED_NAME.fullmatch(name):
-        found.append(Problem("error", "reserved-name", path, f"{name.split('.', 1)[0].upper()} is a Windows device"))
+    if device := RESERVED_NAME.fullmatch(name):
+        found.append(Problem("error", "reserved-name", path, f"{device.group(1).upper()} is a Windows device"))
     return found
 
 
