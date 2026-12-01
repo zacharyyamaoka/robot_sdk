@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T20:13:02+00:00",
- "graph_generated": "2026-12-01T20:12:25+00:00",
+ "generated": "2026-12-01T23:03:51+00:00",
+ "graph_generated": "2026-12-01T23:03:22+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main e600596",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46690895005",
+     "detail": "test.yml passed on main ec5d59a",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46760039669",
      "workflow": "test.yml",
-     "sha": "e600596",
-     "at": "2026-12-01T16:25:03Z"
+     "sha": "ec5d59a",
+     "at": "2026-12-01T22:28:13Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 137 shared types; uses none of them",
+     "detail": "defines 142 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -174,10 +174,10 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:237: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
      "failures": [
+      "src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:237: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
-      "src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.trajectory.SignalCondition, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:288: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:123: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
      ],
@@ -628,17 +628,17 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/loop.py:95: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/loop.py:123: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/loop.py:95: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/loop.py:123: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "102 declared + verified · 143 found, not declared · 0 missing",
+     "detail": "102 declared + verified · 153 found, not declared · 0 missing",
      "verified": 102,
-     "found": 143,
+     "found": 153,
      "missing": 0
     },
     "release": {
@@ -861,6 +861,9 @@
       "robot-sdk.toml:51: declares robot_dashboards.dashboards.grasping.score_text consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_dashboards/belt_model.py:329: public API robot_dashboards.belt_model.scene_boxes consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/belt_model.py:289: public API robot_dashboards.belt_model.scene_from_urdf produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_fit.py:521: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/homing_repeatability.py:80: public API robot_dashboards.dashboards.homing_repeatability.log consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/belt_calibration.py:120: public API robot_dashboards.dashboards.belt_calibration.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
@@ -869,9 +872,9 @@
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 101 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 121 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 101,
+     "found": 121,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },
@@ -906,11 +909,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main fea05d0",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46650240647",
+     "detail": "test.yml passed on main dfc7327",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46758881697",
      "workflow": "test.yml",
-     "sha": "fea05d0",
-     "at": "2026-12-01T12:50:57Z"
+     "sha": "dfc7327",
+     "at": "2026-12-01T22:21:41Z"
     },
     "conform": {
      "state": "warn",
@@ -924,16 +927,18 @@
      "issues": 4
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/fit/conveyor_model.py:466: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/sim2real/fit/conveyor_model.py:466: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 166 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 167 found, not declared · 0 missing",
      "verified": 35,
-     "found": 166,
+     "found": 167,
      "missing": 0
     },
     "release": {

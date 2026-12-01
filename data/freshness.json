@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T23:03:53+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46765857355",
- "checked": "2026-12-01T23:03:55+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46765857355",
- "graph_generated": "2026-12-01T23:03:22+00:00",
+ "refreshed": "2026-12-01T23:30:35+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46770103590",
+ "checked": "2026-12-01T23:30:35+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46770103590",
+ "graph_generated": "2026-12-01T23:29:51+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "3579f73",
-   "live": "3579f73",
+   "recorded": "5f568f5",
+   "live": "5f568f5",
    "state": "current",
-   "detail": "main is 3579f73"
+   "detail": "main is 5f568f5"
   },
   {
    "id": "pidtuna",
@@ -156,10 +156,10 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "96c22ce",
-   "live": "96c22ce",
+   "recorded": "c006b79",
+   "live": "c006b79",
    "state": "current",
-   "detail": "main is 96c22ce"
+   "detail": "main is c006b79"
   },
   {
    "id": "sim2real",
