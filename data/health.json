@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T03:27:56+00:00",
- "graph_generated": "2026-12-01T03:27:20+00:00",
+ "generated": "2026-12-01T03:56:56+00:00",
+ "graph_generated": "2026-12-01T03:56:25+00:00",
  "checks": [
   {
    "id": "tests",
@@ -853,9 +853,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "55 declared + verified · 62 found, not declared · 0 missing",
+     "detail": "55 declared + verified · 67 found, not declared · 0 missing",
      "verified": 55,
-     "found": 62,
+     "found": 67,
      "missing": 0
     },
     "release": {
@@ -1076,9 +1076,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:472: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:485: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/data_recorder/runs.py:472: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+      "src/data_recorder/runs.py:485: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },
@@ -1378,11 +1378,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main c8ac088",
-     "url": "https://github.com/zacharyyamaoka/robot_sdk_agent/actions/runs/46561522448",
+     "detail": "test.yml passed on main 2fa6402",
+     "url": "https://github.com/zacharyyamaoka/robot_sdk_agent/actions/runs/46568854205",
      "workflow": "test.yml",
-     "sha": "c8ac088",
-     "at": "2026-12-01T02:30:00Z"
+     "sha": "2fa6402",
+     "at": "2026-12-01T03:29:09Z"
     },
     "conform": {
      "state": "pass",

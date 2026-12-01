@@ -1,18 +1,19 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T03:27:58+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46568504629",
- "checked": "2026-12-01T03:27:59+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46568504629",
- "graph_generated": "2026-12-01T03:27:20+00:00",
+ "refreshed": "2026-12-01T03:56:58+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572033284",
+ "checked": "2026-12-01T03:56:58+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572033284",
+ "graph_generated": "2026-12-01T03:56:25+00:00",
  "cadence": {
-  "check_minutes": 10,
+  "check_minutes": 2,
+  "heartbeat_minutes": 30,
   "backstop_minutes": 60,
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 4
  },
  "members": [
@@ -20,10 +21,10 @@
    "id": "robot_sdk",
    "kind": "directory",
    "repo": "robot_sdk",
-   "recorded": "bbab98a",
-   "live": "bbab98a",
+   "recorded": "04a2f5e",
+   "live": "04a2f5e",
    "state": "current",
-   "detail": "main is bbab98a"
+   "detail": "main is 04a2f5e"
   },
   {
    "id": "robot_msgs",
@@ -155,10 +156,10 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "1831aa1",
-   "live": "1831aa1",
+   "recorded": "75a63fa",
+   "live": "75a63fa",
    "state": "current",
-   "detail": "main is 1831aa1"
+   "detail": "main is 75a63fa"
   },
   {
    "id": "sim2real",
@@ -191,10 +192,10 @@
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "97f0baa",
-   "live": "97f0baa",
-   "state": "current",
-   "detail": "main is 97f0baa"
+   "recorded": "243fe84",
+   "live": "48849ed",
+   "state": "stale",
+   "detail": "recorded 243fe84, main is 48849ed"
   },
   {
    "id": "gripper-collision-tuner",
@@ -245,10 +246,10 @@
    "id": "robot_sdk_agent",
    "kind": "agent",
    "repo": "robot_sdk_agent",
-   "recorded": "c8ac088",
-   "live": "c8ac088",
+   "recorded": "2fa6402",
+   "live": "2fa6402",
    "state": "current",
-   "detail": "main is c8ac088"
+   "detail": "main is 2fa6402"
   },
   {
    "id": "trajectory_tracking_agent",

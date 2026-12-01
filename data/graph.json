@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T03:27:20+00:00",
+ "generated": "2026-12-01T03:56:25+00:00",
  "sources": {
-  "robot_sdk": "bbab98a",
+  "robot_sdk": "04a2f5e",
   "robot_msgs": "35a42b3",
   "robot_models": "35f0dff",
   "robot_controllers": "661dfbf",
@@ -17,13 +17,13 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b7c2491",
-  "robot_dashboards": "1831aa1",
+  "robot_dashboards": "75a63fa",
   "sim2real": "6ad9f4d",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "97f0baa",
+  "data_recorder": "243fe84",
   "gripper-collision-tuner": "74d6d65",
-  "robot_sdk_agent": "c8ac088",
+  "robot_sdk_agent": "2fa6402",
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "07ba94b-dirty",
   "robot_fleet": "8f5cbdc",
@@ -736,7 +736,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "39 modules"
+     "evidence": "45 modules"
     }
    ],
    "category": "core",
@@ -8233,6 +8233,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.compare.Run",
    "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:97",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.compare.Run",
+   "kind": "imports",
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:408",
    "public": false,
@@ -8254,7 +8264,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:154",
+   "where": "src/robot_dashboards/dashboard/catalog.py:216",
    "public": false,
    "declared": false,
    "verified": true
@@ -8264,7 +8274,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:154",
+   "where": "src/robot_dashboards/dashboard/catalog.py:216",
    "public": false,
    "declared": false,
    "verified": true
@@ -8275,6 +8285,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.robot_state",
    "where": "src/robot_dashboards/dashboards/robot_state.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:79",
    "public": false,
    "declared": false,
    "verified": true
@@ -8893,6 +8913,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:98",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:409",
    "public": false,
@@ -9094,7 +9124,17 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:156",
+   "where": "src/robot_dashboards/dashboard/catalog.py:218",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -9114,7 +9154,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:156",
+   "where": "src/robot_dashboards/dashboard/catalog.py:218",
    "public": false,
    "declared": false,
    "verified": true
@@ -9163,6 +9203,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
+   "symbol": "robot_dashboards.layouts.usecases",
+   "where": "src/robot_dashboards/layouts/usecases.py:39",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.ServoStateTrajectory",
+   "kind": "imports",
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:115",
    "public": false,
@@ -9174,7 +9224,7 @@
    "type": "robot_msgs.trajectory.Trajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:156",
+   "where": "src/robot_dashboards/dashboard/catalog.py:218",
    "public": false,
    "declared": false,
    "verified": true
@@ -11404,7 +11454,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:472",
+   "where": "src/data_recorder/runs.py:485",
    "public": true,
    "declared": false,
    "verified": true
@@ -12054,18 +12104,18 @@
     "remit": "keep robot-sdk a true, current directory of the robot-* packages, inside the gates (ruler v2, OBJECTIVES.md)",
     "kpi": {
      "name": "max_stale_hours (worst listed repo: hours since the first push the live graph missed)",
-     "value": 0.0,
+     "value": 0.06833333333333333,
      "unit": "h",
      "direction": "down",
      "target": 24,
-     "level": "5 of 10 gates",
+     "level": "3 of 10 gates",
      "level_name": "ruler v2 · live directory",
      "next_gate": "ci_green",
      "on_track": true
     },
     "counter_kpi": {
      "name": "gates failed by the best solution",
-     "value": 5,
+     "value": 7,
      "unit": "gates",
      "owner": "Robot SDK Agent"
     },
@@ -12086,7 +12136,7 @@
      "wandb": null,
      "vault": null
     },
-    "updated_t": 1795581936.5558994
+    "updated_t": 1796095477.9422145
    },
    "one_line": "Keeps robot-sdk a true, current directory of the robot-* packages",
    "summary": "A black-box agent: a frozen scorer measures how stale, true and complete the live robot-sdk directory is (freshness against each repo's main, the declaration lint, coverage of robot_msgs repos, dead links, CI and PyPI health, the live site), and a scored population of refresh mechanisms competes to keep every gate green.",
