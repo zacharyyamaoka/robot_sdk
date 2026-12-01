@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T09:07:32+00:00",
+ "generated": "2026-12-01T18:39:09+00:00",
  "sources": {
-  "robot_sdk": "04a2f5e",
-  "robot_msgs": "9a3ef7a",
-  "robot_models": "35f0dff",
-  "robot_controllers": "661dfbf",
+  "robot_sdk": "a1509b9",
+  "robot_msgs": "e600596",
+  "robot_models": "706cd20",
+  "robot_controllers": "c7d78b5",
   "robot_reach": "6f7f720",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
@@ -13,13 +13,13 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "4faf027",
+  "robot_skills": "76b1da6",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "5741038",
-  "sim2real": "0180edb",
-  "robot_diagnostics": "524f7d5",
+  "robot_dashboards": "da9e138",
+  "sim2real": "fea05d0",
+  "robot_diagnostics": "8cb7c83",
   "like_keras": "dc84781",
   "data_recorder": "132c406",
   "gripper-collision-tuner": "74d6d65",
@@ -45,7 +45,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.12.0",
+   "version": "0.13.0",
    "deps": {
     "required": [],
     "extras": {
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "171 modules"
+     "evidence": "172 modules"
     }
    ],
    "category": "core",
@@ -107,7 +107,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_models",
-     "evidence": "122 modules"
+     "evidence": "123 modules"
     }
    ],
    "category": "core",
@@ -145,13 +145,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "55 modules"
+     "evidence": "56 modules"
     },
     {
      "id": "cpp",
@@ -486,10 +486,10 @@
    "pypi": "robot-skills",
    "repo_url": "https://github.com/zacharyyamaoka/robot_skills",
    "role": "library",
-   "layer": "leaf",
-   "one_line": "Reusable robot skills (pick and place, homing, calibration, system id, recovery, verification) as typed plans; the deployment supplies the executor",
+   "layer": "outer",
+   "one_line": "Everything the robot can do: skills (pick and place, homing, calibration, system id, recovery) as typed plans, and the tasks and missions that compose them as behaviour trees",
    "summary": "Robot operations a script, an operator interface or a behaviour tree can call. Planners return typed plans (robot_msgs.control sequences) for run_sequence / run_hw_sequence; identifiers read the resulting recordings back into fitted values. The robot-specific executor comes from the deployment, so a skill is written once and runs on the twin and the rig.",
-   "use_when": "Writing a robot operation that a behaviour tree or an operator calls: pick and place, homing, calibration, system identification, recovery to ready, speed and tracking checks. Grow a skill here before writing one inside a deployment.",
+   "use_when": "Writing a robot operation that a behaviour tree or an operator calls (a skill: pick and place, homing, calibration, system identification, recovery, speed and tracking checks), or a job composed of skills (a task: PreflightCheck before every script, Bringup, acceptance tests) or a cell goal (a mission). Grow it here before writing one inside a deployment; robot_bt is only the tool that ticks the trees.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_skills",
     "pypi": "https://pypi.org/project/robot-skills/"
@@ -499,7 +499,9 @@
     "required": [
      "robot_msgs"
     ],
-    "extras": {}
+    "extras": {
+     "bt": []
+    }
    },
    "declaration": "robot-sdk.toml",
    "lint": "pass",
@@ -508,7 +510,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "65 modules"
+     "evidence": "113 modules"
     }
    ],
    "category": "core",
@@ -722,13 +724,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "51 modules"
+     "evidence": "53 modules"
     }
    ],
    "category": "core",
@@ -849,7 +851,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_diagnostics",
-     "evidence": "30 modules"
+     "evidence": "32 modules"
     }
    ],
    "category": "core",
@@ -1954,6 +1956,14 @@
    "docs_url": "https://robotmsgs.com/types/robot/RobotConfig/"
   },
   {
+   "id": "robot_msgs.robot.RobotState",
+   "name": "RobotState",
+   "package": "robot_msgs",
+   "module": "robot_msgs.robot",
+   "what": "Component name → that component's state message, e.g",
+   "docs_url": "https://robotmsgs.com/types/robot/RobotState/"
+  },
+  {
    "id": "robot_msgs.sensor.CameraInfo",
    "name": "CameraInfo",
    "package": "robot_msgs",
@@ -2074,6 +2084,14 @@
    "docs_url": "https://robotmsgs.com/types/std/Metrics/"
   },
   {
+   "id": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "name": "ConditionalJointTrajectory",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "A plain `JointTrajectory` (the nominal path) plus triggers and branches, as one message",
+   "docs_url": "https://robotmsgs.com/types/trajectory/ConditionalJointTrajectory/"
+  },
+  {
    "id": "robot_msgs.trajectory.ImageTrajectory",
    "name": "ImageTrajectory",
    "package": "robot_msgs",
@@ -2186,6 +2204,14 @@
    "docs_url": "https://robotmsgs.com/types/trajectory/ServoStateTrajectoryPoint/"
   },
   {
+   "id": "robot_msgs.trajectory.SignalCondition",
+   "name": "SignalCondition",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "A guard as data: ``signals[signal] <op> threshold``, e.g",
+   "docs_url": "https://robotmsgs.com/types/trajectory/SignalCondition/"
+  },
+  {
    "id": "robot_msgs.trajectory.Trajectory",
    "name": "Trajectory",
    "package": "robot_msgs",
@@ -2194,12 +2220,28 @@
    "docs_url": "https://robotmsgs.com/types/trajectory/Trajectory/"
   },
   {
+   "id": "robot_msgs.trajectory.TrajectoryBranch",
+   "name": "TrajectoryBranch",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "A decision point: at `at_s` on the owner's clock, if `condition` holds, switch to `then`",
+   "docs_url": "https://robotmsgs.com/types/trajectory/TrajectoryBranch/"
+  },
+  {
    "id": "robot_msgs.trajectory.TrajectoryPoint",
    "name": "TrajectoryPoint",
    "package": "robot_msgs",
    "module": "robot_msgs.trajectory",
    "what": "One sample: its time and the value of every per-sample field at that time",
    "docs_url": "https://robotmsgs.com/types/trajectory/TrajectoryPoint/"
+  },
+  {
+   "id": "robot_msgs.trajectory.TrajectoryTrigger",
+   "name": "TrajectoryTrigger",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "An event the controller emits when its owner's clock crosses `at_s` (the camera's ``clear_view``, the ``release`` decision)",
+   "docs_url": "https://robotmsgs.com/types/trajectory/TrajectoryTrigger/"
   },
   {
    "id": "robot_msgs.trajectory.WrenchTrajectory",
@@ -2296,14 +2338,6 @@
    "module": "robot_msgs.robot",
    "what": "The static arguments of a skill for one robot",
    "docs_url": null
-  },
-  {
-   "id": "robot_msgs.robot.RobotState",
-   "name": "RobotState",
-   "package": "robot_msgs",
-   "module": "robot_msgs.robot",
-   "what": "Component name → that component's state message, e.g",
-   "docs_url": "https://robotmsgs.com/types/robot/RobotState/"
   }
  ],
  "uses": [
@@ -3161,6 +3195,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.tick",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:346",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3251,6 +3295,26 @@
    "package": "robot_controllers",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.tick",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:345",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.__call__",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:119",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3309,11 +3373,51 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.predicted_state",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:314",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_controllers.bench.plant",
    "where": "src/robot_controllers/bench/plant.py:36",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:237",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.replace_input",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:253",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.splice",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:258",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -3335,6 +3439,56 @@
    "where": "src/robot_controllers/bench/targets.py:225",
    "public": true,
    "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.Branch.trajectory",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:92",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:201",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:237",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.replace_input",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:253",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.splice",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:258",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -3464,6 +3618,46 @@
    "symbol": "robot_controllers.registry",
    "where": "src/robot_controllers/registry.py:10",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.SignalCondition",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.condition",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:117",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.TrajectoryBranch",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:288",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.TrajectoryBranch",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.branch_from_message",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:128",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.TrajectoryTrigger",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.trigger_from_message",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:123",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -4130,9 +4324,29 @@
   {
    "package": "robot_skills",
    "type": "robot_msgs.behavior.BTState",
+   "kind": "consumes",
+   "symbol": "robot_skills.tasks.bringup.collision_scene_is_verified",
+   "where": "src/robot_skills/tasks/bringup.py:59",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.behavior.BTState",
+   "kind": "consumes",
+   "symbol": "robot_skills.tasks.bringup.run_bringup",
+   "where": "src/robot_skills/tasks/bringup.py:22",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Capture",
    "kind": "imports",
-   "symbol": "robot_skills.tasks.acceptance.run",
-   "where": "src/robot_skills/tasks/acceptance/run.py:200",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -4141,8 +4355,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:44",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -4151,8 +4365,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:38",
    "public": false,
    "declared": false,
    "verified": true
@@ -4161,8 +4375,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:38",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:37",
    "public": false,
    "declared": false,
    "verified": true
@@ -4171,8 +4385,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:37",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4181,18 +4395,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:36",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.control.Capture",
-   "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4201,8 +4405,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Command",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.mass_id.mass_id_sequence",
-   "where": "src/robot_skills/system_id/mass_id.py:62",
+   "symbol": "robot_skills.skills.system_id.mass_id.mass_id_sequence",
+   "where": "src/robot_skills/skills/system_id/mass_id.py:62",
    "public": true,
    "declared": true,
    "verified": true
@@ -4211,8 +4415,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:44",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -4221,8 +4425,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:34",
+   "symbol": "robot_skills.skills.calibrate.belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -4231,8 +4435,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -4241,8 +4445,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:83",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:83",
    "public": false,
    "declared": false,
    "verified": true
@@ -4251,8 +4455,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.home.pendulum",
-   "where": "src/robot_skills/home/pendulum.py:147",
+   "symbol": "robot_skills.skills.home.pendulum",
+   "where": "src/robot_skills/skills/home/pendulum.py:147",
    "public": false,
    "declared": false,
    "verified": true
@@ -4261,8 +4465,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:37",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:37",
    "public": false,
    "declared": false,
    "verified": true
@@ -4271,8 +4475,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:36",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4281,8 +4485,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:42",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
    "public": false,
    "declared": false,
    "verified": true
@@ -4291,8 +4495,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.place",
-   "where": "src/robot_skills/pick_place/claw/place.py:87",
+   "symbol": "robot_skills.skills.pick_place.claw.place",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:87",
    "public": false,
    "declared": false,
    "verified": true
@@ -4301,8 +4505,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4311,8 +4515,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.recover.five_bar.fold_escape",
-   "where": "src/robot_skills/recover/five_bar/fold_escape.py:68",
+   "symbol": "robot_skills.skills.recover.five_bar.fold_escape",
+   "where": "src/robot_skills/skills/recover/five_bar/fold_escape.py:68",
    "public": false,
    "declared": false,
    "verified": true
@@ -4321,8 +4525,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:66",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -4331,8 +4535,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.backlash",
-   "where": "src/robot_skills/system_id/backlash.py:28",
+   "symbol": "robot_skills.skills.system_id.backlash",
+   "where": "src/robot_skills/skills/system_id/backlash.py:28",
    "public": false,
    "declared": false,
    "verified": true
@@ -4341,8 +4545,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.detents",
-   "where": "src/robot_skills/system_id/detents.py:31",
+   "symbol": "robot_skills.skills.system_id.detents",
+   "where": "src/robot_skills/skills/system_id/detents.py:31",
    "public": false,
    "declared": false,
    "verified": true
@@ -4351,8 +4555,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.limit_probe",
-   "where": "src/robot_skills/system_id/limit_probe.py:45",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -4361,8 +4565,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.self_weigh",
-   "where": "src/robot_skills/system_id/self_weigh.py:36",
+   "symbol": "robot_skills.skills.system_id.self_weigh",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4371,8 +4575,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.servo_id",
-   "where": "src/robot_skills/system_id/servo_id.py:14",
+   "symbol": "robot_skills.skills.system_id.servo_id",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:14",
    "public": false,
    "declared": false,
    "verified": true
@@ -4381,8 +4585,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.thermal",
-   "where": "src/robot_skills/system_id/thermal.py:27",
+   "symbol": "robot_skills.skills.system_id.thermal",
+   "where": "src/robot_skills/skills/system_id/thermal.py:27",
    "public": false,
    "declared": false,
    "verified": true
@@ -4391,8 +4595,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
-   "symbol": "robot_skills.transforms.retime",
-   "where": "src/robot_skills/transforms/retime.py:35",
+   "symbol": "robot_skills.skills.transforms.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:35",
    "public": false,
    "declared": false,
    "verified": true
@@ -4401,8 +4605,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.detents",
-   "where": "src/robot_skills/system_id/detents.py:31",
+   "symbol": "robot_skills.skills.system_id.detents",
+   "where": "src/robot_skills/skills/system_id/detents.py:31",
    "public": false,
    "declared": false,
    "verified": true
@@ -4411,8 +4615,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.mass_id",
-   "where": "src/robot_skills/system_id/mass_id.py:32",
+   "symbol": "robot_skills.skills.system_id.mass_id",
+   "where": "src/robot_skills/skills/system_id/mass_id.py:32",
    "public": false,
    "declared": false,
    "verified": true
@@ -4421,8 +4625,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.thermal",
-   "where": "src/robot_skills/system_id/thermal.py:27",
+   "symbol": "robot_skills.skills.system_id.thermal",
+   "where": "src/robot_skills/skills/system_id/thermal.py:27",
    "public": false,
    "declared": false,
    "verified": true
@@ -4431,8 +4635,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.EffortStall",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:111",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
    "public": false,
    "declared": false,
    "verified": true
@@ -4441,8 +4645,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.EffortStall",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.place",
-   "where": "src/robot_skills/pick_place/claw/place.py:140",
+   "symbol": "robot_skills.skills.pick_place.claw.place",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:140",
    "public": false,
    "declared": false,
    "verified": true
@@ -4451,8 +4655,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.EffortStall",
    "kind": "imports",
-   "symbol": "robot_skills.transforms.retime",
-   "where": "src/robot_skills/transforms/retime.py:34",
+   "symbol": "robot_skills.skills.transforms.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -4461,8 +4665,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:44",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -4471,8 +4675,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -4481,8 +4685,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:37",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:37",
    "public": false,
    "declared": false,
    "verified": true
@@ -4491,8 +4695,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:36",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4501,8 +4705,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:42",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
    "public": false,
    "declared": false,
    "verified": true
@@ -4511,8 +4715,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4521,8 +4725,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:65",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:65",
    "public": false,
    "declared": false,
    "verified": true
@@ -4531,8 +4735,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.backlash",
-   "where": "src/robot_skills/system_id/backlash.py:28",
+   "symbol": "robot_skills.skills.system_id.backlash",
+   "where": "src/robot_skills/skills/system_id/backlash.py:28",
    "public": false,
    "declared": false,
    "verified": true
@@ -4541,8 +4745,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.detents",
-   "where": "src/robot_skills/system_id/detents.py:31",
+   "symbol": "robot_skills.skills.system_id.detents",
+   "where": "src/robot_skills/skills/system_id/detents.py:31",
    "public": false,
    "declared": false,
    "verified": true
@@ -4551,8 +4755,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.limit_probe",
-   "where": "src/robot_skills/system_id/limit_probe.py:45",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -4561,8 +4765,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.self_weigh",
-   "where": "src/robot_skills/system_id/self_weigh.py:36",
+   "symbol": "robot_skills.skills.system_id.self_weigh",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4571,8 +4775,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.servo_id",
-   "where": "src/robot_skills/system_id/servo_id.py:82",
+   "symbol": "robot_skills.skills.system_id.servo_id",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:82",
    "public": false,
    "declared": false,
    "verified": true
@@ -4581,8 +4785,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.FailWhen",
    "kind": "produces",
-   "symbol": "robot_skills.conditions.arm_safety.admission_guards",
-   "where": "src/robot_skills/conditions/arm_safety.py:44",
+   "symbol": "robot_skills.skills.conditions.arm_safety.admission_guards",
+   "where": "src/robot_skills/skills/conditions/arm_safety.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -4591,8 +4795,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.FailWhen",
    "kind": "produces",
-   "symbol": "robot_skills.conditions.collision.collision_guard",
-   "where": "src/robot_skills/conditions/collision.py:40",
+   "symbol": "robot_skills.skills.conditions.collision.collision_guard",
+   "where": "src/robot_skills/skills/conditions/collision.py:40",
    "public": true,
    "declared": true,
    "verified": true
@@ -4601,8 +4805,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.FailWhen",
    "kind": "produces",
-   "symbol": "robot_skills.conditions.slip.slip_watch",
-   "where": "src/robot_skills/conditions/slip.py:18",
+   "symbol": "robot_skills.skills.conditions.slip.slip_watch",
+   "where": "src/robot_skills/skills/conditions/slip.py:18",
    "public": true,
    "declared": true,
    "verified": true
@@ -4611,8 +4815,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.FailWhen",
    "kind": "produces",
-   "symbol": "robot_skills.conditions.tracking_fault.tracking_fault",
-   "where": "src/robot_skills/conditions/tracking_fault.py:24",
+   "symbol": "robot_skills.skills.conditions.tracking_fault.tracking_fault",
+   "where": "src/robot_skills/skills/conditions/tracking_fault.py:24",
    "public": true,
    "declared": true,
    "verified": true
@@ -4621,8 +4825,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.FollowEnded",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:66",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -4631,8 +4835,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.hover.aim_j2_detent",
-   "where": "src/robot_skills/pick_place/hover.py:146",
+   "symbol": "robot_skills.skills.pick_place.hover.aim_j2_detent",
+   "where": "src/robot_skills/skills/pick_place/hover.py:146",
    "public": true,
    "declared": true,
    "verified": true
@@ -4641,8 +4845,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.calibrate.aruco_check.aruco_check_sequence",
-   "where": "src/robot_skills/calibrate/aruco_check.py:38",
+   "symbol": "robot_skills.skills.calibrate.aruco_check.aruco_check_sequence",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:38",
    "public": true,
    "declared": true,
    "verified": true
@@ -4651,8 +4855,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.calibrate.kinematic.kinematic_calibration_sequence",
-   "where": "src/robot_skills/calibrate/kinematic.py:36",
+   "symbol": "robot_skills.skills.calibrate.kinematic.kinematic_calibration_sequence",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:36",
    "public": true,
    "declared": true,
    "verified": true
@@ -4661,8 +4865,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.home.sign_check.sign_check_sequence",
-   "where": "src/robot_skills/home/sign_check.py:35",
+   "symbol": "robot_skills.skills.home.sign_check.sign_check_sequence",
+   "where": "src/robot_skills/skills/home/sign_check.py:35",
    "public": true,
    "declared": true,
    "verified": true
@@ -4671,8 +4875,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.home.turn_resolution.crank_probe_sequence",
-   "where": "src/robot_skills/home/turn_resolution.py:30",
+   "symbol": "robot_skills.skills.home.turn_resolution.crank_probe_sequence",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:30",
    "public": true,
    "declared": true,
    "verified": true
@@ -4681,8 +4885,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.hover.aim_j2_detent",
-   "where": "src/robot_skills/pick_place/hover.py:147",
+   "symbol": "robot_skills.skills.pick_place.hover.aim_j2_detent",
+   "where": "src/robot_skills/skills/pick_place/hover.py:147",
    "public": true,
    "declared": true,
    "verified": true
@@ -4691,8 +4895,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.hover.hover_sequence",
-   "where": "src/robot_skills/pick_place/hover.py:31",
+   "symbol": "robot_skills.skills.pick_place.hover.hover_sequence",
+   "where": "src/robot_skills/skills/pick_place/hover.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -4701,8 +4905,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwStep",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:44",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -4711,8 +4915,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwStep",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -4721,8 +4925,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwStep",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:38",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:38",
    "public": false,
    "declared": false,
    "verified": true
@@ -4731,8 +4935,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwStep",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:37",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:37",
    "public": false,
    "declared": false,
    "verified": true
@@ -4741,8 +4945,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwStep",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:36",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4751,8 +4955,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwStep",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4761,8 +4965,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.InCollision",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:34",
+   "symbol": "robot_skills.skills.calibrate.belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -4771,8 +4975,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.InCollision",
    "kind": "imports",
-   "symbol": "robot_skills.conditions.collision",
-   "where": "src/robot_skills/conditions/collision.py:42",
+   "symbol": "robot_skills.skills.conditions.collision",
+   "where": "src/robot_skills/skills/conditions/collision.py:42",
    "public": false,
    "declared": false,
    "verified": true
@@ -4781,8 +4985,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.InCollision",
    "kind": "imports",
-   "symbol": "robot_skills.transforms.retime",
-   "where": "src/robot_skills/transforms/retime.py:35",
+   "symbol": "robot_skills.skills.transforms.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:35",
    "public": false,
    "declared": false,
    "verified": true
@@ -4791,8 +4995,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:44",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -4801,8 +5005,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:33",
+   "symbol": "robot_skills.skills.calibrate.belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:33",
    "public": false,
    "declared": false,
    "verified": true
@@ -4811,8 +5015,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -4821,8 +5025,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:83",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:83",
    "public": false,
    "declared": false,
    "verified": true
@@ -4831,8 +5035,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:37",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:37",
    "public": false,
    "declared": false,
    "verified": true
@@ -4841,8 +5045,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:36",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4851,8 +5055,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:110",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -4861,8 +5065,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.place",
-   "where": "src/robot_skills/pick_place/claw/place.py:86",
+   "symbol": "robot_skills.skills.pick_place.claw.place",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:86",
    "public": false,
    "declared": false,
    "verified": true
@@ -4871,8 +5075,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4881,8 +5085,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.recover.five_bar.fold_escape",
-   "where": "src/robot_skills/recover/five_bar/fold_escape.py:68",
+   "symbol": "robot_skills.skills.recover.five_bar.fold_escape",
+   "where": "src/robot_skills/skills/recover/five_bar/fold_escape.py:68",
    "public": false,
    "declared": false,
    "verified": true
@@ -4891,8 +5095,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:64",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:64",
    "public": false,
    "declared": false,
    "verified": true
@@ -4901,8 +5105,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.backlash",
-   "where": "src/robot_skills/system_id/backlash.py:27",
+   "symbol": "robot_skills.skills.system_id.backlash",
+   "where": "src/robot_skills/skills/system_id/backlash.py:27",
    "public": false,
    "declared": false,
    "verified": true
@@ -4911,8 +5115,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.delay_probe",
-   "where": "src/robot_skills/system_id/delay_probe.py:31",
+   "symbol": "robot_skills.skills.system_id.delay_probe",
+   "where": "src/robot_skills/skills/system_id/delay_probe.py:31",
    "public": false,
    "declared": false,
    "verified": true
@@ -4921,8 +5125,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.detents",
-   "where": "src/robot_skills/system_id/detents.py:30",
+   "symbol": "robot_skills.skills.system_id.detents",
+   "where": "src/robot_skills/skills/system_id/detents.py:30",
    "public": false,
    "declared": false,
    "verified": true
@@ -4931,8 +5135,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.limit_probe",
-   "where": "src/robot_skills/system_id/limit_probe.py:44",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -4941,8 +5145,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.mass_id",
-   "where": "src/robot_skills/system_id/mass_id.py:31",
+   "symbol": "robot_skills.skills.system_id.mass_id",
+   "where": "src/robot_skills/skills/system_id/mass_id.py:31",
    "public": false,
    "declared": false,
    "verified": true
@@ -4951,8 +5155,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.self_weigh",
-   "where": "src/robot_skills/system_id/self_weigh.py:36",
+   "symbol": "robot_skills.skills.system_id.self_weigh",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -4961,8 +5165,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.servo_id",
-   "where": "src/robot_skills/system_id/servo_id.py:81",
+   "symbol": "robot_skills.skills.system_id.servo_id",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:81",
    "public": false,
    "declared": false,
    "verified": true
@@ -4971,8 +5175,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.hover.aim_j2_detent",
-   "where": "src/robot_skills/pick_place/hover.py:146",
+   "symbol": "robot_skills.skills.pick_place.hover.aim_j2_detent",
+   "where": "src/robot_skills/skills/pick_place/hover.py:146",
    "public": true,
    "declared": true,
    "verified": true
@@ -4981,8 +5185,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "consumes",
-   "symbol": "robot_skills.transforms.retime.retime",
-   "where": "src/robot_skills/transforms/retime.py:14",
+   "symbol": "robot_skills.skills.transforms.retime.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:14",
    "public": true,
    "declared": true,
    "verified": true
@@ -4991,8 +5195,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.calibrate.belt_plane.belt_plane_sequence",
-   "where": "src/robot_skills/calibrate/belt_plane.py:29",
+   "symbol": "robot_skills.skills.calibrate.belt_plane.belt_plane_sequence",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -5001,8 +5205,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.calibrate.kinematic.kinematic_calibration_sequence",
-   "where": "src/robot_skills/calibrate/kinematic.py:36",
+   "symbol": "robot_skills.skills.calibrate.kinematic.kinematic_calibration_sequence",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:36",
    "public": true,
    "declared": true,
    "verified": true
@@ -5011,8 +5215,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.home.hardstops.claw.HomeClawStops.__call__",
-   "where": "src/robot_skills/home/hardstops/claw.py:54",
+   "symbol": "robot_skills.skills.home.hardstops.claw.HomeClawStops.__call__",
+   "where": "src/robot_skills/skills/home/hardstops/claw.py:54",
    "public": true,
    "declared": true,
    "verified": true
@@ -5021,8 +5225,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.home.hardstops.joints.HomeHardstops.__call__",
-   "where": "src/robot_skills/home/hardstops/joints.py:118",
+   "symbol": "robot_skills.skills.home.hardstops.joints.HomeHardstops.__call__",
+   "where": "src/robot_skills/skills/home/hardstops/joints.py:118",
    "public": true,
    "declared": true,
    "verified": true
@@ -5031,8 +5235,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.home.pendulum.HomePendulumBottom.__call__",
-   "where": "src/robot_skills/home/pendulum.py:143",
+   "symbol": "robot_skills.skills.home.pendulum.HomePendulumBottom.__call__",
+   "where": "src/robot_skills/skills/home/pendulum.py:143",
    "public": true,
    "declared": true,
    "verified": true
@@ -5041,8 +5245,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.claw.cycle.claw_cycle_sequence",
-   "where": "src/robot_skills/pick_place/claw/cycle.py:25",
+   "symbol": "robot_skills.skills.pick_place.claw.cycle.claw_cycle_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/cycle.py:25",
    "public": true,
    "declared": true,
    "verified": true
@@ -5051,8 +5255,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:32",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:32",
    "public": true,
    "declared": true,
    "verified": true
@@ -5061,8 +5265,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.claw.place.place_sequence",
-   "where": "src/robot_skills/pick_place/claw/place.py:44",
+   "symbol": "robot_skills.skills.pick_place.claw.place.place_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -5071,8 +5275,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.hover.aim_j2_detent",
-   "where": "src/robot_skills/pick_place/hover.py:147",
+   "symbol": "robot_skills.skills.pick_place.hover.aim_j2_detent",
+   "where": "src/robot_skills/skills/pick_place/hover.py:147",
    "public": true,
    "declared": true,
    "verified": true
@@ -5081,8 +5285,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.recover.base.Recover.__call__",
-   "where": "src/robot_skills/recover/base.py:21",
+   "symbol": "robot_skills.skills.recover.base.Recover.__call__",
+   "where": "src/robot_skills/skills/recover/base.py:21",
    "public": true,
    "declared": true,
    "verified": true
@@ -5091,8 +5295,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.recover.five_bar.fold_escape.FoldEscape.__call__",
-   "where": "src/robot_skills/recover/five_bar/fold_escape.py:67",
+   "symbol": "robot_skills.skills.recover.five_bar.fold_escape.FoldEscape.__call__",
+   "where": "src/robot_skills/skills/recover/five_bar/fold_escape.py:67",
    "public": true,
    "declared": true,
    "verified": true
@@ -5101,8 +5305,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.recover.return_to_ready.ReturnToReady.__call__",
-   "where": "src/robot_skills/recover/return_to_ready.py:63",
+   "symbol": "robot_skills.skills.recover.return_to_ready.ReturnToReady.__call__",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:63",
    "public": true,
    "declared": true,
    "verified": true
@@ -5111,8 +5315,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.backlash.backlash_sequence",
-   "where": "src/robot_skills/system_id/backlash.py:25",
+   "symbol": "robot_skills.skills.system_id.backlash.backlash_sequence",
+   "where": "src/robot_skills/skills/system_id/backlash.py:25",
    "public": true,
    "declared": true,
    "verified": true
@@ -5121,8 +5325,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.delay_probe.delay_probe_sequence",
-   "where": "src/robot_skills/system_id/delay_probe.py:29",
+   "symbol": "robot_skills.skills.system_id.delay_probe.delay_probe_sequence",
+   "where": "src/robot_skills/skills/system_id/delay_probe.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -5131,8 +5335,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.detents.detent_sweep_sequence",
-   "where": "src/robot_skills/system_id/detents.py:28",
+   "symbol": "robot_skills.skills.system_id.detents.detent_sweep_sequence",
+   "where": "src/robot_skills/skills/system_id/detents.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -5141,8 +5345,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.limit_probe.limit_probe_sequence",
-   "where": "src/robot_skills/system_id/limit_probe.py:42",
+   "symbol": "robot_skills.skills.system_id.limit_probe.limit_probe_sequence",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:42",
    "public": true,
    "declared": true,
    "verified": true
@@ -5151,8 +5355,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.mass_id.mass_id_sequence",
-   "where": "src/robot_skills/system_id/mass_id.py:91",
+   "symbol": "robot_skills.skills.system_id.mass_id.mass_id_sequence",
+   "where": "src/robot_skills/skills/system_id/mass_id.py:91",
    "public": true,
    "declared": true,
    "verified": true
@@ -5161,8 +5365,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.self_weigh.weigh_sequence",
-   "where": "src/robot_skills/system_id/self_weigh.py:34",
+   "symbol": "robot_skills.skills.system_id.self_weigh.weigh_sequence",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:34",
    "public": true,
    "declared": true,
    "verified": true
@@ -5171,8 +5375,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.servo_id.servo_id_sequences",
-   "where": "src/robot_skills/system_id/servo_id.py:31",
+   "symbol": "robot_skills.skills.system_id.servo_id.servo_id_sequences",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -5181,8 +5385,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.system_id.thermal.thermal_sequence",
-   "where": "src/robot_skills/system_id/thermal.py:24",
+   "symbol": "robot_skills.skills.system_id.thermal.thermal_sequence",
+   "where": "src/robot_skills/skills/system_id/thermal.py:24",
    "public": true,
    "declared": true,
    "verified": true
@@ -5191,8 +5395,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.transforms.retime.retime",
-   "where": "src/robot_skills/transforms/retime.py:14",
+   "symbol": "robot_skills.skills.transforms.retime.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:14",
    "public": true,
    "declared": true,
    "verified": true
@@ -5201,8 +5405,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.verify.speed_ladder.speed_ladder_sequences",
-   "where": "src/robot_skills/verify/speed_ladder.py:45",
+   "symbol": "robot_skills.skills.verify.speed_ladder.speed_ladder_sequences",
+   "where": "src/robot_skills/skills/verify/speed_ladder.py:45",
    "public": true,
    "declared": true,
    "verified": true
@@ -5211,8 +5415,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
-   "symbol": "robot_skills.verify.tracking_check.tracking_check_sequence",
-   "where": "src/robot_skills/verify/tracking_check.py:22",
+   "symbol": "robot_skills.skills.verify.tracking_check.tracking_check_sequence",
+   "where": "src/robot_skills/skills/verify/tracking_check.py:22",
    "public": true,
    "declared": true,
    "verified": true
@@ -5221,8 +5425,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandStep",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:190",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:190",
    "public": false,
    "declared": false,
    "verified": true
@@ -5231,8 +5435,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommandStep",
    "kind": "imports",
-   "symbol": "robot_skills.transforms.retime",
-   "where": "src/robot_skills/transforms/retime.py:34",
+   "symbol": "robot_skills.skills.transforms.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -5241,8 +5445,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:34",
+   "symbol": "robot_skills.skills.calibrate.belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -5251,8 +5455,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -5261,8 +5465,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:83",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:83",
    "public": false,
    "declared": false,
    "verified": true
@@ -5271,8 +5475,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:111",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
    "public": false,
    "declared": false,
    "verified": true
@@ -5281,8 +5485,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.place",
-   "where": "src/robot_skills/pick_place/claw/place.py:87",
+   "symbol": "robot_skills.skills.pick_place.claw.place",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:87",
    "public": false,
    "declared": false,
    "verified": true
@@ -5291,8 +5495,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -5301,8 +5505,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.recover.five_bar.fold_escape",
-   "where": "src/robot_skills/recover/five_bar/fold_escape.py:68",
+   "symbol": "robot_skills.skills.recover.five_bar.fold_escape",
+   "where": "src/robot_skills/skills/recover/five_bar/fold_escape.py:68",
    "public": false,
    "declared": false,
    "verified": true
@@ -5311,8 +5515,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:65",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:65",
    "public": false,
    "declared": false,
    "verified": true
@@ -5321,8 +5525,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:34",
+   "symbol": "robot_skills.skills.calibrate.belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -5331,8 +5535,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:83",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:83",
    "public": false,
    "declared": false,
    "verified": true
@@ -5341,8 +5545,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.home.pendulum",
-   "where": "src/robot_skills/home/pendulum.py:147",
+   "symbol": "robot_skills.skills.home.pendulum",
+   "where": "src/robot_skills/skills/home/pendulum.py:147",
    "public": false,
    "declared": false,
    "verified": true
@@ -5351,8 +5555,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:139",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:139",
    "public": false,
    "declared": false,
    "verified": true
@@ -5361,8 +5565,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.place",
-   "where": "src/robot_skills/pick_place/claw/place.py:140",
+   "symbol": "robot_skills.skills.pick_place.claw.place",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:140",
    "public": false,
    "declared": false,
    "verified": true
@@ -5371,8 +5575,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:66",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -5381,8 +5585,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.backlash",
-   "where": "src/robot_skills/system_id/backlash.py:28",
+   "symbol": "robot_skills.skills.system_id.backlash",
+   "where": "src/robot_skills/skills/system_id/backlash.py:28",
    "public": false,
    "declared": false,
    "verified": true
@@ -5391,8 +5595,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.detents",
-   "where": "src/robot_skills/system_id/detents.py:31",
+   "symbol": "robot_skills.skills.system_id.detents",
+   "where": "src/robot_skills/skills/system_id/detents.py:31",
    "public": false,
    "declared": false,
    "verified": true
@@ -5401,8 +5605,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.limit_probe",
-   "where": "src/robot_skills/system_id/limit_probe.py:45",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -5411,8 +5615,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Record",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.self_weigh",
-   "where": "src/robot_skills/system_id/self_weigh.py:36",
+   "symbol": "robot_skills.skills.system_id.self_weigh",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -5421,8 +5625,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Recording",
    "kind": "consumes",
-   "symbol": "robot_skills.calibrate.aruco_check.identify_as_built",
-   "where": "src/robot_skills/calibrate/aruco_check.py:196",
+   "symbol": "robot_skills.skills.calibrate.aruco_check.identify_as_built",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:196",
    "public": true,
    "declared": true,
    "verified": true
@@ -5431,8 +5635,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Recording",
    "kind": "consumes",
-   "symbol": "robot_skills.home.sign_check.identify_sign",
-   "where": "src/robot_skills/home/sign_check.py:101",
+   "symbol": "robot_skills.skills.home.sign_check.identify_sign",
+   "where": "src/robot_skills/skills/home/sign_check.py:101",
    "public": true,
    "declared": true,
    "verified": true
@@ -5441,8 +5645,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Recording",
    "kind": "consumes",
-   "symbol": "robot_skills.home.turn_resolution.identify_turns",
-   "where": "src/robot_skills/home/turn_resolution.py:80",
+   "symbol": "robot_skills.skills.home.turn_resolution.identify_turns",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:80",
    "public": true,
    "declared": true,
    "verified": true
@@ -5451,8 +5655,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Recording",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.hover.identify_hover",
-   "where": "src/robot_skills/pick_place/hover.py:101",
+   "symbol": "robot_skills.skills.pick_place.hover.identify_hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:101",
    "public": true,
    "declared": true,
    "verified": true
@@ -5461,8 +5665,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.calibrate.belt_plane.identify_belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:116",
+   "symbol": "robot_skills.skills.calibrate.belt_plane.identify_belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:116",
    "public": true,
    "declared": true,
    "verified": true
@@ -5471,8 +5675,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.home.hardstops.claw.identify_claw",
-   "where": "src/robot_skills/home/hardstops/claw.py:87",
+   "symbol": "robot_skills.skills.home.hardstops.claw.identify_claw",
+   "where": "src/robot_skills/skills/home/hardstops/claw.py:87",
    "public": true,
    "declared": true,
    "verified": true
@@ -5481,8 +5685,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.cycle.identify_bus_stops",
-   "where": "src/robot_skills/pick_place/claw/cycle.py:71",
+   "symbol": "robot_skills.skills.pick_place.claw.cycle.identify_bus_stops",
+   "where": "src/robot_skills/skills/pick_place/claw/cycle.py:71",
    "public": true,
    "declared": true,
    "verified": true
@@ -5491,8 +5695,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.grasp.identify_grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:203",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp.identify_grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:203",
    "public": true,
    "declared": true,
    "verified": true
@@ -5501,8 +5705,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.identify_release",
-   "where": "src/robot_skills/pick_place/claw/place.py:203",
+   "symbol": "robot_skills.skills.pick_place.claw.place.identify_release",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:203",
    "public": true,
    "declared": true,
    "verified": true
@@ -5511,8 +5715,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.recover.return_to_ready.at_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:159",
+   "symbol": "robot_skills.skills.recover.return_to_ready.at_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:159",
    "public": true,
    "declared": true,
    "verified": true
@@ -5521,8 +5725,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.backlash.identify_backlash",
-   "where": "src/robot_skills/system_id/backlash.py:55",
+   "symbol": "robot_skills.skills.system_id.backlash.identify_backlash",
+   "where": "src/robot_skills/skills/system_id/backlash.py:55",
    "public": true,
    "declared": true,
    "verified": true
@@ -5531,8 +5735,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.delay_probe.identify_delay",
-   "where": "src/robot_skills/system_id/delay_probe.py:113",
+   "symbol": "robot_skills.skills.system_id.delay_probe.identify_delay",
+   "where": "src/robot_skills/skills/system_id/delay_probe.py:113",
    "public": true,
    "declared": true,
    "verified": true
@@ -5541,8 +5745,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.detents.identify_detents",
-   "where": "src/robot_skills/system_id/detents.py:76",
+   "symbol": "robot_skills.skills.system_id.detents.identify_detents",
+   "where": "src/robot_skills/skills/system_id/detents.py:76",
    "public": true,
    "declared": true,
    "verified": true
@@ -5551,8 +5755,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.limit_probe.identify_limits",
-   "where": "src/robot_skills/system_id/limit_probe.py:157",
+   "symbol": "robot_skills.skills.system_id.limit_probe.identify_limits",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:157",
    "public": true,
    "declared": true,
    "verified": true
@@ -5561,8 +5765,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.self_weigh.identify_payload",
-   "where": "src/robot_skills/system_id/self_weigh.py:126",
+   "symbol": "robot_skills.skills.system_id.self_weigh.identify_payload",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:126",
    "public": true,
    "declared": true,
    "verified": true
@@ -5571,8 +5775,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.servo_id.identify_servo",
-   "where": "src/robot_skills/system_id/servo_id.py:115",
+   "symbol": "robot_skills.skills.system_id.servo_id.identify_servo",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:115",
    "public": true,
    "declared": true,
    "verified": true
@@ -5581,8 +5785,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.thermal.identify_thermal",
-   "where": "src/robot_skills/system_id/thermal.py:51",
+   "symbol": "robot_skills.skills.system_id.thermal.identify_thermal",
+   "where": "src/robot_skills/skills/system_id/thermal.py:51",
    "public": true,
    "declared": true,
    "verified": true
@@ -5591,8 +5795,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.verify.speed_ladder.identify_rung",
-   "where": "src/robot_skills/verify/speed_ladder.py:88",
+   "symbol": "robot_skills.skills.verify.speed_ladder.identify_rung",
+   "where": "src/robot_skills/skills/verify/speed_ladder.py:88",
    "public": true,
    "declared": true,
    "verified": true
@@ -5601,8 +5805,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
-   "symbol": "robot_skills.verify.tracking_check.identify_tracking",
-   "where": "src/robot_skills/verify/tracking_check.py:81",
+   "symbol": "robot_skills.skills.verify.tracking_check.identify_tracking",
+   "where": "src/robot_skills/skills/verify/tracking_check.py:81",
    "public": true,
    "declared": true,
    "verified": true
@@ -5611,8 +5815,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.delay_probe.identify_delay",
-   "where": "src/robot_skills/system_id/delay_probe.py:113",
+   "symbol": "robot_skills.skills.system_id.delay_probe.identify_delay",
+   "where": "src/robot_skills/skills/system_id/delay_probe.py:113",
    "public": true,
    "declared": true,
    "verified": true
@@ -5621,8 +5825,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.thermal.identify_thermal",
-   "where": "src/robot_skills/system_id/thermal.py:51",
+   "symbol": "robot_skills.skills.system_id.thermal.identify_thermal",
+   "where": "src/robot_skills/skills/system_id/thermal.py:51",
    "public": true,
    "declared": true,
    "verified": true
@@ -5631,8 +5835,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.ServoState",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.servo_id",
-   "where": "src/robot_skills/system_id/servo_id.py:16",
+   "symbol": "robot_skills.skills.system_id.servo_id",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:16",
    "public": false,
    "declared": false,
    "verified": true
@@ -5641,8 +5845,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:44",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -5651,8 +5855,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:18",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
    "declared": false,
    "verified": true
@@ -5661,8 +5865,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:83",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:83",
    "public": false,
    "declared": false,
    "verified": true
@@ -5671,8 +5875,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.home.pendulum",
-   "where": "src/robot_skills/home/pendulum.py:146",
+   "symbol": "robot_skills.skills.home.pendulum",
+   "where": "src/robot_skills/skills/home/pendulum.py:146",
    "public": false,
    "declared": false,
    "verified": true
@@ -5681,8 +5885,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:37",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:37",
    "public": false,
    "declared": false,
    "verified": true
@@ -5691,8 +5895,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:36",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -5701,8 +5905,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:41",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -5711,8 +5915,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.recover.five_bar.fold_escape",
-   "where": "src/robot_skills/recover/five_bar/fold_escape.py:68",
+   "symbol": "robot_skills.skills.recover.five_bar.fold_escape",
+   "where": "src/robot_skills/skills/recover/five_bar/fold_escape.py:68",
    "public": false,
    "declared": false,
    "verified": true
@@ -5721,8 +5925,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:65",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:65",
    "public": false,
    "declared": false,
    "verified": true
@@ -5731,8 +5935,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.limit_probe",
-   "where": "src/robot_skills/system_id/limit_probe.py:45",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -5741,8 +5945,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
-   "symbol": "robot_skills.transforms.retime",
-   "where": "src/robot_skills/transforms/retime.py:34",
+   "symbol": "robot_skills.skills.transforms.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:34",
    "public": false,
    "declared": false,
    "verified": true
@@ -5751,8 +5955,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.ZeroCrossing",
    "kind": "imports",
-   "symbol": "robot_skills.home.pendulum",
-   "where": "src/robot_skills/home/pendulum.py:147",
+   "symbol": "robot_skills.skills.home.pendulum",
+   "where": "src/robot_skills/skills/home/pendulum.py:147",
    "public": false,
    "declared": false,
    "verified": true
@@ -5761,8 +5965,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Above",
    "kind": "imports",
-   "symbol": "robot_skills.conditions.arm_safety",
-   "where": "src/robot_skills/conditions/arm_safety.py:46",
+   "symbol": "robot_skills.skills.conditions.arm_safety",
+   "where": "src/robot_skills/skills/conditions/arm_safety.py:46",
    "public": false,
    "declared": false,
    "verified": true
@@ -5771,8 +5975,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Above",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.thermal",
-   "where": "src/robot_skills/system_id/thermal.py:27",
+   "symbol": "robot_skills.skills.system_id.thermal",
+   "where": "src/robot_skills/skills/system_id/thermal.py:27",
    "public": false,
    "declared": false,
    "verified": true
@@ -5781,8 +5985,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Below",
    "kind": "imports",
-   "symbol": "robot_skills.conditions.arm_safety",
-   "where": "src/robot_skills/conditions/arm_safety.py:46",
+   "symbol": "robot_skills.skills.conditions.arm_safety",
+   "where": "src/robot_skills/skills/conditions/arm_safety.py:46",
    "public": false,
    "declared": false,
    "verified": true
@@ -5791,8 +5995,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Below",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.thermal",
-   "where": "src/robot_skills/system_id/thermal.py:27",
+   "symbol": "robot_skills.skills.system_id.thermal",
+   "where": "src/robot_skills/skills/system_id/thermal.py:27",
    "public": false,
    "declared": false,
    "verified": true
@@ -5801,8 +6005,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
-   "symbol": "robot_skills.conditions.slip",
-   "where": "src/robot_skills/conditions/slip.py:24",
+   "symbol": "robot_skills.skills.conditions.slip",
+   "where": "src/robot_skills/skills/conditions/slip.py:24",
    "public": false,
    "declared": false,
    "verified": true
@@ -5811,8 +6015,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:39",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:39",
    "public": false,
    "declared": false,
    "verified": true
@@ -5821,8 +6025,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:42",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
    "public": false,
    "declared": false,
    "verified": true
@@ -5831,8 +6035,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
-   "symbol": "robot_skills.system_id.limit_probe",
-   "where": "src/robot_skills/system_id/limit_probe.py:45",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -5841,8 +6045,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.FaultPolicy",
    "kind": "produces",
-   "symbol": "robot_skills.conditions.arm_safety.fault_policy",
-   "where": "src/robot_skills/conditions/arm_safety.py:24",
+   "symbol": "robot_skills.skills.conditions.arm_safety.fault_policy",
+   "where": "src/robot_skills/skills/conditions/arm_safety.py:24",
    "public": true,
    "declared": true,
    "verified": true
@@ -5851,8 +6055,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.TrackingError",
    "kind": "imports",
-   "symbol": "robot_skills.conditions.tracking_fault",
-   "where": "src/robot_skills/conditions/tracking_fault.py:30",
+   "symbol": "robot_skills.skills.conditions.tracking_fault",
+   "where": "src/robot_skills/skills/conditions/tracking_fault.py:30",
    "public": false,
    "declared": false,
    "verified": true
@@ -5861,8 +6065,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.joint_command_controller.TrackingError",
    "kind": "imports",
-   "symbol": "robot_skills.recover.return_to_ready",
-   "where": "src/robot_skills/recover/return_to_ready.py:66",
+   "symbol": "robot_skills.skills.recover.return_to_ready",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -5871,8 +6075,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.fiducial.FiducialArray",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:112",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:112",
    "public": false,
    "declared": false,
    "verified": true
@@ -5881,8 +6085,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.fiducial.FiducialArray",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:95",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:95",
    "public": false,
    "declared": false,
    "verified": true
@@ -5891,8 +6095,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.fiducial.FiducialArray",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.kinematic",
-   "where": "src/robot_skills/calibrate/kinematic.py:186",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:186",
    "public": false,
    "declared": false,
    "verified": true
@@ -5901,8 +6105,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.fiducial.FiducialArray",
    "kind": "imports",
-   "symbol": "robot_skills.home.sign_check",
-   "where": "src/robot_skills/home/sign_check.py:104",
+   "symbol": "robot_skills.skills.home.sign_check",
+   "where": "src/robot_skills/skills/home/sign_check.py:104",
    "public": false,
    "declared": false,
    "verified": true
@@ -5911,8 +6115,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.fiducial.FiducialArray",
    "kind": "imports",
-   "symbol": "robot_skills.home.turn_resolution",
-   "where": "src/robot_skills/home/turn_resolution.py:165",
+   "symbol": "robot_skills.skills.home.turn_resolution",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:165",
    "public": false,
    "declared": false,
    "verified": true
@@ -5921,8 +6125,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.fiducial.FiducialArray",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:106",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:106",
    "public": false,
    "declared": false,
    "verified": true
@@ -5931,8 +6135,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Point",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:45",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -5941,8 +6145,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:217",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:217",
    "public": false,
    "declared": false,
    "verified": true
@@ -5951,8 +6155,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:96",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:96",
    "public": false,
    "declared": false,
    "verified": true
@@ -5961,8 +6165,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:147",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:147",
    "public": false,
    "declared": false,
    "verified": true
@@ -5971,8 +6175,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
-   "symbol": "robot_skills.pick_place.hover",
-   "where": "src/robot_skills/pick_place/hover.py:45",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -5981,8 +6185,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.PoseStamped",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.aruco_check",
-   "where": "src/robot_skills/calibrate/aruco_check.py:217",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:217",
    "public": false,
    "declared": false,
    "verified": true
@@ -5991,8 +6195,18 @@
    "package": "robot_skills",
    "type": "robot_msgs.geometry.PoseStamped",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:96",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:96",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.PoseStamped",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.leaves.refresh_hand_eye",
+   "where": "src/robot_skills/skills/leaves/refresh_hand_eye.py:20",
    "public": false,
    "declared": false,
    "verified": true
@@ -6001,8 +6215,18 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:29",
+   "symbol": "robot_skills.pick_loop.grasp_rank.GraspCandidate.grasp",
+   "where": "src/robot_skills/pick_loop/grasp_rank.py:31",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -6011,8 +6235,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.choose_spot",
-   "where": "src/robot_skills/pick_place/claw/place.py:29",
+   "symbol": "robot_skills.skills.pick_place.claw.place.choose_spot",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -6021,8 +6245,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.place_sequence",
-   "where": "src/robot_skills/pick_place/claw/place.py:44",
+   "symbol": "robot_skills.skills.pick_place.claw.place.place_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -6031,8 +6255,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.inputs.grasp_pose.grasp_pose_input",
-   "where": "src/robot_skills/pick_place/inputs/grasp_pose.py:12",
+   "symbol": "robot_skills.skills.pick_place.inputs.grasp_pose.grasp_pose_input",
+   "where": "src/robot_skills/skills/pick_place/inputs/grasp_pose.py:12",
    "public": true,
    "declared": true,
    "verified": true
@@ -6041,8 +6265,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.choose_spot",
-   "where": "src/robot_skills/pick_place/claw/place.py:29",
+   "symbol": "robot_skills.skills.pick_place.claw.place.choose_spot",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -6051,8 +6275,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.place_sequence",
-   "where": "src/robot_skills/pick_place/claw/place.py:44",
+   "symbol": "robot_skills.skills.pick_place.claw.place.place_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -6061,8 +6285,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.claw.place.choose_spot",
-   "where": "src/robot_skills/pick_place/claw/place.py:30",
+   "symbol": "robot_skills.skills.pick_place.claw.place.choose_spot",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:30",
    "public": true,
    "declared": true,
    "verified": true
@@ -6071,8 +6295,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.calibrate.aruco_check.aruco_check_sequence",
-   "where": "src/robot_skills/calibrate/aruco_check.py:38",
+   "symbol": "robot_skills.skills.calibrate.aruco_check.aruco_check_sequence",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:38",
    "public": true,
    "declared": true,
    "verified": true
@@ -6081,8 +6305,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.calibrate.belt_plane.belt_plane_sequence",
-   "where": "src/robot_skills/calibrate/belt_plane.py:28",
+   "symbol": "robot_skills.skills.calibrate.belt_plane.belt_plane_sequence",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -6091,8 +6315,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.calibrate.kinematic.kinematic_calibration_sequence",
-   "where": "src/robot_skills/calibrate/kinematic.py:35",
+   "symbol": "robot_skills.skills.calibrate.kinematic.kinematic_calibration_sequence",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:35",
    "public": true,
    "declared": true,
    "verified": true
@@ -6101,8 +6325,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.conditions.arm_safety.admission_guards",
-   "where": "src/robot_skills/conditions/arm_safety.py:44",
+   "symbol": "robot_skills.skills.conditions.arm_safety.admission_guards",
+   "where": "src/robot_skills/skills/conditions/arm_safety.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -6111,8 +6335,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.conditions.arm_safety.fault_policy",
-   "where": "src/robot_skills/conditions/arm_safety.py:24",
+   "symbol": "robot_skills.skills.conditions.arm_safety.fault_policy",
+   "where": "src/robot_skills/skills/conditions/arm_safety.py:24",
    "public": true,
    "declared": true,
    "verified": true
@@ -6121,8 +6345,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.home.hardstops.claw.HomeClawStops.__call__",
-   "where": "src/robot_skills/home/hardstops/claw.py:54",
+   "symbol": "robot_skills.skills.home.hardstops.claw.HomeClawStops.__call__",
+   "where": "src/robot_skills/skills/home/hardstops/claw.py:54",
    "public": true,
    "declared": true,
    "verified": true
@@ -6131,8 +6355,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.home.hardstops.claw.HomeClawStops.fits",
-   "where": "src/robot_skills/home/hardstops/claw.py:45",
+   "symbol": "robot_skills.skills.home.hardstops.claw.HomeClawStops.fits",
+   "where": "src/robot_skills/skills/home/hardstops/claw.py:45",
    "public": true,
    "declared": true,
    "verified": true
@@ -6141,8 +6365,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.home.sign_check.sign_check_sequence",
-   "where": "src/robot_skills/home/sign_check.py:35",
+   "symbol": "robot_skills.skills.home.sign_check.sign_check_sequence",
+   "where": "src/robot_skills/skills/home/sign_check.py:35",
    "public": true,
    "declared": true,
    "verified": true
@@ -6151,8 +6375,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.home.turn_resolution.crank_probe_sequence",
-   "where": "src/robot_skills/home/turn_resolution.py:30",
+   "symbol": "robot_skills.skills.home.turn_resolution.crank_probe_sequence",
+   "where": "src/robot_skills/skills/home/turn_resolution.py:30",
    "public": true,
    "declared": true,
    "verified": true
@@ -6161,8 +6385,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.cycle.claw_cycle_sequence",
-   "where": "src/robot_skills/pick_place/claw/cycle.py:17",
+   "symbol": "robot_skills.skills.pick_place.claw.cycle.claw_cycle_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/cycle.py:17",
    "public": true,
    "declared": true,
    "verified": true
@@ -6171,8 +6395,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:27",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
    "public": true,
    "declared": true,
    "verified": true
@@ -6181,8 +6405,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.choose_spot",
-   "where": "src/robot_skills/pick_place/claw/place.py:29",
+   "symbol": "robot_skills.skills.pick_place.claw.place.choose_spot",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -6191,8 +6415,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.place.place_sequence",
-   "where": "src/robot_skills/pick_place/claw/place.py:44",
+   "symbol": "robot_skills.skills.pick_place.claw.place.place_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/place.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -6201,8 +6425,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.hover.hover_sequence",
-   "where": "src/robot_skills/pick_place/hover.py:31",
+   "symbol": "robot_skills.skills.pick_place.hover.hover_sequence",
+   "where": "src/robot_skills/skills/pick_place/hover.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -6211,8 +6435,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.delay_probe.delay_probe_sequence",
-   "where": "src/robot_skills/system_id/delay_probe.py:29",
+   "symbol": "robot_skills.skills.system_id.delay_probe.delay_probe_sequence",
+   "where": "src/robot_skills/skills/system_id/delay_probe.py:29",
    "public": true,
    "declared": true,
    "verified": true
@@ -6221,8 +6445,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.detents.detent_sweep_sequence",
-   "where": "src/robot_skills/system_id/detents.py:28",
+   "symbol": "robot_skills.skills.system_id.detents.detent_sweep_sequence",
+   "where": "src/robot_skills/skills/system_id/detents.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -6231,8 +6455,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.limit_probe.limit_probe_sequence",
-   "where": "src/robot_skills/system_id/limit_probe.py:42",
+   "symbol": "robot_skills.skills.system_id.limit_probe.limit_probe_sequence",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:42",
    "public": true,
    "declared": true,
    "verified": true
@@ -6241,8 +6465,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.self_weigh.weigh_sequence",
-   "where": "src/robot_skills/system_id/self_weigh.py:34",
+   "symbol": "robot_skills.skills.system_id.self_weigh.weigh_sequence",
+   "where": "src/robot_skills/skills/system_id/self_weigh.py:34",
    "public": true,
    "declared": true,
    "verified": true
@@ -6251,8 +6475,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.servo_id.servo_id_sequences",
-   "where": "src/robot_skills/system_id/servo_id.py:30",
+   "symbol": "robot_skills.skills.system_id.servo_id.servo_id_sequences",
+   "where": "src/robot_skills/skills/system_id/servo_id.py:30",
    "public": true,
    "declared": true,
    "verified": true
@@ -6261,8 +6485,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.system_id.thermal.thermal_sequence",
-   "where": "src/robot_skills/system_id/thermal.py:24",
+   "symbol": "robot_skills.skills.system_id.thermal.thermal_sequence",
+   "where": "src/robot_skills/skills/system_id/thermal.py:24",
    "public": true,
    "declared": true,
    "verified": true
@@ -6271,8 +6495,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.verify.speed_ladder.speed_ladder_sequences",
-   "where": "src/robot_skills/verify/speed_ladder.py:44",
+   "symbol": "robot_skills.skills.verify.speed_ladder.speed_ladder_sequences",
+   "where": "src/robot_skills/skills/verify/speed_ladder.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -6281,8 +6505,28 @@
    "package": "robot_skills",
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
-   "symbol": "robot_skills.verify.tracking_check.tracking_check_sequence",
-   "where": "src/robot_skills/verify/tracking_check.py:22",
+   "symbol": "robot_skills.skills.verify.tracking_check.tracking_check_sequence",
+   "where": "src/robot_skills/skills/verify/tracking_check.py:22",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.robot.RobotState",
+   "kind": "consumes",
+   "symbol": "robot_skills.tasks.bringup.collision_scene_is_verified",
+   "where": "src/robot_skills/tasks/bringup.py:59",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.robot.RobotState",
+   "kind": "consumes",
+   "symbol": "robot_skills.tasks.bringup.run_bringup",
+   "where": "src/robot_skills/tasks/bringup.py:22",
    "public": true,
    "declared": true,
    "verified": true
@@ -6291,8 +6535,38 @@
    "package": "robot_skills",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
-   "symbol": "robot_skills.recover.base.Recover.__call__",
-   "where": "src/robot_skills/recover/base.py:20",
+   "symbol": "robot_skills.pick_loop.loop.BranchingController.predicted_state",
+   "where": "src/robot_skills/pick_loop/loop.py:60",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.loop.PickLoop.start",
+   "where": "src/robot_skills/pick_loop/loop.py:201",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.loop.PickLoop.tick",
+   "where": "src/robot_skills/pick_loop/loop.py:209",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.recover.base.Recover.__call__",
+   "where": "src/robot_skills/skills/recover/base.py:20",
    "public": true,
    "declared": true,
    "verified": true
@@ -6301,8 +6575,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
-   "symbol": "robot_skills.recover.five_bar.fold_escape.FoldEscape.__call__",
-   "where": "src/robot_skills/recover/five_bar/fold_escape.py:67",
+   "symbol": "robot_skills.skills.recover.five_bar.fold_escape.FoldEscape.__call__",
+   "where": "src/robot_skills/skills/recover/five_bar/fold_escape.py:67",
    "public": true,
    "declared": true,
    "verified": true
@@ -6311,18 +6585,38 @@
    "package": "robot_skills",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
-   "symbol": "robot_skills.recover.return_to_ready.ReturnToReady.__call__",
-   "where": "src/robot_skills/recover/return_to_ready.py:62",
+   "symbol": "robot_skills.skills.recover.return_to_ready.ReturnToReady.__call__",
+   "where": "src/robot_skills/skills/recover/return_to_ready.py:62",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.loop.PickPlanner.plan_pick",
+   "where": "src/robot_skills/pick_loop/loop.py:86",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.loop.PickPlanner.plan_ready",
+   "where": "src/robot_skills/pick_loop/loop.py:87",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
    "package": "robot_skills",
    "type": "robot_msgs.shape.Plane",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.belt_plane",
-   "where": "src/robot_skills/calibrate/belt_plane.py:121",
+   "symbol": "robot_skills.skills.calibrate.belt_plane",
+   "where": "src/robot_skills/skills/calibrate/belt_plane.py:121",
    "public": false,
    "declared": false,
    "verified": true
@@ -6331,8 +6625,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
-   "symbol": "robot_skills.calibrate.hand_eye",
-   "where": "src/robot_skills/calibrate/hand_eye.py:97",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:97",
    "public": false,
    "declared": false,
    "verified": true
@@ -6341,8 +6635,18 @@
    "package": "robot_skills",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
-   "symbol": "robot_skills.verify.tracking_check",
-   "where": "src/robot_skills/verify/tracking_check.py:54",
+   "symbol": "robot_skills.skills.verify.tracking_check",
+   "where": "src/robot_skills/skills/verify/tracking_check.py:54",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:36",
    "public": false,
    "declared": false,
    "verified": true
@@ -6351,8 +6655,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.trajectory.JointLimits",
    "kind": "consumes",
-   "symbol": "robot_skills.transforms.retime.retime",
-   "where": "src/robot_skills/transforms/retime.py:14",
+   "symbol": "robot_skills.skills.transforms.retime.retime",
+   "where": "src/robot_skills/skills/transforms/retime.py:14",
    "public": true,
    "declared": true,
    "verified": true
@@ -6361,8 +6665,28 @@
    "package": "robot_skills",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
-   "symbol": "robot_skills.verify.speed_ladder.speed_ladder_sequences",
-   "where": "src/robot_skills/verify/speed_ladder.py:44",
+   "symbol": "robot_skills.pick_loop.loop.PickPlan.trajectory",
+   "where": "src/robot_skills/pick_loop/loop.py:69",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.loop.ReadyPlan.trajectory",
+   "where": "src/robot_skills/pick_loop/loop.py:81",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.verify.speed_ladder.speed_ladder_sequences",
+   "where": "src/robot_skills/skills/verify/speed_ladder.py:44",
    "public": true,
    "declared": true,
    "verified": true
@@ -6371,8 +6695,48 @@
    "package": "robot_skills",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
-   "symbol": "robot_skills.verify.tracking_check.identify_tracking",
-   "where": "src/robot_skills/verify/tracking_check.py:81",
+   "symbol": "robot_skills.skills.verify.tracking_check.identify_tracking",
+   "where": "src/robot_skills/skills/verify/tracking_check.py:81",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.SignalCondition",
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:36",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.TrajectoryBranch",
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:36",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.TrajectoryTrigger",
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:36",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.vision.Sighting",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -6381,18 +6745,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.vision.Sighting",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/pick_place/claw/grasp.py:28",
-   "public": true,
-   "declared": true,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.vision.Sighting",
-   "kind": "consumes",
-   "symbol": "robot_skills.pick_place.hover.hover_sequence",
-   "where": "src/robot_skills/pick_place/hover.py:31",
+   "symbol": "robot_skills.skills.pick_place.hover.hover_sequence",
+   "where": "src/robot_skills/skills/pick_place/hover.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -6401,8 +6755,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.vision.Sighting",
    "kind": "produces",
-   "symbol": "robot_skills.pick_place.inputs.sighting.sighting_from_look",
-   "where": "src/robot_skills/pick_place/inputs/sighting.py:18",
+   "symbol": "robot_skills.skills.pick_place.inputs.sighting.sighting_from_look",
+   "where": "src/robot_skills/skills/pick_place/inputs/sighting.py:18",
    "public": true,
    "declared": true,
    "verified": true
@@ -8352,7 +8706,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
-   "where": "src/robot_dashboards/dashboards/grasping.py:35",
+   "where": "src/robot_dashboards/dashboards/grasping.py:52",
    "public": false,
    "declared": false,
    "verified": true
@@ -8421,6 +8775,26 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:44",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:52",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.rgbd_camera",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:34",
    "public": false,
@@ -8435,6 +8809,26 @@
    "where": "src/robot_dashboards/dashboards/detection_3d.py:75",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:101",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:174",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8482,9 +8876,19 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.draw_candidate",
-   "where": "src/robot_dashboards/dashboards/grasping.py:116",
+   "where": "robot-sdk.toml:46",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.grasp_arrays",
+   "where": "src/robot_dashboards/dashboards/grasping.py:130",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8492,7 +8896,7 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
-   "where": "src/robot_dashboards/dashboards/grasping.py:78",
+   "where": "src/robot_dashboards/dashboards/grasping.py:178",
    "public": true,
    "declared": true,
    "verified": true
@@ -8502,50 +8906,50 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log_scores",
-   "where": "src/robot_dashboards/dashboards/grasping.py:137",
+   "where": "robot-sdk.toml:48",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.ranked",
-   "where": "src/robot_dashboards/dashboards/grasping.py:61",
+   "where": "robot-sdk.toml:49",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.same",
-   "where": "src/robot_dashboards/dashboards/grasping.py:67",
+   "where": "robot-sdk.toml:50",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.score_text",
-   "where": "src/robot_dashboards/dashboards/grasping.py:71",
+   "where": "robot-sdk.toml:51",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.verdict_card",
-   "where": "src/robot_dashboards/dashboards/grasping.py:150",
+   "where": "robot-sdk.toml:52",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
@@ -8592,10 +8996,10 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "produces",
    "symbol": "robot_dashboards.dashboards.grasping.ranked",
-   "where": "src/robot_dashboards/dashboards/grasping.py:61",
+   "where": "robot-sdk.toml:159",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_dashboards",
@@ -8711,6 +9115,26 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:100",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:173",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:63",
    "public": true,
@@ -8725,6 +9149,26 @@
    "where": "src/robot_dashboards/dashboards/detection_3d.py:74",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:99",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:171",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8781,10 +9225,30 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:102",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
-   "where": "src/robot_dashboards/dashboards/grasping.py:78",
+   "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8821,8 +9285,18 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:47",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
-   "where": "src/robot_dashboards/dashboards/grasping.py:38",
+   "where": "src/robot_dashboards/dashboards/grasping.py:55",
    "public": false,
    "declared": false,
    "verified": true
@@ -8944,6 +9418,26 @@
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:409",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:109",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:182",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9251,6 +9745,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.vision.BoundingBox2D",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.BoundingBox2D",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.object_detection",
    "where": "src/robot_dashboards/dashboards/object_detection.py:37",
    "public": false,
@@ -9271,9 +9775,29 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.vision.Detection2D",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.Detection2D",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.object_detection",
    "where": "src/robot_dashboards/dashboards/object_detection.py:37",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.Detection2DArray",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasping.log",
+   "where": "src/robot_dashboards/dashboards/grasping.py:177",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9321,6 +9845,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.vision.ObjectHypothesis",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.ObjectHypothesis",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.object_detection",
    "where": "src/robot_dashboards/dashboards/object_detection.py:37",
    "public": false,
@@ -9333,6 +9867,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.detection_3d",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:35",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.vision.ObjectHypothesisWithPose",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasping",
+   "where": "src/robot_dashboards/dashboards/grasping.py:56",
    "public": false,
    "declared": false,
    "verified": true
@@ -9373,6 +9917,26 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
    "where": "src/sim2real/hardware/mock.py:41",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.mujoco",
+   "where": "src/sim2real/hardware/mujoco.py:398",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.simple",
+   "where": "src/sim2real/hardware/simple.py:22",
    "public": false,
    "declared": false,
    "verified": true
@@ -9432,7 +9996,7 @@
    "type": "robot_msgs.control.BackendUnavailable",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:22",
+   "where": "src/sim2real/hardware/simple.py:23",
    "public": false,
    "declared": false,
    "verified": true
@@ -9692,7 +10256,7 @@
    "type": "robot_msgs.control.GroundTruth",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:22",
+   "where": "src/sim2real/hardware/simple.py:23",
    "public": false,
    "declared": false,
    "verified": true
@@ -10392,7 +10956,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:428",
+   "where": "src/sim2real/hardware/mujoco.py:507",
    "public": true,
    "declared": false,
    "verified": true
@@ -10422,7 +10986,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
-   "where": "src/sim2real/hardware/simple.py:154",
+   "where": "src/sim2real/hardware/simple.py:216",
    "public": true,
    "declared": false,
    "verified": true
@@ -10432,7 +10996,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.KinematicBackend.write",
-   "where": "src/sim2real/hardware/simple.py:83",
+   "where": "src/sim2real/hardware/simple.py:133",
    "public": true,
    "declared": false,
    "verified": true
@@ -10512,7 +11076,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:419",
+   "where": "src/sim2real/hardware/mujoco.py:497",
    "public": true,
    "declared": true,
    "verified": true
@@ -10535,6 +11099,16 @@
    "where": "src/sim2real/hardware/real.py:252",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.simple.KinematicBackend.read",
+   "where": "src/sim2real/hardware/simple.py:125",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -11162,7 +11736,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:23",
+   "where": "src/sim2real/hardware/simple.py:24",
    "public": false,
    "declared": false,
    "verified": true
@@ -12449,86 +13023,134 @@
   },
   {
    "package": "robot_skills",
+   "place": "mind.policy.task",
+   "name": "Pre-flight check (before every robot script)",
+   "symbol": null,
+   "path": "src/robot_skills/tasks/trees/PreflightCheck.xml",
+   "kind": "file",
+   "implements": null,
+   "note": "with preflight(ARM, name, uses=..., scene_id=...): recover, calibrate, home, camera, scene, electrical; stamped state after",
+   "where": "src/robot_skills/tasks/trees/PreflightCheck.xml",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "place": "mind.policy.task",
+   "name": "Calibrate robot",
+   "symbol": null,
+   "path": "src/robot_skills/tasks/trees/EnsureCalibrated.xml",
+   "kind": "file",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_skills/tasks/trees/EnsureCalibrated.xml",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "place": "mind.policy.task",
+   "name": "Bring up robot",
+   "symbol": "robot_skills.tasks.bringup.run_bringup",
+   "path": null,
+   "kind": "function",
+   "implements": null,
+   "note": "power-cycle handling, homing, warm up (trees/Bringup.xml, BringupForTesting.xml)",
+   "where": "src/robot_skills/tasks/bringup.py:20",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "place": "mind.policy.skill.motion",
    "name": "Pick and place",
-   "symbol": "robot_skills.pick_place",
+   "symbol": "robot_skills.skills.pick_place",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": "hover, claw grasp, place, cycle",
-   "where": "src/robot_skills/pick_place/__init__.py:1",
+   "where": "src/robot_skills/skills/pick_place/__init__.py:1",
    "verified": true
   },
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.motion",
    "name": "Pick, lift and check (a sub-tree)",
-   "symbol": "robot_skills.conditions.slip",
+   "symbol": "robot_skills.skills.conditions.slip",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": null,
-   "where": "src/robot_skills/conditions/slip.py:1",
+   "where": "src/robot_skills/skills/conditions/slip.py:1",
    "verified": true
   },
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.motion",
    "name": "Recover to ready",
-   "symbol": "robot_skills.recover",
+   "symbol": "robot_skills.skills.recover",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": null,
-   "where": "src/robot_skills/recover/__init__.py:1",
+   "where": "src/robot_skills/skills/recover/__init__.py:1",
    "verified": true
   },
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.calibration",
    "name": "Kinematic calibration",
-   "symbol": "robot_skills.calibrate.kinematic",
+   "symbol": "robot_skills.skills.calibrate.kinematic",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": null,
-   "where": "src/robot_skills/calibrate/kinematic.py:1",
+   "where": "src/robot_skills/skills/calibrate/kinematic.py:1",
    "verified": true
   },
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.calibration",
    "name": "Hand-eye calibration",
-   "symbol": "robot_skills.calibrate.hand_eye",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": null,
-   "where": "src/robot_skills/calibrate/hand_eye.py:1",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:1",
    "verified": true
   },
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.calibration",
    "name": "Homing (find zero)",
-   "symbol": "robot_skills.home.homing",
+   "symbol": "robot_skills.skills.home.homing",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": null,
-   "where": "src/robot_skills/home/homing.py:1",
+   "where": "src/robot_skills/skills/home/homing.py:1",
    "verified": true
   },
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.calibration",
    "name": "Joint limit probe",
-   "symbol": "robot_skills.system_id.limit_probe",
+   "symbol": "robot_skills.skills.system_id.limit_probe",
    "path": null,
    "kind": "module",
    "implements": null,
    "note": null,
-   "where": "src/robot_skills/system_id/limit_probe.py:1",
+   "where": "src/robot_skills/skills/system_id/limit_probe.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "place": "mind.policy.skill.calibration",
+   "name": "Warm up (is this arm safe to run fast today)",
+   "symbol": null,
+   "path": "src/robot_skills/tasks/trees/WarmUp.xml",
+   "kind": "file",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_skills/tasks/trees/WarmUp.xml",
    "verified": true
   },
   {
@@ -12628,6 +13250,18 @@
    "verified": true
   },
   {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Branching joint trajectory controller (splices, decision-point branches, path-time triggers)",
+   "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_controllers/controllers/branching_jtc.py:190",
+   "verified": true
+  },
+  {
    "package": "robot_diagnostics",
    "place": "mind.controllers",
    "name": "Collision detection (the per-tick monitor of a joint trajectory controller)",
@@ -12672,7 +13306,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mujoco.py:394",
+   "where": "src/sim2real/hardware/mujoco.py:426",
    "verified": true
   },
   {
@@ -12684,7 +13318,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:79",
+   "where": "src/sim2real/hardware/simple.py:101",
    "verified": true
   },
   {
@@ -12696,7 +13330,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:133",
+   "where": "src/sim2real/hardware/simple.py:195",
    "verified": true
   },
   {
