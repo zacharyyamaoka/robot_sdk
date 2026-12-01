@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T05:18:08+00:00",
- "graph_generated": "2026-12-01T05:17:30+00:00",
+ "generated": "2026-12-01T06:23:12+00:00",
+ "graph_generated": "2026-12-01T06:22:40+00:00",
  "checks": [
   {
    "id": "tests",
@@ -612,16 +612,14 @@
     },
     "conform": {
      "state": "warn",
-     "detail": "6 warnings: ci-tests; lazy-deps-declared; license; robot-msgs",
+     "detail": "4 warnings: ci-tests; lazy-deps-declared; license",
      "failures": [
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
       "lazy-deps-declared (warn): a function imports robot_models, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports robot_msgs, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares",
-      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
+      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares"
      ],
-     "issues": 6
+     "issues": 4
     },
     "lint": {
      "state": "pass",
@@ -631,9 +629,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "97 declared + verified · 130 found, not declared · 0 missing",
+     "detail": "97 declared + verified · 131 found, not declared · 0 missing",
      "verified": 97,
-     "found": 130,
+     "found": 131,
      "missing": 0
     },
     "release": {
@@ -1076,9 +1074,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:551: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:713: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/data_recorder/runs.py:551: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+      "src/data_recorder/runs.py:713: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },
