@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T16:26:54+00:00",
- "graph_generated": "2026-12-01T16:26:13+00:00",
+ "generated": "2026-12-01T18:16:51+00:00",
+ "graph_generated": "2026-12-01T18:16:11+00:00",
  "checks": [
   {
    "id": "tests",
@@ -859,15 +859,16 @@
       "robot-sdk.toml:51: declares robot_dashboards.dashboards.grasping.score_text consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
-      "src/robot_dashboards/dashboards/grasping.py:182: public API robot_dashboards.dashboards.grasping.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
+      "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:109: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_dashboards/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 78 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 86 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 78,
+     "found": 86,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },

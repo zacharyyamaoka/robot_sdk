@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T16:26:13+00:00",
+ "generated": "2026-12-01T18:16:11+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e600596",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "729e561",
+  "robot_dashboards": "da9e138",
   "sim2real": "fea05d0",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
@@ -730,7 +730,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "52 modules"
+     "evidence": "53 modules"
     }
    ],
    "category": "core",
@@ -8775,6 +8775,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:44",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
    "where": "src/robot_dashboards/dashboards/grasping.py:52",
    "public": false,
@@ -8799,6 +8809,16 @@
    "where": "src/robot_dashboards/dashboards/detection_3d.py:75",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:101",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -9095,6 +9115,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:100",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:173",
    "public": true,
@@ -9119,6 +9149,16 @@
    "where": "src/robot_dashboards/dashboards/detection_3d.py:74",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:99",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -9185,10 +9225,30 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:102",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -9217,6 +9277,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.detection_3d",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:47",
    "public": false,
    "declared": false,
    "verified": true
@@ -9348,6 +9418,16 @@
    "symbol": "robot_dashboards.robot_viewer",
    "where": "src/robot_dashboards/robot_viewer/__init__.py:409",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:109",
+   "public": true,
    "declared": false,
    "verified": true
   },
