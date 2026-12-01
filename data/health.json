@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T22:31:46+00:00",
- "graph_generated": "2026-12-01T22:31:06+00:00",
+ "generated": "2026-12-01T23:03:51+00:00",
+ "graph_generated": "2026-12-01T23:03:22+00:00",
  "checks": [
   {
    "id": "tests",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 141 shared types; uses none of them",
+     "detail": "defines 142 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -861,6 +861,9 @@
       "robot-sdk.toml:51: declares robot_dashboards.dashboards.grasping.score_text consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_dashboards/belt_model.py:329: public API robot_dashboards.belt_model.scene_boxes consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/belt_model.py:289: public API robot_dashboards.belt_model.scene_from_urdf produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_fit.py:521: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/homing_repeatability.py:80: public API robot_dashboards.dashboards.homing_repeatability.log consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/belt_calibration.py:120: public API robot_dashboards.dashboards.belt_calibration.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
@@ -869,9 +872,9 @@
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 101 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 121 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 101,
+     "found": 121,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },

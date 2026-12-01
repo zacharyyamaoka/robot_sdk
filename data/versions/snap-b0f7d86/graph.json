@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T20:12:25+00:00",
+ "generated": "2026-12-01T22:31:06+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
-  "robot_msgs": "e600596",
+  "robot_msgs": "ec5d59a",
   "robot_models": "706cd20",
   "robot_controllers": "c7d78b5",
   "robot_reach": "6f7f720",
@@ -13,12 +13,12 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "410ce00",
+  "robot_skills": "3579f73",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "e8c67f7",
-  "sim2real": "fea05d0",
+  "robot_dashboards": "1d7f76c",
+  "sim2real": "dfc7327",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
   "data_recorder": "132c406",
@@ -45,7 +45,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.13.0",
+   "version": "0.14.0",
    "deps": {
     "required": [],
     "extras": {
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "172 modules"
+     "evidence": "173 modules"
     }
    ],
    "category": "core",
@@ -510,7 +510,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "117 modules"
+     "evidence": "118 modules"
     }
    ],
    "category": "core",
@@ -782,13 +782,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "139 modules"
+     "evidence": "140 modules"
     }
    ],
    "category": "core",
@@ -1412,6 +1412,14 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.control.ConveyorCommand",
+   "name": "ConveyorCommand",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "One belt command in SI on the belt surface: m, m/s",
+   "docs_url": "https://robotmsgs.com/types/control/ConveyorCommand/"
+  },
+  {
    "id": "robot_msgs.control.Delay",
    "name": "Delay",
    "package": "robot_msgs",
@@ -1434,6 +1442,14 @@
    "module": "robot_msgs.control",
    "what": "Done when the step has run `duration` seconds",
    "docs_url": "https://robotmsgs.com/types/control/Elapsed/"
+  },
+  {
+   "id": "robot_msgs.control.Emit",
+   "name": "Emit",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Raise the named trigger `name` on a ``trigger`` device: recorded, counted as the signal ``\"<device>/<name>\"`` for later waits, and passed to the bound device's ``emit(name, payload)`` if it has one",
+   "docs_url": "https://robotmsgs.com/types/control/Emit/"
   },
   {
    "id": "robot_msgs.control.Event",
@@ -1628,12 +1644,36 @@
    "docs_url": "https://robotmsgs.com/types/control/Settled/"
   },
   {
+   "id": "robot_msgs.control.SignalCondition",
+   "name": "SignalCondition",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "A guard as data: ``signals[signal] <op> threshold``, e.g",
+   "docs_url": "https://robotmsgs.com/types/trajectory/SignalCondition/"
+  },
+  {
+   "id": "robot_msgs.control.SignalDelta",
+   "name": "SignalDelta",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Holds once ``|signals[signal] - its value when the wait began| >= at_least`` (an encoder distance, a count of trigger pulses)",
+   "docs_url": "https://robotmsgs.com/types/control/SignalDelta/"
+  },
+  {
    "id": "robot_msgs.control.Stall",
    "name": "Stall",
    "package": "robot_msgs",
    "module": "robot_msgs.control",
    "what": "Done when `joint`'s setpoint leads it by more than `lead` (in the direction of motion) while it moves slower than `speed`, for `dwell` seconds: something stopped it",
    "docs_url": "https://robotmsgs.com/types/control/Stall/"
+  },
+  {
+   "id": "robot_msgs.control.WaitFor",
+   "name": "WaitFor",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Block until the guards in `until` hold (all, or any with ``mode=\"any\"``), polling every `poll_s`",
+   "docs_url": "https://robotmsgs.com/types/control/WaitFor/"
   },
   {
    "id": "robot_msgs.control.ZeroCrossing",
@@ -2202,14 +2242,6 @@
    "module": "robot_msgs.trajectory",
    "what": "One sample of a `ServoStateTrajectory`: every servo's reading at `t`",
    "docs_url": "https://robotmsgs.com/types/trajectory/ServoStateTrajectoryPoint/"
-  },
-  {
-   "id": "robot_msgs.trajectory.SignalCondition",
-   "name": "SignalCondition",
-   "package": "robot_msgs",
-   "module": "robot_msgs.trajectory",
-   "what": "A guard as data: ``signals[signal] <op> threshold``, e.g",
-   "docs_url": "https://robotmsgs.com/types/trajectory/SignalCondition/"
   },
   {
    "id": "robot_msgs.trajectory.Trajectory",
@@ -3283,6 +3315,16 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.control.SignalCondition",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.condition",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:117",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
    "symbol": "robot_controllers.bench.rungs",
@@ -3618,16 +3660,6 @@
    "symbol": "robot_controllers.registry",
    "where": "src/robot_controllers/registry.py:10",
    "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_controllers",
-   "type": "robot_msgs.trajectory.SignalCondition",
-   "kind": "consumes",
-   "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.condition",
-   "where": "src/robot_controllers/controllers/branching_jtc.py:117",
-   "public": true,
    "declared": false,
    "verified": true
   },
@@ -4355,6 +4387,16 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Capture",
+   "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.hand_eye",
    "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
@@ -4603,6 +4645,16 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.control.ConveyorCommand",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
    "symbol": "robot_skills.skills.system_id.detents",
@@ -4783,6 +4835,16 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.control.Emit",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.control.FailWhen",
    "kind": "produces",
    "symbol": "robot_skills.skills.conditions.arm_safety.admission_guards",
@@ -4855,6 +4917,16 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep.charuco_conveyor_sweep_sequence",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:63",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.HwCommandSequence",
+   "kind": "produces",
    "symbol": "robot_skills.skills.calibrate.kinematic.kinematic_calibration_sequence",
    "where": "src/robot_skills/skills/calibrate/kinematic.py:36",
    "public": true,
@@ -4907,6 +4979,16 @@
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.aruco_check",
    "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.HwStep",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -5635,6 +5717,26 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Recording",
    "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep.belt_positions",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:101",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Recording",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep.camera_spacing_m",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:110",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Recording",
+   "kind": "consumes",
    "symbol": "robot_skills.skills.home.sign_check.identify_sign",
    "where": "src/robot_skills/skills/home/sign_check.py:101",
    "public": true,
@@ -5943,10 +6045,50 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.control.SignalCondition",
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:80",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.SignalCondition",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.SignalDelta",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
    "symbol": "robot_skills.skills.transforms.retime",
    "where": "src/robot_skills/skills/transforms/retime.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.WaitFor",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -6146,7 +6288,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:56",
+   "where": "src/robot_skills/pick_loop/loop.py:78",
    "public": false,
    "declared": false,
    "verified": true
@@ -6546,7 +6688,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.loop.BranchingController.predicted_state",
-   "where": "src/robot_skills/pick_loop/loop.py:86",
+   "where": "src/robot_skills/pick_loop/loop.py:114",
    "public": true,
    "declared": false,
    "verified": true
@@ -6556,7 +6698,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.loop.PickLoop.start",
-   "where": "src/robot_skills/pick_loop/loop.py:285",
+   "where": "src/robot_skills/pick_loop/loop.py:352",
    "public": true,
    "declared": false,
    "verified": true
@@ -6566,7 +6708,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.loop.PickLoop.tick",
-   "where": "src/robot_skills/pick_loop/loop.py:293",
+   "where": "src/robot_skills/pick_loop/loop.py:360",
    "public": true,
    "declared": false,
    "verified": true
@@ -6606,7 +6748,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.PickPlanner.plan_pick",
-   "where": "src/robot_skills/pick_loop/loop.py:112",
+   "where": "src/robot_skills/pick_loop/loop.py:140",
    "public": true,
    "declared": true,
    "verified": true
@@ -6616,7 +6758,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.PickPlanner.plan_ready",
-   "where": "src/robot_skills/pick_loop/loop.py:113",
+   "where": "src/robot_skills/pick_loop/loop.py:141",
    "public": true,
    "declared": false,
    "verified": true
@@ -6656,7 +6798,7 @@
    "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:58",
+   "where": "src/robot_skills/pick_loop/loop.py:80",
    "public": false,
    "declared": false,
    "verified": true
@@ -6696,7 +6838,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.PickPlan.trajectory",
-   "where": "src/robot_skills/pick_loop/loop.py:95",
+   "where": "src/robot_skills/pick_loop/loop.py:123",
    "public": true,
    "declared": false,
    "verified": true
@@ -6706,18 +6848,8 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.ReadyPlan.trajectory",
-   "where": "src/robot_skills/pick_loop/loop.py:107",
+   "where": "src/robot_skills/pick_loop/loop.py:135",
    "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.trajectory.SignalCondition",
-   "kind": "imports",
-   "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:58",
-   "public": false,
    "declared": false,
    "verified": true
   },
@@ -6726,7 +6858,7 @@
    "type": "robot_msgs.trajectory.TrajectoryBranch",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:58",
+   "where": "src/robot_skills/pick_loop/loop.py:80",
    "public": false,
    "declared": false,
    "verified": true
@@ -6736,7 +6868,7 @@
    "type": "robot_msgs.trajectory.TrajectoryTrigger",
    "kind": "imports",
    "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:58",
+   "where": "src/robot_skills/pick_loop/loop.py:80",
    "public": false,
    "declared": false,
    "verified": true
@@ -8776,7 +8908,7 @@
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
    "symbol": "robot_dashboards.calibration_evidence",
-   "where": "src/robot_dashboards/calibration_evidence.py:369",
+   "where": "src/robot_dashboards/calibration_evidence.py:380",
    "public": false,
    "declared": false,
    "verified": true
@@ -9276,7 +9408,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:65",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:69",
    "public": true,
    "declared": false,
    "verified": true
@@ -9326,7 +9458,7 @@
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:67",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:71",
    "public": true,
    "declared": false,
    "verified": true
@@ -9346,7 +9478,7 @@
    "type": "robot_msgs.shape.Plane",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:69",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:73",
    "public": true,
    "declared": false,
    "verified": true
@@ -9366,7 +9498,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_dashboards.calibration_evidence",
-   "where": "src/robot_dashboards/calibration_evidence.py:371",
+   "where": "src/robot_dashboards/calibration_evidence.py:382",
    "public": false,
    "declared": false,
    "verified": true
@@ -9506,7 +9638,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.touch_off_homing",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:43",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:44",
    "public": false,
    "declared": false,
    "verified": true
@@ -9596,7 +9728,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:66",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:70",
    "public": true,
    "declared": false,
    "verified": true
@@ -11824,10 +11956,20 @@
   {
    "package": "sim2real",
    "type": "robot_msgs.shape.Plane",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.fullarm_twin",
-   "where": "src/sim2real/hardware/fullarm_twin.py:153",
-   "public": false,
+   "kind": "produces",
+   "symbol": "sim2real.fit.conveyor_model.BoardFit.plane",
+   "where": "src/sim2real/fit/conveyor_model.py:466",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "produces",
+   "symbol": "sim2real.fit.conveyor_model.ConveyorModel.plane",
+   "where": "src/sim2real/fit/conveyor_model.py:169",
+   "public": true,
    "declared": false,
    "verified": true
   },
