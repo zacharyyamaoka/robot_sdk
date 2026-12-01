@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T04:49:25+00:00",
+ "generated": "2026-12-01T04:53:23+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "9a3ef7a",
@@ -18,10 +18,10 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "aa6bc7e",
   "robot_dashboards": "bd816da",
-  "sim2real": "6ad9f4d",
+  "sim2real": "75aa7c3",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "48849ed",
+  "data_recorder": "2d3dcc2",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -1690,12 +1690,28 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.data.Clip",
+   "name": "Clip",
+   "package": "robot_msgs",
+   "module": "robot_msgs.data",
+   "what": "The span `start`..`end` (s) of run `run_id` that a `Query` selected, around `event` (None for a plain window)",
+   "docs_url": "https://robotmsgs.com/types/data/Clip/"
+  },
+  {
    "id": "robot_msgs.data.Event",
    "name": "Event",
    "package": "robot_msgs",
    "module": "robot_msgs.data",
    "what": "Trigger `trigger_id` held from `start` to `end` (s on the robot's clock; epoch for the daily budget), with `labels` as ``(key, value)`` string pairs and `values` as ``(key, number)`` pairs",
    "docs_url": "https://robotmsgs.com/types/data/Event/"
+  },
+  {
+   "id": "robot_msgs.data.TimeRange",
+   "name": "TimeRange",
+   "package": "robot_msgs",
+   "module": "robot_msgs.data",
+   "what": "From `start` to `end` inclusive (s; epoch on the fleet clock, or the producer's clock inside one run)",
+   "docs_url": "https://robotmsgs.com/types/data/TimeRange/"
   },
   {
    "id": "robot_msgs.fiducial.FiducialArray",
@@ -10374,7 +10390,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:368",
+   "where": "src/sim2real/hardware/mujoco.py:428",
    "public": true,
    "declared": false,
    "verified": true
@@ -10384,7 +10400,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:218",
+   "where": "src/sim2real/hardware/mujoco.py:278",
    "public": true,
    "declared": false,
    "verified": true
@@ -10494,7 +10510,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:359",
+   "where": "src/sim2real/hardware/mujoco.py:419",
    "public": true,
    "declared": true,
    "verified": true
@@ -10504,7 +10520,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:199",
+   "where": "src/sim2real/hardware/mujoco.py:259",
    "public": true,
    "declared": true,
    "verified": true
@@ -11451,11 +11467,31 @@
   },
   {
    "package": "data_recorder",
+   "type": "robot_msgs.data.Clip",
+   "kind": "imports",
+   "symbol": "data_recorder.runs",
+   "where": "src/data_recorder/runs.py:1046",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "data_recorder",
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:498",
+   "where": "src/data_recorder/runs.py:516",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "data_recorder",
+   "type": "robot_msgs.data.TimeRange",
+   "kind": "imports",
+   "symbol": "data_recorder.runs",
+   "where": "src/data_recorder/runs.py:555",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -12622,7 +12658,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mujoco.py:334",
+   "where": "src/sim2real/hardware/mujoco.py:394",
    "verified": true
   },
   {
