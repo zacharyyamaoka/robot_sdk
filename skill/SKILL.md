@@ -70,6 +70,7 @@ robot_msgs → robot_models → (robot_parts → robot_descriptions)
 - **Viewers are end points.** traj_compare may import robot_msgs and leaves; no package imports a viewer.
 - **The type is the API.** Packages agree on robot_msgs types, not on each other.
 - `robot_sdk/tools/check_layers.py` enforces the rule. Run `uv run pytest` in `robot_sdk` after you add a dependency anywhere.
+- **File names work on Windows** (no `:` or other reserved characters, no `aux.txt`-style device names, no case-only pairs, paths under 200 characters): `python robot_sdk/tools/check_windows_names.py <repo> --ref HEAD` checks any repo by its tree.
 
 ## Example assemblies
 

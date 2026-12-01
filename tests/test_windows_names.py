@@ -224,7 +224,7 @@ def test_symlinks_error_turns_the_exit_red(scratch_repo):
     git(scratch_repo, "commit", "-q", "-m", "fix")
     assert run_tool(str(scratch_repo), "--symlinks", "error").returncode == 1
     ignored = run_tool(str(scratch_repo), "--symlinks", "ignore")
-    assert ignored.returncode == 0 and "symlink" not in ignored.stdout.replace("--symlinks", "")
+    assert ignored.returncode == 0 and "0 errors, 0 warnings" in ignored.stdout
 
 
 @pytest.mark.parametrize("args", [["--symlinks", "maybe"], ["--max-path", "lots"], ["--no-such-flag"]])
