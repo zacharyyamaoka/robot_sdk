@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T08:10:41+00:00",
+ "generated": "2026-12-01T08:24:44+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "9a3ef7a",
@@ -18,10 +18,10 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "5741038",
-  "sim2real": "75aa7c3",
+  "sim2real": "f8e3dd8",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "cc70d83",
+  "data_recorder": "132c406",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -11472,7 +11472,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1420",
+   "where": "src/data_recorder/runs.py:1419",
    "public": false,
    "declared": false,
    "verified": true
