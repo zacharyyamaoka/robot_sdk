@@ -71,9 +71,39 @@ def test_reserved_device_names_with_or_without_an_extension_in_any_case(path):
     assert [rule for rule, _ in found] == ["reserved-name"]
 
 
-@pytest.mark.parametrize("path", ["auxiliary.txt", "console.py", "com10.txt", "lpt0", "nul_test.py", "my_aux.txt"])
+# WHY these: Git for Windows' is_valid_win32_path() (compat/mingw.c) refuses them, and one refused name aborts the
+# whole checkout. LPT takes any digit (isdigit), so LPT0 is refused; CONIN$ and CONOUT$ are console devices.
+@pytest.mark.parametrize("path", ["lpt0", "LPT0.txt", "CONIN$", "conin$.log", "CONOUT$", "conout$.tar.gz"])
+def test_device_names_git_for_windows_refuses(path):
+    found = errors_of(path)
+    assert [rule for rule, _ in found] == ["reserved-name"]
+
+
+# WHY: mingw.c skips spaces after a device name before it looks for the extension, so 'con .txt' is the device.
+@pytest.mark.parametrize("path", ["con .txt", "aux .x", "NUL   .tar.gz", "src/com1 .log/a.py"])
+def test_a_device_name_then_spaces_then_an_extension_is_the_device(path):
+    found = errors_of(path)
+    assert [rule for rule, _ in found] == ["reserved-name"]
+
+
+def test_the_detail_names_the_device_without_its_spaces():
+    (problem,) = names.problems(entries("con .txt"))
+    assert problem.detail == "CON is a Windows device"
+
+
+@pytest.mark.parametrize("path", ["auxiliary.txt", "console.py", "com10.txt", "nul_test.py", "my_aux.txt",
+                                  "com0", "COM0.txt", "conin.txt", "conout.txt", "coninx$", "con x.txt", "aux_.x"])
 def test_names_that_only_start_like_a_device_are_fine(path):
+    # WHY com0 is fine: Git for Windows checks COM for 1-9 only (compat/mingw.c), so COM0 does not abort a checkout.
     assert errors_of(path) == []
+
+
+def test_the_stock_part_table_states_what_protectntfs_does():
+    # protectNTFS turns on Git for Windows' whole name check (is_valid_win32_path), not only NTFS tricks on .git.
+    for text in (names.__doc__, (SDK / "README.md").read_text(encoding="utf-8")):
+        assert "refuses only NTFS tricks" not in text
+    assert "is_valid_win32_path" in names.__doc__
+    assert "keeps the hooks' rules (the regex's device names" not in names.__doc__
 
 
 def test_two_files_differing_only_by_case_are_an_error():
