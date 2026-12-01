@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T00:31:53+00:00",
+ "generated": "2026-12-01T02:41:12+00:00",
  "sources": {
-  "robot_sdk": "dac380f",
+  "robot_sdk": "d5d688d",
   "robot_msgs": "cc40339",
   "robot_models": "486ecc2",
   "robot_metrics": "2573912",
@@ -45,7 +45,9 @@
      "where": "src/robot_msgs",
      "evidence": "94 modules"
     }
-   ]
+   ],
+   "category": "core",
+   "pinned": true
   },
   {
    "id": "robot_models",
@@ -78,7 +80,9 @@
      "where": "src/robot_models",
      "evidence": "56 modules"
     }
-   ]
+   ],
+   "category": "core",
+   "pinned": true
   },
   {
    "id": "robot_metrics",
@@ -114,7 +118,9 @@
      "where": "src/robot_metrics",
      "evidence": "19 modules"
     }
-   ]
+   ],
+   "category": "core",
+   "pinned": true
   },
   {
    "id": "robot_activity",
@@ -148,7 +154,9 @@
      "where": "src/robot_activity",
      "evidence": "17 modules"
     }
-   ]
+   ],
+   "category": "core",
+   "pinned": true
   }
  ],
  "types": [
@@ -505,6 +513,168 @@
    "name": "Trajectory generation inside a controller",
    "what": "Retiming or replanning online, inside the control loop. No controller here does it yet.",
    "owner": "robot_sdk"
+  }
+ ],
+ "lint_rules": [
+  {
+   "id": "declaration",
+   "applies": [
+    "package",
+    "agent"
+   ],
+   "severity": "fail",
+   "title": "Declares itself",
+   "what": "The repo has a robot-sdk.toml at its root: valid TOML, schema robot-sdk-declaration/1, and a role.",
+   "why": "Membership is decentralized: a package or agent joins the directory by declaring itself in its own repo, and robot_sdk keeps no facts about it (Zach, 2026-11-24: \"its decentralized\"). Without the file the directory has nothing to show, and the Declaration column cannot check it.",
+   "fix": "Run `python -m tools.sdk_graph draft <package>` in robot_sdk for a first file, prune it, commit it in the package's repo. Fields: tools/sdk_graph/declaration.py's docstring."
+  },
+  {
+   "id": "ws-category",
+   "applies": [
+    "package",
+    "agent"
+   ],
+   "severity": "fail",
+   "title": "Says where it lives",
+   "what": "The repo has a ws.toml whose `category` is core, dev, deployments or external.",
+   "why": "bam_ws places every repo at src/<category>/<name> from its own ws.toml (tools/workspace/ws.py, Zach 2026-11-29: each package \"can basically like decleare where it should live\"), and the Health page's Core / Dev filter reads the same word. Without it the workspace guesses from the folder and CI guesses dev.",
+   "fix": "Add ws.toml with `category = \"core\"` (a stable sub-assembly others build on) or `\"dev\"` (everything else). Writing the category the repo already sits in moves nothing."
+  },
+  {
+   "id": "github-remote",
+   "applies": [
+    "package",
+    "agent"
+   ],
+   "severity": "fail",
+   "title": "Its GitHub link is its own repo",
+   "what": "The checkout has an `origin` remote, and robot-sdk.toml's [links] github is that repo.",
+   "why": "The hourly refresh clones every member from GitHub, the Tests and Repo columns ask GitHub, and every page links there. A repo with no remote cannot be scanned anywhere but this machine.",
+   "fix": "Create the GitHub repo (private is fine), `git remote add origin …`, push main, and set [links] github to it."
+  },
+  {
+   "id": "import-package",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Its import name is its repo name",
+   "what": "A Python package named after the repo (dashes as underscores) exists: src/<name>/, <name>/ or python/<name>/.",
+   "why": "graph.json keys a package by its import name, which is also its repo name (docs/graph-schema.md); the scanner, the type index and `import robot_sdk`'s layer table all read code at that path.",
+   "fix": "Move the code under src/<repo name>/ (or rename the repo to the import name)."
+  },
+  {
+   "id": "readme",
+   "applies": [
+    "package",
+    "agent"
+   ],
+   "severity": "fail",
+   "title": "Has a README",
+   "what": "README.md at the repo root.",
+   "why": "GitHub, PyPI and the Health page's Landing check all read it; the landing page must be linked from it (Zach, 2026-11-25).",
+   "fix": "Write README.md: one line on what it is, how to install and run it, and a link to its landing page."
+  },
+  {
+   "id": "license",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Has a license file",
+   "what": "A LICENSE (or LICENSE.md / LICENSE.txt / COPYING) file at the repo root.",
+   "why": "robot-sdk is an MIT distribution published on PyPI; a member installed through it without a license file cannot be reused by anyone else, and the wheel ships no license text.",
+   "fix": "Add the license text (robot_sdk's LICENSE is MIT) and `license-files = [\"LICENSE\"]` in pyproject.toml."
+  },
+  {
+   "id": "tests",
+   "applies": [
+    "package",
+    "agent"
+   ],
+   "severity": "fail",
+   "title": "Has tests",
+   "what": "A tests/ folder with at least one test_*.py.",
+   "why": "Proof it works is the deliverable (Zach's standing rule); the Tests column runs them in CI, and an agent's scorer is its tests.",
+   "fix": "Add tests/test_<thing>.py that exercises the public API."
+  },
+  {
+   "id": "ci-tests",
+   "applies": [
+    "package",
+    "agent"
+   ],
+   "severity": "warn",
+   "title": "Runs its tests in CI",
+   "what": "A GitHub Actions workflow .github/workflows/test.yml (or a workflow named `test`).",
+   "why": "The Health page's Tests column is the newest run of that workflow on main; without one the column can only say none.",
+   "fix": "Add .github/workflows/test.yml that runs `uv run pytest` on push to main."
+  },
+  {
+   "id": "deps-declared",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Declares what it imports",
+   "what": "Every robot-sdk member the package's own code imports is in pyproject.toml's dependencies (or an extra).",
+   "why": "The package tree, tools/check_layers.py and pip all read pyproject.toml: an import missing there makes the graph lie about who depends on whom and breaks `pip install` of the package alone.",
+   "fix": "Add the member to [project].dependencies, or to an extra when only an optional module imports it."
+  },
+  {
+   "id": "lazy-deps-declared",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Declares what it imports lazily",
+   "what": "Every robot-sdk member imported inside a function (a lazy, optional import) is in a dependency or an extra.",
+   "why": "A lazy import keeps `import <package>` light, but the function still needs the member: an extra is how a user installs it (`pip install sim2real[bench]`), and the package tree can only draw an edge pyproject declares.",
+   "fix": "Add the member to the extra that holds the code that imports it (or a new one named after it)."
+  },
+  {
+   "id": "layer-rule",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Imports only from below",
+   "what": "pyproject.toml's dependencies obey the layer rule: a package depends only on layers below its own; leaves never depend on each other; nothing but another viewer depends on a viewer.",
+   "why": "Zach, 2026-11-12: \"the type is the API\": a leaf that needs another's behaviour declares a Protocol or takes a function, and the outer composer wires them, so each package can change without moving its siblings (tools/check_layers.py, README's Dependency rule).",
+   "fix": "Drop the dependency and take the behaviour as an argument or a Protocol, or move the package up a layer (its `layer` in robot-sdk.toml)."
+  },
+  {
+   "id": "robot-msgs",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Speaks robot_msgs",
+   "what": "A package above the vocabulary layer depends on robot-msgs.",
+   "why": "Zach, 2026-11-10: \"I want all packages going forward to depend on these\": robot_msgs is the shared vocabulary, and a package that defines its own Pose or trajectory is the interop problem it exists to end.",
+   "fix": "Take and return robot_msgs types on the public API and add `robot-msgs` to dependencies; if the package truly has no robot data on its API, say so in robot-sdk.toml and accept the warning."
+  },
+  {
+   "id": "pinned-core",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Core means pinned",
+   "what": "A package whose ws.toml says core is pinned in robot-sdk's pyproject.toml, and a pinned package says core.",
+   "why": "Core is \"a stable sub-assembly other packages build on\" (ws.toml); robot-sdk is the set of them pinned to versions that work together. A core package missing from the pins is not installed by `pip install robot-sdk`; a pinned dev package is pinned before it is stable.",
+   "fix": "Pin it in robot_sdk's pyproject.toml ([project].dependencies + [tool.uv.sources]), or change its category."
+  },
+  {
+   "id": "agent-format",
+   "applies": [
+    "agent"
+   ],
+   "severity": "warn",
+   "title": "Has the black-box agent files",
+   "what": "README.md, OBJECTIVES.md, AGENTS.md, PROGRESS.md and status.json at the repo root.",
+   "why": "Every agent keeps the standard format (README's agents section; /home/bam/blackbox_agent): the outside view, the progress log and the status the directory shows are those files.",
+   "fix": "Add the missing files; `blackbox check` in the agent's repo names them."
   }
  ]
 }
