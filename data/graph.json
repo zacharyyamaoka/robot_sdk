@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T03:56:25+00:00",
+ "generated": "2026-12-01T03:58:38+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "35a42b3",
@@ -16,14 +16,14 @@
   "robot_skills": "3e55924",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "b7c2491",
-  "robot_dashboards": "75a63fa",
+  "robot_msg_viz": "aa6bc7e",
+  "robot_dashboards": "76548d5",
   "sim2real": "6ad9f4d",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "243fe84",
+  "data_recorder": "48849ed",
   "gripper-collision-tuner": "74d6d65",
-  "robot_sdk_agent": "2fa6402",
+  "robot_sdk_agent": "51630d0",
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "07ba94b-dirty",
   "robot_fleet": "8f5cbdc",
@@ -682,7 +682,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msg_viz",
-     "evidence": "30 modules"
+     "evidence": "31 modules"
     }
    ],
    "category": "core",
@@ -11454,7 +11454,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:485",
+   "where": "src/data_recorder/runs.py:498",
    "public": true,
    "declared": false,
    "verified": true

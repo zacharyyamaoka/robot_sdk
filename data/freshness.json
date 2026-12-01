@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T03:56:58+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572033284",
- "checked": "2026-12-01T03:56:58+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572033284",
- "graph_generated": "2026-12-01T03:56:25+00:00",
+ "refreshed": "2026-12-01T03:59:07+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572264299",
+ "checked": "2026-12-01T03:59:07+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46572264299",
+ "graph_generated": "2026-12-01T03:58:38+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -147,19 +147,19 @@
    "id": "robot_msg_viz",
    "kind": "package",
    "repo": "robot_msg_viz",
-   "recorded": "b7c2491",
-   "live": "b7c2491",
+   "recorded": "aa6bc7e",
+   "live": "aa6bc7e",
    "state": "current",
-   "detail": "main is b7c2491"
+   "detail": "main is aa6bc7e"
   },
   {
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "75a63fa",
-   "live": "75a63fa",
-   "state": "current",
-   "detail": "main is 75a63fa"
+   "recorded": "76548d5",
+   "live": "89d60e6",
+   "state": "stale",
+   "detail": "recorded 76548d5, main is 89d60e6"
   },
   {
    "id": "sim2real",
@@ -192,10 +192,10 @@
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "243fe84",
+   "recorded": "48849ed",
    "live": "48849ed",
-   "state": "stale",
-   "detail": "recorded 243fe84, main is 48849ed"
+   "state": "current",
+   "detail": "main is 48849ed"
   },
   {
    "id": "gripper-collision-tuner",
@@ -246,10 +246,10 @@
    "id": "robot_sdk_agent",
    "kind": "agent",
    "repo": "robot_sdk_agent",
-   "recorded": "2fa6402",
-   "live": "2fa6402",
+   "recorded": "51630d0",
+   "live": "51630d0",
    "state": "current",
-   "detail": "main is 2fa6402"
+   "detail": "main is 51630d0"
   },
   {
    "id": "trajectory_tracking_agent",
