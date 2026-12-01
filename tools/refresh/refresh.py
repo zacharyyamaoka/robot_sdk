@@ -302,7 +302,7 @@ def main(argv: list[str]) -> int:
     # and on the Health page; a red run every hour hid the runs where the refresh or the publish itself broke. Now red
     # means exactly that (a SystemExit above: build, clone of robot_sdk, or push); a lint failure is a warning annotation.
     if lint.returncode:
-        failing = [line.split()[1] for line in lint.stdout.splitlines() if line.strip().startswith("fail ") and len(line.split()) > 1]
+        failing = list(dict.fromkeys(line.split()[1] for line in lint.stdout.splitlines() if line.strip().startswith("fail ") and len(line.split()) > 1))
         print(f"::warning title=lint::{len(failing)} members fail the lint (published; see the Health page): {', '.join(failing)}")
     return 0
 

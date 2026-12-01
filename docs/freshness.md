@@ -7,16 +7,21 @@ agent (github.com/zacharyyamaoka/robot_sdk_agent, `solutions/s1`).
 
 | Trigger | Workflow | Latency after a member push | Secret |
 |---|---|---|---|
-| Change detector, every 10 min | `.github/workflows/detect-member-pushes.yml` → `tools/refresh/freshness.py --act` | ≤ ~10 min + GitHub's cron delay, + ~2 min rebuild | none |
-| Hourly backstop, and every robot_sdk push | `.github/workflows/refresh-directory.yml` → `tools/refresh/refresh.py --publish` | ≤ ~60 min | none |
+| Change detector, a loop checking every 2 min | `.github/workflows/detect-member-pushes.yml` → `tools/refresh/freshness.py --act --loop` | ≤ ~2 min + ~2 min rebuild | none |
+| "Hourly" backstop, and every robot_sdk push | `.github/workflows/refresh-directory.yml` → `tools/refresh/refresh.py --publish` | hours: GitHub drops most of its cron runs | none |
 | A member's own push (ready, not rolled out) | `.github/workflows/notify-robot-sdk.yml` (reusable), called from each member | ~2 min | `ROBOT_SDK_DISPATCH_TOKEN` in each member |
 
 The detector runs `git ls-remote` on every member (~2 s for ~30 repos) and compares main's head with the commit the
 published `graph.json` recorded (`sources`). It dispatches the full refresh when a member moved, when a member the graph
 marks "missing upstream" has become public, or when the data is older than 2 h (the backstop missed). Otherwise it
-publishes `data/freshness.json` alone, at most every 30 min, so the site's "members checked" time stays honest. Once a
-day it also re-enables both scheduled workflows (GitHub disables a public repo's schedules after 60 days without
-activity; enabling an enabled workflow resets that clock).
+publishes `data/freshness.json` alone, at most every 30 min, so the site's "members checked" time stays honest.
+
+WHY a loop (measured 2026-11-30): GitHub ran refresh-directory's `17 * * * *` only 15 times in 5 days (gaps of 6-15 h),
+and a new `*/10` schedule did not fire once in 25 minutes. So one job checks every 2 minutes for ~50 minutes and then
+dispatches its own successor (a workflow_dispatch from the job token, which GitHub does not drop); a `*/30` cron only
+restarts the chain if it breaks. Each loop also re-enables both scheduled workflows (GitHub disables a public repo's
+schedules after 60 days without activity; enabling an enabled workflow resets that clock). Public repo: the runner
+minutes are free.
 
 ## What the site shows (`data/freshness.json`, `robot-sdk-freshness/1`)
 
@@ -51,7 +56,7 @@ failure is published data (graph.json, the Health page) and shows as a warning a
    `.github/workflows/notify-robot-sdk.yml` to each main. Without `--apply` it is a dry run that lists the repos.
    Private members are skipped: robot_sdk's CI can't clone them, so their push could not refresh their row.
 
-Until then the detector is the floor: no member needs the token, and the caller workflow is a green no-op without it.
+Until then the detector loop is the floor (~2 min check + ~2 min rebuild): no member needs the token, and the caller workflow is a green no-op without it.
 
 ## Private members
 

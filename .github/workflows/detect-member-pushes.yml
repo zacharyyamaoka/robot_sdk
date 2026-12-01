@@ -1,24 +1,27 @@
-# Every 10 minutes: `git ls-remote` each member's main (~3 s, no secret) and compare it with the commit the published
-# graph recorded. A member moved, or the data is older than 2 h -> dispatch refresh-directory.yml (the full rebuild);
+# A self-chaining loop: every 2 minutes `git ls-remote` each member's main (~2 s, no secret) and compare it with the
+# commit the published graph recorded; after ~50 minutes the job dispatches its own successor. WHY not a plain cron
+# (measured 2026-11-30): GitHub ran the hourly cron of refresh-directory only every 6-15 h, and this file's first */10
+# schedule did not fire for 25 min; the cron below only restarts the chain if it ever breaks. A member moved, or the data is older than 2 h -> dispatch refresh-directory.yml (the full rebuild);
 # otherwise publish data/freshness.json alone when it is due, so robotsdk.dev can say "members checked <time>".
 # Solution 1 of the robot-sdk agent (github.com/zacharyyamaoka/robot_sdk_agent, solutions/s1); code: tools/refresh/freshness.py.
 # A red run means the check or its publish broke, never that a member is stale (that is data, on the Health page).
 name: detect-member-pushes
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 permissions:
   contents: write  # push data/freshness.json to gh-pages
   actions: write   # dispatch refresh-directory.yml; keep both schedules enabled (60-day inactivity rule)
 concurrency:
   # WHY its own group: sharing refresh-directory's would let a pending detector run replace (cancel) a pending refresh.
+  # One loop runs; a cron start that arrives meanwhile waits as the single pending run (a newer one replaces it).
   group: detect-member-pushes
   cancel-in-progress: false
 jobs:
   detect:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Check members, then refresh or heartbeat
@@ -27,4 +30,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/refresh/freshness.py --act
+          python3 tools/refresh/freshness.py --act --loop

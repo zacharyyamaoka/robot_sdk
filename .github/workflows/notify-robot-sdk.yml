@@ -1,5 +1,5 @@
 # Reusable: a member repo calls this on every push to its main, and robot_sdk rebuilds the directory within ~2 minutes
-# instead of waiting for the 10-minute detector (detect-member-pushes.yml). Solution 1 of the robot-sdk agent.
+# instead of waiting for the 2-minute detector loop (detect-member-pushes.yml). Solution 1 of the robot-sdk agent.
 #
 # In the member repo, .github/workflows/notify-robot-sdk.yml (tools/refresh/install_push_hook.py writes it):
 #   name: notify-robot-sdk
@@ -29,7 +29,7 @@ jobs:
           PUSHED: ${{ github.repository }}@${{ github.sha }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::notice::ROBOT_SDK_DISPATCH_TOKEN is not set here: robot_sdk's 10-minute detector will pick up $PUSHED"
+            echo "::notice::ROBOT_SDK_DISPATCH_TOKEN is not set here: robot_sdk's detector loop will pick up $PUSHED"
             exit 0
           fi
           curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \

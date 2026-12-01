@@ -33,7 +33,8 @@ function ago(iso) {
 // One line: "Data as of Dec 1, 03:20 (12 min ago) · members checked 03:30 (2 min ago)". Overdue checks say so.
 export function FreshnessLine({ fresh, className = "" }) {
   if (!fresh) return fresh === false ? <span className={className} data-testid="d-freshness-line">freshness.json not published yet: when this data was last confirmed is unknown</span> : null;
-  const late = (Date.now() - new Date(fresh.checked).getTime()) / 60000 > 3 * (fresh.cadence?.check_minutes || 10) + 15;
+  // checked is republished every heartbeat_minutes when nothing changed; overdue = a heartbeat plus slack missed.
+  const late = (Date.now() - new Date(fresh.checked).getTime()) / 60000 > (fresh.cadence?.heartbeat_minutes || 30) + 15;
   return (
     <span className={className} data-testid="d-freshness-line">
       Data as of <b>{fmtShortDate(fresh.refreshed)}</b> ({ago(fresh.refreshed)}) · members checked <b>{fmtShortDate(fresh.checked)}</b> ({ago(fresh.checked)}){late && <> · <span className="k-tag k-tag-warn">check overdue</span></>}
@@ -53,7 +54,7 @@ export function FreshnessPanel({ fresh, onOpenPackage, onOpenAgent }) {
   const s = fresh?.summary || {};
   return (
     <div className="d-freshness" data-testid="d-freshness">
-      <p className="d-small"><FreshnessLine fresh={fresh} />{fresh && <span className="d-muted"> · {s.current || 0} current, {s.stale || 0} stale, {s.unreachable || 0} can't refresh. Checked every {fresh.cadence?.check_minutes || 10} min; a moved main triggers a rebuild.</span>}</p>
+      <p className="d-small"><FreshnessLine fresh={fresh} />{fresh && <span className="d-muted"> · {s.current || 0} current, {s.stale || 0} stale, {s.unreachable || 0} can't refresh. Mains are checked every {fresh.cadence?.check_minutes || 2} min and a moved one triggers a rebuild; this record is republished every {fresh.cadence?.heartbeat_minutes || 30} min when nothing changed.</span>}</p>
       {rows.length > 0 && <div className="d-table-wrap"><table className="d-table" data-testid="d-freshness-table"><tbody>
         {rows.map((m) => (
           <tr key={m.id} data-testid={"d-freshness-" + m.id} data-state={m.state}>

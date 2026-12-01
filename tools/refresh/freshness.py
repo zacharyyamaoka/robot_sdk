@@ -5,15 +5,21 @@ the published graph recorded for it, and write data/freshness.json for the site.
     python3 tools/refresh/freshness.py              # check the published graph (origin/gh-pages) against live mains
     python3 tools/refresh/freshness.py --act        # ... and, in CI: dispatch a full refresh when a member moved,
                                                     #     else publish freshness.json alone when it is due (heartbeat)
+    python3 tools/refresh/freshness.py --act --loop # CI: check every 2 min for ~50 min, then dispatch the next loop
 
-Run every 10 minutes by .github/workflows/detect-member-pushes.yml; tools/refresh/refresh.py calls `freshness()` too,
-so every full refresh publishes a freshness.json checked against the graph it is publishing.
+Run by .github/workflows/detect-member-pushes.yml as a self-chaining loop; tools/refresh/refresh.py calls `freshness()`
+too, so every full refresh publishes a freshness.json checked against the graph it is publishing.
+
+WHY a loop and not a 10-minute cron (measured 2026-11-30): GitHub ran s0's "hourly" `17 * * * *` only 15 times in 5
+days (gaps of 6 to 15 hours), and a new `*/10` schedule did not fire once in its first 25 minutes. GitHub's scheduler
+drops runs under load; a workflow_dispatch from the job token is not dropped. So one job checks every 2 minutes for
+~50 minutes and then dispatches its own successor; the cron stays only to restart a broken chain.
 
 WHY a detector and not only the hourly refresh (Zach, 2026-11-30: "one thing we want is for the website to never be
 stale"): a full refresh clones ~30 repos and takes ~90 s of runner time; `git ls-remote` of the same repos takes ~3 s
 and needs no secret. So the cheap check runs often and the expensive rebuild runs only when something moved; the hourly
 refresh stays as the backstop. Without a token in each member repo (Zach's step, docs/freshness.md) a push cannot
-notify robot_sdk itself, so ~10 minutes (GitHub's cron delay on top) is the floor this file can reach.
+notify robot_sdk itself, so the loop's 2 minutes (+ ~2 min rebuild) is the floor this file can reach.
 WHY freshness.json is its own file: graph.json keeps its old bytes (and `generated`) when nothing changed, so
 `generated` says when the facts last changed, not when they were last confirmed. The site shows both.
 WHY "unreachable" is its own state (truthful rendering): a private member cannot be cloned or ls-remoted with the job
@@ -35,7 +41,8 @@ SDK = Path(__file__).resolve().parents[2]
 OWNER = "zacharyyamaoka"
 BRANCH = "gh-pages"
 SCHEMA = "robot-sdk-freshness/1"
-CHECK_MINUTES = 10  # the detector's cron
+CHECK_MINUTES = 2  # the loop's interval
+LOOP_MINUTES = 50  # one job's budget, then it dispatches its successor (job timeout 60)
 BACKSTOP_MINUTES = 60  # refresh-directory.yml's hourly cron
 CEILING_MINUTES = 120  # data older than this triggers a refresh even when no member moved (the backstop missed)
 HEARTBEAT_MINUTES = 30  # publish freshness.json alone at most this often when nothing changed
@@ -121,7 +128,8 @@ def freshness(graph: dict, refreshed: str | None, refresh_run: str | None, check
         "checked": now(),
         "check_run": run_url(),
         "graph_generated": graph.get("generated"),
-        "cadence": {"check_minutes": CHECK_MINUTES, "backstop_minutes": BACKSTOP_MINUTES, "ceiling_minutes": CEILING_MINUTES},
+        "cadence": {"check_minutes": CHECK_MINUTES, "heartbeat_minutes": HEARTBEAT_MINUTES, "backstop_minutes": BACKSTOP_MINUTES,
+                    "ceiling_minutes": CEILING_MINUTES},
         "summary": counts,
         "members": rows,
     }
@@ -183,7 +191,7 @@ def refresh_pending() -> bool:
 
 def keep_schedules_alive() -> list[str]:
     """WHY (GitHub: a public repo's scheduled workflows are disabled after 60 days without repository activity): an
-    `enable` call on an enabled workflow is a no-op that resets that clock. Daily, from the 00:0x run."""
+    `enable` call on an enabled workflow is a no-op that resets that clock. Once per loop (about hourly)."""
     out = []
     for workflow in (WORKFLOW, "detect-member-pushes.yml"):
         done = subprocess.run(["gh", "workflow", "enable", workflow], cwd=SDK, capture_output=True, text=True)
@@ -204,7 +212,7 @@ def decide(previous: dict | None, rows: list[dict], at: str) -> tuple[bool, str]
     return False, f"nothing moved; data {age:.0f} min old"
 
 
-def main(argv: list[str]) -> int:
+def once(argv: list[str]) -> list[str]:
     fetch_published()
     graph = published("data/graph.json")
     if graph is None:
@@ -217,8 +225,6 @@ def main(argv: list[str]) -> int:
              f"decision: {'refresh' if refresh else 'no refresh'} ({why})"]
     lines += [f"- {r['id']}: {r['state']} ({r['detail']})" for r in rows if r["state"] != "current"]
     if "--act" in argv:
-        if dt.datetime.fromisoformat(at).hour == 0 and dt.datetime.fromisoformat(at).minute < CHECK_MINUTES + 5:
-            lines += keep_schedules_alive()
         if refresh:
             if refresh_pending():
                 lines.append(f"a {WORKFLOW} run is already queued or running: not dispatching another")
@@ -235,11 +241,36 @@ def main(argv: list[str]) -> int:
                 lines.append(publish_alone(doc))
             else:
                 lines.append(f"freshness.json checked {last:.0f} min ago and unchanged: heartbeat not due ({HEARTBEAT_MINUTES} min)")
+    return lines
+
+
+def main(argv: list[str]) -> int:
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if "--loop" not in argv:
+        lines = once(argv)
+        print("\n".join(lines))
+        if summary:
+            Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return 0
+    import time
+    log = keep_schedules_alive() if "--act" in argv else []
+    print("\n".join(log), flush=True)
+    start = time.monotonic()
+    while True:
+        lines = once(argv)
+        print("\n".join(lines), flush=True)
+        if any(not line.startswith(("- ", "checked ")) for line in lines):
+            log += [line for line in lines if not line.startswith("- ")]
+        if time.monotonic() - start + CHECK_MINUTES * 60 > LOOP_MINUTES * 60:
+            break
+        time.sleep(CHECK_MINUTES * 60)
+    if "--act" in argv:
+        done = subprocess.run(["gh", "workflow", "run", "detect-member-pushes.yml", "--ref", "main"], cwd=SDK, capture_output=True, text=True)
+        log.append("dispatched the next loop" if done.returncode == 0 else f"could not dispatch the next loop: {done.stderr.strip()}")
+        print(log[-1])
     if summary:
-        Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
-    return 0
+        Path(summary).write_text("\n".join(log) + "\n", encoding="utf-8")
+    return 0 if "--act" not in argv or log[-1] == "dispatched the next loop" else 1
 
 
 if __name__ == "__main__":
