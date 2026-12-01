@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T04:10:39+00:00",
+ "generated": "2026-12-01T04:12:52+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
-  "robot_msgs": "35a42b3",
+  "robot_msgs": "9a3ef7a",
   "robot_models": "35f0dff",
   "robot_controllers": "661dfbf",
   "robot_reach": "6f7f720",
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "165 modules"
+     "evidence": "171 modules"
     }
    ],
    "category": "core",
@@ -1694,7 +1694,7 @@
    "name": "Event",
    "package": "robot_msgs",
    "module": "robot_msgs.data",
-   "what": "Trigger `trigger_id` held from `start` to `end` (s on the robot's clock; epoch for the daily budget), with `labels` as ``(key, value)`` string pairs",
+   "what": "Trigger `trigger_id` held from `start` to `end` (s on the robot's clock; epoch for the daily budget), with `labels` as ``(key, value)`` string pairs and `values` as ``(key, number)`` pairs",
    "docs_url": "https://robotmsgs.com/types/data/Event/"
   },
   {
