@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T04:19:03+00:00",
+ "generated": "2026-12-01T04:49:25+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "9a3ef7a",
@@ -17,13 +17,13 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "aa6bc7e",
-  "robot_dashboards": "cdfd0ed",
+  "robot_dashboards": "bd816da",
   "sim2real": "6ad9f4d",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
   "data_recorder": "48849ed",
   "gripper-collision-tuner": "74d6d65",
-  "robot_sdk_agent": "6cf5ddb",
+  "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "07ba94b-dirty",
   "robot_fleet": "8f5cbdc",
@@ -736,7 +736,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "45 modules"
+     "evidence": "47 modules"
     }
    ],
    "category": "core",
@@ -8264,7 +8264,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:216",
+   "where": "src/robot_dashboards/dashboard/catalog.py:229",
    "public": false,
    "declared": false,
    "verified": true
@@ -8274,7 +8274,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:216",
+   "where": "src/robot_dashboards/dashboard/catalog.py:229",
    "public": false,
    "declared": false,
    "verified": true
@@ -9124,7 +9124,7 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:218",
+   "where": "src/robot_dashboards/dashboard/catalog.py:231",
    "public": false,
    "declared": false,
    "verified": true
@@ -9154,7 +9154,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:218",
+   "where": "src/robot_dashboards/dashboard/catalog.py:231",
    "public": false,
    "declared": false,
    "verified": true
@@ -9224,7 +9224,7 @@
    "type": "robot_msgs.trajectory.Trajectory",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboard.catalog",
-   "where": "src/robot_dashboards/dashboard/catalog.py:218",
+   "where": "src/robot_dashboards/dashboard/catalog.py:231",
    "public": false,
    "declared": false,
    "verified": true

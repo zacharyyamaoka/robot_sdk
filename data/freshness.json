@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T04:19:45+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46574708446",
- "checked": "2026-12-01T04:19:46+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46574708446",
- "graph_generated": "2026-12-01T04:19:03+00:00",
+ "refreshed": "2026-12-01T04:50:05+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46578367350",
+ "checked": "2026-12-01T04:50:06+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46578367350",
+ "graph_generated": "2026-12-01T04:49:25+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -156,10 +156,10 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "cdfd0ed",
-   "live": "cdfd0ed",
+   "recorded": "bd816da",
+   "live": "bd816da",
    "state": "current",
-   "detail": "main is cdfd0ed"
+   "detail": "main is bd816da"
   },
   {
    "id": "sim2real",
@@ -246,10 +246,10 @@
    "id": "robot_sdk_agent",
    "kind": "agent",
    "repo": "robot_sdk_agent",
-   "recorded": "6cf5ddb",
-   "live": "6cf5ddb",
+   "recorded": "1d59dea",
+   "live": "1d59dea",
    "state": "current",
-   "detail": "main is 6cf5ddb"
+   "detail": "main is 1d59dea"
   },
   {
    "id": "trajectory_tracking_agent",
