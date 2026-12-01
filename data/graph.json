@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T18:44:53+00:00",
+ "generated": "2026-12-01T18:54:57+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e600596",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "da9e138",
+  "robot_dashboards": "a3cb134",
   "sim2real": "fea05d0",
   "robot_diagnostics": "8cb7c83",
   "like_keras": "dc84781",
@@ -730,7 +730,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "53 modules"
+     "evidence": "54 modules"
     }
    ],
    "category": "core",
@@ -9215,6 +9215,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
+   "where": "src/robot_dashboards/dashboards/homing_repeatability.py:76",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.robot_state.log",
    "where": "src/robot_dashboards/dashboards/robot_state.py:164",
    "public": true,
@@ -9264,10 +9274,10 @@
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.std.DiagnosticRecord",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.robot_state",
-   "where": "src/robot_dashboards/dashboards/robot_state.py:50",
-   "public": false,
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
+   "where": "src/robot_dashboards/dashboards/homing_repeatability.py:80",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9307,6 +9317,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
    "where": "src/robot_dashboards/dashboards/grasping.py:55",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.homing_repeatability",
+   "where": "src/robot_dashboards/dashboards/homing_repeatability.py:42",
    "public": false,
    "declared": false,
    "verified": true
@@ -9447,6 +9467,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:182",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
+   "where": "src/robot_dashboards/dashboards/homing_repeatability.py:79",
    "public": true,
    "declared": false,
    "verified": true
