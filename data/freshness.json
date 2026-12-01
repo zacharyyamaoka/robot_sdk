@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T21:42:29+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46751533119",
- "checked": "2026-12-01T21:42:30+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46751533119",
- "graph_generated": "2026-12-01T21:41:55+00:00",
+ "refreshed": "2026-12-01T21:54:59+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46753792834",
+ "checked": "2026-12-01T21:54:59+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46753792834",
+ "graph_generated": "2026-12-01T21:54:19+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -156,10 +156,10 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "f88e22f",
-   "live": "f88e22f",
+   "recorded": "78acc46",
+   "live": "78acc46",
    "state": "current",
-   "detail": "main is f88e22f"
+   "detail": "main is 78acc46"
   },
   {
    "id": "sim2real",
