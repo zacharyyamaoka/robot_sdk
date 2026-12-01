@@ -137,6 +137,15 @@ def clone(repos: list[str]) -> tuple[dict[str, str], list[str]]:
             if done.returncode:
                 missing.append(repo)
                 continue
+            # WHY the canonical URL (2026-11-30): GitHub redirects a renamed repo (traj_compare → trajectory_comparison_viewer),
+            # so the clone's origin would be the old name and the linter's github-remote rule would read a mismatch.
+            body = _get(f"https://api.github.com/repos/{OWNER.rsplit('/', 1)[1]}/{repo}")
+            try:
+                canonical = json.loads(body).get("html_url") if body else None
+            except (json.JSONDecodeError, AttributeError):
+                canonical = None
+            if canonical:
+                run("git", "-C", str(path), "remote", "set-url", "origin", canonical + ".git", cwd=ROOT, check=False)
             # WHY: a depth-1 clone carries no tags, and versions.json's Latest release reads each repo's newest v* tag.
             run("git", "-C", str(path), "fetch", "--quiet", "--depth", "1", "origin", "+refs/tags/v*:refs/tags/v*",
                 cwd=ROOT, check=False, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
