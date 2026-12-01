@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T05:17:30+00:00",
+ "generated": "2026-12-01T05:21:35+00:00",
  "sources": {
   "robot_sdk": "04a2f5e",
   "robot_msgs": "9a3ef7a",
@@ -13,11 +13,11 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "3e55924",
+  "robot_skills": "4faf027",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "aa6bc7e",
-  "robot_dashboards": "bd816da",
+  "robot_dashboards": "719676e",
   "sim2real": "75aa7c3",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
@@ -496,7 +496,9 @@
    },
    "version": "0.1.0",
    "deps": {
-    "required": [],
+    "required": [
+     "robot_msgs"
+    ],
     "extras": {}
    },
    "declaration": "robot-sdk.toml",
@@ -506,7 +508,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "56 modules"
+     "evidence": "65 modules"
     }
    ],
    "category": "core",
@@ -532,17 +534,7 @@
      {
       "rule": "lazy-deps-declared",
       "severity": "warn",
-      "message": "a function imports robot_msgs, which no dependency or extra declares"
-     },
-     {
-      "rule": "lazy-deps-declared",
-      "severity": "warn",
       "message": "a function imports sim2real, which no dependency or extra declares"
-     },
-     {
-      "rule": "robot-msgs",
-      "severity": "warn",
-      "message": "pyproject.toml does not depend on robot-msgs"
      }
     ]
    }
@@ -1256,6 +1248,14 @@
    "module": "robot_msgs",
    "what": "Base of every message",
    "docs_url": null
+  },
+  {
+   "id": "robot_msgs.behavior.BTState",
+   "name": "BTState",
+   "package": "robot_msgs",
+   "module": "robot_msgs.behavior",
+   "what": "Everything a behaviour tree needs to carry on from where it was",
+   "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
   },
   {
    "id": "robot_msgs.behavior.bt_state.FrozenDict",
@@ -2288,14 +2288,6 @@
    "module": "robot_msgs.vision",
    "what": "Item and named refusal records from one look, in their observed order",
    "docs_url": "https://robotmsgs.com/types/vision/Sighting/"
-  },
-  {
-   "id": "robot_msgs.behavior.BTState",
-   "name": "BTState",
-   "package": "robot_msgs",
-   "module": "robot_msgs.behavior",
-   "what": "Everything a behaviour tree needs to carry on from where it was",
-   "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
   },
   {
    "id": "robot_msgs.robot.RobotCopy",
@@ -4131,6 +4123,16 @@
    "kind": "imports",
    "symbol": "robot_metrics.stock",
    "where": "src/robot_metrics/stock.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.behavior.BTState",
+   "kind": "imports",
+   "symbol": "robot_skills.tasks.acceptance.run",
+   "where": "src/robot_skills/tasks/acceptance/run.py:200",
    "public": false,
    "declared": false,
    "verified": true
@@ -12431,6 +12433,18 @@
    "implements": null,
    "note": null,
    "where": "src/sim2real/fit/aruco.py:224",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "place": "mind.policy.task",
+   "name": "Deployment acceptance test",
+   "symbol": "robot_skills.tasks.acceptance",
+   "path": null,
+   "kind": "module",
+   "implements": null,
+   "note": "gates per model type (servo ... facility), a generated robot_bt tree, run_acceptance_test -> robot_acceptance/1 file",
+   "where": "src/robot_skills/tasks/acceptance/__init__.py:1",
    "verified": true
   },
   {
