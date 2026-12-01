@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T18:55:26+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46720085730",
- "checked": "2026-12-01T18:55:26+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46720085730",
- "graph_generated": "2026-12-01T18:54:57+00:00",
+ "refreshed": "2026-12-01T18:59:43+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46720857772",
+ "checked": "2026-12-01T18:59:44+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46720857772",
+ "graph_generated": "2026-12-01T18:59:00+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 21,
+  "stale": 2,
   "unreachable": 4
  },
  "members": [
@@ -156,10 +156,10 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "a3cb134",
-   "live": "a3cb134",
-   "state": "current",
-   "detail": "main is a3cb134"
+   "recorded": "2d26e99",
+   "live": "e1f4688",
+   "state": "stale",
+   "detail": "recorded 2d26e99, main is e1f4688"
   },
   {
    "id": "sim2real",
@@ -175,9 +175,9 @@
    "kind": "package",
    "repo": "robot_diagnostics",
    "recorded": "8cb7c83",
-   "live": "8cb7c83",
-   "state": "current",
-   "detail": "main is 8cb7c83"
+   "live": "89935a0",
+   "state": "stale",
+   "detail": "recorded 8cb7c83, main is 89935a0"
   },
   {
    "id": "like_keras",
