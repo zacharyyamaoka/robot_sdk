@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T02:46:04+00:00",
+ "generated": "2026-12-01T02:48:22+00:00",
  "sources": {
-  "robot_sdk": "38c8188",
+  "robot_sdk": "b9d2b5e",
   "robot_msgs": "35a42b3",
   "robot_models": "35f0dff",
   "robot_controllers": "661dfbf",
@@ -477,14 +477,8 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "fail",
-    "issues": [
-     {
-      "rule": "github-remote",
-      "severity": "fail",
-      "message": "[links] github is https://github.com/zacharyyamaoka/trajectory_comparison_viewer, but origin is https://github.com/zacharyyamaoka/traj_compare"
-     }
-    ]
+    "state": "pass",
+    "issues": []
    }
   },
   {

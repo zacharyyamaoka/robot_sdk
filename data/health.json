@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T02:46:21+00:00",
- "graph_generated": "2026-12-01T02:46:04+00:00",
+ "generated": "2026-12-01T02:48:41+00:00",
+ "graph_generated": "2026-12-01T02:48:22+00:00",
  "checks": [
   {
    "id": "tests",
@@ -559,12 +559,10 @@
      "at": "2026-12-01T00:30:46Z"
     },
     "conform": {
-     "state": "fail",
-     "detail": "1 failing: github-remote",
-     "failures": [
-      "github-remote (fail): [links] github is https://github.com/zacharyyamaoka/trajectory_comparison_viewer, but origin is https://github.com/zacharyyamaoka/traj_compare"
-     ],
-     "issues": 1
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
