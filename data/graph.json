@@ -1,8 +1,8 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T03:23:53+00:00",
+ "generated": "2026-12-01T03:27:20+00:00",
  "sources": {
-  "robot_sdk": "3145e07",
+  "robot_sdk": "bbab98a",
   "robot_msgs": "35a42b3",
   "robot_models": "35f0dff",
   "robot_controllers": "661dfbf",
@@ -21,7 +21,7 @@
   "sim2real": "6ad9f4d",
   "robot_diagnostics": "524f7d5",
   "like_keras": "dc84781",
-  "data_recorder": "f0ba577",
+  "data_recorder": "97f0baa",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "c8ac088",
   "trajectory_tracking_agent": "72bdbd4",
@@ -947,7 +947,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
@@ -1688,6 +1688,14 @@
    "module": "robot_msgs.coverage",
    "what": "The coverage of one point set over one grid",
    "docs_url": null
+  },
+  {
+   "id": "robot_msgs.data.Event",
+   "name": "Event",
+   "package": "robot_msgs",
+   "module": "robot_msgs.data",
+   "what": "Trigger `trigger_id` held from `start` to `end` (s on the robot's clock; epoch for the daily budget), with `labels` as ``(key, value)`` string pairs",
+   "docs_url": "https://robotmsgs.com/types/data/Event/"
   },
   {
    "id": "robot_msgs.fiducial.FiducialArray",
@@ -11388,6 +11396,16 @@
    "symbol": "like_keras.part",
    "where": "src/like_keras/part.py:166",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "data_recorder",
+   "type": "robot_msgs.data.Event",
+   "kind": "produces",
+   "symbol": "data_recorder.runs.RunEvent.to_event",
+   "where": "src/data_recorder/runs.py:472",
+   "public": true,
    "declared": false,
    "verified": true
   },

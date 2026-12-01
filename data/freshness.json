@@ -1,0 +1,263 @@
+{
+ "schema": "robot-sdk-freshness/1",
+ "refreshed": "2026-12-01T03:27:58+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46568504629",
+ "checked": "2026-12-01T03:27:59+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46568504629",
+ "graph_generated": "2026-12-01T03:27:20+00:00",
+ "cadence": {
+  "check_minutes": 10,
+  "backstop_minutes": 60,
+  "ceiling_minutes": 120
+ },
+ "summary": {
+  "current": 23,
+  "stale": 0,
+  "unreachable": 4
+ },
+ "members": [
+  {
+   "id": "robot_sdk",
+   "kind": "directory",
+   "repo": "robot_sdk",
+   "recorded": "bbab98a",
+   "live": "bbab98a",
+   "state": "current",
+   "detail": "main is bbab98a"
+  },
+  {
+   "id": "robot_msgs",
+   "kind": "package",
+   "repo": "robot_msgs",
+   "recorded": "35a42b3",
+   "live": "35a42b3",
+   "state": "current",
+   "detail": "main is 35a42b3"
+  },
+  {
+   "id": "robot_models",
+   "kind": "package",
+   "repo": "robot_models",
+   "recorded": "35f0dff",
+   "live": "35f0dff",
+   "state": "current",
+   "detail": "main is 35f0dff"
+  },
+  {
+   "id": "robot_controllers",
+   "kind": "package",
+   "repo": "robot_controllers",
+   "recorded": "661dfbf",
+   "live": "661dfbf",
+   "state": "current",
+   "detail": "main is 661dfbf"
+  },
+  {
+   "id": "robot_reach",
+   "kind": "package",
+   "repo": "robot_reach",
+   "recorded": "6f7f720",
+   "live": "6f7f720",
+   "state": "current",
+   "detail": "main is 6f7f720"
+  },
+  {
+   "id": "robot_collision",
+   "kind": "package",
+   "repo": "robot_collision",
+   "recorded": "d6e6f13",
+   "live": "d6e6f13",
+   "state": "current",
+   "detail": "main is d6e6f13"
+  },
+  {
+   "id": "robot_thermal_performance",
+   "kind": "package",
+   "repo": "robot_thermal_performance",
+   "recorded": "5891741",
+   "live": "5891741",
+   "state": "current",
+   "detail": "main is 5891741"
+  },
+  {
+   "id": "robot_trajectories",
+   "kind": "package",
+   "repo": "robot_trajectories",
+   "recorded": "880e099",
+   "live": "880e099",
+   "state": "current",
+   "detail": "main is 880e099"
+  },
+  {
+   "id": "robot_autonomy",
+   "kind": "package",
+   "repo": "robot_autonomy",
+   "recorded": "2503682",
+   "live": "2503682",
+   "state": "current",
+   "detail": "main is 2503682"
+  },
+  {
+   "id": "robot_metrics",
+   "kind": "package",
+   "repo": "robot_metrics",
+   "recorded": "fb0179a",
+   "live": "fb0179a",
+   "state": "current",
+   "detail": "main is fb0179a"
+  },
+  {
+   "id": "robot_activity",
+   "kind": "package",
+   "repo": "robot_activity",
+   "recorded": "396d5fd",
+   "live": "396d5fd",
+   "state": "current",
+   "detail": "main is 396d5fd"
+  },
+  {
+   "id": "robot_skills",
+   "kind": "package",
+   "repo": "robot_skills",
+   "recorded": "3e55924",
+   "live": "3e55924",
+   "state": "current",
+   "detail": "main is 3e55924"
+  },
+  {
+   "id": "pidtuna",
+   "kind": "package",
+   "repo": "pidtuna",
+   "recorded": "da60f39",
+   "live": "da60f39",
+   "state": "current",
+   "detail": "main is da60f39"
+  },
+  {
+   "id": "traj_compare",
+   "kind": "package",
+   "repo": "trajectory_comparison_viewer",
+   "recorded": "45eb710",
+   "live": "45eb710",
+   "state": "current",
+   "detail": "main is 45eb710"
+  },
+  {
+   "id": "robot_msg_viz",
+   "kind": "package",
+   "repo": "robot_msg_viz",
+   "recorded": "b7c2491",
+   "live": "b7c2491",
+   "state": "current",
+   "detail": "main is b7c2491"
+  },
+  {
+   "id": "robot_dashboards",
+   "kind": "package",
+   "repo": "robot_dashboards",
+   "recorded": "1831aa1",
+   "live": "1831aa1",
+   "state": "current",
+   "detail": "main is 1831aa1"
+  },
+  {
+   "id": "sim2real",
+   "kind": "package",
+   "repo": "sim2real",
+   "recorded": "6ad9f4d",
+   "live": "6ad9f4d",
+   "state": "current",
+   "detail": "main is 6ad9f4d"
+  },
+  {
+   "id": "robot_diagnostics",
+   "kind": "package",
+   "repo": "robot_diagnostics",
+   "recorded": "524f7d5",
+   "live": "524f7d5",
+   "state": "current",
+   "detail": "main is 524f7d5"
+  },
+  {
+   "id": "like_keras",
+   "kind": "package",
+   "repo": "like_keras",
+   "recorded": "dc84781",
+   "live": "dc84781",
+   "state": "current",
+   "detail": "main is dc84781"
+  },
+  {
+   "id": "data_recorder",
+   "kind": "package",
+   "repo": "data_recorder",
+   "recorded": "97f0baa",
+   "live": "97f0baa",
+   "state": "current",
+   "detail": "main is 97f0baa"
+  },
+  {
+   "id": "gripper-collision-tuner",
+   "kind": "package",
+   "repo": "gripper-collision-tuner",
+   "recorded": "74d6d65",
+   "live": "74d6d65",
+   "state": "current",
+   "detail": "main is 74d6d65"
+  },
+  {
+   "id": "robot_bt",
+   "kind": "package",
+   "repo": "robot_bt",
+   "recorded": "07ba94b-dirty",
+   "live": null,
+   "state": "unreachable",
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_bt is not public); showing the last snapshot @ 07ba94b-dirty"
+  },
+  {
+   "id": "robot_fleet",
+   "kind": "package",
+   "repo": "robot_fleet",
+   "recorded": "8f5cbdc",
+   "live": null,
+   "state": "unreachable",
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_fleet is not public); showing the last snapshot @ 8f5cbdc"
+  },
+  {
+   "id": "robot_model_viz",
+   "kind": "package",
+   "repo": "robot_model_viz",
+   "recorded": "81ac36e",
+   "live": null,
+   "state": "unreachable",
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_model_viz is not public); showing the last snapshot @ 81ac36e"
+  },
+  {
+   "id": "cad2robot",
+   "kind": "package",
+   "repo": "cad-exporter",
+   "recorded": "aad7b86",
+   "live": null,
+   "state": "unreachable",
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/cad-exporter is not public); showing the last snapshot @ aad7b86"
+  },
+  {
+   "id": "robot_sdk_agent",
+   "kind": "agent",
+   "repo": "robot_sdk_agent",
+   "recorded": "c8ac088",
+   "live": "c8ac088",
+   "state": "current",
+   "detail": "main is c8ac088"
+  },
+  {
+   "id": "trajectory_tracking_agent",
+   "kind": "agent",
+   "repo": "trajectory_tracking_agent",
+   "recorded": "72bdbd4",
+   "live": "72bdbd4",
+   "state": "current",
+   "detail": "main is 72bdbd4"
+  }
+ ]
+}

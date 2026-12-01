@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T03:24:07+00:00",
- "graph_generated": "2026-12-01T03:23:53+00:00",
+ "generated": "2026-12-01T03:27:56+00:00",
+ "graph_generated": "2026-12-01T03:27:20+00:00",
  "checks": [
   {
    "id": "tests",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 130 shared types; uses none of them",
+     "detail": "defines 131 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -1075,16 +1075,18 @@
      "issues": 3
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:472: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/data_recorder/runs.py:472: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "none",
-     "detail": "no type uses",
+     "state": "warn",
+     "detail": "0 declared + verified · 1 found, not declared · 0 missing: none of its type uses are declared",
      "verified": 0,
-     "found": 0,
+     "found": 1,
      "missing": 0
     },
     "release": {
