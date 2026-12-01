@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-01T06:11:17+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46588292462",
- "checked": "2026-12-01T06:11:17+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46588292462",
- "graph_generated": "2026-12-01T06:10:42+00:00",
+ "refreshed": "2026-12-01T06:23:14+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46589832738",
+ "checked": "2026-12-01T06:23:14+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46589832738",
+ "graph_generated": "2026-12-01T06:22:40+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -192,10 +192,10 @@
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "f5294b3",
-   "live": "f5294b3",
+   "recorded": "5995863",
+   "live": "5995863",
    "state": "current",
-   "detail": "main is f5294b3"
+   "detail": "main is 5995863"
   },
   {
    "id": "gripper-collision-tuner",
