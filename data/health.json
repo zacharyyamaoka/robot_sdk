@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T19:14:13+00:00",
- "graph_generated": "2026-12-02T19:13:28+00:00",
+ "generated": "2026-12-02T19:52:25+00:00",
+ "graph_generated": "2026-12-02T19:51:30+00:00",
  "checks": [
   {
    "id": "tests",
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 706cd20",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46690913185",
+     "detail": "test.yml failed on main ca1648c",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46949393317",
      "workflow": "test.yml",
-     "sha": "706cd20",
-     "at": "2026-12-01T16:25:08Z"
+     "sha": "ca1648c",
+     "at": "2026-12-02T19:15:03Z"
     },
     "conform": {
      "state": "pass",
@@ -919,22 +919,23 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 25a0ecd",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46785782367",
+     "detail": "test.yml passed on main dff0894",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46956380883",
      "workflow": "test.yml",
-     "sha": "25a0ecd",
-     "at": "2026-12-02T01:15:43Z"
+     "sha": "dff0894",
+     "at": "2026-12-02T19:49:40Z"
     },
     "conform": {
      "state": "warn",
-     "detail": "4 warnings: lazy-deps-declared",
+     "detail": "5 warnings: lazy-deps-declared",
      "failures": [
       "lazy-deps-declared (warn): a function imports data_recorder, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports like_keras, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_controllers, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares"
      ],
-     "issues": 4
+     "issues": 5
     },
     "lint": {
      "state": "fail",
@@ -948,9 +949,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 174 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 178 found, not declared · 0 missing",
      "verified": 35,
-     "found": 174,
+     "found": 178,
      "missing": 0
     },
     "release": {
@@ -1038,11 +1039,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 01fd73b",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46933936724",
+     "detail": "test.yml failed on main 417c93b",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46946831109",
      "workflow": "test.yml",
-     "sha": "01fd73b",
-     "at": "2026-12-02T17:36:08Z"
+     "sha": "417c93b",
+     "at": "2026-12-02T19:03:39Z"
     },
     "conform": {
      "state": "warn",

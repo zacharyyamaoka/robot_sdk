@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T19:13:28+00:00",
+ "generated": "2026-12-02T19:51:30+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -13,12 +13,12 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "26335a8",
+  "robot_skills": "0b6f4de",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "65006f8",
-  "sim2real": "ca20eec",
+  "sim2real": "dff0894",
   "robot_diagnostics": "89935a0",
   "like_keras": "417c93b",
   "data_recorder": "452891f",
@@ -791,7 +791,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "142 modules"
+     "evidence": "143 modules"
     }
    ],
    "category": "core",
@@ -813,6 +813,11 @@
       "rule": "lazy-deps-declared",
       "severity": "warn",
       "message": "a function imports robot_controllers, which no dependency or extra declares"
+     },
+     {
+      "rule": "lazy-deps-declared",
+      "severity": "warn",
+      "message": "a function imports robot_diagnostics, which no dependency or extra declares"
      },
      {
       "rule": "lazy-deps-declared",
@@ -10960,6 +10965,16 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.behavior.BTState",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_acceptance",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1244",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.behavior.bt_state.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fivebar_twin",
@@ -11912,6 +11927,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_acceptance",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:670",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_can15",
    "where": "src/sim2real/hardware/pendulum_can15.py:25",
    "public": false,
@@ -11984,6 +12009,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum",
    "where": "src/sim2real/hardware/pendulum.py:18",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_acceptance",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:670",
    "public": false,
    "declared": false,
    "verified": true
@@ -12864,6 +12899,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.mujoco",
    "where": "src/sim2real/hardware/mujoco.py:36",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_acceptance",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:534",
    "public": false,
    "declared": false,
    "verified": true
