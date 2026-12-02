@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T17:35:03+00:00",
+ "generated": "2026-12-02T17:49:50+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -20,7 +20,7 @@
   "robot_dashboards": "08bb9d8",
   "sim2real": "25a0ecd",
   "robot_diagnostics": "89935a0",
-  "like_keras": "54b4352",
+  "like_keras": "01fd73b",
   "data_recorder": "452891f",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
@@ -897,7 +897,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "20 modules"
+     "evidence": "22 modules"
     },
     {
      "id": "cpp",
