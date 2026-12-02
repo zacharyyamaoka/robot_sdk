@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T01:05:00+00:00",
+ "generated": "2026-12-02T01:17:38+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "4e75fe1",
@@ -13,12 +13,12 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "5f568f5",
+  "robot_skills": "acde1a3",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "08bb9d8",
-  "sim2real": "dfc7327",
+  "sim2real": "25a0ecd",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
   "data_recorder": "452891f",
@@ -510,7 +510,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "118 modules"
+     "evidence": "119 modules"
     }
    ],
    "category": "core",
@@ -788,7 +788,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "140 modules"
+     "evidence": "141 modules"
     }
    ],
    "category": "core",
@@ -6373,6 +6373,46 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.faces_of",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:136",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.plan_touch_scene",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:237",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.scene_id",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:542",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.scene_verifier",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:547",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.grasp_rank.GraspCandidate.grasp",
@@ -6777,6 +6817,26 @@
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.belt_plane",
    "where": "src/robot_skills/skills/calibrate/belt_plane.py:121",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.touch_scene",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:189",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.touch_scene",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -11935,6 +11995,26 @@
    "package": "sim2real",
    "type": "robot_msgs.geometry.Pose",
    "kind": "consumes",
+   "symbol": "sim2real.fit.scene_objects.ObjectFit.fitted_pose",
+   "where": "src/sim2real/fit/scene_objects.py:142",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "sim2real.fit.scene_objects.ObjectFit.seed_pose",
+   "where": "src/sim2real/fit/scene_objects.py:141",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.camera_pose",
    "where": "src/sim2real/hardware/camera_twin.py:45",
    "public": true,
@@ -11958,6 +12038,26 @@
    "symbol": "sim2real.hardware.fivebar_twin",
    "where": "src/sim2real/hardware/fivebar_twin.py:92",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "sim2real.fit.scene_objects.fit_scene_objects",
+   "where": "src/sim2real/fit/scene_objects.py:189",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "produces",
+   "symbol": "sim2real.fit.scene_objects.SceneObjectFit.scene",
+   "where": "src/sim2real/fit/scene_objects.py:165",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -12248,6 +12348,16 @@
    "symbol": "sim2real.fit.conveyor_model.ConveyorModel.plane",
    "where": "src/sim2real/fit/conveyor_model.py:169",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "sim2real.fit.scene_objects",
+   "where": "src/sim2real/fit/scene_objects.py:36",
+   "public": false,
    "declared": false,
    "verified": true
   },
