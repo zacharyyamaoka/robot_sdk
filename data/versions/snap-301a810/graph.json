@@ -1,27 +1,27 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T23:50:04+00:00",
+ "generated": "2026-12-02T02:24:31+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
-  "robot_msgs": "ec5d59a",
+  "robot_msgs": "4e75fe1",
   "robot_models": "706cd20",
-  "robot_controllers": "c7d78b5",
-  "robot_reach": "6f7f720",
+  "robot_controllers": "82bc2e6",
+  "robot_reach": "26838bd",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "5f568f5",
+  "robot_skills": "ce4a1b8",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "4b269e5",
-  "sim2real": "dfc7327",
+  "robot_dashboards": "08bb9d8",
+  "sim2real": "25a0ecd",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
-  "data_recorder": "132c406",
+  "data_recorder": "452891f",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -45,7 +45,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.14.0",
+   "version": "0.16.0",
    "deps": {
     "required": [],
     "extras": {
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "173 modules"
+     "evidence": "176 modules"
     }
    ],
    "category": "core",
@@ -124,8 +124,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Feed-forward/feedback controllers as black boxes plus a Layout",
-   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance. Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
-   "use_when": "Tracking a trajectory, impedance or compliance, choosing a controller, host vs board control.",
+   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance, force-controlled surface following with surface-step detection. Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
+   "use_when": "Tracking a trajectory, impedance or compliance, sliding along a surface at a set force (scrubbing, touch-off sweeps, finding an edge), choosing a controller, host vs board control.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_controllers",
     "pypi": "https://pypi.org/project/robot-controllers/",
@@ -151,7 +151,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "56 modules"
+     "evidence": "58 modules"
     },
     {
      "id": "cpp",
@@ -198,7 +198,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "24 modules"
+     "evidence": "25 modules"
     }
    ],
    "category": "core",
@@ -510,7 +510,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "118 modules"
+     "evidence": "119 modules"
     }
    ],
    "category": "core",
@@ -730,7 +730,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "65 modules"
+     "evidence": "67 modules"
     }
    ],
    "category": "core",
@@ -788,7 +788,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "140 modules"
+     "evidence": "141 modules"
     }
    ],
    "category": "core",
@@ -947,7 +947,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "27 modules"
+     "evidence": "30 modules"
     }
    ],
    "category": "core",
@@ -3295,6 +3295,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.tick",
+   "where": "src/robot_controllers/controllers/surface_following.py:367",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.core.Controller.tick",
    "where": "src/robot_controllers/core.py:62",
    "public": true,
@@ -3339,6 +3349,16 @@
    "where": "src/robot_controllers/bench/rungs.py:33",
    "public": false,
    "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.geometry.Wrench",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.observe_wrench",
+   "where": "src/robot_controllers/controllers/surface_following.py:331",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -3407,6 +3427,16 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.layout.LayoutController.tick",
    "where": "src/robot_controllers/controllers/layout.py:288",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.tick",
+   "where": "src/robot_controllers/controllers/surface_following.py:367",
    "public": true,
    "declared": false,
    "verified": true
@@ -3664,11 +3694,21 @@
   {
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.PoseTrajectory",
-   "kind": "imports",
-   "symbol": "robot_controllers.registry",
-   "where": "src/robot_controllers/registry.py:10",
-   "public": false,
-   "declared": false,
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController",
+   "where": "src/robot_controllers/controllers/surface_following.py:289",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.PoseTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.surface.slide_path",
+   "where": "src/robot_controllers/bench/surface.py:493",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -4536,7 +4576,7 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4696,7 +4736,7 @@
    "type": "robot_msgs.control.EffortStall",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -4766,7 +4806,7 @@
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -5146,7 +5186,7 @@
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:109",
    "public": false,
    "declared": false,
    "verified": true
@@ -5346,7 +5386,7 @@
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:32",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -5566,7 +5606,7 @@
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -5646,7 +5686,7 @@
    "type": "robot_msgs.control.Record",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:139",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:138",
    "public": false,
    "declared": false,
    "verified": true
@@ -5806,7 +5846,7 @@
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.identify_grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:203",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:202",
    "public": true,
    "declared": true,
    "verified": true
@@ -6176,7 +6216,7 @@
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -6326,7 +6366,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:147",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:146",
    "public": false,
    "declared": false,
    "verified": true
@@ -6373,6 +6413,46 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.faces_of",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:136",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.plan_touch_scene",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:237",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.scene_id",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:542",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.touch_scene.scene_verifier",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:547",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.grasp_rank.GraspCandidate.grasp",
@@ -6386,7 +6466,7 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:29",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -6556,7 +6636,7 @@
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:26",
    "public": true,
    "declared": true,
    "verified": true
@@ -6783,6 +6863,26 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.touch_scene",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:189",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.touch_scene",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:41",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.hand_eye",
@@ -6886,7 +6986,7 @@
    "type": "robot_msgs.vision.Sighting",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
    "public": true,
    "declared": true,
    "verified": true
@@ -8895,6 +8995,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.pick_and_place",
    "where": "src/robot_dashboards/dashboards/pick_and_place.py:35",
    "public": false,
@@ -8985,6 +9095,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.rgbd_camera",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:34",
    "public": false,
@@ -9047,6 +9167,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:174",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
    "public": true,
    "declared": false,
    "verified": true
@@ -9255,6 +9385,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_and_place.grasp_line",
    "where": "src/robot_dashboards/dashboards/pick_and_place.py:194",
    "public": true,
@@ -9455,6 +9595,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:97",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:63",
    "public": true,
@@ -9525,6 +9675,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:97",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:61",
    "public": true,
@@ -9567,6 +9727,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:76",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:95",
    "public": true,
    "declared": false,
    "verified": true
@@ -9679,6 +9849,16 @@
    "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -9843,6 +10023,16 @@
   },
   {
    "package": "robot_dashboards",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:99",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_calibration.log",
@@ -9887,6 +10077,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:79",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:96",
    "public": true,
    "declared": false,
    "verified": true
@@ -9958,6 +10158,16 @@
    "symbol": "robot_dashboards.dashboards.trajectory_generation",
    "where": "src/robot_dashboards/dashboards/trajectory_generation.py:47",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:100",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -11825,6 +12035,26 @@
    "package": "sim2real",
    "type": "robot_msgs.geometry.Pose",
    "kind": "consumes",
+   "symbol": "sim2real.fit.scene_objects.ObjectFit.fitted_pose",
+   "where": "src/sim2real/fit/scene_objects.py:142",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "sim2real.fit.scene_objects.ObjectFit.seed_pose",
+   "where": "src/sim2real/fit/scene_objects.py:141",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.camera_pose",
    "where": "src/sim2real/hardware/camera_twin.py:45",
    "public": true,
@@ -11848,6 +12078,26 @@
    "symbol": "sim2real.hardware.fivebar_twin",
    "where": "src/sim2real/hardware/fivebar_twin.py:92",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "sim2real.fit.scene_objects.fit_scene_objects",
+   "where": "src/sim2real/fit/scene_objects.py:189",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "produces",
+   "symbol": "sim2real.fit.scene_objects.SceneObjectFit.scene",
+   "where": "src/sim2real/fit/scene_objects.py:165",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -12138,6 +12388,16 @@
    "symbol": "sim2real.fit.conveyor_model.ConveyorModel.plane",
    "where": "src/sim2real/fit/conveyor_model.py:169",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "sim2real.fit.scene_objects",
+   "where": "src/sim2real/fit/scene_objects.py:36",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -13729,6 +13989,18 @@
    "implements": null,
    "note": null,
    "where": "src/robot_controllers/controllers/branching_jtc.py:190",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Surface-following force controller (set normal force, surface step event)",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_controllers/controllers/surface_following.py:278",
    "verified": true
   },
   {
