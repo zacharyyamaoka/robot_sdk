@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T01:25:52+00:00",
+ "generated": "2026-12-02T02:06:19+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "4e75fe1",
@@ -13,7 +13,7 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "acde1a3",
+  "robot_skills": "ce4a1b8",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
@@ -4576,7 +4576,7 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4736,7 +4736,7 @@
    "type": "robot_msgs.control.EffortStall",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -4806,7 +4806,7 @@
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -5186,7 +5186,7 @@
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:109",
    "public": false,
    "declared": false,
    "verified": true
@@ -5386,7 +5386,7 @@
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:32",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -5606,7 +5606,7 @@
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -5686,7 +5686,7 @@
    "type": "robot_msgs.control.Record",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:139",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:138",
    "public": false,
    "declared": false,
    "verified": true
@@ -5846,7 +5846,7 @@
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.identify_grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:203",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:202",
    "public": true,
    "declared": true,
    "verified": true
@@ -6216,7 +6216,7 @@
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -6366,7 +6366,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:147",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:146",
    "public": false,
    "declared": false,
    "verified": true
@@ -6466,7 +6466,7 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:29",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -6636,7 +6636,7 @@
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:26",
    "public": true,
    "declared": true,
    "verified": true
@@ -6986,7 +6986,7 @@
    "type": "robot_msgs.vision.Sighting",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
    "public": true,
    "declared": true,
    "verified": true
