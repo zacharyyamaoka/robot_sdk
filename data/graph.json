@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T20:21:17+00:00",
+ "generated": "2026-12-02T20:25:25+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -18,7 +18,7 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "65006f8",
-  "sim2real": "c949bdc",
+  "sim2real": "d2ae1be",
   "robot_diagnostics": "89935a0",
   "like_keras": "417c93b",
   "data_recorder": "452891f",
@@ -10968,7 +10968,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1262",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1263",
    "public": false,
    "declared": false,
    "verified": true
