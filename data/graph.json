@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T21:53:48+00:00",
+ "generated": "2026-12-02T21:57:52+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -18,7 +18,7 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "dd6a76f",
-  "sim2real": "5331d0e",
+  "sim2real": "9c65b6f",
   "robot_diagnostics": "89935a0",
   "like_keras": "6dc2f71",
   "data_recorder": "452891f",
@@ -11188,7 +11188,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1816",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1893",
    "public": false,
    "declared": false,
    "verified": true
@@ -12148,7 +12148,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1057",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1101",
    "public": false,
    "declared": false,
    "verified": true
@@ -12238,7 +12238,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1057",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1101",
    "public": false,
    "declared": false,
    "verified": true
@@ -13128,7 +13128,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:891",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:935",
    "public": false,
    "declared": false,
    "verified": true
