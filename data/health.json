@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T20:25:58+00:00",
- "graph_generated": "2026-12-02T20:25:25+00:00",
+ "generated": "2026-12-02T20:30:16+00:00",
+ "graph_generated": "2026-12-02T20:29:37+00:00",
  "checks": [
   {
    "id": "tests",
@@ -1039,11 +1039,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 417c93b",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46946831109",
+     "detail": "test.yml failed on main 6dc2f71",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46963325304",
      "workflow": "test.yml",
-     "sha": "417c93b",
-     "at": "2026-12-02T19:03:39Z"
+     "sha": "6dc2f71",
+     "at": "2026-12-02T20:26:27Z"
     },
     "conform": {
      "state": "warn",
