@@ -1,19 +1,19 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T01:17:38+00:00",
+ "generated": "2026-12-02T04:14:28+00:00",
  "sources": {
-  "robot_sdk": "a1509b9",
-  "robot_msgs": "4e75fe1",
+  "robot_sdk": "408af60",
+  "robot_msgs": "e92b30c",
   "robot_models": "706cd20",
-  "robot_controllers": "c7d78b5",
-  "robot_reach": "d704902",
+  "robot_controllers": "e078b8d",
+  "robot_reach": "94d5ba4",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "acde1a3",
+  "robot_skills": "f7dd08a",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
@@ -45,7 +45,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.16.0",
+   "version": "0.17.0",
    "deps": {
     "required": [],
     "extras": {
@@ -124,8 +124,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Feed-forward/feedback controllers as black boxes plus a Layout",
-   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance. Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
-   "use_when": "Tracking a trajectory, impedance or compliance, choosing a controller, host vs board control.",
+   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance, a Cartesian force admittance controller (set force along any axis, position on the rest). Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
+   "use_when": "Tracking a trajectory, impedance or compliance, holding a set force along an axis while moving (pressing, scrubbing; the follow_surface skill in robot_skills builds on it), choosing a controller, host vs board control.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_controllers",
     "pypi": "https://pypi.org/project/robot-controllers/",
@@ -151,7 +151,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "56 modules"
+     "evidence": "58 modules"
     },
     {
      "id": "cpp",
@@ -198,7 +198,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "25 modules"
+     "evidence": "29 modules"
     }
    ],
    "category": "core",
@@ -488,7 +488,7 @@
    "role": "library",
    "layer": "outer",
    "one_line": "Everything the robot can do: skills (pick and place, homing, calibration, system id, recovery) as typed plans, and the tasks and missions that compose them as behaviour trees",
-   "summary": "Robot operations a script, an operator interface or a behaviour tree can call. Planners return typed plans (robot_msgs.control sequences) for run_sequence / run_hw_sequence; identifiers read the resulting recordings back into fitted values. The robot-specific executor comes from the deployment, so a skill is written once and runs on the twin and the rig.",
+   "summary": "Robot operations a script, an operator interface or a behaviour tree can call, including following a surface at a set force and naming where it ends (follow_surface, on robot_controllers' force admittance controller). Planners return typed plans (robot_msgs.control sequences) for run_sequence / run_hw_sequence; identifiers read the resulting recordings back into fitted values. The robot-specific executor comes from the deployment, so a skill is written once and runs on the twin and the rig.",
    "use_when": "Writing a robot operation that a behaviour tree or an operator calls (a skill: pick and place, homing, calibration, system identification, recovery, speed and tracking checks), or a job composed of skills (a task: PreflightCheck before every script, Bringup, acceptance tests) or a cell goal (a mission). Grow it here before writing one inside a deployment; robot_bt is only the tool that ticks the trees.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_skills",
@@ -500,7 +500,10 @@
      "robot_msgs"
     ],
     "extras": {
-     "bt": []
+     "bt": [],
+     "contact": [
+      "robot_controllers"
+     ]
     }
    },
    "declaration": "robot-sdk.toml",
@@ -510,7 +513,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "119 modules"
+     "evidence": "121 modules"
     }
    ],
    "category": "core",
@@ -3245,6 +3248,26 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.command",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:212",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.tick",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:258",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3343,6 +3366,16 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.geometry.Wrench",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.observe_wrench",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:168",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.tick",
@@ -3357,6 +3390,26 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.__call__",
    "where": "src/robot_controllers/controllers/branching_jtc.py:119",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.command",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:212",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.tick",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:258",
    "public": true,
    "declared": false,
    "verified": true
@@ -3664,11 +3717,21 @@
   {
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.PoseTrajectory",
-   "kind": "imports",
-   "symbol": "robot_controllers.registry",
-   "where": "src/robot_controllers/registry.py:10",
-   "public": false,
-   "declared": false,
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:138",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.PoseTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.surface.slide_path",
+   "where": "src/robot_controllers/bench/surface.py:593",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -3716,7 +3779,7 @@
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
    "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:856",
+   "where": "src/robot_reach/goals.py:860",
    "public": true,
    "declared": true,
    "verified": true
@@ -4536,7 +4599,7 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -4696,7 +4759,7 @@
    "type": "robot_msgs.control.EffortStall",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -4766,7 +4829,7 @@
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -5146,7 +5209,7 @@
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:109",
    "public": false,
    "declared": false,
    "verified": true
@@ -5346,7 +5409,7 @@
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:32",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:31",
    "public": true,
    "declared": true,
    "verified": true
@@ -5566,7 +5629,7 @@
    "type": "robot_msgs.control.Reached",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:111",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:110",
    "public": false,
    "declared": false,
    "verified": true
@@ -5646,7 +5709,7 @@
    "type": "robot_msgs.control.Record",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:139",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:138",
    "public": false,
    "declared": false,
    "verified": true
@@ -5806,7 +5869,7 @@
    "type": "robot_msgs.control.SequenceRun",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.identify_grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:203",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:202",
    "public": true,
    "declared": true,
    "verified": true
@@ -6176,7 +6239,7 @@
    "type": "robot_msgs.control.joint_command_controller.Drift",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:42",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:41",
    "public": false,
    "declared": false,
    "verified": true
@@ -6326,7 +6389,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:147",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:146",
    "public": false,
    "declared": false,
    "verified": true
@@ -6426,7 +6489,7 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:29",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -6596,7 +6659,7 @@
    "type": "robot_msgs.robot.RobotConfig",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:26",
    "public": true,
    "declared": true,
    "verified": true
@@ -6759,6 +6822,16 @@
    "where": "src/robot_skills/pick_loop/loop.py:360",
    "public": true,
    "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.contact.follow_surface.FollowSurface.tick",
+   "where": "src/robot_skills/skills/contact/follow_surface.py:299",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -6946,7 +7019,7 @@
    "type": "robot_msgs.vision.Sighting",
    "kind": "consumes",
    "symbol": "robot_skills.skills.pick_place.claw.grasp.grasp_sequence",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:28",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:27",
    "public": true,
    "declared": true,
    "verified": true
@@ -13774,6 +13847,18 @@
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.motion",
+   "name": "Follow a surface at a set force (names the surface step)",
+   "symbol": "robot_skills.skills.contact.follow_surface.FollowSurface",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_skills/skills/contact/follow_surface.py:239",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "place": "mind.policy.skill.motion",
    "name": "Recover to ready",
    "symbol": "robot_skills.skills.recover",
    "path": null,
@@ -13949,6 +14034,18 @@
    "implements": null,
    "note": null,
    "where": "src/robot_controllers/controllers/branching_jtc.py:190",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Force admittance controller (a set force along one axis, position on the rest)",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:127",
    "verified": true
   },
   {

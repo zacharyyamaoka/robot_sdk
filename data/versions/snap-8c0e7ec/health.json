@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T01:18:16+00:00",
- "graph_generated": "2026-12-02T01:17:38+00:00",
+ "generated": "2026-12-02T04:15:03+00:00",
+ "graph_generated": "2026-12-02T04:14:28+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 4e75fe1",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46782693941",
+     "detail": "test.yml passed on main e92b30c",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46796849145",
      "workflow": "test.yml",
-     "sha": "4e75fe1",
-     "at": "2026-12-02T00:53:24Z"
+     "sha": "e92b30c",
+     "at": "2026-12-02T02:40:37Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c7d78b5",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46690904457",
+     "detail": "test.yml failed on main e078b8d",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46799351841",
      "workflow": "test.yml",
-     "sha": "c7d78b5",
-     "at": "2026-12-01T16:25:05Z"
+     "sha": "e078b8d",
+     "at": "2026-12-02T03:00:38Z"
     },
     "conform": {
      "state": "pass",
@@ -185,9 +185,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "15 declared + verified · 45 found, not declared · 0 missing",
-     "verified": 15,
-     "found": 45,
+     "detail": "18 declared + verified · 48 found, not declared · 0 missing",
+     "verified": 18,
+     "found": 48,
      "missing": 0
     },
     "release": {
@@ -221,11 +221,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main d704902",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46776798417",
+     "detail": "test.yml passed on main 94d5ba4",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46808114599",
      "workflow": "test.yml",
-     "sha": "d704902",
-     "at": "2026-12-02T00:12:19Z"
+     "sha": "94d5ba4",
+     "at": "2026-12-02T04:11:55Z"
     },
     "conform": {
      "state": "pass",
@@ -637,8 +637,8 @@
     },
     "types": {
      "state": "pass",
-     "detail": "102 declared + verified · 159 found, not declared · 0 missing",
-     "verified": 102,
+     "detail": "103 declared + verified · 159 found, not declared · 0 missing",
+     "verified": 103,
      "found": 159,
      "missing": 0
     },
