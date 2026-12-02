@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-02T22:08:53+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46981605190",
- "checked": "2026-12-02T22:08:54+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46981605190",
- "graph_generated": "2026-12-02T22:08:16+00:00",
+ "refreshed": "2026-12-02T22:13:01+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46982324715",
+ "checked": "2026-12-02T22:13:01+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46982324715",
+ "graph_generated": "2026-12-02T22:12:13+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 4
  },
  "members": [
@@ -165,10 +165,10 @@
    "id": "sim2real",
    "kind": "package",
    "repo": "sim2real",
-   "recorded": "06090ee",
-   "live": "06090ee",
-   "state": "current",
-   "detail": "main is 06090ee"
+   "recorded": "2cb863b",
+   "live": "2b66aa4",
+   "state": "stale",
+   "detail": "recorded 2cb863b, main is 2b66aa4"
   },
   {
    "id": "robot_diagnostics",
