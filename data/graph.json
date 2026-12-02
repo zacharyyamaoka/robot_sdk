@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T03:39:58+00:00",
+ "generated": "2026-12-02T04:12:35+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "e92b30c",
   "robot_models": "706cd20",
   "robot_controllers": "e078b8d",
-  "robot_reach": "d4e573e",
+  "robot_reach": "b1dbfaf",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
