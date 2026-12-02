@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-02T02:59:53+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46799025746",
- "checked": "2026-12-02T02:59:54+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46799025746",
- "graph_generated": "2026-12-02T02:59:14+00:00",
+ "refreshed": "2026-12-02T03:03:35+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46799543336",
+ "checked": "2026-12-02T03:03:36+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46799543336",
+ "graph_generated": "2026-12-02T03:03:02+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -48,10 +48,10 @@
    "id": "robot_controllers",
    "kind": "package",
    "repo": "robot_controllers",
-   "recorded": "876647f",
-   "live": "876647f",
+   "recorded": "e078b8d",
+   "live": "e078b8d",
    "state": "current",
-   "detail": "main is 876647f"
+   "detail": "main is e078b8d"
   },
   {
    "id": "robot_reach",
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "56ac0a2",
-   "live": "56ac0a2",
+   "recorded": "efa6020",
+   "live": "efa6020",
    "state": "current",
-   "detail": "main is 56ac0a2"
+   "detail": "main is efa6020"
   },
   {
    "id": "pidtuna",
