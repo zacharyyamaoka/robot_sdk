@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T01:17:38+00:00",
+ "generated": "2026-12-02T01:25:52+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "4e75fe1",
   "robot_models": "706cd20",
-  "robot_controllers": "c7d78b5",
+  "robot_controllers": "82bc2e6",
   "robot_reach": "d704902",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
@@ -124,8 +124,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Feed-forward/feedback controllers as black boxes plus a Layout",
-   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance. Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
-   "use_when": "Tracking a trajectory, impedance or compliance, choosing a controller, host vs board control.",
+   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance, force-controlled surface following with surface-step detection. Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
+   "use_when": "Tracking a trajectory, impedance or compliance, sliding along a surface at a set force (scrubbing, touch-off sweeps, finding an edge), choosing a controller, host vs board control.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_controllers",
     "pypi": "https://pypi.org/project/robot-controllers/",
@@ -151,7 +151,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "56 modules"
+     "evidence": "58 modules"
     },
     {
      "id": "cpp",
@@ -3295,6 +3295,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.tick",
+   "where": "src/robot_controllers/controllers/surface_following.py:367",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.core.Controller.tick",
    "where": "src/robot_controllers/core.py:62",
    "public": true,
@@ -3339,6 +3349,16 @@
    "where": "src/robot_controllers/bench/rungs.py:33",
    "public": false,
    "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.geometry.Wrench",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.observe_wrench",
+   "where": "src/robot_controllers/controllers/surface_following.py:331",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -3407,6 +3427,16 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.layout.LayoutController.tick",
    "where": "src/robot_controllers/controllers/layout.py:288",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.tick",
+   "where": "src/robot_controllers/controllers/surface_following.py:367",
    "public": true,
    "declared": false,
    "verified": true
@@ -3664,11 +3694,21 @@
   {
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.PoseTrajectory",
-   "kind": "imports",
-   "symbol": "robot_controllers.registry",
-   "where": "src/robot_controllers/registry.py:10",
-   "public": false,
-   "declared": false,
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController",
+   "where": "src/robot_controllers/controllers/surface_following.py:289",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.PoseTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.surface.slide_path",
+   "where": "src/robot_controllers/bench/surface.py:493",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -13949,6 +13989,18 @@
    "implements": null,
    "note": null,
    "where": "src/robot_controllers/controllers/branching_jtc.py:190",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Surface-following force controller (set normal force, surface step event)",
+   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_controllers/controllers/surface_following.py:278",
    "verified": true
   },
   {
