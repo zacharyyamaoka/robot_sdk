@@ -1,19 +1,19 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T02:06:19+00:00",
+ "generated": "2026-12-02T04:22:47+00:00",
  "sources": {
-  "robot_sdk": "a1509b9",
-  "robot_msgs": "4e75fe1",
+  "robot_sdk": "408af60",
+  "robot_msgs": "8203d53",
   "robot_models": "706cd20",
-  "robot_controllers": "82bc2e6",
-  "robot_reach": "d704902",
+  "robot_controllers": "e078b8d",
+  "robot_reach": "8bacb86",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "ce4a1b8",
+  "robot_skills": "f7dd08a",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
@@ -45,7 +45,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.16.0",
+   "version": "0.18.0",
    "deps": {
     "required": [],
     "extras": {
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "176 modules"
+     "evidence": "177 modules"
     }
    ],
    "category": "core",
@@ -124,8 +124,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Feed-forward/feedback controllers as black boxes plus a Layout",
-   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance, force-controlled surface following with surface-step detection. Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
-   "use_when": "Tracking a trajectory, impedance or compliance, sliding along a surface at a set force (scrubbing, touch-off sweeps, finding an edge), choosing a controller, host vs board control.",
+   "summary": "Controllers as black boxes: a robot_msgs message in, a `ServoCommand` out, `controller.tick(state, dt)`. Joint trajectory controller (Python and C++), joint impedance, a Cartesian force admittance controller (set force along any axis, position on the rest). Each benchmarked on a ladder of rungs (free motion, fast motion, impacts, pushes, replanning, host stalls) for performance and cost.",
+   "use_when": "Tracking a trajectory, impedance or compliance, holding a set force along an axis while moving (pressing, scrubbing; the follow_surface skill in robot_skills builds on it), choosing a controller, host vs board control.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_controllers",
     "pypi": "https://pypi.org/project/robot-controllers/",
@@ -198,7 +198,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "25 modules"
+     "evidence": "29 modules"
     }
    ],
    "category": "core",
@@ -488,7 +488,7 @@
    "role": "library",
    "layer": "outer",
    "one_line": "Everything the robot can do: skills (pick and place, homing, calibration, system id, recovery) as typed plans, and the tasks and missions that compose them as behaviour trees",
-   "summary": "Robot operations a script, an operator interface or a behaviour tree can call. Planners return typed plans (robot_msgs.control sequences) for run_sequence / run_hw_sequence; identifiers read the resulting recordings back into fitted values. The robot-specific executor comes from the deployment, so a skill is written once and runs on the twin and the rig.",
+   "summary": "Robot operations a script, an operator interface or a behaviour tree can call, including following a surface at a set force and naming where it ends (follow_surface, on robot_controllers' force admittance controller). Planners return typed plans (robot_msgs.control sequences) for run_sequence / run_hw_sequence; identifiers read the resulting recordings back into fitted values. The robot-specific executor comes from the deployment, so a skill is written once and runs on the twin and the rig.",
    "use_when": "Writing a robot operation that a behaviour tree or an operator calls (a skill: pick and place, homing, calibration, system identification, recovery, speed and tracking checks), or a job composed of skills (a task: PreflightCheck before every script, Bringup, acceptance tests) or a cell goal (a mission). Grow it here before writing one inside a deployment; robot_bt is only the tool that ticks the trees.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_skills",
@@ -500,7 +500,10 @@
      "robot_msgs"
     ],
     "extras": {
-     "bt": []
+     "bt": [],
+     "contact": [
+      "robot_controllers"
+     ]
     }
    },
    "declaration": "robot-sdk.toml",
@@ -510,7 +513,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "119 modules"
+     "evidence": "121 modules"
     }
    ],
    "category": "core",
@@ -3245,6 +3248,26 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.command",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:212",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.tick",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:258",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3287,16 +3310,6 @@
    "kind": "produces",
    "symbol": "robot_controllers.controllers.layout.LayoutController.tick",
    "where": "src/robot_controllers/controllers/layout.py:288",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_controllers",
-   "type": "robot_msgs.control.ServoCommand",
-   "kind": "produces",
-   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.tick",
-   "where": "src/robot_controllers/controllers/surface_following.py:367",
    "public": true,
    "declared": false,
    "verified": true
@@ -3355,8 +3368,8 @@
    "package": "robot_controllers",
    "type": "robot_msgs.geometry.Wrench",
    "kind": "consumes",
-   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.observe_wrench",
-   "where": "src/robot_controllers/controllers/surface_following.py:331",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.observe_wrench",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:168",
    "public": true,
    "declared": true,
    "verified": true
@@ -3377,6 +3390,26 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.__call__",
    "where": "src/robot_controllers/controllers/branching_jtc.py:119",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.command",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:212",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.tick",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:258",
    "public": true,
    "declared": false,
    "verified": true
@@ -3427,16 +3460,6 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.layout.LayoutController.tick",
    "where": "src/robot_controllers/controllers/layout.py:288",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_controllers",
-   "type": "robot_msgs.sensor.JointState",
-   "kind": "consumes",
-   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController.tick",
-   "where": "src/robot_controllers/controllers/surface_following.py:367",
    "public": true,
    "declared": false,
    "verified": true
@@ -3695,8 +3718,8 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.PoseTrajectory",
    "kind": "consumes",
-   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController",
-   "where": "src/robot_controllers/controllers/surface_following.py:289",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:138",
    "public": true,
    "declared": true,
    "verified": true
@@ -3706,7 +3729,7 @@
    "type": "robot_msgs.trajectory.PoseTrajectory",
    "kind": "produces",
    "symbol": "robot_controllers.bench.surface.slide_path",
-   "where": "src/robot_controllers/bench/surface.py:493",
+   "where": "src/robot_controllers/bench/surface.py:593",
    "public": true,
    "declared": true,
    "verified": true
@@ -3756,7 +3779,7 @@
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
    "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:856",
+   "where": "src/robot_reach/goals.py:860",
    "public": true,
    "declared": true,
    "verified": true
@@ -6799,6 +6822,16 @@
    "where": "src/robot_skills/pick_loop/loop.py:360",
    "public": true,
    "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.contact.follow_surface.FollowSurface.tick",
+   "where": "src/robot_skills/skills/contact/follow_surface.py:299",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -13814,6 +13847,18 @@
   {
    "package": "robot_skills",
    "place": "mind.policy.skill.motion",
+   "name": "Follow a surface at a set force (names the surface step)",
+   "symbol": "robot_skills.skills.contact.follow_surface.FollowSurface",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_skills/skills/contact/follow_surface.py:239",
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "place": "mind.policy.skill.motion",
    "name": "Recover to ready",
    "symbol": "robot_skills.skills.recover",
    "path": null,
@@ -13994,13 +14039,13 @@
   {
    "package": "robot_controllers",
    "place": "mind.controllers",
-   "name": "Surface-following force controller (set normal force, surface step event)",
-   "symbol": "robot_controllers.controllers.surface_following.SurfaceFollowingController",
+   "name": "Force admittance controller (a set force along one axis, position on the rest)",
+   "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController",
    "path": null,
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/surface_following.py:278",
+   "where": "src/robot_controllers/controllers/cartesian_admittance.py:127",
    "verified": true
   },
   {
