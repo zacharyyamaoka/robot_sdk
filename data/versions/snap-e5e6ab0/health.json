@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T01:26:22+00:00",
- "graph_generated": "2026-12-02T01:25:52+00:00",
+ "generated": "2026-12-02T04:19:09+00:00",
+ "graph_generated": "2026-12-02T04:18:32+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 4e75fe1",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46782693941",
+     "detail": "test.yml passed on main e92b30c",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46796849145",
      "workflow": "test.yml",
-     "sha": "4e75fe1",
-     "at": "2026-12-02T00:53:24Z"
+     "sha": "e92b30c",
+     "at": "2026-12-02T02:40:37Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 82bc2e6",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46786727838",
+     "detail": "test.yml failed on main e078b8d",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46799351841",
      "workflow": "test.yml",
-     "sha": "82bc2e6",
-     "at": "2026-12-02T01:22:49Z"
+     "sha": "e078b8d",
+     "at": "2026-12-02T03:00:38Z"
     },
     "conform": {
      "state": "pass",
@@ -185,9 +185,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "18 declared + verified · 46 found, not declared · 0 missing",
+     "detail": "18 declared + verified · 48 found, not declared · 0 missing",
      "verified": 18,
-     "found": 46,
+     "found": 48,
      "missing": 0
     },
     "release": {
@@ -221,11 +221,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main d704902",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46776798417",
+     "detail": "test.yml passed on main 8bacb86",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46808669381",
      "workflow": "test.yml",
-     "sha": "d704902",
-     "at": "2026-12-02T00:12:19Z"
+     "sha": "8bacb86",
+     "at": "2026-12-02T04:16:27Z"
     },
     "conform": {
      "state": "pass",
@@ -637,8 +637,8 @@
     },
     "types": {
      "state": "pass",
-     "detail": "102 declared + verified · 159 found, not declared · 0 missing",
-     "verified": 102,
+     "detail": "103 declared + verified · 159 found, not declared · 0 missing",
+     "verified": 103,
      "found": 159,
      "missing": 0
     },
