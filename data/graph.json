@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T19:56:35+00:00",
+ "generated": "2026-12-02T20:08:53+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -18,7 +18,7 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "65006f8",
-  "sim2real": "b921aa5",
+  "sim2real": "2989181",
   "robot_diagnostics": "89935a0",
   "like_keras": "417c93b",
   "data_recorder": "452891f",
@@ -10968,7 +10968,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1244",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1260",
    "public": false,
    "declared": false,
    "verified": true
@@ -11928,7 +11928,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:670",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:686",
    "public": false,
    "declared": false,
    "verified": true
@@ -12018,7 +12018,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:670",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:686",
    "public": false,
    "declared": false,
    "verified": true
@@ -12108,7 +12108,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
-   "where": "src/sim2real/hardware/simple.py:216",
+   "where": "src/sim2real/hardware/simple.py:222",
    "public": true,
    "declared": false,
    "verified": true
@@ -12908,7 +12908,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:534",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:548",
    "public": false,
    "declared": false,
    "verified": true
@@ -14546,7 +14546,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:195",
+   "where": "src/sim2real/hardware/simple.py:199",
    "verified": true
   },
   {
