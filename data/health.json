@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T00:33:12+00:00",
- "graph_generated": "2026-12-02T00:32:38+00:00",
+ "generated": "2026-12-02T00:49:49+00:00",
+ "graph_generated": "2026-12-02T00:49:06+00:00",
  "checks": [
   {
    "id": "tests",
@@ -870,15 +870,16 @@
       "src/robot_dashboards/dashboards/grasp_candidates.py:67: public API robot_dashboards.dashboards.grasp_candidates.card consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/repick_candidates/__init__.py:79: public API robot_dashboards.repick_candidates.verdict_of produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/repick_candidates/__init__.py:79: public API robot_dashboards.repick_candidates.verdict_of consumes robot_msgs.std.Header, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/pick_and_lift.py:99: public API robot_dashboards.dashboards.pick_and_lift.log consumes robot_msgs.std.LogRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/belt_calibration.py:120: public API robot_dashboards.dashboards.belt_calibration.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_dashboards/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 117 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 128 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 117,
+     "found": 128,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },

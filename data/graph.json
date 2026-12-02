@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T00:45:06+00:00",
+ "generated": "2026-12-02T00:49:06+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "afb1a40",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "48af285",
+  "robot_dashboards": "08bb9d8",
   "sim2real": "dfc7327",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
@@ -730,7 +730,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "65 modules"
+     "evidence": "67 modules"
     }
    ],
    "category": "core",
@@ -8895,6 +8895,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.pick_and_place",
    "where": "src/robot_dashboards/dashboards/pick_and_place.py:35",
    "public": false,
@@ -8985,6 +8995,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.rgbd_camera",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:34",
    "public": false,
@@ -9047,6 +9067,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:174",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
    "public": true,
    "declared": false,
    "verified": true
@@ -9255,6 +9285,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_and_place.grasp_line",
    "where": "src/robot_dashboards/dashboards/pick_and_place.py:194",
    "public": true,
@@ -9455,6 +9495,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:97",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:63",
    "public": true,
@@ -9525,6 +9575,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:97",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:61",
    "public": true,
@@ -9567,6 +9627,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:76",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:95",
    "public": true,
    "declared": false,
    "verified": true
@@ -9679,6 +9749,16 @@
    "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -9843,6 +9923,16 @@
   },
   {
    "package": "robot_dashboards",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:99",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_calibration.log",
@@ -9887,6 +9977,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:79",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:96",
    "public": true,
    "declared": false,
    "verified": true
@@ -9958,6 +10058,16 @@
    "symbol": "robot_dashboards.dashboards.trajectory_generation",
    "where": "src/robot_dashboards/dashboards/trajectory_generation.py:47",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:100",
+   "public": true,
    "declared": false,
    "verified": true
   },
