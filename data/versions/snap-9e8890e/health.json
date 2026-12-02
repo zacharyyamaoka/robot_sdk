@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T04:15:03+00:00",
- "graph_generated": "2026-12-02T04:14:28+00:00",
+ "generated": "2026-12-02T18:59:26+00:00",
+ "graph_generated": "2026-12-02T18:58:49+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main e92b30c",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46796849145",
+     "detail": "test.yml passed on main 8203d53",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46809209391",
      "workflow": "test.yml",
-     "sha": "e92b30c",
-     "at": "2026-12-02T02:40:37Z"
+     "sha": "8203d53",
+     "at": "2026-12-02T04:20:59Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 142 shared types; uses none of them",
+     "detail": "defines 145 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main e078b8d",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46799351841",
+     "detail": "test.yml failed on main ccbdf3e",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46915006295",
      "workflow": "test.yml",
-     "sha": "e078b8d",
-     "at": "2026-12-02T03:00:38Z"
+     "sha": "ccbdf3e",
+     "at": "2026-12-02T15:28:28Z"
     },
     "conform": {
      "state": "pass",
@@ -174,20 +174,20 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_controllers/controllers/branching_jtc.py:117: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
-      "src/robot_controllers/controllers/branching_jtc.py:237: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
-      "src/robot_controllers/controllers/branching_jtc.py:288: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
-      "src/robot_controllers/controllers/branching_jtc.py:123: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
+      "src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/branching_jtc.py:241: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/branching_jtc.py:292: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/branching_jtc.py:127: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_controllers/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "18 declared + verified · 48 found, not declared · 0 missing",
-     "verified": 18,
-     "found": 48,
+     "detail": "19 declared + verified · 49 found, not declared · 0 missing",
+     "verified": 19,
+     "found": 49,
      "missing": 0
     },
     "release": {
@@ -221,11 +221,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 94d5ba4",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46808114599",
+     "detail": "test.yml passed on main 76be87d",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46816192360",
      "workflow": "test.yml",
-     "sha": "94d5ba4",
-     "at": "2026-12-02T04:11:55Z"
+     "sha": "76be87d",
+     "at": "2026-12-02T05:18:52Z"
     },
     "conform": {
      "state": "pass",
@@ -631,15 +631,19 @@
      "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
      "failures": [
       "src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/loop.py:123: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_parts.py:80: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:160: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:470: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:431: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "103 declared + verified · 159 found, not declared · 0 missing",
+     "detail": "103 declared + verified · 185 found, not declared · 0 missing",
      "verified": 103,
-     "found": 159,
+     "found": 185,
      "missing": 0
     },
     "release": {
@@ -866,7 +870,7 @@
       "src/robot_dashboards/belt_model.py:329: public API robot_dashboards.belt_model.scene_boxes consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/belt_model.py:289: public API robot_dashboards.belt_model.scene_from_urdf produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/repick_candidates/__init__.py:50: public API robot_dashboards.repick_candidates.jaws_at produces robot_msgs.shape.Mesh, which robot-sdk.toml doesn't declare",
-      "src/robot_dashboards/dashboards/belt_fit.py:521: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_fit.py:533: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/grasp_candidates.py:67: public API robot_dashboards.dashboards.grasp_candidates.card consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/repick_candidates/__init__.py:79: public API robot_dashboards.repick_candidates.verdict_of produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
@@ -878,9 +882,9 @@
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 128 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 130 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 128,
+     "found": 130,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },
@@ -944,9 +948,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 172 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 174 found, not declared · 0 missing",
      "verified": 35,
-     "found": 172,
+     "found": 174,
      "missing": 0
     },
     "release": {
@@ -1034,11 +1038,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main dc84781",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46523535176",
+     "detail": "test.yml failed on main 01fd73b",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46933936724",
      "workflow": "test.yml",
-     "sha": "dc84781",
-     "at": "2026-11-30T22:05:43Z"
+     "sha": "01fd73b",
+     "at": "2026-12-02T17:36:08Z"
     },
     "conform": {
      "state": "warn",

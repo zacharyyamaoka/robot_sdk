@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T18:58:49+00:00",
+ "generated": "2026-12-02T19:13:28+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
-  "robot_models": "706cd20",
+  "robot_models": "ca1648c",
   "robot_controllers": "ccbdf3e",
   "robot_reach": "76be87d",
   "robot_collision": "d6e6f13",
@@ -107,7 +107,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_models",
-     "evidence": "123 modules"
+     "evidence": "126 modules"
     }
    ],
    "category": "core",
@@ -2801,6 +2801,16 @@
   {
    "package": "robot_models",
    "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.backlash_transmission.BacklashTransmission.write",
+   "where": "src/robot_models/interfaces/backlash_transmission.py:125",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_models.homing.protocols.HomingPlant.tick",
    "where": "src/robot_models/homing/protocols.py:33",
@@ -2834,6 +2844,16 @@
    "kind": "consumes",
    "symbol": "robot_models.interfaces.servo.Servo.read",
    "where": "src/robot_models/interfaces/servo.py:44",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.backlash_transmission.BacklashTransmission.read",
+   "where": "src/robot_models/interfaces/backlash_transmission.py:103",
    "public": true,
    "declared": true,
    "verified": true
@@ -3124,6 +3144,26 @@
    "kind": "consumes",
    "symbol": "robot_models.results.joint_limits_report.JointLimitsReport.limits",
    "where": "src/robot_models/results/joint_limits_report.py:15",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_models.actuators.servo.gearbox.backlash.compensate_trajectory",
+   "where": "src/robot_models/actuators/servo/gearbox/backlash.py:132",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_models.actuators.servo.gearbox.backlash.compensate_trajectory",
+   "where": "src/robot_models/actuators/servo/gearbox/backlash.py:138",
    "public": true,
    "declared": true,
    "verified": true
