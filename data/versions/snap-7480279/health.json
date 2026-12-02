@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T17:35:41+00:00",
- "graph_generated": "2026-12-02T17:35:03+00:00",
+ "generated": "2026-12-02T20:30:16+00:00",
+ "graph_generated": "2026-12-02T20:29:37+00:00",
  "checks": [
   {
    "id": "tests",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 142 shared types; uses none of them",
+     "detail": "defines 145 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 706cd20",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46690913185",
+     "detail": "test.yml failed on main ca1648c",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46949393317",
      "workflow": "test.yml",
-     "sha": "706cd20",
-     "at": "2026-12-01T16:25:08Z"
+     "sha": "ca1648c",
+     "at": "2026-12-02T19:15:03Z"
     },
     "conform": {
      "state": "pass",
@@ -125,8 +125,8 @@
     },
     "types": {
      "state": "pass",
-     "detail": "33 declared + verified · 39 found, not declared · 0 missing",
-     "verified": 33,
+     "detail": "37 declared + verified · 39 found, not declared · 0 missing",
+     "verified": 37,
      "found": 39,
      "missing": 0
     },
@@ -631,15 +631,19 @@
      "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
      "failures": [
       "src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/loop.py:123: public API robot_skills.pick_loop.loop.PickPlan.trajectory produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_parts.py:80: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:160: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:470: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:431: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "103 declared + verified · 159 found, not declared · 0 missing",
+     "detail": "103 declared + verified · 185 found, not declared · 0 missing",
      "verified": 103,
-     "found": 159,
+     "found": 185,
      "missing": 0
     },
     "release": {
@@ -866,7 +870,7 @@
       "src/robot_dashboards/belt_model.py:329: public API robot_dashboards.belt_model.scene_boxes consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/belt_model.py:289: public API robot_dashboards.belt_model.scene_from_urdf produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/repick_candidates/__init__.py:50: public API robot_dashboards.repick_candidates.jaws_at produces robot_msgs.shape.Mesh, which robot-sdk.toml doesn't declare",
-      "src/robot_dashboards/dashboards/belt_fit.py:521: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_fit.py:533: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106: public API robot_dashboards.dashboards.felt_vs_seen_plane.log consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/grasp_candidates.py:67: public API robot_dashboards.dashboards.grasp_candidates.card consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/repick_candidates/__init__.py:79: public API robot_dashboards.repick_candidates.verdict_of produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
@@ -878,9 +882,9 @@
     },
     "types": {
      "state": "fail",
-     "detail": "48 declared + verified · 128 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "detail": "48 declared + verified · 130 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
      "verified": 48,
-     "found": 128,
+     "found": 130,
      "missing": 7,
      "where": "robot-sdk.toml:46"
     },
@@ -915,22 +919,23 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 25a0ecd",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46785782367",
+     "detail": "test.yml passed on main d2ae1be",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46962959418",
      "workflow": "test.yml",
-     "sha": "25a0ecd",
-     "at": "2026-12-02T01:15:43Z"
+     "sha": "d2ae1be",
+     "at": "2026-12-02T20:24:30Z"
     },
     "conform": {
      "state": "warn",
-     "detail": "4 warnings: lazy-deps-declared",
+     "detail": "5 warnings: lazy-deps-declared",
      "failures": [
       "lazy-deps-declared (warn): a function imports data_recorder, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports like_keras, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_controllers, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares"
      ],
-     "issues": 4
+     "issues": 5
     },
     "lint": {
      "state": "fail",
@@ -944,9 +949,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 172 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 178 found, not declared · 0 missing",
      "verified": 35,
-     "found": 172,
+     "found": 178,
      "missing": 0
     },
     "release": {
@@ -1034,11 +1039,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 54b4352",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46914353728",
+     "detail": "test.yml failed on main 6dc2f71",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46963325304",
      "workflow": "test.yml",
-     "sha": "54b4352",
-     "at": "2026-12-02T15:25:15Z"
+     "sha": "6dc2f71",
+     "at": "2026-12-02T20:26:27Z"
     },
     "conform": {
      "state": "warn",
