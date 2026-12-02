@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-02T23:11:56+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46992084743",
- "checked": "2026-12-02T23:11:56+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46992084743",
- "graph_generated": "2026-12-02T23:11:22+00:00",
+ "refreshed": "2026-12-02T23:14:16+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46992411516",
+ "checked": "2026-12-02T23:14:17+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/46992411516",
+ "graph_generated": "2026-12-02T23:13:34+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -30,10 +30,10 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "560f836",
+   "recorded": "f44c6ab",
    "live": "f44c6ab",
-   "state": "stale",
-   "detail": "recorded 560f836, main is f44c6ab"
+   "state": "current",
+   "detail": "main is f44c6ab"
   },
   {
    "id": "robot_models",
@@ -166,9 +166,9 @@
    "kind": "package",
    "repo": "sim2real",
    "recorded": "c052db3",
-   "live": "c052db3",
-   "state": "current",
-   "detail": "main is c052db3"
+   "live": "fd61f3d",
+   "state": "stale",
+   "detail": "recorded c052db3, main is fd61f3d"
   },
   {
    "id": "robot_diagnostics",
