@@ -1,27 +1,27 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-01T22:20:34+00:00",
+ "generated": "2026-12-02T00:54:54+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
-  "robot_msgs": "e600596",
+  "robot_msgs": "4e75fe1",
   "robot_models": "706cd20",
   "robot_controllers": "c7d78b5",
-  "robot_reach": "6f7f720",
+  "robot_reach": "d704902",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "67f83a7",
+  "robot_skills": "5f568f5",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "78acc46",
-  "sim2real": "bda8364",
+  "robot_dashboards": "08bb9d8",
+  "sim2real": "dfc7327",
   "robot_diagnostics": "89935a0",
   "like_keras": "dc84781",
-  "data_recorder": "132c406",
+  "data_recorder": "e947a20",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -45,7 +45,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.13.0",
+   "version": "0.16.0",
    "deps": {
     "required": [],
     "extras": {
@@ -65,7 +65,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "172 modules"
+     "evidence": "176 modules"
     }
    ],
    "category": "core",
@@ -198,7 +198,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "24 modules"
+     "evidence": "25 modules"
     }
    ],
    "category": "core",
@@ -510,7 +510,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "117 modules"
+     "evidence": "118 modules"
     }
    ],
    "category": "core",
@@ -730,7 +730,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "58 modules"
+     "evidence": "67 modules"
     }
    ],
    "category": "core",
@@ -947,7 +947,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "27 modules"
+     "evidence": "29 modules"
     }
    ],
    "category": "core",
@@ -1412,6 +1412,14 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.control.ConveyorCommand",
+   "name": "ConveyorCommand",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "One belt command in SI on the belt surface: m, m/s",
+   "docs_url": "https://robotmsgs.com/types/control/ConveyorCommand/"
+  },
+  {
    "id": "robot_msgs.control.Delay",
    "name": "Delay",
    "package": "robot_msgs",
@@ -1434,6 +1442,14 @@
    "module": "robot_msgs.control",
    "what": "Done when the step has run `duration` seconds",
    "docs_url": "https://robotmsgs.com/types/control/Elapsed/"
+  },
+  {
+   "id": "robot_msgs.control.Emit",
+   "name": "Emit",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Raise the named trigger `name` on a ``trigger`` device: recorded, counted as the signal ``\"<device>/<name>\"`` for later waits, and passed to the bound device's ``emit(name, payload)`` if it has one",
+   "docs_url": "https://robotmsgs.com/types/control/Emit/"
   },
   {
    "id": "robot_msgs.control.Event",
@@ -1628,12 +1644,36 @@
    "docs_url": "https://robotmsgs.com/types/control/Settled/"
   },
   {
+   "id": "robot_msgs.control.SignalCondition",
+   "name": "SignalCondition",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "A guard as data: ``signals[signal] <op> threshold``, e.g",
+   "docs_url": "https://robotmsgs.com/types/trajectory/SignalCondition/"
+  },
+  {
+   "id": "robot_msgs.control.SignalDelta",
+   "name": "SignalDelta",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Holds once ``|signals[signal] - its value when the wait began| >= at_least`` (an encoder distance, a count of trigger pulses)",
+   "docs_url": "https://robotmsgs.com/types/control/SignalDelta/"
+  },
+  {
    "id": "robot_msgs.control.Stall",
    "name": "Stall",
    "package": "robot_msgs",
    "module": "robot_msgs.control",
    "what": "Done when `joint`'s setpoint leads it by more than `lead` (in the direction of motion) while it moves slower than `speed`, for `dwell` seconds: something stopped it",
    "docs_url": "https://robotmsgs.com/types/control/Stall/"
+  },
+  {
+   "id": "robot_msgs.control.WaitFor",
+   "name": "WaitFor",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Block until the guards in `until` hold (all, or any with ``mode=\"any\"``), polling every `poll_s`",
+   "docs_url": "https://robotmsgs.com/types/control/WaitFor/"
   },
   {
    "id": "robot_msgs.control.ZeroCrossing",
@@ -2020,6 +2060,14 @@
    "docs_url": "https://robotmsgs.com/types/shape/Mesh/"
   },
   {
+   "id": "robot_msgs.shape.MeshResource",
+   "name": "MeshResource",
+   "package": "robot_msgs",
+   "module": "robot_msgs.shape",
+   "what": "`filename` as the owner writes it (``package://…``, ``file://…`` or a path), unresolved; `scale` multiplies the file's x, y, z (URDF's default is 1, 1, 1)",
+   "docs_url": "https://robotmsgs.com/types/shape/MeshResource/"
+  },
+  {
    "id": "robot_msgs.shape.Plane",
    "name": "Plane",
    "package": "robot_msgs",
@@ -2202,14 +2250,6 @@
    "module": "robot_msgs.trajectory",
    "what": "One sample of a `ServoStateTrajectory`: every servo's reading at `t`",
    "docs_url": "https://robotmsgs.com/types/trajectory/ServoStateTrajectoryPoint/"
-  },
-  {
-   "id": "robot_msgs.trajectory.SignalCondition",
-   "name": "SignalCondition",
-   "package": "robot_msgs",
-   "module": "robot_msgs.trajectory",
-   "what": "A guard as data: ``signals[signal] <op> threshold``, e.g",
-   "docs_url": "https://robotmsgs.com/types/trajectory/SignalCondition/"
   },
   {
    "id": "robot_msgs.trajectory.Trajectory",
@@ -3283,6 +3323,16 @@
   },
   {
    "package": "robot_controllers",
+   "type": "robot_msgs.control.SignalCondition",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.condition",
+   "where": "src/robot_controllers/controllers/branching_jtc.py:117",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
    "symbol": "robot_controllers.bench.rungs",
@@ -3618,16 +3668,6 @@
    "symbol": "robot_controllers.registry",
    "where": "src/robot_controllers/registry.py:10",
    "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_controllers",
-   "type": "robot_msgs.trajectory.SignalCondition",
-   "kind": "consumes",
-   "symbol": "robot_controllers.controllers.branching_jtc.SignalGuard.condition",
-   "where": "src/robot_controllers/controllers/branching_jtc.py:117",
-   "public": true,
    "declared": false,
    "verified": true
   },
@@ -4355,6 +4395,16 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Capture",
+   "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.hand_eye",
    "where": "src/robot_skills/skills/calibrate/hand_eye.py:18",
    "public": false,
@@ -4603,6 +4653,16 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.control.ConveyorCommand",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
    "symbol": "robot_skills.skills.system_id.detents",
@@ -4783,6 +4843,16 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.control.Emit",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.control.FailWhen",
    "kind": "produces",
    "symbol": "robot_skills.skills.conditions.arm_safety.admission_guards",
@@ -4855,6 +4925,16 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep.charuco_conveyor_sweep_sequence",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:63",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.HwCommandSequence",
+   "kind": "produces",
    "symbol": "robot_skills.skills.calibrate.kinematic.kinematic_calibration_sequence",
    "where": "src/robot_skills/skills/calibrate/kinematic.py:36",
    "public": true,
@@ -4907,6 +4987,16 @@
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.aruco_check",
    "where": "src/robot_skills/skills/calibrate/aruco_check.py:44",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.HwStep",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -5635,6 +5725,26 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Recording",
    "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep.belt_positions",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:101",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Recording",
+   "kind": "consumes",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep.camera_spacing_m",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:110",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Recording",
+   "kind": "consumes",
    "symbol": "robot_skills.skills.home.sign_check.identify_sign",
    "where": "src/robot_skills/skills/home/sign_check.py:101",
    "public": true,
@@ -5943,10 +6053,50 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.control.SignalCondition",
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:80",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.SignalCondition",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.SignalDelta",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
    "symbol": "robot_skills.skills.transforms.retime",
    "where": "src/robot_skills/skills/transforms/retime.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.WaitFor",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.conveyor_sweep",
+   "where": "src/robot_skills/skills/calibrate/conveyor_sweep.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -6708,16 +6858,6 @@
    "symbol": "robot_skills.pick_loop.loop.ReadyPlan.trajectory",
    "where": "src/robot_skills/pick_loop/loop.py:135",
    "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.trajectory.SignalCondition",
-   "kind": "imports",
-   "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:80",
-   "public": false,
    "declared": false,
    "verified": true
   },
@@ -8695,6 +8835,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
+   "symbol": "robot_dashboards.belt_model",
+   "where": "src/robot_dashboards/belt_model.py:31",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards._manipulation_helpers",
    "where": "src/robot_dashboards/dashboards/_manipulation_helpers.py:25",
    "public": false,
@@ -8707,6 +8857,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.detection_3d",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:32",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:39",
    "public": false,
    "declared": false,
    "verified": true
@@ -8735,6 +8895,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.pick_and_place",
    "where": "src/robot_dashboards/dashboards/pick_and_place.py:35",
    "public": false,
@@ -8747,6 +8917,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.trajectory_generation",
    "where": "src/robot_dashboards/dashboards/trajectory_generation.py:43",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_dashboards.repick_candidates",
+   "where": "src/robot_dashboards/repick_candidates/__init__.py:21",
    "public": false,
    "declared": false,
    "verified": true
@@ -8776,7 +8956,7 @@
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
    "symbol": "robot_dashboards.calibration_evidence",
-   "where": "src/robot_dashboards/calibration_evidence.py:380",
+   "where": "src/robot_dashboards/calibration_evidence.py:386",
    "public": false,
    "declared": false,
    "verified": true
@@ -8815,8 +8995,28 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
    "symbol": "robot_dashboards.dashboards.rgbd_camera",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -8827,6 +9027,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_calibration.log",
    "where": "src/robot_dashboards/dashboards/belt_calibration.py:126",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:522",
    "public": true,
    "declared": false,
    "verified": true
@@ -8865,10 +9075,30 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.TransformStamped",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:64",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:92",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8899,6 +9129,76 @@
    "where": "src/robot_dashboards/dashboards/robot_state.py:164",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.CollisionElement",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:112",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.belt_model.scene_boxes",
+   "where": "src/robot_dashboards/belt_model.py:329",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:517",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:110",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:90",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.CollisionScene",
+   "kind": "produces",
+   "symbol": "robot_dashboards.belt_model.scene_from_urdf",
+   "where": "src/robot_dashboards/belt_model.py:289",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:111",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -8980,6 +9280,16 @@
    "public": true,
    "declared": true,
    "verified": false
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.manipulation.GraspPose",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
+   "verified": true
   },
   {
    "package": "robot_dashboards",
@@ -9145,6 +9455,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:525",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.detection_3d.log",
    "where": "src/robot_dashboards/dashboards/detection_3d.py:73",
    "public": true,
@@ -9175,6 +9495,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:97",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:63",
    "public": true,
@@ -9187,6 +9517,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_calibration.log",
    "where": "src/robot_dashboards/dashboards/belt_calibration.py:121",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:523",
    "public": true,
    "declared": false,
    "verified": true
@@ -9235,6 +9575,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:97",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.rgbd_camera.log",
    "where": "src/robot_dashboards/dashboards/rgbd_camera.py:61",
    "public": true,
@@ -9255,8 +9605,38 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.card",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:67",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:114",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.homing_repeatability.log",
    "where": "src/robot_dashboards/dashboards/homing_repeatability.py:76",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:95",
    "public": true,
    "declared": false,
    "verified": true
@@ -9276,7 +9656,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:69",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:85",
    "public": true,
    "declared": false,
    "verified": true
@@ -9287,6 +9667,46 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_calibration.log",
    "where": "src/robot_dashboards/dashboards/belt_calibration.py:129",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:513",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.source_markdown",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:428",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.source_points",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:68",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.touches_markdown",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:461",
    "public": true,
    "declared": false,
    "verified": true
@@ -9315,6 +9735,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:109",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
@@ -9325,8 +9755,48 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:98",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:71",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:87",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.Mesh",
+   "kind": "produces",
+   "symbol": "robot_dashboards.repick_candidates.jaws_at",
+   "where": "src/robot_dashboards/repick_candidates/__init__.py:50",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.MeshResource",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:521",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.MeshResource",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:91",
    "public": true,
    "declared": false,
    "verified": true
@@ -9346,7 +9816,77 @@
    "type": "robot_msgs.shape.Plane",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:73",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:89",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "robot_dashboards.belt_model",
+   "where": "src/robot_dashboards/belt_model.py:33",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:42",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "imports",
+   "symbol": "robot_dashboards.repick_candidates",
+   "where": "src/robot_dashboards/repick_candidates/__init__.py:24",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.card",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:67",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:116",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.overview",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:85",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.grasp_candidates.verdict_colour",
+   "where": "src/robot_dashboards/dashboards/grasp_candidates.py:55",
    "public": true,
    "declared": false,
    "verified": true
@@ -9363,191 +9903,31 @@
   },
   {
    "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.calibration_evidence",
-   "where": "src/robot_dashboards/calibration_evidence.py:382",
-   "public": false,
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "produces",
+   "symbol": "robot_dashboards.repick_candidates.verdict_of",
+   "where": "src/robot_dashboards/repick_candidates/__init__.py:79",
+   "public": true,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards._perception_helpers",
-   "where": "src/robot_dashboards/dashboards/_perception_helpers.py:24",
-   "public": false,
+   "kind": "consumes",
+   "symbol": "robot_dashboards.repick_candidates.verdict_of",
+   "where": "src/robot_dashboards/repick_candidates/__init__.py:79",
+   "public": true,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.detection_3d",
-   "where": "src/robot_dashboards/dashboards/detection_3d.py:34",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:47",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.grasping",
-   "where": "src/robot_dashboards/dashboards/grasping.py:55",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.homing_repeatability",
-   "where": "src/robot_dashboards/dashboards/homing_repeatability.py:42",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.object_detection",
-   "where": "src/robot_dashboards/dashboards/object_detection.py:36",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.pick_and_place",
-   "where": "src/robot_dashboards/dashboards/pick_and_place.py:38",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.rgbd_camera",
-   "where": "src/robot_dashboards/dashboards/rgbd_camera.py:36",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.robot_state",
-   "where": "src/robot_dashboards/dashboards/robot_state.py:50",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.sim2real_arm",
-   "where": "src/robot_dashboards/dashboards/sim2real_arm.py:38",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.sim2real_diff_drive",
-   "where": "src/robot_dashboards/dashboards/sim2real_diff_drive.py:39",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.sim2real_five_bar",
-   "where": "src/robot_dashboards/dashboards/sim2real_five_bar.py:41",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.sim2real_pendulum",
-   "where": "src/robot_dashboards/dashboards/sim2real_pendulum.py:52",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.touch_off_homing",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:44",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.trajectory_comparison",
-   "where": "src/robot_dashboards/dashboards/trajectory_comparison.py:42",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.dashboards.trajectory_generation",
-   "where": "src/robot_dashboards/dashboards/trajectory_generation.py:46",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.layouts.usecases",
-   "where": "src/robot_dashboards/layouts/usecases.py:98",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_dashboards",
-   "type": "robot_msgs.std.Header",
-   "kind": "imports",
-   "symbol": "robot_dashboards.robot_viewer",
-   "where": "src/robot_dashboards/robot_viewer/__init__.py:409",
-   "public": false,
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:99",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -9557,6 +9937,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_calibration.log",
    "where": "src/robot_dashboards/dashboards/belt_calibration.py:120",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.log",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:512",
    "public": true,
    "declared": false,
    "verified": true
@@ -9595,8 +9985,18 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:96",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
-   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:70",
+   "where": "src/robot_dashboards/dashboards/touch_off_homing.py:86",
    "public": true,
    "declared": false,
    "verified": true
@@ -9658,6 +10058,16 @@
    "symbol": "robot_dashboards.dashboards.trajectory_generation",
    "where": "src/robot_dashboards/dashboards/trajectory_generation.py:47",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
+   "where": "src/robot_dashboards/dashboards/pick_and_lift.py:100",
+   "public": true,
    "declared": false,
    "verified": true
   },
