@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T21:03:15+00:00",
- "graph_generated": "2026-12-02T21:02:28+00:00",
+ "generated": "2026-12-02T21:22:18+00:00",
+ "graph_generated": "2026-12-02T21:21:37+00:00",
  "checks": [
   {
    "id": "tests",
@@ -632,18 +632,18 @@
      "failures": [
       "src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_parts.py:80: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:160: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:470: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:431: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/bt_functions.py:496: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:457: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "103 declared + verified · 185 found, not declared · 0 missing",
+     "detail": "103 declared + verified · 191 found, not declared · 0 missing",
      "verified": 103,
-     "found": 185,
+     "found": 191,
      "missing": 0
     },
     "release": {
@@ -919,11 +919,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main a24dfc1",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46969588480",
+     "detail": "test.yml passed on main 5507353",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46973088007",
      "workflow": "test.yml",
-     "sha": "a24dfc1",
-     "at": "2026-12-02T21:00:26Z"
+     "sha": "5507353",
+     "at": "2026-12-02T21:19:28Z"
     },
     "conform": {
      "state": "warn",

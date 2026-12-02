@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T21:02:28+00:00",
+ "generated": "2026-12-02T21:21:37+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -13,12 +13,12 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "0b6f4de",
+  "robot_skills": "883305c",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "65006f8",
-  "sim2real": "a24dfc1",
+  "sim2real": "5507353",
   "robot_diagnostics": "89935a0",
   "like_keras": "6dc2f71",
   "data_recorder": "452891f",
@@ -513,7 +513,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "162 modules"
+     "evidence": "176 modules"
     }
    ],
    "category": "core",
@@ -6078,7 +6078,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_parts.GraspMonitor.update",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:79",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:83",
    "public": true,
    "declared": false,
    "verified": true
@@ -6088,7 +6088,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_parts.Jtc.tick",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:56",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:60",
    "public": true,
    "declared": false,
    "verified": true
@@ -6648,7 +6648,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.reaction_for",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:560",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:586",
    "public": true,
    "declared": false,
    "verified": true
@@ -6658,7 +6658,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.score_attempt",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:609",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:646",
    "public": true,
    "declared": false,
    "verified": true
@@ -6668,7 +6668,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_parts.Events.decision",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:72",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:76",
    "public": true,
    "declared": false,
    "verified": true
@@ -6678,7 +6678,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_parts.GraspMonitor.update",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:80",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:84",
    "public": true,
    "declared": false,
    "verified": true
@@ -6735,6 +6735,16 @@
   },
   {
    "package": "robot_skills",
+   "type": "robot_msgs.manipulation.PlanFailure",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.leaves.plan_place",
+   "where": "src/robot_skills/skills/leaves/plan_place.py:26",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.plan_failed_with",
@@ -6748,7 +6758,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.PlanBundle.result",
-   "where": "src/robot_skills/pick_loop/bt_types.py:217",
+   "where": "src/robot_skills/pick_loop/bt_types.py:220",
    "public": true,
    "declared": false,
    "verified": true
@@ -6758,7 +6768,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_functions.make_bundle",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:470",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:496",
    "public": true,
    "declared": false,
    "verified": true
@@ -7008,7 +7018,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_parts.GraspMonitor.update",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:79",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:83",
    "public": true,
    "declared": false,
    "verified": true
@@ -7018,7 +7028,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.StartState.state",
-   "where": "src/robot_skills/pick_loop/bt_types.py:96",
+   "where": "src/robot_skills/pick_loop/bt_types.py:99",
    "public": true,
    "declared": false,
    "verified": true
@@ -7098,7 +7108,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_parts.Jtc.submit",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:53",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:56",
    "public": true,
    "declared": false,
    "verified": true
@@ -7108,7 +7118,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_parts.Jtc.tick",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:56",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:60",
    "public": true,
    "declared": false,
    "verified": true
@@ -7208,7 +7218,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.cut_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:431",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:457",
    "public": true,
    "declared": false,
    "verified": true
@@ -7218,7 +7228,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_motion",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:525",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:551",
    "public": true,
    "declared": false,
    "verified": true
@@ -7228,7 +7238,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_reaction",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:531",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:557",
    "public": true,
    "declared": false,
    "verified": true
@@ -7238,7 +7248,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_segment",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:517",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:543",
    "public": true,
    "declared": false,
    "verified": true
@@ -7248,7 +7258,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_parts.Jtc.trajectory",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:50",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:53",
    "public": true,
    "declared": false,
    "verified": true
@@ -7258,7 +7268,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.MotionSegment.trajectory",
-   "where": "src/robot_skills/pick_loop/bt_types.py:174",
+   "where": "src/robot_skills/pick_loop/bt_types.py:177",
    "public": true,
    "declared": false,
    "verified": true
@@ -7268,7 +7278,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.PlannedMotion.trajectory",
-   "where": "src/robot_skills/pick_loop/bt_types.py:137",
+   "where": "src/robot_skills/pick_loop/bt_types.py:140",
    "public": true,
    "declared": false,
    "verified": true
@@ -7278,7 +7288,27 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.duration_of",
-   "where": "src/robot_skills/pick_loop/bt_types.py:44",
+   "where": "src/robot_skills/pick_loop/bt_types.py:47",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.stop_tail.stop_tail",
+   "where": "src/robot_skills/pick_loop/stop_tail.py:80",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.stop_tail.with_stop_tail",
+   "where": "src/robot_skills/pick_loop/stop_tail.py:102",
    "public": true,
    "declared": false,
    "verified": true
@@ -7308,7 +7338,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_functions.cut_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:431",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:457",
    "public": true,
    "declared": false,
    "verified": true
@@ -7318,7 +7348,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_parts.Jtc.submit",
-   "where": "src/robot_skills/pick_loop/bt_parts.py:52",
+   "where": "src/robot_skills/pick_loop/bt_parts.py:55",
    "public": true,
    "declared": false,
    "verified": true
@@ -7339,6 +7369,36 @@
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.loop.ReadyPlan.trajectory",
    "where": "src/robot_skills/pick_loop/loop.py:135",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.stop_tail.StopTailCut.primary",
+   "where": "src/robot_skills/pick_loop/stop_tail.py:47",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.stop_tail.StopTailCut.remainder",
+   "where": "src/robot_skills/pick_loop/stop_tail.py:48",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.stop_tail.stop_tail",
+   "where": "src/robot_skills/pick_loop/stop_tail.py:80",
    "public": true,
    "declared": false,
    "verified": true
@@ -10968,7 +11028,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1284",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1295",
    "public": false,
    "declared": false,
    "verified": true
