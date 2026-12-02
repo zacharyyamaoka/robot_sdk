@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T18:47:01+00:00",
+ "generated": "2026-12-02T18:55:53+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -18,7 +18,7 @@
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
   "robot_dashboards": "65006f8",
-  "sim2real": "25a0ecd",
+  "sim2real": "ca20eec",
   "robot_diagnostics": "89935a0",
   "like_keras": "417c93b",
   "data_recorder": "452891f",
@@ -791,7 +791,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "141 modules"
+     "evidence": "142 modules"
     }
    ],
    "category": "core",
@@ -11588,6 +11588,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_can15",
+   "where": "src/sim2real/hardware/pendulum_can15.py:25",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "imports",
    "symbol": "sim2real.hardware.tape",
    "where": "src/sim2real/hardware/tape.py:31",
    "public": false,
@@ -11650,6 +11660,16 @@
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum",
    "where": "src/sim2real/hardware/pendulum.py:18",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_can15",
+   "where": "src/sim2real/hardware/pendulum_can15.py:25",
    "public": false,
    "declared": false,
    "verified": true

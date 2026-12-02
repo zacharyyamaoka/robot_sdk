@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T18:31:21+00:00",
- "graph_generated": "2026-12-02T18:28:43+00:00",
+ "generated": "2026-12-02T18:56:36+00:00",
+ "graph_generated": "2026-12-02T18:55:53+00:00",
  "checks": [
   {
    "id": "tests",
@@ -944,9 +944,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 172 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 174 found, not declared · 0 missing",
      "verified": 35,
-     "found": 172,
+     "found": 174,
      "missing": 0
     },
     "release": {
