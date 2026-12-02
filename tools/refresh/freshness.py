@@ -34,6 +34,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -47,6 +48,10 @@ BACKSTOP_MINUTES = 60  # refresh-directory.yml's hourly cron
 CEILING_MINUTES = 120  # data older than this triggers a refresh even when no member moved (the backstop missed)
 HEARTBEAT_MINUTES = 30  # publish freshness.json alone at most this often when nothing changed
 WORKFLOW = "refresh-directory.yml"
+# WHY retries (run 46797226718, 2026-12-02): one HTTP 500 from GitHub's dispatch API turned the job red and, since the
+# loop dispatches its own successor, ended the chain until the flaky */30 cron happened to restart it.
+DISPATCH_ATTEMPTS = 3
+DISPATCH_BACKOFF_S = 30
 
 
 def now() -> str:
@@ -199,6 +204,19 @@ def keep_schedules_alive() -> list[str]:
     return out
 
 
+def dispatch(workflow: str) -> str:
+    """`gh workflow run <workflow>` on main, retried on failure: "" when it went out, else the last error."""
+    error = ""
+    for attempt in range(DISPATCH_ATTEMPTS):
+        if attempt:
+            time.sleep(DISPATCH_BACKOFF_S * attempt)
+        done = subprocess.run(["gh", "workflow", "run", workflow, "--ref", "main"], cwd=SDK, capture_output=True, text=True)
+        if done.returncode == 0:
+            return ""
+        error = done.stderr.strip() or f"exit {done.returncode}"
+    return error
+
+
 def decide(previous: dict | None, rows: list[dict], at: str) -> tuple[bool, str]:
     """(refresh?, why). A member moved, the data is older than the ceiling, or there is no record yet."""
     moved = [r for r in rows if r["state"] == "stale"]
@@ -229,9 +247,9 @@ def once(argv: list[str]) -> list[str]:
             if refresh_pending():
                 lines.append(f"a {WORKFLOW} run is already queued or running: not dispatching another")
             else:
-                done = subprocess.run(["gh", "workflow", "run", WORKFLOW, "--ref", "main"], cwd=SDK, capture_output=True, text=True)
-                if done.returncode:
-                    raise SystemExit(f"could not dispatch {WORKFLOW}: {done.stderr.strip()}")
+                error = dispatch(WORKFLOW)
+                if error:
+                    raise SystemExit(f"could not dispatch {WORKFLOW}: {error}")
                 lines.append(f"dispatched {WORKFLOW}")
         else:
             states = lambda doc: {r["id"]: r["state"] for r in (doc or {}).get("members", [])}  # noqa: E731
@@ -252,12 +270,16 @@ def main(argv: list[str]) -> int:
         if summary:
             Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
         return 0
-    import time
     log = keep_schedules_alive() if "--act" in argv else []
     print("\n".join(log), flush=True)
     start = time.monotonic()
+    failed = []
     while True:
-        lines = once(argv)
+        try:
+            lines = once(argv)
+        except SystemExit as broke:  # WHY: a broken check or publish keeps the run red, but never ends the chain
+            lines = [str(broke)]
+            failed.append(lines[0])
         print("\n".join(lines), flush=True)
         if any(not line.startswith(("- ", "checked ")) for line in lines):
             log += [line for line in lines if not line.startswith("- ")]
@@ -265,12 +287,14 @@ def main(argv: list[str]) -> int:
             break
         time.sleep(CHECK_MINUTES * 60)
     if "--act" in argv:
-        done = subprocess.run(["gh", "workflow", "run", "detect-member-pushes.yml", "--ref", "main"], cwd=SDK, capture_output=True, text=True)
-        log.append("dispatched the next loop" if done.returncode == 0 else f"could not dispatch the next loop: {done.stderr.strip()}")
+        error = dispatch("detect-member-pushes.yml")
+        log.append("dispatched the next loop" if not error else f"could not dispatch the next loop: {error}")
         print(log[-1])
     if summary:
         Path(summary).write_text("\n".join(log) + "\n", encoding="utf-8")
-    return 0 if "--act" not in argv or log[-1] == "dispatched the next loop" else 1
+    if failed:
+        print(f"{len(failed)} check(s) broke this loop; the last: {failed[-1]}")
+    return 0 if "--act" not in argv or (log[-1] == "dispatched the next loop" and not failed) else 1
 
 
 if __name__ == "__main__":

@@ -108,3 +108,41 @@ def test_refresh_exit_is_green_on_lint_failure_only():
     text = (SDK / "tools" / "refresh" / "refresh.py").read_text()
     tail = text[text.index("def main("):text.index("def publish(")]
     assert "return lint.returncode" not in tail and "return 0" in tail
+
+
+def _gh_runs(monkeypatch, fresh, codes):
+    """Fake `gh workflow run`: each call pops the next exit code; records the workflows dispatched."""
+    calls = []
+
+    def run(cmd, **kw):
+        calls.append(cmd)
+        code = codes.pop(0) if cmd[:3] == ["gh", "workflow", "run"] else 0
+        return subprocess.CompletedProcess(cmd, code, "", "HTTP 500" if code else "")
+
+    monkeypatch.setattr(fresh.subprocess, "run", run)
+    monkeypatch.setattr(fresh.time, "sleep", lambda s: None)
+    return calls
+
+
+def test_dispatch_retries_a_transient_github_error(monkeypatch):
+    # WHY (run 46797226718, 2026-12-02): one HTTP 500 from the dispatch API turned the job red and ended the loop.
+    fresh = load()
+    calls = _gh_runs(monkeypatch, fresh, [1, 1, 0])
+    assert fresh.dispatch("refresh-directory.yml") == ""
+    assert sum(c[:3] == ["gh", "workflow", "run"] for c in calls) == 3
+    _gh_runs(monkeypatch, fresh, [1] * fresh.DISPATCH_ATTEMPTS)
+    assert "HTTP 500" in fresh.dispatch("refresh-directory.yml")
+
+
+def test_a_failed_refresh_dispatch_still_chains_the_next_loop_and_stays_red(monkeypatch):
+    fresh = load()
+    monkeypatch.setattr(fresh, "LOOP_MINUTES", 0)
+    monkeypatch.setattr(fresh, "keep_schedules_alive", lambda: [])
+
+    def once(argv):
+        raise SystemExit("could not dispatch refresh-directory.yml: HTTP 500")
+
+    monkeypatch.setattr(fresh, "once", once)
+    calls = _gh_runs(monkeypatch, fresh, [0])
+    assert fresh.main(["--act", "--loop"]) == 1  # red: the refresh did not go out
+    assert ["gh", "workflow", "run", "detect-member-pushes.yml", "--ref", "main"] in calls  # but the chain lives
