@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T02:42:37+00:00",
+ "generated": "2026-12-02T02:57:03+00:00",
  "sources": {
   "robot_sdk": "a1509b9",
   "robot_msgs": "e92b30c",
   "robot_models": "706cd20",
   "robot_controllers": "82bc2e6",
-  "robot_reach": "26838bd",
+  "robot_reach": "16b396c",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -198,7 +198,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "25 modules"
+     "evidence": "27 modules"
     }
    ],
    "category": "core",
@@ -3756,7 +3756,7 @@
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
    "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:856",
+   "where": "src/robot_reach/goals.py:860",
    "public": true,
    "declared": true,
    "verified": true
