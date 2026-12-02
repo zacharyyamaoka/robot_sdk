@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T21:41:59+00:00",
- "graph_generated": "2026-12-02T21:41:18+00:00",
+ "generated": "2026-12-02T22:59:48+00:00",
+ "graph_generated": "2026-12-02T22:59:15+00:00",
  "checks": [
   {
    "id": "tests",
@@ -45,15 +45,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "pass",
+   "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 8203d53",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46809209391",
+     "state": "fail",
+     "detail": "test.yml failed on main 560f836",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46989789723",
      "workflow": "test.yml",
-     "sha": "8203d53",
-     "at": "2026-12-02T04:20:59Z"
+     "sha": "560f836",
+     "at": "2026-12-02T22:55:41Z"
     },
     "conform": {
      "state": "pass",
@@ -641,9 +641,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "103 declared + verified · 191 found, not declared · 0 missing",
+     "detail": "103 declared + verified · 199 found, not declared · 0 missing",
      "verified": 103,
-     "found": 191,
+     "found": 199,
      "missing": 0
     },
     "release": {
@@ -920,11 +920,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main e5a0ea1",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46976646189",
+     "detail": "test.yml passed on main 6909c49",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46984000703",
      "workflow": "test.yml",
-     "sha": "e5a0ea1",
-     "at": "2026-12-02T21:39:17Z"
+     "sha": "6909c49",
+     "at": "2026-12-02T22:20:44Z"
     },
     "conform": {
      "state": "warn",
@@ -1497,9 +1497,9 @@
   }
  ],
  "summary": {
-  "pass": 2,
+  "pass": 1,
   "warn": 6,
-  "fail": 18,
+  "fail": 19,
   "unknown": 0
  }
 }
