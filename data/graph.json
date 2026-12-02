@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T17:49:50+00:00",
+ "generated": "2026-12-02T18:28:43+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "08bb9d8",
+  "robot_dashboards": "65006f8",
   "sim2real": "25a0ecd",
   "robot_diagnostics": "89935a0",
   "like_keras": "01fd73b",
@@ -9188,8 +9188,18 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.geometry.TransformStamped",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.framing",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:587",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:522",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:534",
    "public": true,
    "declared": false,
    "verified": true
@@ -9309,7 +9319,7 @@
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:517",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:529",
    "public": true,
    "declared": false,
    "verified": true
@@ -9609,7 +9619,7 @@
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:525",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:537",
    "public": true,
    "declared": false,
    "verified": true
@@ -9679,7 +9689,7 @@
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:523",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:535",
    "public": true,
    "declared": false,
    "verified": true
@@ -9829,7 +9839,7 @@
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:513",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:525",
    "public": true,
    "declared": false,
    "verified": true
@@ -9839,7 +9849,7 @@
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.source_markdown",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:428",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:440",
    "public": true,
    "declared": false,
    "verified": true
@@ -9849,7 +9859,7 @@
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.source_points",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:68",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:69",
    "public": true,
    "declared": false,
    "verified": true
@@ -9859,7 +9869,7 @@
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.touches_markdown",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:461",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:473",
    "public": true,
    "declared": false,
    "verified": true
@@ -9939,7 +9949,7 @@
    "type": "robot_msgs.shape.MeshResource",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:521",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:533",
    "public": true,
    "declared": false,
    "verified": true
@@ -10098,8 +10108,18 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.belt_fit.framing",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:586",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.belt_fit.log",
-   "where": "src/robot_dashboards/dashboards/belt_fit.py:512",
+   "where": "src/robot_dashboards/dashboards/belt_fit.py:524",
    "public": true,
    "declared": false,
    "verified": true
