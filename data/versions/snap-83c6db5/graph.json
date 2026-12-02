@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T21:21:37+00:00",
+ "generated": "2026-12-02T22:14:27+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "8203d53",
@@ -13,12 +13,12 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "883305c",
+  "robot_skills": "ef62e44",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "65006f8",
-  "sim2real": "5507353",
+  "robot_dashboards": "dd6a76f",
+  "sim2real": "2b66aa4",
   "robot_diagnostics": "89935a0",
   "like_keras": "6dc2f71",
   "data_recorder": "452891f",
@@ -513,7 +513,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "176 modules"
+     "evidence": "177 modules"
     }
    ],
    "category": "core",
@@ -733,7 +733,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "67 modules"
+     "evidence": "68 modules"
     }
    ],
    "category": "core",
@@ -9365,6 +9365,26 @@
   },
   {
    "package": "robot_dashboards",
+   "type": "robot_msgs.fiducial.FiducialArray",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:223",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.fiducial.FiducialDetection",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:75",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
    "type": "robot_msgs.geometry.Point",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.trajectory_generation",
@@ -9518,7 +9538,7 @@
    "type": "robot_msgs.geometry.Transform",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:44",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:66",
    "public": false,
    "declared": false,
    "verified": true
@@ -9529,6 +9549,16 @@
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards.grasping",
    "where": "src/robot_dashboards/dashboards/grasping.py:52",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.Transform",
+   "kind": "imports",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:76",
    "public": false,
    "declared": false,
    "verified": true
@@ -9608,7 +9638,7 @@
    "type": "robot_msgs.geometry.TransformStamped",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:101",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:148",
    "public": true,
    "declared": false,
    "verified": true
@@ -9619,6 +9649,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:174",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.geometry.TransformStamped",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:213",
    "public": true,
    "declared": false,
    "verified": true
@@ -10028,7 +10068,7 @@
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:100",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:147",
    "public": true,
    "declared": false,
    "verified": true
@@ -10039,6 +10079,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:173",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:212",
    "public": true,
    "declared": false,
    "verified": true
@@ -10098,7 +10148,7 @@
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:99",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:146",
    "public": true,
    "declared": false,
    "verified": true
@@ -10109,6 +10159,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:171",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:222",
    "public": true,
    "declared": false,
    "verified": true
@@ -10169,6 +10229,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasp_candidates.log",
    "where": "src/robot_dashboards/dashboards/grasp_candidates.py:114",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:221",
    "public": true,
    "declared": false,
    "verified": true
@@ -10277,8 +10347,28 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.sensor.PointCloud",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.inputs_from_comparison",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:649",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:102",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:149",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.section_profile",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:260",
    "public": true,
    "declared": false,
    "verified": true
@@ -10301,6 +10391,46 @@
    "where": "src/robot_dashboards/dashboards/grasping.py:181",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.channel",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:116",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.error_of",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:134",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:215",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.sensor.PointCloud",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.stop_names",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:122",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -10347,6 +10477,16 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.shape.MeshResource",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:211",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.MeshResource",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.touch_off_homing.log",
    "where": "src/robot_dashboards/dashboards/touch_off_homing.py:91",
    "public": true,
@@ -10357,8 +10497,18 @@
    "package": "robot_dashboards",
    "type": "robot_msgs.shape.Plane",
    "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.inputs_from_comparison",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:649",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.shape.Plane",
+   "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:106",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:153",
    "public": true,
    "declared": false,
    "verified": true
@@ -10518,7 +10668,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.felt_vs_seen_plane.log",
-   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:109",
+   "where": "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:156",
    "public": true,
    "declared": false,
    "verified": true
@@ -10529,6 +10679,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.grasping.log",
    "where": "src/robot_dashboards/dashboards/grasping.py:182",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.hand_eye_calibration.log",
+   "where": "src/robot_dashboards/dashboards/hand_eye_calibration.py:219",
    "public": true,
    "declared": false,
    "verified": true
@@ -11028,7 +11188,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1295",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2081",
    "public": false,
    "declared": false,
    "verified": true
@@ -11988,7 +12148,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:688",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1109",
    "public": false,
    "declared": false,
    "verified": true
@@ -12078,7 +12238,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:688",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1109",
    "public": false,
    "declared": false,
    "verified": true
@@ -12968,7 +13128,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:550",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:942",
    "public": false,
    "declared": false,
    "verified": true
