@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-03T01:52:49+00:00",
- "graph_generated": "2026-12-03T01:52:08+00:00",
+ "generated": "2026-12-03T13:47:50+00:00",
+ "graph_generated": "2026-12-03T13:44:59+00:00",
  "checks": [
   {
    "id": "tests",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 146 shared types; uses none of them",
+     "detail": "defines 147 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 94322e8",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47000662636",
+     "detail": "test.yml failed on main 527822f",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47119327640",
      "workflow": "test.yml",
-     "sha": "94322e8",
-     "at": "2026-12-03T00:07:44Z"
+     "sha": "527822f",
+     "at": "2026-12-03T13:46:56Z"
     },
     "conform": {
      "state": "pass",
@@ -630,9 +630,8 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/skills/calibrate/touch_scene.py:136: public API robot_skills.skills.calibrate.touch_scene.faces_of consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:160: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
@@ -643,9 +642,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "103 declared + verified · 210 found, not declared · 0 missing",
-     "verified": 103,
-     "found": 210,
+     "detail": "105 declared + verified · 207 found, not declared · 0 missing",
+     "verified": 105,
+     "found": 207,
      "missing": 0
     },
     "release": {
@@ -922,39 +921,41 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 79666f7",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/47002252993",
+     "detail": "test.yml passed on main 3b615da",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/47079082734",
      "workflow": "test.yml",
-     "sha": "79666f7",
-     "at": "2026-12-03T00:19:02Z"
+     "sha": "3b615da",
+     "at": "2026-12-03T09:44:49Z"
     },
     "conform": {
-     "state": "warn",
-     "detail": "5 warnings: lazy-deps-declared",
+     "state": "fail",
+     "detail": "1 failing · 5 warnings: deps-declared; lazy-deps-declared",
      "failures": [
+      "deps-declared (fail): the code imports robot_skills at module level, which pyproject.toml does not declare",
       "lazy-deps-declared (warn): a function imports data_recorder, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports like_keras, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_controllers, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares"
+      "lazy-deps-declared (warn): a function imports robot_reach, which no dependency or extra declares"
      ],
-     "issues": 5
+     "issues": 6
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/fit/scene_objects.py:189: public API sim2real.fit.scene_objects.fit_scene_objects consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/probe/robot_view.py:24: public API sim2real.probe.robot_view.RobotView.base_pose produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/sim2real/fit/scene_objects.py:189: public API sim2real.fit.scene_objects.fit_scene_objects consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
-      "src/sim2real/fit/scene_objects.py:165: public API sim2real.fit.scene_objects.SceneObjectFit.scene produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/sim2real/probe/robot_view.py:24: public API sim2real.probe.robot_view.RobotView.base_pose produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/sim2real/fit/probed_surfaces.py:196: public API sim2real.fit.probed_surfaces.fit_probed_surfaces consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/sim2real/fit/probed_surfaces.py:96: public API sim2real.fit.probed_surfaces.ProbedSurfacesFit.nominal produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
       "src/sim2real/fit/conveyor_model.py:466: public API sim2real.fit.conveyor_model.BoardFit.plane produces robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 178 found, not declared · 0 missing",
+     "detail": "35 declared + verified · 206 found, not declared · 0 missing",
      "verified": 35,
-     "found": 178,
+     "found": 206,
      "missing": 0
     },
     "release": {
