@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T22:56:05+00:00",
- "graph_generated": "2026-12-02T22:55:17+00:00",
+ "generated": "2026-12-02T23:45:11+00:00",
+ "graph_generated": "2026-12-02T23:44:16+00:00",
  "checks": [
   {
    "id": "tests",
@@ -48,12 +48,12 @@
    "state": "pass",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main 560f836",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46989789723",
+     "state": "pass",
+     "detail": "test.yml passed on main f44c6ab",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46992251598",
      "workflow": "test.yml",
-     "sha": "560f836",
-     "at": "2026-12-02T22:55:41Z"
+     "sha": "f44c6ab",
+     "at": "2026-12-02T23:11:19Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 145 shared types; uses none of them",
+     "detail": "defines 146 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main ccbdf3e",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46915006295",
+     "detail": "test.yml failed on main d68ad40",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46996440743",
      "workflow": "test.yml",
-     "sha": "ccbdf3e",
-     "at": "2026-12-02T15:28:28Z"
+     "sha": "d68ad40",
+     "at": "2026-12-02T23:38:24Z"
     },
     "conform": {
      "state": "pass",
@@ -177,6 +177,8 @@
      "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
      "failures": [
       "src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/compliant_trajectory.py:59: public API robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController consumes robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/bench/touch.py:540: public API robot_controllers.bench.touch.banded_message produces robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:241: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:292: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:127: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
@@ -185,9 +187,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "19 declared + verified · 49 found, not declared · 0 missing",
+     "detail": "19 declared + verified · 68 found, not declared · 0 missing",
      "verified": 19,
-     "found": 49,
+     "found": 68,
      "missing": 0
     },
     "release": {
@@ -920,11 +922,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6909c49",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46984000703",
+     "detail": "test.yml passed on main 9305631",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46996896988",
      "workflow": "test.yml",
-     "sha": "6909c49",
-     "at": "2026-12-02T22:20:44Z"
+     "sha": "9305631",
+     "at": "2026-12-02T23:41:30Z"
     },
     "conform": {
      "state": "warn",
