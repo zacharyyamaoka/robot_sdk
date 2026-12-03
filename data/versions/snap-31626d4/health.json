@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-02T23:04:16+00:00",
- "graph_generated": "2026-12-02T23:03:27+00:00",
+ "generated": "2026-12-03T00:11:25+00:00",
+ "graph_generated": "2026-12-03T00:10:38+00:00",
  "checks": [
   {
    "id": "tests",
@@ -45,15 +45,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "pass",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 560f836",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46989789723",
+     "state": "pass",
+     "detail": "test.yml passed on main f44c6ab",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46992251598",
      "workflow": "test.yml",
-     "sha": "560f836",
-     "at": "2026-12-02T22:55:41Z"
+     "sha": "f44c6ab",
+     "at": "2026-12-02T23:11:19Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 15c4ff6",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46990616833",
+     "detail": "test.yml failed on main 94322e8",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47000662636",
      "workflow": "test.yml",
-     "sha": "15c4ff6",
-     "at": "2026-12-02T23:00:59Z"
+     "sha": "94322e8",
+     "at": "2026-12-03T00:07:44Z"
     },
     "conform": {
      "state": "pass",
@@ -178,7 +178,7 @@
      "failures": [
       "src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/compliant_trajectory.py:59: public API robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController consumes robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
-      "src/robot_controllers/bench/touch.py:540: public API robot_controllers.bench.touch.banded_message produces robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/bench/real_leg_sweep.py:285: public API robot_controllers.bench.real_leg_sweep.message produces robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:241: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:292: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
       "src/robot_controllers/controllers/branching_jtc.py:127: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
@@ -187,9 +187,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "19 declared + verified · 68 found, not declared · 0 missing",
+     "detail": "19 declared + verified · 78 found, not declared · 0 missing",
      "verified": 19,
-     "found": 68,
+     "found": 78,
      "missing": 0
     },
     "release": {
@@ -643,9 +643,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "103 declared + verified · 199 found, not declared · 0 missing",
+     "detail": "103 declared + verified · 208 found, not declared · 0 missing",
      "verified": 103,
-     "found": 199,
+     "found": 208,
      "missing": 0
     },
     "release": {
@@ -922,11 +922,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6909c49",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46984000703",
+     "detail": "test.yml passed on main 2f5c40e",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46999662790",
      "workflow": "test.yml",
-     "sha": "6909c49",
-     "at": "2026-12-02T22:20:44Z"
+     "sha": "2f5c40e",
+     "at": "2026-12-03T00:00:42Z"
     },
     "conform": {
      "state": "warn",
@@ -1499,9 +1499,9 @@
   }
  ],
  "summary": {
-  "pass": 1,
+  "pass": 2,
   "warn": 6,
-  "fail": 19,
+  "fail": 18,
   "unknown": 0
  }
 }
