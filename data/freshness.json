@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-03T14:53:20+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47131482661",
- "checked": "2026-12-03T14:53:21+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47131482661",
- "graph_generated": "2026-12-03T14:52:27+00:00",
+ "refreshed": "2026-12-03T15:07:48+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47134360781",
+ "checked": "2026-12-03T15:07:48+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47134360781",
+ "graph_generated": "2026-12-03T15:06:53+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -48,10 +48,10 @@
    "id": "robot_controllers",
    "kind": "package",
    "repo": "robot_controllers",
-   "recorded": "e1a8403",
-   "live": "e1a8403",
+   "recorded": "41e4e5b",
+   "live": "41e4e5b",
    "state": "current",
-   "detail": "main is e1a8403"
+   "detail": "main is 41e4e5b"
   },
   {
    "id": "robot_reach",
