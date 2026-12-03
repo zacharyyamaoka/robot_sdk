@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-03T14:45:15+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47129875337",
- "checked": "2026-12-03T14:45:16+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47129875337",
- "graph_generated": "2026-12-03T14:44:21+00:00",
+ "refreshed": "2026-12-03T14:53:20+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47131482661",
+ "checked": "2026-12-03T14:53:21+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47131482661",
+ "graph_generated": "2026-12-03T14:52:27+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "f763be3",
-   "live": "f763be3",
+   "recorded": "7d27979",
+   "live": "7d27979",
    "state": "current",
-   "detail": "main is f763be3"
+   "detail": "main is 7d27979"
   },
   {
    "id": "pidtuna",
