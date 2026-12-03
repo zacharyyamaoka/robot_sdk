@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-03T14:32:13+00:00",
+ "generated": "2026-12-03T14:44:21+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "d37d6d2",
@@ -13,7 +13,7 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "0614c1f",
+  "robot_skills": "f763be3",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
@@ -7202,7 +7202,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.PlanBundle.result",
-   "where": "src/robot_skills/pick_loop/bt_types.py:220",
+   "where": "src/robot_skills/pick_loop/bt_types.py:225",
    "public": true,
    "declared": false,
    "verified": true
@@ -7742,7 +7742,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.MotionSegment.trajectory",
-   "where": "src/robot_skills/pick_loop/bt_types.py:177",
+   "where": "src/robot_skills/pick_loop/bt_types.py:182",
    "public": true,
    "declared": false,
    "verified": true
