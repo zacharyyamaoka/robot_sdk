@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-02T22:59:15+00:00",
+ "generated": "2026-12-03T00:02:31+00:00",
  "sources": {
   "robot_sdk": "408af60",
-  "robot_msgs": "560f836",
+  "robot_msgs": "f44c6ab",
   "robot_models": "ca1648c",
-  "robot_controllers": "ccbdf3e",
+  "robot_controllers": "d68ad40",
   "robot_reach": "76be87d",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
@@ -13,15 +13,15 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "2c29a33",
+  "robot_skills": "96639d8",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "b014480",
-  "robot_dashboards": "dd6a76f",
-  "sim2real": "6909c49",
+  "robot_dashboards": "6809ebf",
+  "sim2real": "2f5c40e",
   "robot_diagnostics": "89935a0",
   "like_keras": "6dc2f71",
-  "data_recorder": "452891f",
+  "data_recorder": "67fe441",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -151,7 +151,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "59 modules"
+     "evidence": "65 modules"
     },
     {
      "id": "cpp",
@@ -516,7 +516,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "208 modules"
+     "evidence": "231 modules"
     }
    ],
    "category": "core",
@@ -794,7 +794,7 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "143 modules"
+     "evidence": "146 modules"
     }
    ],
    "category": "core",
@@ -2167,6 +2167,14 @@
    "docs_url": "https://robotmsgs.com/types/std/Metrics/"
   },
   {
+   "id": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "name": "CompliantJointTrajectory",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "A `JointTrajectory` with per-point, per-joint stiffness, damping and max_effort",
+   "docs_url": "https://robotmsgs.com/types/trajectory/CompliantJointTrajectory/"
+  },
+  {
    "id": "robot_msgs.trajectory.ConditionalJointTrajectory",
    "name": "ConditionalJointTrajectory",
    "package": "robot_msgs",
@@ -3291,7 +3299,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "robot_controllers.bench.plant.ServoPlant.write",
-   "where": "src/robot_controllers/bench/plant.py:190",
+   "where": "src/robot_controllers/bench/plant.py:192",
    "public": true,
    "declared": true,
    "verified": true
@@ -3340,6 +3348,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController.tick",
+   "where": "src/robot_controllers/controllers/compliant_trajectory.py:88",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3351,7 +3369,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:351",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:390",
    "public": true,
    "declared": false,
    "verified": true
@@ -3361,7 +3379,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:615",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:664",
    "public": true,
    "declared": false,
    "verified": true
@@ -3381,7 +3399,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.layout.LayoutController.tick",
-   "where": "src/robot_controllers/controllers/layout.py:288",
+   "where": "src/robot_controllers/controllers/layout.py:315",
    "public": true,
    "declared": false,
    "verified": true
@@ -3401,7 +3419,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "robot_controllers.bench.plant.ServoPlant.read",
-   "where": "src/robot_controllers/bench/plant.py:165",
+   "where": "src/robot_controllers/bench/plant.py:167",
    "public": true,
    "declared": true,
    "verified": true
@@ -3490,6 +3508,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController.tick",
+   "where": "src/robot_controllers/controllers/compliant_trajectory.py:88",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3501,7 +3529,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:381",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:420",
    "public": true,
    "declared": false,
    "verified": true
@@ -3511,7 +3539,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:351",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:390",
    "public": true,
    "declared": false,
    "verified": true
@@ -3521,7 +3549,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:615",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:664",
    "public": true,
    "declared": false,
    "verified": true
@@ -3541,7 +3569,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.layout.LayoutController.tick",
-   "where": "src/robot_controllers/controllers/layout.py:288",
+   "where": "src/robot_controllers/controllers/layout.py:315",
    "public": true,
    "declared": false,
    "verified": true
@@ -3573,6 +3601,66 @@
    "symbol": "robot_controllers.bench.plant",
    "where": "src/robot_controllers/bench/plant.py:36",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController",
+   "where": "src/robot_controllers/controllers/compliant_trajectory.py:59",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.layout.LayoutController",
+   "where": "src/robot_controllers/controllers/layout.py:192",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.layout.LayoutController.replace_input",
+   "where": "src/robot_controllers/controllers/layout.py:549",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch.banded_message",
+   "where": "src/robot_controllers/bench/touch.py:540",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch.touch_trajectory",
+   "where": "src/robot_controllers/bench/touch.py:531",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_sweep.sweep_message",
+   "where": "src/robot_controllers/bench/touch_sweep.py:161",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -3622,6 +3710,36 @@
    "kind": "consumes",
    "symbol": "robot_controllers.bench.targets.collision_stop",
    "where": "src/robot_controllers/bench/targets.py:225",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.touch.JudgeMask",
+   "where": "src/robot_controllers/bench/touch.py:842",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.touch.banded_message",
+   "where": "src/robot_controllers/bench/touch.py:539",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.touch.watch_judged",
+   "where": "src/robot_controllers/bench/touch.py:857",
    "public": true,
    "declared": false,
    "verified": true
@@ -3680,6 +3798,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController",
+   "where": "src/robot_controllers/controllers/compliant_trajectory.py:59",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController",
    "where": "src/robot_controllers/controllers/joint_impedance.py:112",
    "public": true,
@@ -3701,26 +3829,6 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:338",
-   "public": true,
-   "declared": true,
-   "verified": true
-  },
-  {
-   "package": "robot_controllers",
-   "type": "robot_msgs.trajectory.JointTrajectory",
-   "kind": "consumes",
-   "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:361",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_controllers",
-   "type": "robot_msgs.trajectory.JointTrajectory",
-   "kind": "consumes",
-   "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
    "where": "src/robot_controllers/controllers/joint_trajectory.py:377",
    "public": true,
    "declared": true,
@@ -3730,8 +3838,28 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.replace_input",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:400",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:416",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:604",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:653",
    "public": true,
    "declared": false,
    "verified": true
@@ -3741,7 +3869,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:623",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:672",
    "public": true,
    "declared": false,
    "verified": true
@@ -3771,7 +3899,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.layout.LayoutController",
-   "where": "src/robot_controllers/controllers/layout.py:181",
+   "where": "src/robot_controllers/controllers/layout.py:192",
    "public": true,
    "declared": true,
    "verified": true
@@ -3781,7 +3909,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.layout.LayoutController.replace_input",
-   "where": "src/robot_controllers/controllers/layout.py:462",
+   "where": "src/robot_controllers/controllers/layout.py:549",
    "public": true,
    "declared": true,
    "verified": true
@@ -3804,6 +3932,76 @@
    "where": "src/robot_controllers/bench/stack_replay.py:73",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch.banded_message",
+   "where": "src/robot_controllers/bench/touch.py:540",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch.lift_trajectory",
+   "where": "src/robot_controllers/bench/touch.py:862",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch.nominal_trajectory",
+   "where": "src/robot_controllers/bench/touch.py:488",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch.touch_trajectory",
+   "where": "src/robot_controllers/bench/touch.py:531",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_sweep.sweep_leg",
+   "where": "src/robot_controllers/bench/touch_sweep.py:77",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_sweep.sweep_message",
+   "where": "src/robot_controllers/bench/touch_sweep.py:161",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_sweep.sweep_trajectory",
+   "where": "src/robot_controllers/bench/touch_sweep.py:119",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -4760,6 +4958,26 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.friction_id",
+   "where": "src/robot_skills/skills/system_id/friction_id.py:182",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Condition",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.kt_scale",
+   "where": "src/robot_skills/skills/system_id/kt_scale.py:147",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Condition",
+   "kind": "imports",
    "symbol": "robot_skills.skills.system_id.limit_probe",
    "where": "src/robot_skills/skills/system_id/limit_probe.py:45",
    "public": false,
@@ -4832,6 +5050,26 @@
    "kind": "imports",
    "symbol": "robot_skills.skills.system_id.detents",
    "where": "src/robot_skills/skills/system_id/detents.py:31",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Delay",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.friction_id",
+   "where": "src/robot_skills/skills/system_id/friction_id.py:182",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Delay",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.kt_scale",
+   "where": "src/robot_skills/skills/system_id/kt_scale.py:147",
    "public": false,
    "declared": false,
    "verified": true
@@ -5400,6 +5638,26 @@
    "package": "robot_skills",
    "type": "robot_msgs.control.JointCommand",
    "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.friction_id",
+   "where": "src/robot_skills/skills/system_id/friction_id.py:179",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.kt_scale",
+   "where": "src/robot_skills/skills/system_id/kt_scale.py:145",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "imports",
    "symbol": "robot_skills.skills.system_id.limit_probe",
    "where": "src/robot_skills/skills/system_id/limit_probe.py:44",
    "public": false,
@@ -5792,6 +6050,26 @@
    "kind": "imports",
    "symbol": "robot_skills.skills.recover.return_to_ready",
    "where": "src/robot_skills/skills/recover/return_to_ready.py:65",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Reached",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.friction_id",
+   "where": "src/robot_skills/skills/system_id/friction_id.py:181",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Reached",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.kt_scale",
+   "where": "src/robot_skills/skills/system_id/kt_scale.py:146",
    "public": false,
    "declared": false,
    "verified": true
@@ -6541,7 +6819,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.hand_eye_fit",
-   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:87",
+   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:102",
    "public": false,
    "declared": false,
    "verified": true
@@ -6591,7 +6869,7 @@
    "type": "robot_msgs.geometry.PoseStamped",
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.hand_eye_fit",
-   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:87",
+   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:102",
    "public": false,
    "declared": false,
    "verified": true
@@ -7251,7 +7529,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.hand_eye_fit",
-   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:88",
+   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:103",
    "public": false,
    "declared": false,
    "verified": true
@@ -7473,6 +7751,16 @@
    "symbol": "robot_skills.pick_loop.stop_tail.stop_tail",
    "where": "src/robot_skills/pick_loop/stop_tail.py:80",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.system_id.friction_id",
+   "where": "src/robot_skills/skills/system_id/friction_id.py:135",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -11271,7 +11559,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:2084",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2188",
    "public": false,
    "declared": false,
    "verified": true
@@ -12231,7 +12519,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1112",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1199",
    "public": false,
    "declared": false,
    "verified": true
@@ -12321,7 +12609,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1112",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1199",
    "public": false,
    "declared": false,
    "verified": true
@@ -13211,7 +13499,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:945",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1006",
    "public": false,
    "declared": false,
    "verified": true
@@ -14705,7 +14993,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:320",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:359",
    "verified": true
   },
   {
@@ -14729,7 +15017,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:593",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:642",
    "verified": true
   },
   {
@@ -14741,7 +15029,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/layout.py:169",
+   "where": "src/robot_controllers/controllers/layout.py:179",
    "verified": true
   },
   {

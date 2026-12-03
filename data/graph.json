@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-03T00:02:31+00:00",
+ "generated": "2026-12-03T00:10:38+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "f44c6ab",
   "robot_models": "ca1648c",
-  "robot_controllers": "d68ad40",
+  "robot_controllers": "94322e8",
   "robot_reach": "76be87d",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
@@ -151,7 +151,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "65 modules"
+     "evidence": "67 modules"
     },
     {
      "id": "cpp",
@@ -3638,6 +3638,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.CompliantJointTrajectory",
    "kind": "produces",
+   "symbol": "robot_controllers.bench.real_leg_sweep.message",
+   "where": "src/robot_controllers/bench/real_leg_sweep.py:285",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "produces",
    "symbol": "robot_controllers.bench.touch.banded_message",
    "where": "src/robot_controllers/bench/touch.py:540",
    "public": true,
@@ -3650,6 +3660,16 @@
    "kind": "produces",
    "symbol": "robot_controllers.bench.touch.touch_trajectory",
    "where": "src/robot_controllers/bench/touch.py:531",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.CompliantJointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_explore.message",
+   "where": "src/robot_controllers/bench/touch_explore.py:305",
    "public": true,
    "declared": false,
    "verified": true
@@ -3690,6 +3710,36 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.splice",
    "where": "src/robot_controllers/controllers/branching_jtc.py:262",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.real_leg_sweep.band_s",
+   "where": "src/robot_controllers/bench/real_leg_sweep.py:267",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.real_leg_sweep.band_verticality",
+   "where": "src/robot_controllers/bench/real_leg_sweep.py:277",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.real_leg_sweep.episode_metrics",
+   "where": "src/robot_controllers/bench/real_leg_sweep.py:362",
    "public": true,
    "declared": false,
    "verified": true
@@ -3918,6 +3968,26 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
+   "symbol": "robot_controllers.bench.real_leg_sweep.leg_trajectory",
+   "where": "src/robot_controllers/bench/real_leg_sweep.py:246",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.real_leg_sweep.message",
+   "where": "src/robot_controllers/bench/real_leg_sweep.py:285",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
    "symbol": "robot_controllers.bench.stack_replay.load_bundle_task",
    "where": "src/robot_controllers/bench/stack_replay.py:54",
    "public": true,
@@ -3970,6 +4040,36 @@
    "kind": "produces",
    "symbol": "robot_controllers.bench.touch.touch_trajectory",
    "where": "src/robot_controllers/bench/touch.py:531",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_explore.episode_nominal",
+   "where": "src/robot_controllers/bench/touch_explore.py:274",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_explore.message",
+   "where": "src/robot_controllers/bench/touch_explore.py:305",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.touch_explore.nominal",
+   "where": "src/robot_controllers/bench/touch_explore.py:241",
    "public": true,
    "declared": false,
    "verified": true
