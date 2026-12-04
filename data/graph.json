@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-04T22:34:13+00:00",
+ "generated": "2026-12-04T22:52:42+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "857bc3c",
@@ -17,7 +17,7 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "12db7da",
-  "robot_dashboards": "2376f9c",
+  "robot_dashboards": "eab64e6",
   "sim2real": "3b615da",
   "robot_diagnostics": "89935a0",
   "like_keras": "1e2d477",
@@ -742,7 +742,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "68 modules"
+     "evidence": "69 modules"
     }
    ],
    "category": "core",
@@ -9816,6 +9816,16 @@
   },
   {
    "package": "robot_dashboards",
+   "type": "robot_msgs.behavior.BTState",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:168",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
    "type": "robot_msgs.compare.Comparison",
    "kind": "imports",
    "symbol": "robot_dashboards.dashboards._sim2real_helpers",
@@ -11237,6 +11247,16 @@
   {
    "package": "robot_dashboards",
    "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:170",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "produces",
    "symbol": "robot_dashboards.repick_candidates.verdict_of",
    "where": "src/robot_dashboards/repick_candidates/__init__.py:79",
@@ -11260,6 +11280,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
    "where": "src/robot_dashboards/dashboards/pick_and_lift.py:99",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:168",
    "public": true,
    "declared": false,
    "verified": true
@@ -11340,6 +11370,16 @@
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_and_lift.log",
    "where": "src/robot_dashboards/dashboards/pick_and_lift.py:96",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_dashboards",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "consumes",
+   "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:168",
    "public": true,
    "declared": false,
    "verified": true
