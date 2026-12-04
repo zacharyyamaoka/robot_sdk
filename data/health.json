@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-04T22:53:33+00:00",
- "graph_generated": "2026-12-04T22:52:42+00:00",
+ "generated": "2026-12-04T22:58:55+00:00",
+ "graph_generated": "2026-12-04T22:58:04+00:00",
  "checks": [
   {
    "id": "tests",
@@ -1226,8 +1226,8 @@
     },
     "types": {
      "state": "pass",
-     "detail": "24 declared + verified · 3 found, not declared · 0 missing",
-     "verified": 24,
+     "detail": "22 declared + verified · 3 found, not declared · 0 missing",
+     "verified": 22,
      "found": 3,
      "missing": 0
     },
@@ -1304,6 +1304,57 @@
    }
   },
   {
+   "id": "robot_probe",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code (from the last good graph)",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "26 declared + verified · 13 found, not declared · 0 missing",
+     "verified": 26,
+     "found": 13,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-probe/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "landing": {
+     "state": "warn",
+     "detail": "https://robot-probe.zacharyyamaoka.com/ is private: it redirects to a Cloudflare Access login (jolly-grass-83a6.cloudflareaccess.com); content not checked; README not read",
+     "url": "https://robot-probe.zacharyyamaoka.com/",
+     "readme": null,
+     "http": 302,
+     "private": true
+    }
+   }
+  },
+  {
    "id": "robot_model_viz",
    "kind": "package",
    "category": "core",
@@ -1323,16 +1374,17 @@
      "issues": 1
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code (from the last good graph)",
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code (from the last good graph); python -m tools.sdk_graph check names the lines",
      "failures": []
     },
     "types": {
-     "state": "pass",
-     "detail": "11 declared + verified · 12 found, not declared · 0 missing",
-     "verified": 11,
-     "found": 12,
-     "missing": 0
+     "state": "fail",
+     "detail": "4 declared + verified · 20 found, not declared · 7 missing: robot_model_viz.types.camera.camera_info (produces robot_msgs.sensor.CameraInfo) not found",
+     "verified": 4,
+     "found": 20,
+     "missing": 7,
+     "where": "robot-sdk.toml:18"
     },
     "release": {
      "state": "warn",
@@ -1503,7 +1555,7 @@
  "summary": {
   "pass": 2,
   "warn": 6,
-  "fail": 18,
+  "fail": 19,
   "unknown": 0
  }
 }

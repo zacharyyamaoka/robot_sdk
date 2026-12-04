@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-04T22:53:35+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47441855961",
- "checked": "2026-12-04T22:53:36+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47441855961",
- "graph_generated": "2026-12-04T22:52:42+00:00",
+ "refreshed": "2026-12-04T22:58:58+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47442579484",
+ "checked": "2026-12-04T22:58:59+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47442579484",
+ "graph_generated": "2026-12-04T22:58:04+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -14,17 +14,17 @@
  "summary": {
   "current": 23,
   "stale": 0,
-  "unreachable": 4
+  "unreachable": 5
  },
  "members": [
   {
    "id": "robot_sdk",
    "kind": "directory",
    "repo": "robot_sdk",
-   "recorded": "408af60",
-   "live": "408af60",
+   "recorded": "778dda0",
+   "live": "778dda0",
    "state": "current",
-   "detail": "main is 408af60"
+   "detail": "main is 778dda0"
   },
   {
    "id": "robot_msgs",
@@ -210,37 +210,46 @@
    "id": "robot_bt",
    "kind": "package",
    "repo": "robot_bt",
-   "recorded": "07ba94b-dirty",
+   "recorded": "c3aebf2",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_bt is not public); showing the last snapshot @ 07ba94b-dirty"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_bt is not public); showing the last snapshot @ c3aebf2"
   },
   {
    "id": "robot_fleet",
    "kind": "package",
    "repo": "robot_fleet",
-   "recorded": "8f5cbdc",
+   "recorded": "95a5d69",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_fleet is not public); showing the last snapshot @ 8f5cbdc"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_fleet is not public); showing the last snapshot @ 95a5d69"
+  },
+  {
+   "id": "robot_probe",
+   "kind": "package",
+   "repo": "robot_probe",
+   "recorded": "00e4485",
+   "live": null,
+   "state": "unreachable",
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_probe is not public); showing the last snapshot @ 00e4485"
   },
   {
    "id": "robot_model_viz",
    "kind": "package",
    "repo": "robot_model_viz",
-   "recorded": "81ac36e",
+   "recorded": "08059a6",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_model_viz is not public); showing the last snapshot @ 81ac36e"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_model_viz is not public); showing the last snapshot @ 08059a6"
   },
   {
    "id": "cad2robot",
    "kind": "package",
    "repo": "cad-exporter",
-   "recorded": "aad7b86",
+   "recorded": "63745c4",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/cad-exporter is not public); showing the last snapshot @ aad7b86"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/cad-exporter is not public); showing the last snapshot @ 63745c4"
   },
   {
    "id": "robot_sdk_agent",
