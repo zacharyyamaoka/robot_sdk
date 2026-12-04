@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-04T23:08:52+00:00",
+ "generated": "2026-12-04T23:16:56+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "857bc3c",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "9e05dbc",
+  "robot_reach": "4cee491",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -4390,7 +4390,7 @@
    "type": "robot_msgs.language.Language",
    "kind": "imports",
    "symbol": "robot_reach.robots.five_bar_pan_hook",
-   "where": "src/robot_reach/robots/five_bar_pan_hook.py:29",
+   "where": "src/robot_reach/robots/five_bar_pan_hook.py:45",
    "public": false,
    "declared": false,
    "verified": true
