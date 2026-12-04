@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-11-30T19:35:21-07:00",
- "graph_generated": "2026-11-30T19:35:15-07:00",
+ "generated": "2026-12-04T15:49:39-07:00",
+ "graph_generated": "2026-12-04T15:30:04-07:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 35a42b3",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/46542903419",
+     "detail": "test.yml passed on main 857bc3c",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47428256055",
      "workflow": "test.yml",
-     "sha": "35a42b3",
-     "at": "2026-12-01T00:10:01Z"
+     "sha": "857bc3c",
+     "at": "2026-12-04T21:24:06Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 130 shared types; uses none of them",
+     "detail": "defines 147 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 35f0dff",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46561485265",
+     "detail": "test.yml failed on main ca1648c",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46949393317",
      "workflow": "test.yml",
-     "sha": "35f0dff",
-     "at": "2026-12-01T02:29:43Z"
+     "sha": "ca1648c",
+     "at": "2026-12-02T19:15:03Z"
     },
     "conform": {
      "state": "pass",
@@ -125,8 +125,8 @@
     },
     "types": {
      "state": "pass",
-     "detail": "33 declared + verified · 39 found, not declared · 0 missing",
-     "verified": 33,
+     "detail": "37 declared + verified · 39 found, not declared · 0 missing",
+     "verified": 37,
      "found": 39,
      "missing": 0
     },
@@ -156,15 +156,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 661dfbf",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/46561489012",
+     "state": "fail",
+     "detail": "test.yml failed on main c978bb9",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47399993161",
      "workflow": "test.yml",
-     "sha": "661dfbf",
-     "at": "2026-12-01T02:29:44Z"
+     "sha": "c978bb9",
+     "at": "2026-12-04T18:39:09Z"
     },
     "conform": {
      "state": "pass",
@@ -173,16 +173,23 @@
      "issues": 0
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/robot_controllers/controllers/branching_jtc.py:121: public API robot_controllers.controllers.branching_jtc.SignalGuard.condition consumes robot_msgs.control.SignalCondition, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/compliant_trajectory.py:59: public API robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController consumes robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/bench/real_leg_sweep.py:285: public API robot_controllers.bench.real_leg_sweep.message produces robot_msgs.trajectory.CompliantJointTrajectory, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/branching_jtc.py:241: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.load consumes robot_msgs.trajectory.ConditionalJointTrajectory, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/branching_jtc.py:292: public API robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.arm_branch consumes robot_msgs.trajectory.TrajectoryBranch, which robot-sdk.toml doesn't declare",
+      "src/robot_controllers/controllers/branching_jtc.py:127: public API robot_controllers.controllers.branching_jtc.trigger_from_message consumes robot_msgs.trajectory.TrajectoryTrigger, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_controllers/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "11 declared + verified · 33 found, not declared · 0 missing",
-     "verified": 11,
-     "found": 33,
+     "detail": "19 declared + verified · 91 found, not declared · 0 missing",
+     "verified": 19,
+     "found": 91,
      "missing": 0
     },
     "release": {
@@ -216,11 +223,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6f7f720",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46536509558",
+     "detail": "test.yml passed on main 76be87d",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/46816192360",
      "workflow": "test.yml",
-     "sha": "6f7f720",
-     "at": "2026-11-30T23:25:38Z"
+     "sha": "76be87d",
+     "at": "2026-12-02T05:18:52Z"
     },
     "conform": {
      "state": "pass",
@@ -270,22 +277,23 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/robot_collision (404)"
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/robot_collision/actions"
     },
     "conform": {
-     "state": "fail",
-     "detail": "1 failing · 1 warning: ci-tests; github-remote",
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
      "failures": [
-      "github-remote (fail): no `origin` remote: the repo is only on this machine",
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
      ],
-     "issues": 2
+     "issues": 1
     },
     "lint": {
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
-     "failures": []
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/robot_collision/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
@@ -303,15 +311,15 @@
      "url": "https://pypi.org/project/robot-collision/"
     },
     "upstream": {
-     "state": "fail",
-     "detail": "no public repo at github.com/zacharyyamaoka/robot_collision (404)",
+     "state": "pass",
+     "detail": "public on GitHub",
      "url": "https://github.com/zacharyyamaoka/robot_collision"
     },
     "landing": {
      "state": "fail",
-     "detail": "https://zacharyyamaoka.github.io/robot_collision/ answers HTTP 404, not a page; README not read",
+     "detail": "https://zacharyyamaoka.github.io/robot_collision/ answers HTTP 404, not a page; README does not link to it",
      "url": "https://zacharyyamaoka.github.io/robot_collision/",
-     "readme": null,
+     "readme": false,
      "http": 404
     }
    }
@@ -621,8 +629,8 @@
     },
     "types": {
      "state": "pass",
-     "detail": "24 declared + verified · 3 found, not declared · 0 missing",
-     "verified": 24,
+     "detail": "22 declared + verified · 3 found, not declared · 0 missing",
+     "verified": 22,
      "found": 3,
      "missing": 0
     },
@@ -706,33 +714,32 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/robot_skills (404)"
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/robot_skills/actions"
     },
     "conform": {
-     "state": "fail",
-     "detail": "1 failing · 6 warnings: ci-tests; github-remote; lazy-deps-declared; license; robot-msgs",
+     "state": "warn",
+     "detail": "4 warnings: ci-tests; lazy-deps-declared; license",
      "failures": [
-      "github-remote (fail): no `origin` remote: the repo is only on this machine",
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
       "lazy-deps-declared (warn): a function imports robot_models, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports robot_msgs, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares",
-      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
+      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares"
      ],
-     "issues": 7
+     "issues": 4
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": []
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code; python -m tools.sdk_graph check names the lines",
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "97 declared + verified · 130 found, not declared · 0 missing",
-     "verified": 97,
-     "found": 130,
+     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
+     "verified": 104,
+     "found": 208,
      "missing": 0
     },
     "release": {
@@ -744,8 +751,8 @@
      "url": "https://pypi.org/project/robot-skills/"
     },
     "upstream": {
-     "state": "fail",
-     "detail": "no public repo at github.com/zacharyyamaoka/robot_skills (404)",
+     "state": "pass",
+     "detail": "public on GitHub",
      "url": "https://github.com/zacharyyamaoka/robot_skills"
     },
     "landing": {
@@ -761,27 +768,28 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/pidtuna (404)"
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/pidtuna/actions"
     },
     "conform": {
-     "state": "fail",
-     "detail": "1 failing · 3 warnings: ci-tests; github-remote; license; robot-msgs",
+     "state": "warn",
+     "detail": "3 warnings: ci-tests; license; robot-msgs",
      "failures": [
-      "github-remote (fail): no `origin` remote: the repo is only on this machine",
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
       "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
      ],
-     "issues": 4
+     "issues": 3
     },
     "lint": {
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
-     "failures": []
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/pidtuna/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "none",
@@ -799,16 +807,66 @@
      "url": "https://pypi.org/project/pidtuna/"
     },
     "upstream": {
-     "state": "fail",
-     "detail": "no public repo at github.com/zacharyyamaoka/pidtuna (404)",
+     "state": "pass",
+     "detail": "public on GitHub",
      "url": "https://github.com/zacharyyamaoka/pidtuna"
     },
     "landing": {
-     "state": "unknown",
-     "detail": "README not read; https://pidtuna.com answers 200 with a real page (pidtuna | Robot joint PID auto-tuner)",
+     "state": "pass",
+     "detail": "https://pidtuna.com answers 200 with a real page (pidtuna | Robot joint PID auto-tuner); README links to it",
      "url": "https://pidtuna.com",
-     "readme": null,
+     "readme": true,
      "http": 200
+    }
+   }
+  },
+  {
+   "id": "robot_probe",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_probe is private"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "26 declared + verified · 13 found, not declared · 0 missing",
+     "verified": 26,
+     "found": 13,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-probe/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/robot_probe is private"
+    },
+    "landing": {
+     "state": "unknown",
+     "detail": "https://robot-probe.zacharyyamaoka.com/ did not answer (URLError: [Errno -2] Name or service not known); README not read",
+     "url": "https://robot-probe.zacharyyamaoka.com/",
+     "readme": null,
+     "http": null
     }
    }
   },
@@ -928,7 +986,7 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "none",
@@ -944,17 +1002,39 @@
      "issues": 1
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:46: declares robot_dashboards.dashboards.grasping.draw_candidate consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+     "failures": [
+      "robot-sdk.toml:46: declares robot_dashboards.dashboards.grasping.draw_candidate consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:48: declares robot_dashboards.dashboards.grasping.log_scores consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:49: declares robot_dashboards.dashboards.grasping.ranked consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:50: declares robot_dashboards.dashboards.grasping.same consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:51: declares robot_dashboards.dashboards.grasping.score_text consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_dashboards/dashboards/pick_pipeline.py:168: public API robot_dashboards.dashboards.pick_pipeline.log consumes robot_msgs.behavior.BTState, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/hand_eye_calibration.py:223: public API robot_dashboards.dashboards.hand_eye_calibration.log consumes robot_msgs.fiducial.FiducialArray, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/grasp_candidates.py:112: public API robot_dashboards.dashboards.grasp_candidates.log consumes robot_msgs.manipulation.CollisionElement, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/belt_model.py:329: public API robot_dashboards.belt_model.scene_boxes consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/belt_model.py:289: public API robot_dashboards.belt_model.scene_from_urdf produces robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/repick_candidates/__init__.py:50: public API robot_dashboards.repick_candidates.jaws_at produces robot_msgs.shape.Mesh, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_fit.py:533: public API robot_dashboards.dashboards.belt_fit.log consumes robot_msgs.shape.MeshResource, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/felt_vs_seen_plane.py:649: public API robot_dashboards.dashboards.felt_vs_seen_plane.inputs_from_comparison consumes robot_msgs.shape.Plane, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/grasp_candidates.py:67: public API robot_dashboards.dashboards.grasp_candidates.card consumes robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/repick_candidates/__init__.py:79: public API robot_dashboards.repick_candidates.verdict_of produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/repick_candidates/__init__.py:79: public API robot_dashboards.repick_candidates.verdict_of consumes robot_msgs.std.Header, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/pick_and_lift.py:99: public API robot_dashboards.dashboards.pick_and_lift.log consumes robot_msgs.std.LogRecord, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/belt_calibration.py:120: public API robot_dashboards.dashboards.belt_calibration.log consumes robot_msgs.std.Metrics, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_dashboards/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "pass",
-     "detail": "55 declared + verified · 57 found, not declared · 0 missing",
-     "verified": 55,
-     "found": 57,
-     "missing": 0
+     "state": "fail",
+     "detail": "48 declared + verified · 150 found, not declared · 7 missing: robot_dashboards.dashboards.grasping.draw_candidate (consumes robot_msgs.manipulation.GraspPose) not found",
+     "verified": 48,
+     "found": 150,
+     "missing": 7,
+     "where": "robot-sdk.toml:46"
     },
     "release": {
      "state": "warn",
@@ -998,16 +1078,25 @@
      "issues": 1
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": []
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:18: declares robot_model_viz.types.camera.camera_info produces robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
+     "failures": [
+      "robot-sdk.toml:18: declares robot_model_viz.types.camera.camera_info produces robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:37: declares robot_model_viz.types.servo.finger_streams produces robot_msgs.trajectory.ServoCommandTrajectory, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:38: declares robot_model_viz.types.servo.streams produces robot_msgs.trajectory.ServoCommandTrajectory, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:44: declares robot_model_viz.types.arm.joint_streams produces robot_msgs.trajectory.ServoStateTrajectory, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:45: declares robot_model_viz.types.hand.finger_streams produces robot_msgs.trajectory.ServoStateTrajectory, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:46: declares robot_model_viz.types.servo.finger_streams produces robot_msgs.trajectory.ServoStateTrajectory, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:47: declares robot_model_viz.types.servo.streams produces robot_msgs.trajectory.ServoStateTrajectory, but the code doesn't (no public signature of that name names the type)"
+     ]
     },
     "types": {
-     "state": "pass",
-     "detail": "11 declared + verified · 12 found, not declared · 0 missing",
-     "verified": 11,
-     "found": 12,
-     "missing": 0
+     "state": "fail",
+     "detail": "4 declared + verified · 20 found, not declared · 7 missing: robot_model_viz.types.camera.camera_info (produces robot_msgs.sensor.CameraInfo) not found",
+     "verified": 4,
+     "found": 20,
+     "missing": 7,
+     "where": "robot-sdk.toml:18"
     },
     "release": {
      "state": "warn",
@@ -1038,22 +1127,25 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6ad9f4d",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/46561498983",
+     "detail": "test.yml passed on main 3b615da",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/47079082734",
      "workflow": "test.yml",
-     "sha": "6ad9f4d",
-     "at": "2026-12-01T02:29:49Z"
+     "sha": "3b615da",
+     "at": "2026-12-03T09:44:49Z"
     },
     "conform": {
      "state": "warn",
-     "detail": "4 warnings: lazy-deps-declared",
+     "detail": "7 warnings: lazy-deps-declared",
      "failures": [
       "lazy-deps-declared (warn): a function imports data_recorder, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports like_keras, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_bt, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_controllers, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
+      "lazy-deps-declared (warn): a function imports robot_reach, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares"
      ],
-     "issues": 4
+     "issues": 7
     },
     "lint": {
      "state": "pass",
@@ -1063,9 +1155,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "35 declared + verified · 163 found, not declared · 0 missing",
-     "verified": 35,
-     "found": 163,
+     "detail": "37 declared + verified · 175 found, not declared · 0 missing",
+     "verified": 37,
+     "found": 175,
      "missing": 0
     },
     "release": {
@@ -1098,11 +1190,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 524f7d5",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46561505939",
+     "detail": "test.yml passed on main 89935a0",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46721054458",
      "workflow": "test.yml",
-     "sha": "524f7d5",
-     "at": "2026-12-01T02:29:52Z"
+     "sha": "89935a0",
+     "at": "2026-12-01T18:59:03Z"
     },
     "conform": {
      "state": "pass",
@@ -1153,11 +1245,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main dc84781",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/46523535176",
+     "detail": "test.yml failed on main 1e2d477",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47437764376",
      "workflow": "test.yml",
-     "sha": "dc84781",
-     "at": "2026-11-30T22:05:43Z"
+     "sha": "1e2d477",
+     "at": "2026-12-04T22:23:56Z"
     },
     "conform": {
      "state": "warn",
@@ -1265,30 +1357,33 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: no public repo at github.com/zacharyyamaoka/data_recorder (404)"
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/data_recorder/actions"
     },
     "conform": {
-     "state": "fail",
-     "detail": "1 failing · 3 warnings: ci-tests; github-remote; license; pinned-core",
+     "state": "warn",
+     "detail": "3 warnings: ci-tests; license; pinned-core",
      "failures": [
-      "github-remote (fail): no `origin` remote: the repo is only on this machine",
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
       "pinned-core (warn): ws.toml says core, but robot-sdk does not pin it"
      ],
-     "issues": 4
+     "issues": 3
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": []
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+     ],
+     "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "none",
-     "detail": "no type uses",
+     "state": "warn",
+     "detail": "0 declared + verified · 3 found, not declared · 0 missing: none of its type uses are declared",
      "verified": 0,
-     "found": 0,
+     "found": 3,
      "missing": 0
     },
     "release": {
@@ -1297,8 +1392,8 @@
      "url": "https://pypi.org/project/data-recorder/"
     },
     "upstream": {
-     "state": "fail",
-     "detail": "no public repo at github.com/zacharyyamaoka/data_recorder (404)",
+     "state": "pass",
+     "detail": "public on GitHub",
      "url": "https://github.com/zacharyyamaoka/data_recorder"
     },
     "landing": {
@@ -1451,11 +1546,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main c8ac088",
-     "url": "https://github.com/zacharyyamaoka/robot_sdk_agent/actions/runs/46561522448",
+     "detail": "test.yml passed on main 1d59dea",
+     "url": "https://github.com/zacharyyamaoka/robot_sdk_agent/actions/runs/46578214855",
      "workflow": "test.yml",
-     "sha": "c8ac088",
-     "at": "2026-12-01T02:30:00Z"
+     "sha": "1d59dea",
+     "at": "2026-12-01T04:47:01Z"
     },
     "conform": {
      "state": "pass",
@@ -1576,8 +1671,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 8,
-  "fail": 19,
+  "warn": 7,
+  "fail": 21,
   "unknown": 0
  }
 }

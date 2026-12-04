@@ -41,6 +41,11 @@ dependencies = [
   "robot-fleet~=0.1.0",
   "robot-skills~=0.1.0",
   "pidtuna~=0.1.0",
+  # WHY robot-probe (2026-12-04, Zach: "Feeling of conveyor belt surface and railings - make this a stable sub assembly
+  # ... add this as a package to robot-sdk"): plan -> execute -> fit for touching any faces of a scene; a leaf, imported by
+  # robot_skills (its controllers run the plan) and sim2real (the UR5e demo). Private repo, not on PyPI yet: the pin lists
+  # it, as cad2robot's does.
+  "robot-probe~=0.1.0",
   # viewers - views of robot_msgs data; depend on robot_msgs (and leaves, or another viewer), and no library depends on them
   "traj-compare~=0.1.0",
   "robot-msg-viz~=0.1.0",
@@ -95,6 +100,7 @@ robot-bt = { path = "../robot_bt", editable = true }
 robot-fleet = { path = "../robot_fleet", editable = true }
 robot-skills = { path = "../robot_skills", editable = true }
 pidtuna = { path = "../pidtuna", editable = true }
+robot-probe = { path = "../robot_probe", editable = true }
 traj-compare = { path = "../traj_compare", editable = true }
 robot-msg-viz = { path = "../robot_msg_viz", editable = true }
 robot-dashboards = { path = "../robot_dashboards", editable = true }
