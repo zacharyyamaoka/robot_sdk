@@ -14,6 +14,14 @@ Zach, daily note 2026-11-25: "robot-sdk will actually not know anything about li
 
 Libraries and applications follow the same rule. An application such as robot_pnp_pipeline has a small core and a large `lk/`, and lists like_keras as a plain dependency because it sits above the comms layer.
 
+## Functional core and I/O shell
+
+- Make planning, observation processing, fitting and acceptance decisions callable as ordinary functions. Pass typed values in and return plans, results or explicit state and actions. Reuse `robot_msgs` types. Pass configuration, prior state, measured time and random seeds explicitly when they affect a result. Core functions leave caller-owned inputs unchanged.
+- A fixed calibration plan can return a `JointCommandSequence` or `HwCommandSequence`. An adaptive routine can return the next state and command from the current state and latest observation. The deployment runs the command through the existing executor, records the response and applies interlocks, timeouts and cleanup.
+- A behavior-tree leaf binds ports, calls the same API a Python script can call, and maps results to ports and status. XML can sequence the steps and handle cancellation or fallback. Put domain rules such as sample rejection, freshness, quality gates and acceptance in callable code shared with the script.
+- Device access, live clock reads, file writes and promotion belong at the I/O boundary. Feed recorded observations, including the measured state at capture time, to the same core used live. Fit and grade from a recording before promoting a result.
+- Prove the boundary by calling the core directly on representative data with no tree or devices, then test that the wrapper produces the same decisions from the same inputs.
+
 ## The tree
 
 ```text

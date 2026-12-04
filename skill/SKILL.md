@@ -82,6 +82,8 @@ robot_msgs → robot_models → (robot_parts → robot_descriptions)
 
 ## Example assemblies
 
+For a robot skill, follow the [functional core and I/O shell convention](../docs/package-layout.md#functional-core-and-io-shell). Expose planning, observation processing, fitting and decisions as directly callable functions. Keep behavior-tree leaves to port binding, calls and status mapping. Use the deployment executor for command dispatch, capture and cleanup. Verify the same core against a recording from a plain script.
+
 These show the shape; check each package's README for exact names.
 - **Trajectories for a new arm (e.g. a UR5e):** the arm's description → robot_trajectories `JointSpace.from_description(...)` (or `.from_limits(JointLimits)` plus injected FK/IK) → kinds such as `random_waypoints` / `joint_waypoints` with `waypoint_generator=` a Ruckig `WaypointTrajectoryGenerator` → robot_reach to confirm the targets are reachable → robot_metrics to score tracking.
 - **Tune and verify a joint:** robot_trajectories `pid_tuning` / `step_train` → pidtuna for the gains → robot_controllers to run them → robot_metrics for tracking and stop error → robot_thermal_performance to keep the bursts safe.
