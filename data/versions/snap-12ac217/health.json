@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-04T18:13:08+00:00",
- "graph_generated": "2026-12-04T18:12:25+00:00",
+ "generated": "2026-12-04T22:00:49+00:00",
+ "graph_generated": "2026-12-04T21:59:53+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6cf5054",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47394737439",
+     "detail": "test.yml passed on main 857bc3c",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47428256055",
      "workflow": "test.yml",
-     "sha": "6cf5054",
-     "at": "2026-12-04T18:09:43Z"
+     "sha": "857bc3c",
+     "at": "2026-12-04T21:24:06Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 41e4e5b",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47134209526",
+     "detail": "test.yml failed on main c978bb9",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47399993161",
      "workflow": "test.yml",
-     "sha": "41e4e5b",
-     "at": "2026-12-03T15:04:51Z"
+     "sha": "c978bb9",
+     "at": "2026-12-04T18:39:09Z"
     },
     "conform": {
      "state": "pass",
@@ -187,9 +187,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "19 declared + verified · 78 found, not declared · 0 missing",
+     "detail": "19 declared + verified · 91 found, not declared · 0 missing",
      "verified": 19,
-     "found": 78,
+     "found": 91,
      "missing": 0
     },
     "release": {
@@ -1042,12 +1042,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 6cf01c9",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47394826101",
+     "state": "running",
+     "detail": "test.yml is running on main e0f0060",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47433537852",
      "workflow": "test.yml",
-     "sha": "6cf01c9",
-     "at": "2026-12-04T18:10:13Z"
+     "sha": "e0f0060",
+     "at": "2026-12-04T21:57:16Z"
     },
     "conform": {
      "state": "warn",
