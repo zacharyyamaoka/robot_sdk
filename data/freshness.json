@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-04T21:41:52+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47430801118",
- "checked": "2026-12-04T21:41:52+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47430801118",
- "graph_generated": "2026-12-04T21:41:13+00:00",
+ "refreshed": "2026-12-04T21:45:50+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47431457771",
+ "checked": "2026-12-04T21:45:51+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47431457771",
+ "graph_generated": "2026-12-04T21:45:03+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 4
  },
  "members": [
@@ -183,10 +183,10 @@
    "id": "like_keras",
    "kind": "package",
    "repo": "like_keras",
-   "recorded": "24d157d",
-   "live": "24d157d",
-   "state": "current",
-   "detail": "main is 24d157d"
+   "recorded": "38bd5f7",
+   "live": "087d1ed",
+   "state": "stale",
+   "detail": "recorded 38bd5f7, main is 087d1ed"
   },
   {
    "id": "data_recorder",
