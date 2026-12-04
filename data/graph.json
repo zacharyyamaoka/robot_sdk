@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-04T22:26:03+00:00",
+ "generated": "2026-12-04T22:34:13+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "857bc3c",
@@ -13,7 +13,7 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "94944a7",
+  "robot_skills": "4ce069e",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "12db7da",
@@ -7057,11 +7057,61 @@
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "produces",
-   "symbol": "robot_skills.skills.calibrate.probe_surfaces.plan.ProbeSurfacesPlan.poses",
-   "where": "src/robot_skills/skills/calibrate/probe_surfaces/plan.py:154",
-   "public": true,
-   "declared": true,
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:78",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:217",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:114",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.hand_eye_fit",
+   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:102",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:146",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:45",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -7106,20 +7156,10 @@
   },
   {
    "package": "robot_skills",
-   "type": "robot_msgs.manipulation.CollisionElement",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.probe_surfaces.plan",
-   "where": "src/robot_skills/skills/calibrate/probe_surfaces/plan.py:45",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "consumes",
    "symbol": "robot_skills.skills.calibrate.probe_surfaces.plan.plan_probe_surfaces",
-   "where": "src/robot_skills/skills/calibrate/probe_surfaces/plan.py:261",
+   "where": "src/robot_skills/skills/calibrate/probe_surfaces/plan.py:88",
    "public": true,
    "declared": true,
    "verified": true
@@ -7128,18 +7168,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "consumes",
-   "symbol": "robot_skills.skills.calibrate.touch_scene.faces_of",
-   "where": "src/robot_skills/skills/calibrate/touch_scene.py:136",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
    "symbol": "robot_skills.skills.calibrate.touch_scene.plan_touch_scene",
-   "where": "src/robot_skills/skills/calibrate/touch_scene.py:237",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:125",
    "public": true,
    "declared": false,
    "verified": true
@@ -7149,7 +7179,7 @@
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "consumes",
    "symbol": "robot_skills.skills.calibrate.touch_scene.scene_id",
-   "where": "src/robot_skills/skills/calibrate/touch_scene.py:542",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:366",
    "public": true,
    "declared": false,
    "verified": true
@@ -7159,7 +7189,7 @@
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "consumes",
    "symbol": "robot_skills.skills.calibrate.touch_scene.scene_verifier",
-   "where": "src/robot_skills/skills/calibrate/touch_scene.py:547",
+   "where": "src/robot_skills/skills/calibrate/touch_scene.py:371",
    "public": true,
    "declared": false,
    "verified": true
@@ -7730,36 +7760,6 @@
    "kind": "imports",
    "symbol": "robot_skills.skills.calibrate.belt_plane",
    "where": "src/robot_skills/skills/calibrate/belt_plane.py:121",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.shape.Plane",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.touch_scene",
-   "where": "src/robot_skills/skills/calibrate/touch_scene.py:189",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.probe_surfaces._legs",
-   "where": "src/robot_skills/skills/calibrate/probe_surfaces/_legs.py:15",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.probe_surfaces.plan",
-   "where": "src/robot_skills/skills/calibrate/probe_surfaces/plan.py:416",
    "public": false,
    "declared": false,
    "verified": true
@@ -15460,7 +15460,7 @@
    "path": null,
    "kind": "module",
    "implements": null,
-   "note": "plan_probe_surfaces -> ProbeSurfacesPlan (taps, slides, routed moves, what is skipped and why); probe_contacts -> ProbeContacts for sim2real.fit",
+   "note": "robot_probe's plan and contacts (moved there 2026-12-04), plus tap_spec / swipe_specs: the plan as TouchOffSpec / FollowSurfaceSpec for TouchOffController and FollowSurface",
    "where": "src/robot_skills/skills/calibrate/probe_surfaces/__init__.py:1",
    "verified": true
   },
