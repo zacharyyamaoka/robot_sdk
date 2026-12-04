@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-03T19:52:06+00:00",
+ "generated": "2026-12-04T03:11:12+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "467cb40",
@@ -13,7 +13,7 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "bceb4ed",
+  "robot_skills": "934b0bd",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "12db7da",
@@ -516,7 +516,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "249 modules"
+     "evidence": "260 modules"
     }
    ],
    "category": "core",
