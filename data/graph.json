@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-04T18:34:31+00:00",
+ "generated": "2026-12-04T18:41:00+00:00",
  "sources": {
   "robot_sdk": "408af60",
   "robot_msgs": "6cf5054",
   "robot_models": "ca1648c",
-  "robot_controllers": "784cf1e",
+  "robot_controllers": "c978bb9",
   "robot_reach": "76be87d",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
@@ -151,13 +151,13 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "68 modules"
+     "evidence": "69 modules"
     },
     {
      "id": "cpp",
      "status": "partial",
      "where": "src/robot_controllers/controllers/cpp",
-     "evidence": "1 controller: joint_trajectory_controller · parity test tests/test_cpp_parity.py"
+     "evidence": "4 controllers: branching_joint_trajectory_controller, joint_trajectory_controller, sampling, switching · parity test tests/test_cpp_parity.py"
     }
    ],
    "category": "core",
@@ -3342,6 +3342,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.tick",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:646",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.command",
    "where": "src/robot_controllers/controllers/cartesian_admittance.py:212",
    "public": true,
@@ -3403,7 +3413,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:208",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:773",
    "public": true,
    "declared": false,
    "verified": true
@@ -3502,6 +3512,16 @@
    "package": "robot_controllers",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.tick",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:645",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.cartesian_admittance.CartesianAdmittanceController.command",
    "where": "src/robot_controllers/controllers/cartesian_admittance.py:212",
    "public": true,
@@ -3572,8 +3592,18 @@
    "package": "robot_controllers",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp.submit",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:880",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:208",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:773",
    "public": true,
    "declared": false,
    "verified": true
@@ -3606,6 +3636,16 @@
    "where": "src/robot_controllers/controllers/branching_jtc.py:318",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.predicted_state",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:615",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3724,6 +3764,36 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc.BranchingJointTrajectoryController.splice",
    "where": "src/robot_controllers/controllers/branching_jtc.py:262",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.load",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:479",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.replace_input",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:538",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.ConditionalJointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.splice",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:543",
    "public": true,
    "declared": false,
    "verified": true
@@ -3862,6 +3932,46 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:345",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.load",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:479",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.replace_input",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:538",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.splice",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:543",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
    "symbol": "robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController",
    "where": "src/robot_controllers/controllers/compliant_trajectory.py:59",
    "public": true,
@@ -3943,7 +4053,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp",
-   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:158",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:638",
    "public": true,
    "declared": false,
    "verified": true
@@ -3953,7 +4063,17 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:263",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:859",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.joint_trajectory_cpp.JointTrajectoryControllerCpp.submit",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:876",
    "public": true,
    "declared": false,
    "verified": true
@@ -4154,6 +4274,16 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc.branch_from_message",
    "where": "src/robot_controllers/controllers/branching_jtc.py:132",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.TrajectoryBranch",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.arm_branch",
+   "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:577",
    "public": true,
    "declared": false,
    "verified": true
@@ -15421,7 +15551,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:150",
+   "where": "src/robot_controllers/controllers/joint_trajectory_cpp.py:628",
    "verified": true
   },
   {

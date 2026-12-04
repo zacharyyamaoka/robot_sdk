@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-04T18:35:22+00:00",
- "graph_generated": "2026-12-04T18:34:31+00:00",
+ "generated": "2026-12-04T18:41:44+00:00",
+ "graph_generated": "2026-12-04T18:41:00+00:00",
  "checks": [
   {
    "id": "tests",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 784cf1e",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47398692050",
+     "detail": "test.yml failed on main c978bb9",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47399993161",
      "workflow": "test.yml",
-     "sha": "784cf1e",
-     "at": "2026-12-04T18:31:47Z"
+     "sha": "c978bb9",
+     "at": "2026-12-04T18:39:09Z"
     },
     "conform": {
      "state": "pass",
@@ -187,9 +187,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "19 declared + verified · 78 found, not declared · 0 missing",
+     "detail": "19 declared + verified · 91 found, not declared · 0 missing",
      "verified": 19,
-     "found": 78,
+     "found": 91,
      "missing": 0
     },
     "release": {
