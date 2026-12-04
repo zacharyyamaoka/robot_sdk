@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-04T22:58:04+00:00",
+ "generated": "2026-12-04T23:02:48+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "857bc3c",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "76be87d",
+  "robot_reach": "9e05dbc",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -17,10 +17,10 @@
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "12db7da",
-  "robot_dashboards": "eab64e6",
+  "robot_dashboards": "f560597",
   "sim2real": "3b615da",
   "robot_diagnostics": "89935a0",
-  "like_keras": "1e2d477",
+  "like_keras": "bc256f9",
   "data_recorder": "67fe441",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
@@ -205,7 +205,13 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "29 modules"
+     "evidence": "32 modules"
+    },
+    {
+     "id": "cpp",
+     "status": "partial",
+     "where": "src/robot_reach/robots/cpp",
+     "evidence": "1 robot: five_bar_pan · parity test tests/test_cpp_parity_five_bar_pan.py"
     }
    ],
    "category": "core",
@@ -2002,6 +2008,14 @@
    "module": "robot_msgs.interaction",
    "what": "The robot's word on the request `request_id`, at `header.stamp`",
    "docs_url": "https://robotmsgs.com/types/interaction/UserResponse/"
+  },
+  {
+   "id": "robot_msgs.language.Language",
+   "name": "Language",
+   "package": "robot_msgs",
+   "module": "robot_msgs.language",
+   "what": "The language line",
+   "docs_url": null
   },
   {
    "id": "robot_msgs.manipulation.AllowedCollisionMatrix",
@@ -4367,6 +4381,16 @@
    "kind": "imports",
    "symbol": "robot_reach.workspace",
    "where": "src/robot_reach/workspace.py:75",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_reach",
+   "type": "robot_msgs.language.Language",
+   "kind": "imports",
+   "symbol": "robot_reach.robots.five_bar_pan_hook",
+   "where": "src/robot_reach/robots/five_bar_pan_hook.py:29",
    "public": false,
    "declared": false,
    "verified": true
@@ -9876,7 +9900,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:168",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:191",
    "public": true,
    "declared": false,
    "verified": true
@@ -11306,7 +11330,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:170",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:193",
    "public": true,
    "declared": false,
    "verified": true
@@ -11346,7 +11370,7 @@
    "type": "robot_msgs.std.LogRecord",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:168",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:191",
    "public": true,
    "declared": false,
    "verified": true
@@ -11436,7 +11460,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:168",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:191",
    "public": true,
    "declared": false,
    "verified": true

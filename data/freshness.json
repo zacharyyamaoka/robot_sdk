@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-04T23:00:48+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47442703781",
- "checked": "2026-12-04T23:00:48+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47442703781",
- "graph_generated": "2026-12-04T22:58:04+00:00",
+ "refreshed": "2026-12-04T23:03:42+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47443286822",
+ "checked": "2026-12-04T23:03:42+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47443286822",
+ "graph_generated": "2026-12-04T23:02:48+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 22,
-  "stale": 1,
+  "current": 23,
+  "stale": 0,
   "unreachable": 5
  },
  "members": [
@@ -57,10 +57,10 @@
    "id": "robot_reach",
    "kind": "package",
    "repo": "robot_reach",
-   "recorded": "76be87d",
+   "recorded": "9e05dbc",
    "live": "9e05dbc",
-   "state": "stale",
-   "detail": "recorded 76be87d, main is 9e05dbc"
+   "state": "current",
+   "detail": "main is 9e05dbc"
   },
   {
    "id": "robot_collision",
@@ -156,10 +156,10 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "eab64e6",
-   "live": "eab64e6",
+   "recorded": "f560597",
+   "live": "f560597",
    "state": "current",
-   "detail": "main is eab64e6"
+   "detail": "main is f560597"
   },
   {
    "id": "sim2real",
@@ -183,10 +183,10 @@
    "id": "like_keras",
    "kind": "package",
    "repo": "like_keras",
-   "recorded": "1e2d477",
-   "live": "1e2d477",
+   "recorded": "bc256f9",
+   "live": "bc256f9",
    "state": "current",
-   "detail": "main is 1e2d477"
+   "detail": "main is bc256f9"
   },
   {
    "id": "data_recorder",
