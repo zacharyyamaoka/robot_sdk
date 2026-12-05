@@ -1,26 +1,26 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-04T23:08:52+00:00",
+ "generated": "2026-12-05T13:22:29+00:00",
  "sources": {
   "robot_sdk": "778dda0",
-  "robot_msgs": "857bc3c",
+  "robot_msgs": "dcea0f2",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "9e05dbc",
+  "robot_reach": "d2b43b4",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "4ce069e",
+  "robot_skills": "9b9110a",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "12db7da",
+  "robot_msg_viz": "d0dab5e",
   "robot_dashboards": "3d0aa15",
-  "sim2real": "3b615da",
+  "sim2real": "bd91ff9",
   "robot_diagnostics": "89935a0",
-  "like_keras": "bc256f9",
+  "like_keras": "db7b9dd",
   "data_recorder": "67fe441",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
@@ -66,7 +66,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "182 modules"
+     "evidence": "186 modules"
     },
     {
      "id": "cpp",
@@ -529,7 +529,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "260 modules"
+     "evidence": "262 modules"
     }
    ],
    "category": "core",
@@ -797,11 +797,12 @@
      "gym": [],
      "test": [
       "robot_models"
-     ]
+     ],
+     "probe": []
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "fail",
+   "lint": "pass",
    "languages": [
     {
      "id": "python",
@@ -813,13 +814,8 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "fail",
+    "state": "warn",
     "issues": [
-     {
-      "rule": "deps-declared",
-      "severity": "fail",
-      "message": "the code imports robot_skills at module level, which pyproject.toml does not declare"
-     },
      {
       "rule": "lazy-deps-declared",
       "severity": "warn",
@@ -844,6 +840,11 @@
       "rule": "lazy-deps-declared",
       "severity": "warn",
       "message": "a function imports robot_reach, which no dependency or extra declares"
+     },
+     {
+      "rule": "lazy-deps-declared",
+      "severity": "warn",
+      "message": "a function imports robot_skills, which no dependency or extra declares"
      }
     ]
    }
@@ -924,7 +925,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "27 modules"
+     "evidence": "28 modules"
     },
     {
      "id": "cpp",
@@ -4390,7 +4391,7 @@
    "type": "robot_msgs.language.Language",
    "kind": "imports",
    "symbol": "robot_reach.robots.five_bar_pan_hook",
-   "where": "src/robot_reach/robots/five_bar_pan_hook.py:29",
+   "where": "src/robot_reach/robots/five_bar_pan_hook.py:45",
    "public": false,
    "declared": false,
    "verified": true
@@ -7330,7 +7331,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.is_held",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:124",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:128",
    "public": true,
    "declared": false,
    "verified": true
@@ -7340,7 +7341,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.reaction_for",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:593",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:730",
    "public": true,
    "declared": false,
    "verified": true
@@ -7350,7 +7351,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.score_attempt",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:653",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:790",
    "public": true,
    "declared": false,
    "verified": true
@@ -7440,7 +7441,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.plan_failed_with",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:160",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:164",
    "public": true,
    "declared": false,
    "verified": true
@@ -7450,7 +7451,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.PlanBundle.result",
-   "where": "src/robot_skills/pick_loop/bt_types.py:225",
+   "where": "src/robot_skills/pick_loop/bt_types.py:230",
    "public": true,
    "declared": false,
    "verified": true
@@ -7460,7 +7461,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_functions.make_bundle",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:503",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:610",
    "public": true,
    "declared": false,
    "verified": true
@@ -7910,7 +7911,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.cut_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:464",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:571",
    "public": true,
    "declared": false,
    "verified": true
@@ -7920,7 +7921,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_motion",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:558",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:695",
    "public": true,
    "declared": false,
    "verified": true
@@ -7930,7 +7931,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_reaction",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:564",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:701",
    "public": true,
    "declared": false,
    "verified": true
@@ -7940,7 +7941,17 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_segment",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:550",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:687",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.bt_functions.trajectory_state_at",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:427",
    "public": true,
    "declared": false,
    "verified": true
@@ -7960,7 +7971,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_types.MotionSegment.trajectory",
-   "where": "src/robot_skills/pick_loop/bt_types.py:182",
+   "where": "src/robot_skills/pick_loop/bt_types.py:187",
    "public": true,
    "declared": false,
    "verified": true
@@ -8030,7 +8041,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_functions.cut_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:464",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:571",
    "public": true,
    "declared": false,
    "verified": true
@@ -8830,7 +8841,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:48",
+   "where": "src/robot_msg_viz/views/manipulation.py:50",
    "public": false,
    "declared": false,
    "verified": true
@@ -8880,7 +8891,7 @@
    "type": "robot_msgs.geometry.PoseStamped",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:48",
+   "where": "src/robot_msg_viz/views/manipulation.py:50",
    "public": false,
    "declared": false,
    "verified": true
@@ -8980,7 +8991,7 @@
    "type": "robot_msgs.geometry.Vector3",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:48",
+   "where": "src/robot_msg_viz/views/manipulation.py:50",
    "public": false,
    "declared": false,
    "verified": true
@@ -9030,7 +9041,7 @@
    "type": "robot_msgs.geometry.Wrench",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:45",
+   "where": "src/robot_msg_viz/views/streams.py:46",
    "public": false,
    "declared": false,
    "verified": true
@@ -9040,7 +9051,7 @@
    "type": "robot_msgs.manipulation.AllowedCollisionMatrix",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9050,7 +9061,7 @@
    "type": "robot_msgs.manipulation.CollisionElement",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9060,7 +9071,7 @@
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9070,7 +9081,7 @@
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9080,7 +9091,7 @@
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9090,7 +9101,7 @@
    "type": "robot_msgs.manipulation.Waypoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9100,7 +9111,7 @@
    "type": "robot_msgs.manipulation.WaypointAction",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:49",
+   "where": "src/robot_msg_viz/views/manipulation.py:51",
    "public": false,
    "declared": false,
    "verified": true
@@ -9130,7 +9141,7 @@
    "type": "robot_msgs.sensor.Image",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:46",
+   "where": "src/robot_msg_viz/views/streams.py:47",
    "public": false,
    "declared": false,
    "verified": true
@@ -9150,7 +9161,7 @@
    "type": "robot_msgs.sensor.Imu",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:46",
+   "where": "src/robot_msg_viz/views/streams.py:47",
    "public": false,
    "declared": false,
    "verified": true
@@ -9160,7 +9171,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:58",
+   "where": "src/robot_msg_viz/views/manipulation.py:60",
    "public": false,
    "declared": false,
    "verified": true
@@ -9220,7 +9231,7 @@
    "type": "robot_msgs.shape.Mesh",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:59",
+   "where": "src/robot_msg_viz/views/manipulation.py:61",
    "public": false,
    "declared": false,
    "verified": true
@@ -9240,7 +9251,7 @@
    "type": "robot_msgs.shape.Plane",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:59",
+   "where": "src/robot_msg_viz/views/manipulation.py:61",
    "public": false,
    "declared": false,
    "verified": true
@@ -9260,7 +9271,7 @@
    "type": "robot_msgs.shape.SolidPrimitive",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:59",
+   "where": "src/robot_msg_viz/views/manipulation.py:61",
    "public": false,
    "declared": false,
    "verified": true
@@ -9340,7 +9351,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:60",
+   "where": "src/robot_msg_viz/views/manipulation.py:62",
    "public": false,
    "declared": false,
    "verified": true
@@ -9440,7 +9451,7 @@
    "type": "robot_msgs.trajectory.ImageTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9450,7 +9461,7 @@
    "type": "robot_msgs.trajectory.ImageTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9490,7 +9501,7 @@
    "type": "robot_msgs.trajectory.ImuTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9500,7 +9511,7 @@
    "type": "robot_msgs.trajectory.ImuTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9650,7 +9661,7 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9660,7 +9671,7 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9700,7 +9711,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9710,7 +9721,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9790,7 +9801,7 @@
    "type": "robot_msgs.trajectory.WrenchTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9800,7 +9811,7 @@
    "type": "robot_msgs.trajectory.WrenchTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -13459,26 +13470,6 @@
    "package": "sim2real",
    "type": "robot_msgs.geometry.Pose",
    "kind": "consumes",
-   "symbol": "sim2real.fit.scene_objects.ObjectFit.fitted_pose",
-   "where": "src/sim2real/fit/scene_objects.py:164",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.geometry.Pose",
-   "kind": "consumes",
-   "symbol": "sim2real.fit.scene_objects.ObjectFit.seed_pose",
-   "where": "src/sim2real/fit/scene_objects.py:163",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.geometry.Pose",
-   "kind": "consumes",
    "symbol": "sim2real.hardware.camera_twin.CameraWorld.camera_pose",
    "where": "src/sim2real/hardware/camera_twin.py:45",
    "public": true,
@@ -13500,17 +13491,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "consumes",
    "symbol": "sim2real.probe.arm.Ur5eProbeArm",
-   "where": "src/sim2real/probe/arm.py:209",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.geometry.Pose",
-   "kind": "produces",
-   "symbol": "sim2real.probe.robot_view.RobotView.base_pose",
-   "where": "src/sim2real/probe/robot_view.py:24",
+   "where": "src/sim2real/probe/arm.py:210",
    "public": true,
    "declared": false,
    "verified": true
@@ -13527,202 +13508,12 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionElement",
-   "kind": "imports",
-   "symbol": "sim2real.probe.cell",
-   "where": "src/sim2real/probe/cell.py:66",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionElement",
-   "kind": "imports",
-   "symbol": "sim2real.probe.viewer",
-   "where": "src/sim2real/probe/viewer.py:64",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.fit.probed_surfaces.fit_probed_surfaces",
-   "where": "src/sim2real/fit/probed_surfaces.py:196",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.fit.scene_model.fit_scene_model",
-   "where": "src/sim2real/fit/scene_model.py:126",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.fit.scene_objects.fit_scene_objects",
-   "where": "src/sim2real/fit/scene_objects.py:211",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.fit.surface_planes.fit_surface_planes",
-   "where": "src/sim2real/fit/surface_planes.py:169",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
    "type": "robot_msgs.manipulation.CollisionScene",
    "kind": "consumes",
    "symbol": "sim2real.probe.arm.Ur5eProbeArm",
-   "where": "src/sim2real/probe/arm.py:208",
+   "where": "src/sim2real/probe/arm.py:209",
    "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.probe.result.ProbeSurfacesResult.nominal",
-   "where": "src/sim2real/probe/result.py:64",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.probe.result.ProbeSurfacesResult.truth",
-   "where": "src/sim2real/probe/result.py:69",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.probe.run.probe_surfaces",
-   "where": "src/sim2real/probe/run.py:35",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.sim.probe_world.geometric_executor",
-   "where": "src/sim2real/sim/probe_world.py:450",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.sim.probe_world.simulate_probe_plan",
-   "where": "src/sim2real/sim/probe_world.py:320",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "consumes",
-   "symbol": "sim2real.sim.probe_world.sphere_cast",
-   "where": "src/sim2real/sim/probe_world.py:160",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.fit.probed_surfaces.ProbedSurfacesFit.nominal",
-   "where": "src/sim2real/fit/probed_surfaces.py:96",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.fit.probed_surfaces.ProbedSurfacesFit.scene",
-   "where": "src/sim2real/fit/probed_surfaces.py:100",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.fit.scene_model.ModelFit.scene",
-   "where": "src/sim2real/fit/scene_model.py:81",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.fit.scene_objects.SceneObjectFit.scene",
-   "where": "src/sim2real/fit/scene_objects.py:187",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.probe.cell.conveyor_cell",
-   "where": "src/sim2real/probe/cell.py:152",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.probe.cell.conveyor_cell_truth",
-   "where": "src/sim2real/probe/cell.py:220",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.manipulation.CollisionScene",
-   "kind": "produces",
-   "symbol": "sim2real.probe.result.ProbeSurfacesResult.fitted",
-   "where": "src/sim2real/probe/result.py:74",
-   "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -14012,7 +13803,7 @@
    "symbol": "sim2real.fit.conveyor_model.BoardFit.plane",
    "where": "src/sim2real/fit/conveyor_model.py:466",
    "public": true,
-   "declared": false,
+   "declared": true,
    "verified": true
   },
   {
@@ -14027,80 +13818,10 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.shape.Plane",
-   "kind": "produces",
-   "symbol": "sim2real.fit.surface_planes.SurfacePlaneFit.nominal",
-   "where": "src/sim2real/fit/surface_planes.py:110",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.shape.Plane",
-   "kind": "produces",
-   "symbol": "sim2real.fit.surface_planes.SurfacePlaneFit.plane",
-   "where": "src/sim2real/fit/surface_planes.py:111",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "sim2real.fit.scene_model",
-   "where": "src/sim2real/fit/scene_model.py:38",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "sim2real.fit.scene_objects",
-   "where": "src/sim2real/fit/scene_objects.py:38",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
    "type": "robot_msgs.shape.SolidPrimitive",
    "kind": "imports",
    "symbol": "sim2real.probe.arm",
    "where": "src/sim2real/probe/arm.py:52",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "sim2real.probe.cell",
-   "where": "src/sim2real/probe/cell.py:67",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "sim2real.probe.viewer",
-   "where": "src/sim2real/probe/viewer.py:65",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.shape.SolidPrimitive",
-   "kind": "imports",
-   "symbol": "sim2real.sim.probe_world",
-   "where": "src/sim2real/sim/probe_world.py:41",
    "public": false,
    "declared": false,
    "verified": true

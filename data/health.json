@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T13:23:04+00:00",
- "graph_generated": "2026-12-05T13:22:29+00:00",
+ "generated": "2026-12-05T13:31:38+00:00",
+ "graph_generated": "2026-12-05T13:30:45+00:00",
  "checks": [
   {
    "id": "tests",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 148 shared types; uses none of them",
+     "detail": "defines 151 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -809,9 +809,9 @@
     },
     "types": {
      "state": "warn",
-     "detail": "0 declared + verified · 145 found, not declared · 0 missing: none of its type uses are declared",
+     "detail": "0 declared + verified · 148 found, not declared · 0 missing: none of its type uses are declared",
      "verified": 0,
-     "found": 145,
+     "found": 148,
      "missing": 0
     },
     "release": {

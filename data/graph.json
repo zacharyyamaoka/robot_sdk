@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T13:22:29+00:00",
+ "generated": "2026-12-05T13:30:45+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "dcea0f2",
@@ -16,7 +16,7 @@
   "robot_skills": "9b9110a",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "d0dab5e",
+  "robot_msg_viz": "92e3f81",
   "robot_dashboards": "3d0aa15",
   "sim2real": "bd91ff9",
   "robot_diagnostics": "89935a0",
@@ -2275,6 +2275,22 @@
    "docs_url": "https://robotmsgs.com/types/trajectory/ConditionalJointTrajectory/"
   },
   {
+   "id": "robot_msgs.trajectory.GraspParams",
+   "name": "GraspParams",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "The grasp a `HandParams` closes: the item's size, how wide to open, how hard to squeeze",
+   "docs_url": "https://robotmsgs.com/types/trajectory/GraspParams/"
+  },
+  {
+   "id": "robot_msgs.trajectory.HandParams",
+   "name": "HandParams",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "What the hand does by this waypoint",
+   "docs_url": "https://robotmsgs.com/types/trajectory/HandParams/"
+  },
+  {
    "id": "robot_msgs.trajectory.ImageTrajectory",
    "name": "ImageTrajectory",
    "package": "robot_msgs",
@@ -2417,6 +2433,14 @@
    "module": "robot_msgs.trajectory",
    "what": "An event the controller emits when its owner's clock crosses `at_s` (the camera's ``clear_view``, the ``release`` decision)",
    "docs_url": "https://robotmsgs.com/types/trajectory/TrajectoryTrigger/"
+  },
+  {
+   "id": "robot_msgs.trajectory.WaypointTrajectory",
+   "name": "WaypointTrajectory",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "`waypoints` in order, all in one frame, plus the `params` that hold for all of them",
+   "docs_url": "https://robotmsgs.com/types/trajectory/WaypointTrajectory/"
   },
   {
    "id": "robot_msgs.trajectory.WrenchTrajectory",
@@ -9351,7 +9375,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:62",
+   "where": "src/robot_msg_viz/views/manipulation.py:63",
    "public": false,
    "declared": false,
    "verified": true
@@ -9412,6 +9436,26 @@
    "kind": "imports",
    "symbol": "robot_msg_viz.views.std",
    "where": "src/robot_msg_viz/views/std.py:35",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_msg_viz",
+   "type": "robot_msgs.trajectory.GraspParams",
+   "kind": "imports",
+   "symbol": "robot_msg_viz.views.manipulation",
+   "where": "src/robot_msg_viz/views/manipulation.py:422",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_msg_viz",
+   "type": "robot_msgs.trajectory.HandParams",
+   "kind": "imports",
+   "symbol": "robot_msg_viz.views.manipulation",
+   "where": "src/robot_msg_viz/views/manipulation.py:422",
    "public": false,
    "declared": false,
    "verified": true
@@ -9762,6 +9806,16 @@
    "kind": "imports",
    "symbol": "robot_msg_viz.views.trajectory",
    "where": "src/robot_msg_viz/views/trajectory.py:49",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_msg_viz",
+   "type": "robot_msgs.trajectory.WaypointTrajectory",
+   "kind": "imports",
+   "symbol": "robot_msg_viz.views.manipulation",
+   "where": "src/robot_msg_viz/views/manipulation.py:62",
    "public": false,
    "declared": false,
    "verified": true
