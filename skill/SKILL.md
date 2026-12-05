@@ -80,6 +80,7 @@ robot_msgs → robot_models → (robot_parts → robot_descriptions)
 
 - A package imports only from layers below it. **Leaves never import each other.** When one leaf needs another's behaviour, it takes a function or a Protocol as an argument, and the caller passes it in. Example: `robot_trajectories` never imports a kinematics library; you inject FK/IK into its `JointSpace`.
 - **Viewers are end points.** traj_compare may import robot_msgs and leaves; no package imports a viewer.
+- **Hand Rerun over in the native viewer, not the web URL** (Zach, 2026-12-05, `/rate bad`: "refer the local rerun viewer … its higher performance"). The handoff fence is `rerun --connect rerun+http://127.0.0.1:<port>/proxy` for a live server, or `rerun <file.rrd>`. A `rerun --serve-web` process may stay up as the always-on receiver, and its page is only a fallback. Verify the connection on a headless display and stop it by PID. Full rule: vault `Settings/Memory/feedback_rerun_native_viewer.md`.
 - **The type is the API.** Packages agree on robot_msgs types, not on each other.
 - `robot_sdk/tools/check_layers.py` enforces the rule. Run `uv run pytest` in `robot_sdk` after you add a dependency anywhere.
 - **File names work on Windows** (no `:` or other reserved characters, no `aux.txt`-style device names, no case-only pairs, paths under 200 characters): `python robot_sdk/tools/check_windows_names.py <repo> --ref HEAD` checks any repo by its tree.
