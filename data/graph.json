@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T13:36:28+00:00",
+ "generated": "2026-12-05T13:40:54+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "070a8cc",
@@ -16,7 +16,7 @@
   "robot_skills": "9b9110a",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "92e3f81",
+  "robot_msg_viz": "337d303",
   "robot_dashboards": "3d0aa15",
   "sim2real": "bd91ff9",
   "robot_diagnostics": "89935a0",
@@ -9445,7 +9445,7 @@
    "type": "robot_msgs.trajectory.GraspParams",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:422",
+   "where": "src/robot_msg_viz/views/manipulation.py:524",
    "public": false,
    "declared": false,
    "verified": true
@@ -9455,7 +9455,7 @@
    "type": "robot_msgs.trajectory.HandParams",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:422",
+   "where": "src/robot_msg_viz/views/manipulation.py:524",
    "public": false,
    "declared": false,
    "verified": true
