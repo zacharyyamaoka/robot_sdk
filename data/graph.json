@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T12:13:23+00:00",
+ "generated": "2026-12-05T12:19:14+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "843ae33",
@@ -16,7 +16,7 @@
   "robot_skills": "9b9110a",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "ca29032",
+  "robot_msg_viz": "d0dab5e",
   "robot_dashboards": "3d0aa15",
   "sim2real": "bd91ff9",
   "robot_diagnostics": "89935a0",
@@ -9041,7 +9041,7 @@
    "type": "robot_msgs.geometry.Wrench",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:45",
+   "where": "src/robot_msg_viz/views/streams.py:46",
    "public": false,
    "declared": false,
    "verified": true
@@ -9141,7 +9141,7 @@
    "type": "robot_msgs.sensor.Image",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:46",
+   "where": "src/robot_msg_viz/views/streams.py:47",
    "public": false,
    "declared": false,
    "verified": true
@@ -9161,7 +9161,7 @@
    "type": "robot_msgs.sensor.Imu",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:46",
+   "where": "src/robot_msg_viz/views/streams.py:47",
    "public": false,
    "declared": false,
    "verified": true
@@ -9451,7 +9451,7 @@
    "type": "robot_msgs.trajectory.ImageTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9461,7 +9461,7 @@
    "type": "robot_msgs.trajectory.ImageTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9501,7 +9501,7 @@
    "type": "robot_msgs.trajectory.ImuTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9511,7 +9511,7 @@
    "type": "robot_msgs.trajectory.ImuTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9661,7 +9661,7 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9671,7 +9671,7 @@
    "type": "robot_msgs.trajectory.ServoCommandTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9711,7 +9711,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9721,7 +9721,7 @@
    "type": "robot_msgs.trajectory.ServoStateTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9801,7 +9801,7 @@
    "type": "robot_msgs.trajectory.WrenchTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
@@ -9811,7 +9811,7 @@
    "type": "robot_msgs.trajectory.WrenchTrajectoryPoint",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.streams",
-   "where": "src/robot_msg_viz/views/streams.py:47",
+   "where": "src/robot_msg_viz/views/streams.py:48",
    "public": false,
    "declared": false,
    "verified": true
