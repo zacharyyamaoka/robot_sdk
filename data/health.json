@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T14:13:58+00:00",
- "graph_generated": "2026-12-05T14:13:13+00:00",
+ "generated": "2026-12-05T18:04:54+00:00",
+ "graph_generated": "2026-12-05T18:04:10+00:00",
  "checks": [
   {
    "id": "tests",
@@ -867,7 +867,7 @@
       "robot-sdk.toml:51: declares robot_dashboards.dashboards.grasping.score_text consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:52: declares robot_dashboards.dashboards.grasping.verdict_card consumes robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:159: declares robot_dashboards.dashboards.grasping.ranked produces robot_msgs.manipulation.GraspPose, but the code doesn't (no public signature of that name names the type)",
-      "src/robot_dashboards/dashboards/pick_pipeline.py:191: public API robot_dashboards.dashboards.pick_pipeline.log consumes robot_msgs.behavior.BTState, which robot-sdk.toml doesn't declare",
+      "src/robot_dashboards/dashboards/pick_pipeline.py:194: public API robot_dashboards.dashboards.pick_pipeline.log consumes robot_msgs.behavior.BTState, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/hand_eye_calibration.py:223: public API robot_dashboards.dashboards.hand_eye_calibration.log consumes robot_msgs.fiducial.FiducialArray, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/dashboards/grasp_candidates.py:112: public API robot_dashboards.dashboards.grasp_candidates.log consumes robot_msgs.manipulation.CollisionElement, which robot-sdk.toml doesn't declare",
       "src/robot_dashboards/belt_model.py:329: public API robot_dashboards.belt_model.scene_boxes consumes robot_msgs.manipulation.CollisionScene, which robot-sdk.toml doesn't declare",
