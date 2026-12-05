@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-05T19:34:32+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47560166565",
- "checked": "2026-12-05T19:34:32+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47560166565",
- "graph_generated": "2026-12-05T19:33:35+00:00",
+ "refreshed": "2026-12-05T19:38:08+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47560564143",
+ "checked": "2026-12-05T19:38:09+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47560564143",
+ "graph_generated": "2026-12-05T19:37:24+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -57,10 +57,10 @@
    "id": "robot_reach",
    "kind": "package",
    "repo": "robot_reach",
-   "recorded": "658761a",
-   "live": "658761a",
+   "recorded": "fa95d1a",
+   "live": "fa95d1a",
    "state": "current",
-   "detail": "main is 658761a"
+   "detail": "main is fa95d1a"
   },
   {
    "id": "robot_collision",
