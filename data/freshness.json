@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-05T19:56:41+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47562306958",
- "checked": "2026-12-05T19:56:42+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47562306958",
- "graph_generated": "2026-12-05T19:55:54+00:00",
+ "refreshed": "2026-12-05T20:08:58+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47563488188",
+ "checked": "2026-12-05T20:08:59+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47563488188",
+ "graph_generated": "2026-12-05T20:08:05+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 5
  },
  "members": [
@@ -57,10 +57,10 @@
    "id": "robot_reach",
    "kind": "package",
    "repo": "robot_reach",
-   "recorded": "dfc81b5",
-   "live": "dfc81b5",
+   "recorded": "b17570a",
+   "live": "b17570a",
    "state": "current",
-   "detail": "main is dfc81b5"
+   "detail": "main is b17570a"
   },
   {
    "id": "robot_collision",
@@ -121,9 +121,9 @@
    "kind": "package",
    "repo": "robot_skills",
    "recorded": "2c584fd",
-   "live": "2c584fd",
-   "state": "current",
-   "detail": "main is 2c584fd"
+   "live": "454cb6d",
+   "state": "stale",
+   "detail": "recorded 2c584fd, main is 454cb6d"
   },
   {
    "id": "pidtuna",
