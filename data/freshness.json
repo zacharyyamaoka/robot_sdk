@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-05T10:54:56+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47511632869",
- "checked": "2026-12-05T11:55:56+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47515584656",
- "graph_generated": "2026-12-05T06:49:07+00:00",
+ "refreshed": "2026-12-05T12:14:17+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47518372522",
+ "checked": "2026-12-05T12:14:18+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47518372522",
+ "graph_generated": "2026-12-05T12:13:23+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -147,10 +147,10 @@
    "id": "robot_msg_viz",
    "kind": "package",
    "repo": "robot_msg_viz",
-   "recorded": "0767be6",
-   "live": "0767be6",
+   "recorded": "ca29032",
+   "live": "ca29032",
    "state": "current",
-   "detail": "main is 0767be6"
+   "detail": "main is ca29032"
   },
   {
    "id": "robot_dashboards",
