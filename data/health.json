@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T02:02:31+00:00",
- "graph_generated": "2026-12-05T02:01:45+00:00",
+ "generated": "2026-12-05T03:11:13+00:00",
+ "graph_generated": "2026-12-05T03:10:24+00:00",
  "checks": [
   {
    "id": "tests",
@@ -630,21 +630,21 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:160: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:503: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:464: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:610: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:571: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 209 found, not declared · 0 missing",
      "verified": 104,
-     "found": 208,
+     "found": 209,
      "missing": 0
     },
     "release": {
