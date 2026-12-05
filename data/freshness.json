@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-05T12:19:50+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47518916777",
- "checked": "2026-12-05T12:50:41+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47519815003",
- "graph_generated": "2026-12-05T12:19:14+00:00",
+ "refreshed": "2026-12-05T13:12:47+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47523596175",
+ "checked": "2026-12-05T13:12:47+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47523596175",
+ "graph_generated": "2026-12-05T13:12:08+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -30,10 +30,10 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "843ae33",
-   "live": "843ae33",
+   "recorded": "436f63d",
+   "live": "436f63d",
    "state": "current",
-   "detail": "main is 843ae33"
+   "detail": "main is 436f63d"
   },
   {
    "id": "robot_models",
