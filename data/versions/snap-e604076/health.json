@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-04T23:40:26+00:00",
- "graph_generated": "2026-12-04T23:39:48+00:00",
+ "generated": "2026-12-05T13:37:01+00:00",
+ "graph_generated": "2026-12-05T13:36:28+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 857bc3c",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47428256055",
+     "detail": "test.yml passed on main 070a8cc",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47525801904",
      "workflow": "test.yml",
-     "sha": "857bc3c",
-     "at": "2026-12-04T21:24:06Z"
+     "sha": "070a8cc",
+     "at": "2026-12-05T13:35:11Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 148 shared types; uses none of them",
+     "detail": "defines 151 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -223,11 +223,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 4cee491",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47445153329",
+     "detail": "test.yml passed on main d2b43b4",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47457388455",
      "workflow": "test.yml",
-     "sha": "4cee491",
-     "at": "2026-12-04T23:14:50Z"
+     "sha": "d2b43b4",
+     "at": "2026-12-05T00:51:34Z"
     },
     "conform": {
      "state": "pass",
@@ -630,21 +630,21 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/bt_functions.py:124: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:160: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:503: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:464: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:610: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:571: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 209 found, not declared · 0 missing",
      "verified": 104,
-     "found": 208,
+     "found": 209,
      "missing": 0
     },
     "release": {
@@ -809,9 +809,9 @@
     },
     "types": {
      "state": "warn",
-     "detail": "0 declared + verified · 145 found, not declared · 0 missing: none of its type uses are declared",
+     "detail": "0 declared + verified · 148 found, not declared · 0 missing: none of its type uses are declared",
      "verified": 0,
-     "found": 145,
+     "found": 148,
      "missing": 0
     },
     "release": {
@@ -1038,12 +1038,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main 5a0078e",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47448288402",
+     "state": "fail",
+     "detail": "test.yml failed on main db7b9dd",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47490842556",
      "workflow": "test.yml",
-     "sha": "5a0078e",
-     "at": "2026-12-04T23:37:57Z"
+     "sha": "db7b9dd",
+     "at": "2026-12-05T06:48:32Z"
     },
     "conform": {
      "state": "warn",
