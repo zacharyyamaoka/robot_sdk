@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T13:30:45+00:00",
+ "generated": "2026-12-05T13:36:28+00:00",
  "sources": {
   "robot_sdk": "778dda0",
-  "robot_msgs": "dcea0f2",
+  "robot_msgs": "070a8cc",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
   "robot_reach": "d2b43b4",
@@ -66,7 +66,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "186 modules"
+     "evidence": "188 modules"
     },
     {
      "id": "cpp",

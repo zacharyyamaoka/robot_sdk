@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-versions/1",
- "generated": "2026-12-05T13:31:40+00:00",
+ "generated": "2026-12-05T13:37:03+00:00",
  "default": "live",
  "versions": [
   {
@@ -11,12 +11,12 @@
    "summary": "every package at its main branch, refreshed hourly",
    "graph": "graph.json",
    "health": "health.json",
-   "generated": "2026-12-05T13:30:45+00:00",
+   "generated": "2026-12-05T13:36:28+00:00",
    "packages": {
     "robot_msgs": {
      "version": "0.22.0",
      "ref": "main",
-     "sha": "dcea0f2"
+     "sha": "070a8cc"
     },
     "robot_models": {
      "version": "0.4.0",
@@ -147,7 +147,7 @@
    "summary": "each package at its newest v* tag: 4 of 18 tagged; robot-sdk itself is not released yet",
    "graph": "versions/release/graph.json",
    "health": "versions/release/health.json",
-   "generated": "2026-12-05T13:31:39+00:00",
+   "generated": "2026-12-05T13:37:02+00:00",
    "packages": {
     "robot_msgs": {
      "version": "0.3.2",
@@ -183,6 +183,144 @@
     "sim2real": null,
     "robot_diagnostics": null,
     "like_keras": null
+   }
+  },
+  {
+   "id": "snap-eaa2df4",
+   "label": "Dec 5, 06:31",
+   "kind": "snapshot",
+   "summary": "the live directory as published from main 778dda0",
+   "graph": "versions/snap-eaa2df4/graph.json",
+   "health": "versions/snap-eaa2df4/health.json",
+   "generated": "2026-12-05T13:30:45+00:00",
+   "built_from": "778dda0",
+   "published": "2026-12-05T13:31:41Z",
+   "packages": {
+    "robot_msgs": {
+     "version": "0.22.0",
+     "ref": "main",
+     "sha": "dcea0f2"
+    },
+    "robot_models": {
+     "version": "0.4.0",
+     "ref": "main",
+     "sha": "ca1648c"
+    },
+    "robot_controllers": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "c978bb9"
+    },
+    "robot_reach": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "d2b43b4"
+    },
+    "robot_collision": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "d6e6f13"
+    },
+    "robot_thermal_performance": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "5891741"
+    },
+    "robot_trajectories": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "880e099"
+    },
+    "robot_autonomy": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "2503682"
+    },
+    "robot_metrics": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "fb0179a"
+    },
+    "robot_activity": {
+     "version": "0.1.1",
+     "ref": "main",
+     "sha": "396d5fd"
+    },
+    "robot_skills": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "9b9110a"
+    },
+    "pidtuna": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "da60f39"
+    },
+    "traj_compare": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "45eb710"
+    },
+    "robot_msg_viz": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "92e3f81"
+    },
+    "robot_dashboards": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "3d0aa15"
+    },
+    "sim2real": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "bd91ff9"
+    },
+    "robot_diagnostics": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "89935a0"
+    },
+    "like_keras": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "db7b9dd"
+    },
+    "data_recorder": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "67fe441"
+    },
+    "gripper-collision-tuner": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "74d6d65"
+    },
+    "robot_bt": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "c3aebf2"
+    },
+    "robot_fleet": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "95a5d69"
+    },
+    "robot_probe": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "00e4485"
+    },
+    "robot_model_viz": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "08059a6"
+    },
+    "cad2robot": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "63745c4"
+    }
    }
   },
   {
@@ -1665,144 +1803,6 @@
      "version": "0.1.0",
      "ref": "main",
      "sha": "6e34132"
-    },
-    "data_recorder": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "67fe441"
-    },
-    "gripper-collision-tuner": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "74d6d65"
-    },
-    "robot_bt": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "c3aebf2"
-    },
-    "robot_fleet": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "95a5d69"
-    },
-    "robot_probe": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "00e4485"
-    },
-    "robot_model_viz": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "08059a6"
-    },
-    "cad2robot": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "63745c4"
-    }
-   }
-  },
-  {
-   "id": "snap-868962b",
-   "label": "Dec 4, 16:17",
-   "kind": "snapshot",
-   "summary": "the live directory as published from main 778dda0",
-   "graph": "versions/snap-868962b/graph.json",
-   "health": "versions/snap-868962b/health.json",
-   "generated": "2026-12-04T23:16:56+00:00",
-   "built_from": "778dda0",
-   "published": "2026-12-04T23:17:33Z",
-   "packages": {
-    "robot_msgs": {
-     "version": "0.22.0",
-     "ref": "main",
-     "sha": "857bc3c"
-    },
-    "robot_models": {
-     "version": "0.4.0",
-     "ref": "main",
-     "sha": "ca1648c"
-    },
-    "robot_controllers": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "c978bb9"
-    },
-    "robot_reach": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "4cee491"
-    },
-    "robot_collision": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "d6e6f13"
-    },
-    "robot_thermal_performance": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "5891741"
-    },
-    "robot_trajectories": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "880e099"
-    },
-    "robot_autonomy": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "2503682"
-    },
-    "robot_metrics": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "fb0179a"
-    },
-    "robot_activity": {
-     "version": "0.1.1",
-     "ref": "main",
-     "sha": "396d5fd"
-    },
-    "robot_skills": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "4ce069e"
-    },
-    "pidtuna": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "da60f39"
-    },
-    "traj_compare": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "45eb710"
-    },
-    "robot_msg_viz": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "12db7da"
-    },
-    "robot_dashboards": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "3d0aa15"
-    },
-    "sim2real": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "3b615da"
-    },
-    "robot_diagnostics": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "89935a0"
-    },
-    "like_keras": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "bc256f9"
     },
     "data_recorder": {
      "version": "0.1.0",
