@@ -1,23 +1,23 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T12:19:14+00:00",
+ "generated": "2026-12-05T19:29:37+00:00",
  "sources": {
   "robot_sdk": "778dda0",
-  "robot_msgs": "843ae33",
+  "robot_msgs": "f80d1a4",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "d2b43b4",
+  "robot_reach": "0886452",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "9b9110a",
+  "robot_skills": "2c584fd",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
-  "robot_msg_viz": "d0dab5e",
-  "robot_dashboards": "3d0aa15",
+  "robot_msg_viz": "83cc1f6",
+  "robot_dashboards": "49c5545",
   "sim2real": "bd91ff9",
   "robot_diagnostics": "89935a0",
   "like_keras": "db7b9dd",
@@ -66,7 +66,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "182 modules"
+     "evidence": "189 modules"
     },
     {
      "id": "cpp",
@@ -529,7 +529,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "262 modules"
+     "evidence": "263 modules"
     }
    ],
    "category": "core",
@@ -739,7 +739,8 @@
      ],
      "test": [
       "robot_msgs"
-     ]
+     ],
+     "robot-tree": []
     }
    },
    "declaration": "robot-sdk.toml",
@@ -2275,6 +2276,22 @@
    "docs_url": "https://robotmsgs.com/types/trajectory/ConditionalJointTrajectory/"
   },
   {
+   "id": "robot_msgs.trajectory.GraspParams",
+   "name": "GraspParams",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "The grasp a `HandParams` closes: the item's size, how wide to open, how hard to squeeze",
+   "docs_url": "https://robotmsgs.com/types/trajectory/GraspParams/"
+  },
+  {
+   "id": "robot_msgs.trajectory.HandParams",
+   "name": "HandParams",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "What the hand does by this waypoint",
+   "docs_url": "https://robotmsgs.com/types/trajectory/HandParams/"
+  },
+  {
    "id": "robot_msgs.trajectory.ImageTrajectory",
    "name": "ImageTrajectory",
    "package": "robot_msgs",
@@ -2417,6 +2434,14 @@
    "module": "robot_msgs.trajectory",
    "what": "An event the controller emits when its owner's clock crosses `at_s` (the camera's ``clear_view``, the ``release`` decision)",
    "docs_url": "https://robotmsgs.com/types/trajectory/TrajectoryTrigger/"
+  },
+  {
+   "id": "robot_msgs.trajectory.WaypointTrajectory",
+   "name": "WaypointTrajectory",
+   "package": "robot_msgs",
+   "module": "robot_msgs.trajectory",
+   "what": "`waypoints` in order, all in one frame, plus the `params` that hold for all of them",
+   "docs_url": "https://robotmsgs.com/types/trajectory/WaypointTrajectory/"
   },
   {
    "id": "robot_msgs.trajectory.WrenchTrajectory",
@@ -7139,60 +7164,30 @@
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "imports",
-   "symbol": "robot_skills.pick_loop.loop",
-   "where": "src/robot_skills/pick_loop/loop.py:78",
-   "public": false,
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.grasp_select.flipped_pose",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:253",
+   "public": true,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.aruco_check",
-   "where": "src/robot_skills/skills/calibrate/aruco_check.py:217",
-   "public": false,
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.grasp_select.Kinematics.ik",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:176",
+   "public": true,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.hand_eye",
-   "where": "src/robot_skills/skills/calibrate/hand_eye.py:114",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.geometry.Pose",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.calibrate.hand_eye_fit",
-   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:102",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.geometry.Pose",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.pick_place.claw.grasp",
-   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:146",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.geometry.Pose",
-   "kind": "imports",
-   "symbol": "robot_skills.skills.pick_place.hover",
-   "where": "src/robot_skills/skills/pick_place/hover.py:45",
-   "public": false,
+   "kind": "produces",
+   "symbol": "robot_skills.pick_loop.grasp_select.flipped_pose",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:253",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -7280,8 +7275,8 @@
    "package": "robot_skills",
    "type": "robot_msgs.manipulation.GraspPose",
    "kind": "consumes",
-   "symbol": "robot_skills.pick_loop.grasp_rank.GraspCandidate.grasp",
-   "where": "src/robot_skills/pick_loop/grasp_rank.py:31",
+   "symbol": "robot_skills.pick_loop.grasp_select.GraspCandidate.grasp",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:57",
    "public": true,
    "declared": false,
    "verified": true
@@ -7341,7 +7336,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.reaction_for",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:730",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:741",
    "public": true,
    "declared": false,
    "verified": true
@@ -7351,7 +7346,7 @@
    "type": "robot_msgs.manipulation.GraspStatus",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.score_attempt",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:790",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:801",
    "public": true,
    "declared": false,
    "verified": true
@@ -7461,7 +7456,7 @@
    "type": "robot_msgs.manipulation.PlanResult",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_functions.make_bundle",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:610",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:621",
    "public": true,
    "declared": false,
    "verified": true
@@ -7911,7 +7906,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.cut_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:571",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:582",
    "public": true,
    "declared": false,
    "verified": true
@@ -7921,7 +7916,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_motion",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:695",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:706",
    "public": true,
    "declared": false,
    "verified": true
@@ -7931,7 +7926,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_reaction",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:701",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:712",
    "public": true,
    "declared": false,
    "verified": true
@@ -7941,7 +7936,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.ready_segment",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:687",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:698",
    "public": true,
    "declared": false,
    "verified": true
@@ -7951,7 +7946,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.bt_functions.trajectory_state_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:427",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:436",
    "public": true,
    "declared": false,
    "verified": true
@@ -8041,7 +8036,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.bt_functions.cut_at",
-   "where": "src/robot_skills/pick_loop/bt_functions.py:571",
+   "where": "src/robot_skills/pick_loop/bt_functions.py:582",
    "public": true,
    "declared": false,
    "verified": true
@@ -9351,7 +9346,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_msg_viz.views.manipulation",
-   "where": "src/robot_msg_viz/views/manipulation.py:62",
+   "where": "src/robot_msg_viz/views/manipulation.py:63",
    "public": false,
    "declared": false,
    "verified": true
@@ -9412,6 +9407,26 @@
    "kind": "imports",
    "symbol": "robot_msg_viz.views.std",
    "where": "src/robot_msg_viz/views/std.py:35",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_msg_viz",
+   "type": "robot_msgs.trajectory.GraspParams",
+   "kind": "imports",
+   "symbol": "robot_msg_viz.views.manipulation",
+   "where": "src/robot_msg_viz/views/manipulation.py:524",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_msg_viz",
+   "type": "robot_msgs.trajectory.HandParams",
+   "kind": "imports",
+   "symbol": "robot_msg_viz.views.manipulation",
+   "where": "src/robot_msg_viz/views/manipulation.py:524",
    "public": false,
    "declared": false,
    "verified": true
@@ -9768,6 +9783,16 @@
   },
   {
    "package": "robot_msg_viz",
+   "type": "robot_msgs.trajectory.WaypointTrajectory",
+   "kind": "imports",
+   "symbol": "robot_msg_viz.views.manipulation",
+   "where": "src/robot_msg_viz/views/manipulation.py:62",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_msg_viz",
    "type": "robot_msgs.trajectory.WrenchTrajectory",
    "kind": "imports",
    "symbol": "robot_msg_viz.views._sim2real",
@@ -9911,7 +9936,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:191",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:194",
    "public": true,
    "declared": false,
    "verified": true
@@ -11341,7 +11366,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:193",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:196",
    "public": true,
    "declared": false,
    "verified": true
@@ -11381,7 +11406,7 @@
    "type": "robot_msgs.std.LogRecord",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:191",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:194",
    "public": true,
    "declared": false,
    "verified": true
@@ -11471,7 +11496,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "consumes",
    "symbol": "robot_dashboards.dashboards.pick_pipeline.log",
-   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:191",
+   "where": "src/robot_dashboards/dashboards/pick_pipeline.py:194",
    "public": true,
    "declared": false,
    "verified": true

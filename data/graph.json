@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T19:29:37+00:00",
+ "generated": "2026-12-05T19:33:35+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "f80d1a4",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "0886452",
+  "robot_reach": "658761a",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -205,7 +205,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "32 modules"
+     "evidence": "34 modules"
     },
     {
      "id": "cpp",
