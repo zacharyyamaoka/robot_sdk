@@ -46,6 +46,10 @@ dependencies = [
   # robot_skills (its controllers run the plan) and sim2real (the UR5e demo). Private repo, not on PyPI yet: the pin lists
   # it, as cad2robot's does.
   "robot-probe~=0.1.0",
+  # WHY robot-joint-limits (2026-12-06, Zach: "Please turn this package of work in a stable sub assemble robot joint
+  # limits"): the single place a robot's joint limits live, each with kind, severity and source; a leaf (robot_msgs only).
+  # Private repo, not on PyPI yet: the pin lists it, as robot-probe's does.
+  "robot-joint-limits~=0.1.0",
   # WHY these three (2026-12-06, Zach: "the ready pose solvers are an add-on"; "Pure numpy things with typed boundaries…
   # robot_geometry_utils"): robot_reach split. robot-geometry-utils is below it (vocabulary: the generators and the
   # PositionSet / OrientationSet types robot_reach re-exports); robot-placement and robot-ready-pose are add-ons on top
@@ -109,6 +113,7 @@ robot-fleet = { path = "../robot_fleet", editable = true }
 robot-skills = { path = "../robot_skills", editable = true }
 pidtuna = { path = "../pidtuna", editable = true }
 robot-probe = { path = "../robot_probe", editable = true }
+robot-joint-limits = { path = "../robot_joint_limits", editable = true }
 robot-geometry-utils = { path = "../robot_reach/packages/robot_geometry_utils", editable = true }  # a package inside robot_reach (2026-12-06)
 robot-placement = { path = "../robot_placement", editable = true }
 robot-ready-pose = { path = "../robot_ready_pose", editable = true }

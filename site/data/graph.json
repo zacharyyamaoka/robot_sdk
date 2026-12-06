@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T11:11:28-07:00",
+ "generated": "2026-12-06T12:25:43-07:00",
  "sources": {
-  "robot_sdk": "27c2274-dirty",
+  "robot_sdk": "08dbd83-dirty",
   "robot_msgs": "0261212",
   "robot_models": "ca1648c",
   "robot_controllers": "5dcbbcd",
-  "robot_reach": "df30a81",
+  "robot_reach": "0e011a1",
   "robot_collision": "db2af5a",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "0b56c96",
@@ -18,7 +18,7 @@
   "robot_skills": "f72faab-dirty",
   "pidtuna": "da60f39",
   "robot_probe": "2aa1f95",
-  "robot_geometry_utils": "df30a81",
+  "robot_joint_limits": "5efe0c2",
   "robot_placement": "cdc2c7d",
   "robot_ready_pose": "c602433",
   "traj_compare": "45eb710",
@@ -187,8 +187,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Workspace and IK-branch reach of any arm, FK/IK passed in",
-   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Its two inputs are robot_geometry_utils' `PositionSet` and `OrientationSet` (re-exported). Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs. Add-ons in their own packages: robot_placement (where to put the arm), robot_ready_pose (ready and rest poses).",
-   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, arm sizing, comparing robots' reach. Placing a robot: robot_placement; a ready or rest pose: robot_ready_pose.",
+   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Ready and rest poses: `robot_reach.rest` measures a pose's footprint, clearance and holding power over a scene, and `robot_reach.goals.solve` picks the best one for a use case (a `PoseGoal`: clearances, held or limp, readiness to a workspace, energy), whose record `to_named_pose` turns into a robot_msgs NamedPose. Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs.",
+   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, placing a robot or a bin, arm sizing, choosing a ready or rest pose (and its NamedPose).",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_reach",
     "pypi": "https://pypi.org/project/robot-reach/",
@@ -197,8 +197,7 @@
    "version": "0.1.0",
    "deps": {
     "required": [
-     "robot_msgs",
-     "robot_geometry_utils"
+     "robot_msgs"
     ],
     "extras": {
      "plot": [],
@@ -213,7 +212,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "30 modules"
+     "evidence": "42 modules"
     },
     {
      "id": "cpp",
@@ -779,21 +778,24 @@
    }
   },
   {
-   "id": "robot_geometry_utils",
-   "pypi": "robot-geometry-utils",
-   "repo_url": "https://github.com/zacharyyamaoka/robot_reach",
+   "id": "robot_joint_limits",
+   "pypi": "robot-joint-limits",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_joint_limits",
    "role": "library",
-   "layer": "vocabulary",
-   "one_line": "Pure numpy point / orientation generators and the PositionSet x OrientationSet types",
-   "summary": "Pure numpy generators: lattices in boxes, posed boxes, spheres and shells, shapes fitted around a cloud, frames from one axis, tilt rings x rolls, Fibonacci and graspnet views, tilt and roll read back from any rotations. Plus the two typed sets they fill: `PositionSet` (named positions) and `OrientationSet` (one shared set of tool orientations whose `down` direction defines the top-down and hemisphere masks). numpy is the only dependency; an ast purity test keeps it that way.",
-   "use_when": "Sampling points inside a box or sphere, a set of tool orientations (top-down rings, graspnet anchors), frames from an approach axis, or building the PositionSet / OrientationSet a reach analysis takes.",
+   "layer": "leaf",
+   "one_line": "Every limit on every joint, with its kind, severity and source; a policy picks which to keep, the envelope says which binds",
+   "summary": "The single place a robot's joint limits live. A LimitSet holds every limit on position, speed, acceleration, jerk, torque and torque rate per joint, each with an exact kind (hardstop, cable_wrap, motor_max_speed, back_emf, drive_current_cap, foc_current_slew, gearbox_peak_torque, braking_room, speed_envelope_rated25, ...), a severity (physical = not possible, damage, recommended, operational) and a Source (datasheet, derived, measured, chosen + who). rules.py derives limits from datasheet numbers, simplest first (motor speed, back-EMF, kt x current, torque / inertia, current slew, a x f1, braking room before a stop); some limits vary with state (configuration, temperature, distance to a stop). A Policy picks the severities to respect; envelope() gives the box and the binding limit per side and exports robot_msgs JointLimits; audit() flags artificial caps, unsourced limits, conflicts and gaps; write_html() draws every joint x quantity with its sources on one page.",
+   "use_when": "Setting, checking or explaining a robot's joint limits: what speed, acceleration, jerk or torque a planner may use, where a number came from, which limit is binding, whether an agent or a session cap is silently limiting the robot, physical vs recommended limits, giving Ruckig or the twin a JointLimits with provenance.",
    "links": {
-    "github": "https://github.com/zacharyyamaoka/robot_reach",
-    "pypi": "https://pypi.org/project/robot-geometry-utils/"
+    "github": "https://github.com/zacharyyamaoka/robot_joint_limits",
+    "pypi": "https://pypi.org/project/robot-joint-limits/",
+    "site": "https://robot-joint-limits.zacharyyamaoka.com/"
    },
    "version": "0.1.0",
    "deps": {
-    "required": [],
+    "required": [
+     "robot_msgs"
+    ],
     "extras": {
      "test": []
     }
@@ -804,21 +806,15 @@
     {
      "id": "python",
      "status": "full",
-     "where": "src/robot_geometry_utils",
-     "evidence": "5 modules"
+     "where": "src/robot_joint_limits",
+     "evidence": "11 modules"
     }
    ],
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
-    "issues": [
-     {
-      "rule": "ci-tests",
-      "severity": "warn",
-      "message": "no .github/workflows/test.yml (the Tests column has nothing to read)"
-     }
-    ]
+    "state": "pass",
+    "issues": []
    }
   },
   {
@@ -838,7 +834,6 @@
    "deps": {
     "required": [
      "robot_msgs",
-     "robot_geometry_utils",
      "robot_reach"
     ],
     "extras": {
@@ -880,7 +875,6 @@
    "deps": {
     "required": [
      "robot_msgs",
-     "robot_geometry_utils",
      "robot_reach"
     ],
     "extras": {
@@ -4539,7 +4533,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:76",
+   "where": "src/robot_reach/workspace.py:75",
    "public": false,
    "declared": false,
    "verified": true
@@ -4556,10 +4550,10 @@
   },
   {
    "package": "robot_reach",
-   "type": "robot_msgs.manipulation.IKFailure",
+   "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
-   "symbol": "robot_reach.codes.Code.failure",
-   "where": "src/robot_reach/codes.py:58",
+   "symbol": "robot_reach.goals.to_named_pose",
+   "where": "src/robot_reach/goals.py:897",
    "public": true,
    "declared": true,
    "verified": true
@@ -4569,7 +4563,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:82",
+   "where": "src/robot_reach/workspace.py:81",
    "public": false,
    "declared": false,
    "verified": true
@@ -9682,6 +9676,26 @@
    "where": "src/robot_probe/trace.py:178",
    "public": false,
    "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_joint_limits",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "consumes",
+   "symbol": "robot_joint_limits.convert.from_joint_limits",
+   "where": "src/robot_joint_limits/convert.py:26",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_joint_limits",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "produces",
+   "symbol": "robot_joint_limits.policy.Envelope.to_joint_limits",
+   "where": "src/robot_joint_limits/policy.py:125",
+   "public": true,
+   "declared": true,
    "verified": true
   },
   {
@@ -16852,6 +16866,30 @@
    "implements": null,
    "note": null,
    "where": "src/robot_skills/skills/recover/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_joint_limits",
+   "place": "mind.policy.skill.motion",
+   "name": "Joint limits: envelope (which limit binds under a policy)",
+   "symbol": "robot_joint_limits.policy.envelope",
+   "path": null,
+   "kind": "function",
+   "implements": null,
+   "note": "LimitSet + Policy -> Envelope (per joint x quantity: box, binding limit, headroom) -> robot_msgs JointLimits",
+   "where": "src/robot_joint_limits/policy.py:161",
+   "verified": true
+  },
+  {
+   "package": "robot_joint_limits",
+   "place": "mind.policy.skill.motion",
+   "name": "Joint limits: audit (artificial caps, unsourced limits, conflicts, gaps)",
+   "symbol": "robot_joint_limits.audit.audit",
+   "path": null,
+   "kind": "function",
+   "implements": null,
+   "note": "green / yellow / red per named check",
+   "where": "src/robot_joint_limits/audit.py:50",
    "verified": true
   },
   {

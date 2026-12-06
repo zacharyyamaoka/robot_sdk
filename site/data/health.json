@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T11:11:52-07:00",
- "graph_generated": "2026-12-06T11:11:28-07:00",
+ "generated": "2026-12-06T12:26:13-07:00",
+ "graph_generated": "2026-12-06T12:25:43-07:00",
  "checks": [
   {
    "id": "tests",
@@ -222,12 +222,12 @@
    "state": "warn",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main ce1bd73",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683655214",
+     "state": "pass",
+     "detail": "test.yml passed on main c45faa9",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47687418368",
      "workflow": "test.yml",
-     "sha": "ce1bd73",
-     "at": "2026-12-06T18:11:06Z"
+     "sha": "c45faa9",
+     "at": "2026-12-06T18:47:34Z"
     },
     "conform": {
      "state": "pass",
@@ -891,38 +891,31 @@
    }
   },
   {
-   "id": "robot_geometry_utils",
+   "id": "robot_joint_limits",
    "kind": "package",
    "category": "core",
    "pinned": true,
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main ce1bd73",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683655214",
-     "workflow": "test.yml",
-     "sha": "ce1bd73",
-     "at": "2026-12-06T18:11:06Z"
+     "state": "unknown",
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_joint_limits is private"
     },
     "conform": {
-     "state": "warn",
-     "detail": "1 warning: ci-tests",
-     "failures": [
-      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
-     ],
-     "issues": 1
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
-     "failures": [],
-     "url": "https://github.com/zacharyyamaoka/robot_reach/blob/main/robot-sdk.toml"
+     "failures": []
     },
     "types": {
-     "state": "none",
-     "detail": "no type uses",
-     "verified": 0,
+     "state": "pass",
+     "detail": "2 declared + verified · 0 found, not declared · 0 missing",
+     "verified": 2,
      "found": 0,
      "missing": 0
     },
@@ -932,18 +925,18 @@
      "pinned": "~=0.1.0",
      "pypi_latest": null,
      "satisfied": false,
-     "url": "https://pypi.org/project/robot-geometry-utils/"
+     "url": "https://pypi.org/project/robot-joint-limits/"
     },
     "upstream": {
-     "state": "pass",
-     "detail": "public on GitHub",
-     "url": "https://github.com/zacharyyamaoka/robot_reach"
+     "state": "fail",
+     "detail": "github.com/zacharyyamaoka/robot_joint_limits is private"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "unknown",
+     "detail": "https://robot-joint-limits.zacharyyamaoka.com/ did not answer (URLError: [Errno -2] Name or service not known); README not read",
+     "url": "https://robot-joint-limits.zacharyyamaoka.com/",
+     "readme": null,
+     "http": null
     }
    }
   },

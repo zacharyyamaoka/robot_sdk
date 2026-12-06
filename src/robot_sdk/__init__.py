@@ -21,7 +21,7 @@ LAYERS = {
     "robot_skills": "outer",
     "pidtuna": "leaf",
     "robot_probe": "leaf",
-    "robot_geometry_utils": "vocabulary",
+    "robot_joint_limits": "leaf",
     "robot_placement": "outer",
     "robot_ready_pose": "outer",
     "traj_compare": "viewers",
