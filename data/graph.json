@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T07:04:42+00:00",
+ "generated": "2026-12-06T13:50:06+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "f80d1a4",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "5ae5fd2",
+  "robot_reach": "3ad086e",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -185,7 +185,8 @@
    "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, placing a robot or a bin, arm sizing, choosing a ready or rest pose (and its NamedPose).",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_reach",
-    "pypi": "https://pypi.org/project/robot-reach/"
+    "pypi": "https://pypi.org/project/robot-reach/",
+    "site": "https://zacharyyamaoka.github.io/robot_reach/"
    },
    "version": "0.1.0",
    "deps": {
