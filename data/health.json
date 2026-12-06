@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T18:08:44+00:00",
- "graph_generated": "2026-12-06T18:07:54+00:00",
+ "generated": "2026-12-06T18:14:50+00:00",
+ "graph_generated": "2026-12-06T18:14:13+00:00",
  "checks": [
   {
    "id": "tests",
@@ -219,15 +219,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6746a65",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683046338",
+     "detail": "test.yml passed on main ce1bd73",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683655214",
      "workflow": "test.yml",
-     "sha": "6746a65",
-     "at": "2026-12-06T18:05:14Z"
+     "sha": "ce1bd73",
+     "at": "2026-12-06T18:11:06Z"
     },
     "conform": {
      "state": "pass",
@@ -236,18 +236,16 @@
      "issues": 0
     },
     "lint": {
-     "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_reach/codes.py:58: public API robot_reach.codes.Code.failure produces robot_msgs.manipulation.IKFailure, which robot-sdk.toml doesn't declare",
-     "failures": [
-      "src/robot_reach/codes.py:58: public API robot_reach.codes.Code.failure produces robot_msgs.manipulation.IKFailure, which robot-sdk.toml doesn't declare"
-     ],
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
      "url": "https://github.com/zacharyyamaoka/robot_reach/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "warn",
-     "detail": "0 declared + verified · 4 found, not declared · 0 missing: none of its type uses are declared",
-     "verified": 0,
-     "found": 4,
+     "state": "pass",
+     "detail": "1 declared + verified · 3 found, not declared · 0 missing",
+     "verified": 1,
+     "found": 3,
      "missing": 0
     },
     "release": {
@@ -1554,8 +1552,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 6,
-  "fail": 19,
+  "warn": 7,
+  "fail": 18,
   "unknown": 0
  }
 }
