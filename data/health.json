@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T18:58:02+00:00",
+ "generated": "2026-12-06T19:31:33+00:00",
  "graph_generated": "2026-12-06T18:48:56+00:00",
  "checks": [
   {
@@ -1534,11 +1534,9 @@
      "where": "robot-sdk.toml:18"
     },
     "release": {
-     "state": "warn",
-     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "state": "unknown",
+     "detail": "pins ~=0.1.0; PyPI: URLError: _ssl.c:994: The handshake operation timed out",
      "pinned": "~=0.1.0",
-     "pypi_latest": null,
-     "satisfied": false,
      "url": "https://pypi.org/project/robot-model-viz/"
     },
     "upstream": {
