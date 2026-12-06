@@ -49,7 +49,8 @@ dependencies = [
   # WHY these three (2026-12-06, Zach: "the ready pose solvers are an add-on"; "Pure numpy things with typed boundaries…
   # robot_geometry_utils"): robot_reach split. robot-geometry-utils is below it (vocabulary: the generators and the
   # PositionSet / OrientationSet types robot_reach re-exports); robot-placement and robot-ready-pose are add-ons on top
-  # (outer: they import robot_reach). Private repos, not on PyPI yet: the pins list them, as robot-probe's does.
+  # (outer: they import robot_reach). robot-geometry-utils lives in robot_reach (packages/robot_geometry_utils, public);
+  # the add-ons are private repos, not on PyPI yet: the pins list them, as robot-probe's does.
   "robot-geometry-utils~=0.1.0",
   "robot-placement~=0.1.0",
   "robot-ready-pose~=0.1.0",
@@ -108,7 +109,7 @@ robot-fleet = { path = "../robot_fleet", editable = true }
 robot-skills = { path = "../robot_skills", editable = true }
 pidtuna = { path = "../pidtuna", editable = true }
 robot-probe = { path = "../robot_probe", editable = true }
-robot-geometry-utils = { path = "../robot_geometry_utils", editable = true }
+robot-geometry-utils = { path = "../robot_reach/packages/robot_geometry_utils", editable = true }  # a package inside robot_reach (2026-12-06)
 robot-placement = { path = "../robot_placement", editable = true }
 robot-ready-pose = { path = "../robot_ready_pose", editable = true }
 traj-compare = { path = "../traj_compare", editable = true }

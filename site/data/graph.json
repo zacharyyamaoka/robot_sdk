@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T10:50:49-07:00",
+ "generated": "2026-12-06T11:11:28-07:00",
  "sources": {
-  "robot_sdk": "778dda0-dirty",
+  "robot_sdk": "27c2274-dirty",
   "robot_msgs": "0261212",
   "robot_models": "ca1648c",
   "robot_controllers": "5dcbbcd",
-  "robot_reach": "0e011a1",
+  "robot_reach": "df30a81",
   "robot_collision": "db2af5a",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "0b56c96",
@@ -18,9 +18,9 @@
   "robot_skills": "f72faab-dirty",
   "pidtuna": "da60f39",
   "robot_probe": "2aa1f95",
-  "robot_geometry_utils": "fbef71f",
-  "robot_placement": "f9b7983",
-  "robot_ready_pose": "fd5eb12",
+  "robot_geometry_utils": "df30a81",
+  "robot_placement": "cdc2c7d",
+  "robot_ready_pose": "c602433",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
   "robot_dashboards": "49c5545",
@@ -187,8 +187,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Workspace and IK-branch reach of any arm, FK/IK passed in",
-   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Ready and rest poses: `robot_reach.rest` measures a pose's footprint, clearance and holding power over a scene, and `robot_reach.goals.solve` picks the best one for a use case (a `PoseGoal`: clearances, held or limp, readiness to a workspace, energy), whose record `to_named_pose` turns into a robot_msgs NamedPose. Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs.",
-   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, placing a robot or a bin, arm sizing, choosing a ready or rest pose (and its NamedPose).",
+   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Its two inputs are robot_geometry_utils' `PositionSet` and `OrientationSet` (re-exported). Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs. Add-ons in their own packages: robot_placement (where to put the arm), robot_ready_pose (ready and rest poses).",
+   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, arm sizing, comparing robots' reach. Placing a robot: robot_placement; a ready or rest pose: robot_ready_pose.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_reach",
     "pypi": "https://pypi.org/project/robot-reach/",
@@ -197,7 +197,8 @@
    "version": "0.1.0",
    "deps": {
     "required": [
-     "robot_msgs"
+     "robot_msgs",
+     "robot_geometry_utils"
     ],
     "extras": {
      "plot": [],
@@ -212,7 +213,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "42 modules"
+     "evidence": "30 modules"
     },
     {
      "id": "cpp",
@@ -780,14 +781,14 @@
   {
    "id": "robot_geometry_utils",
    "pypi": "robot-geometry-utils",
-   "repo_url": "https://github.com/zacharyyamaoka/robot_geometry_utils",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_reach",
    "role": "library",
    "layer": "vocabulary",
    "one_line": "Pure numpy point / orientation generators and the PositionSet x OrientationSet types",
    "summary": "Pure numpy generators: lattices in boxes, posed boxes, spheres and shells, shapes fitted around a cloud, frames from one axis, tilt rings x rolls, Fibonacci and graspnet views, tilt and roll read back from any rotations. Plus the two typed sets they fill: `PositionSet` (named positions) and `OrientationSet` (one shared set of tool orientations whose `down` direction defines the top-down and hemisphere masks). numpy is the only dependency; an ast purity test keeps it that way.",
    "use_when": "Sampling points inside a box or sphere, a set of tool orientations (top-down rings, graspnet anchors), frames from an approach axis, or building the PositionSet / OrientationSet a reach analysis takes.",
    "links": {
-    "github": "https://github.com/zacharyyamaoka/robot_geometry_utils",
+    "github": "https://github.com/zacharyyamaoka/robot_reach",
     "pypi": "https://pypi.org/project/robot-geometry-utils/"
    },
    "version": "0.1.0",
@@ -810,8 +811,14 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "warn",
+    "issues": [
+     {
+      "rule": "ci-tests",
+      "severity": "warn",
+      "message": "no .github/workflows/test.yml (the Tests column has nothing to read)"
+     }
+    ]
    }
   },
   {
@@ -4532,7 +4539,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:75",
+   "where": "src/robot_reach/workspace.py:76",
    "public": false,
    "declared": false,
    "verified": true
@@ -4549,10 +4556,10 @@
   },
   {
    "package": "robot_reach",
-   "type": "robot_msgs.manipulation.NamedPose",
+   "type": "robot_msgs.manipulation.IKFailure",
    "kind": "produces",
-   "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:897",
+   "symbol": "robot_reach.codes.Code.failure",
+   "where": "src/robot_reach/codes.py:58",
    "public": true,
    "declared": true,
    "verified": true
@@ -4562,7 +4569,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:81",
+   "where": "src/robot_reach/workspace.py:82",
    "public": false,
    "declared": false,
    "verified": true

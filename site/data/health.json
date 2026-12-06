@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T10:51:12-07:00",
- "graph_generated": "2026-12-06T10:50:49-07:00",
+ "generated": "2026-12-06T11:11:52-07:00",
+ "graph_generated": "2026-12-06T11:11:28-07:00",
  "checks": [
   {
    "id": "tests",
@@ -222,12 +222,12 @@
    "state": "warn",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main b989c91",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47678127146",
+     "state": "running",
+     "detail": "test.yml is running on main ce1bd73",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683655214",
      "workflow": "test.yml",
-     "sha": "b989c91",
-     "at": "2026-12-06T17:16:41Z"
+     "sha": "ce1bd73",
+     "at": "2026-12-06T18:11:06Z"
     },
     "conform": {
      "state": "pass",
@@ -898,19 +898,26 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: github.com/zacharyyamaoka/robot_geometry_utils is private"
+     "state": "running",
+     "detail": "test.yml is running on main ce1bd73",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683655214",
+     "workflow": "test.yml",
+     "sha": "ce1bd73",
+     "at": "2026-12-06T18:11:06Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "warn",
+     "detail": "1 warning: ci-tests",
+     "failures": [
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+     ],
+     "issues": 1
     },
     "lint": {
      "state": "pass",
      "detail": "robot-sdk.toml matches the code",
-     "failures": []
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/robot_reach/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "none",
@@ -928,8 +935,9 @@
      "url": "https://pypi.org/project/robot-geometry-utils/"
     },
     "upstream": {
-     "state": "fail",
-     "detail": "github.com/zacharyyamaoka/robot_geometry_utils is private"
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_reach"
     },
     "landing": {
      "state": "fail",
