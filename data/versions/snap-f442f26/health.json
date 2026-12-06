@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T20:29:27+00:00",
- "graph_generated": "2026-12-05T20:28:40+00:00",
+ "generated": "2026-12-06T15:15:57+00:00",
+ "graph_generated": "2026-12-06T15:15:21+00:00",
  "checks": [
   {
    "id": "tests",
@@ -219,15 +219,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 5ae5fd2",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47565409444",
+     "detail": "test.yml passed on main 0f36287",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47665526548",
      "workflow": "test.yml",
-     "sha": "5ae5fd2",
-     "at": "2026-12-05T20:26:22Z"
+     "sha": "0f36287",
+     "at": "2026-12-06T15:12:50Z"
     },
     "conform": {
      "state": "pass",
@@ -262,10 +262,11 @@
      "url": "https://github.com/zacharyyamaoka/robot_reach"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "warn",
+     "detail": "README does not link to it; https://zacharyyamaoka.github.io/robot_reach/ answers 200 with a real page (robot_reach)",
+     "url": "https://zacharyyamaoka.github.io/robot_reach/",
+     "readme": false,
+     "http": 200
     }
    }
   },
@@ -1551,8 +1552,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 6,
-  "fail": 19,
+  "warn": 7,
+  "fail": 18,
   "unknown": 0
  }
 }
