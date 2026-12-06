@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T18:55:39+00:00",
+ "generated": "2026-12-06T18:58:02+00:00",
  "graph_generated": "2026-12-06T18:48:56+00:00",
  "checks": [
   {
@@ -48,9 +48,12 @@
    "state": "pass",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: GitHub API: HTTP 502",
-     "workflow": "test.yml"
+     "state": "pass",
+     "detail": "test.yml passed on main 0261212",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47675697911",
+     "workflow": "test.yml",
+     "sha": "0261212",
+     "at": "2026-12-06T16:52:44Z"
     },
     "conform": {
      "state": "pass",
