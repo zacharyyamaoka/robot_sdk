@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T14:18:51+00:00",
- "graph_generated": "2026-12-06T14:18:17+00:00",
+ "generated": "2026-12-06T18:14:50+00:00",
+ "graph_generated": "2026-12-06T18:14:13+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f80d1a4",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47529099391",
+     "detail": "test.yml passed on main 0261212",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47675697911",
      "workflow": "test.yml",
-     "sha": "f80d1a4",
-     "at": "2026-12-05T14:11:24Z"
+     "sha": "0261212",
+     "at": "2026-12-06T16:52:44Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c978bb9",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47399993161",
+     "detail": "test.yml failed on main 5dcbbcd",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47677311145",
      "workflow": "test.yml",
-     "sha": "c978bb9",
-     "at": "2026-12-04T18:39:09Z"
+     "sha": "5dcbbcd",
+     "at": "2026-12-06T17:08:46Z"
     },
     "conform": {
      "state": "pass",
@@ -222,12 +222,12 @@
    "state": "warn",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main 29865e3",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47659871561",
+     "state": "pass",
+     "detail": "test.yml passed on main ce1bd73",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683655214",
      "workflow": "test.yml",
-     "sha": "29865e3",
-     "at": "2026-12-06T14:16:35Z"
+     "sha": "ce1bd73",
+     "at": "2026-12-06T18:11:06Z"
     },
     "conform": {
      "state": "pass",
