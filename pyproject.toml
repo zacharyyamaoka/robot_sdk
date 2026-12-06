@@ -46,6 +46,13 @@ dependencies = [
   # robot_skills (its controllers run the plan) and sim2real (the UR5e demo). Private repo, not on PyPI yet: the pin lists
   # it, as cad2robot's does.
   "robot-probe~=0.1.0",
+  # WHY these three (2026-12-06, Zach: "the ready pose solvers are an add-on"; "Pure numpy things with typed boundaries…
+  # robot_geometry_utils"): robot_reach split. robot-geometry-utils is below it (vocabulary: the generators and the
+  # PositionSet / OrientationSet types robot_reach re-exports); robot-placement and robot-ready-pose are add-ons on top
+  # (outer: they import robot_reach). Private repos, not on PyPI yet: the pins list them, as robot-probe's does.
+  "robot-geometry-utils~=0.1.0",
+  "robot-placement~=0.1.0",
+  "robot-ready-pose~=0.1.0",
   # viewers - views of robot_msgs data; depend on robot_msgs (and leaves, or another viewer), and no library depends on them
   "traj-compare~=0.1.0",
   "robot-msg-viz~=0.1.0",
@@ -101,6 +108,9 @@ robot-fleet = { path = "../robot_fleet", editable = true }
 robot-skills = { path = "../robot_skills", editable = true }
 pidtuna = { path = "../pidtuna", editable = true }
 robot-probe = { path = "../robot_probe", editable = true }
+robot-geometry-utils = { path = "../robot_geometry_utils", editable = true }
+robot-placement = { path = "../robot_placement", editable = true }
+robot-ready-pose = { path = "../robot_ready_pose", editable = true }
 traj-compare = { path = "../traj_compare", editable = true }
 robot-msg-viz = { path = "../robot_msg_viz", editable = true }
 robot-dashboards = { path = "../robot_dashboards", editable = true }
