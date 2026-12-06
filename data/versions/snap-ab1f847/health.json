@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T18:04:54+00:00",
- "graph_generated": "2026-12-05T18:04:10+00:00",
+ "generated": "2026-12-06T13:50:57+00:00",
+ "graph_generated": "2026-12-06T13:50:06+00:00",
  "checks": [
   {
    "id": "tests",
@@ -104,12 +104,9 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main ca1648c",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46949393317",
-     "workflow": "test.yml",
-     "sha": "ca1648c",
-     "at": "2026-12-02T19:15:03Z"
+     "state": "unknown",
+     "detail": "CI not readable: GitHub API: HTTP 502",
+     "workflow": "test.yml"
     },
     "conform": {
      "state": "pass",
@@ -219,15 +216,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main d2b43b4",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47457388455",
+     "detail": "test.yml passed on main 3ad086e",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47657040391",
      "workflow": "test.yml",
-     "sha": "d2b43b4",
-     "at": "2026-12-05T00:51:34Z"
+     "sha": "3ad086e",
+     "at": "2026-12-06T13:47:39Z"
     },
     "conform": {
      "state": "pass",
@@ -262,10 +259,11 @@
      "url": "https://github.com/zacharyyamaoka/robot_reach"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "warn",
+     "detail": "README does not link to it; https://zacharyyamaoka.github.io/robot_reach/ answers 200 with a real page (robot_reach)",
+     "url": "https://zacharyyamaoka.github.io/robot_reach/",
+     "readme": false,
+     "http": 200
     }
    }
   },
@@ -630,21 +628,23 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
      "failures": [
+      "src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/grasp_select.py:196: public API robot_skills.pick_loop.grasp_select.Kinematics.ik produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:610: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/bt_functions.py:571: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
+      "src/robot_skills/pick_loop/bt_functions.py:621: public API robot_skills.pick_loop.bt_functions.make_bundle produces robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/bt_functions.py:582: public API robot_skills.pick_loop.bt_functions.cut_at produces robot_msgs.trajectory.JointTrajectory, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_skills/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 209 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 207 found, not declared · 0 missing",
      "verified": 104,
-     "found": 209,
+     "found": 207,
      "missing": 0
     },
     "release": {
@@ -1549,8 +1549,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 6,
-  "fail": 19,
+  "warn": 7,
+  "fail": 18,
   "unknown": 0
  }
 }
