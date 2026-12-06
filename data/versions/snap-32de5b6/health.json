@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T20:08:56+00:00",
- "graph_generated": "2026-12-05T20:08:05+00:00",
+ "generated": "2026-12-06T14:41:52+00:00",
+ "graph_generated": "2026-12-06T14:41:12+00:00",
  "checks": [
   {
    "id": "tests",
@@ -219,15 +219,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main b17570a",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47563476573",
+     "state": "pass",
+     "detail": "test.yml passed on main 4c2ff6f",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47662017736",
      "workflow": "test.yml",
-     "sha": "b17570a",
-     "at": "2026-12-05T20:06:57Z"
+     "sha": "4c2ff6f",
+     "at": "2026-12-06T14:38:09Z"
     },
     "conform": {
      "state": "pass",
@@ -262,10 +262,11 @@
      "url": "https://github.com/zacharyyamaoka/robot_reach"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "warn",
+     "detail": "README does not link to it; https://zacharyyamaoka.github.io/robot_reach/ answers 200 with a real page (robot_reach)",
+     "url": "https://zacharyyamaoka.github.io/robot_reach/",
+     "readme": false,
+     "http": 200
     }
    }
   },
@@ -630,10 +631,10 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/grasp_select.py:253: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/grasp_select.py:253: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/grasp_select.py:176: public API robot_skills.pick_loop.grasp_select.Kinematics.ik produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/robot_skills/pick_loop/grasp_select.py:196: public API robot_skills.pick_loop.grasp_select.Kinematics.ik produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
@@ -644,9 +645,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 206 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 207 found, not declared · 0 missing",
      "verified": 104,
-     "found": 206,
+     "found": 207,
      "missing": 0
     },
     "release": {
@@ -1551,8 +1552,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 6,
-  "fail": 19,
+  "warn": 7,
+  "fail": 18,
   "unknown": 0
  }
 }
