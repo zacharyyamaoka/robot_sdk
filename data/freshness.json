@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-06T19:31:36+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47691723923",
- "checked": "2026-12-06T19:31:37+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47691723923",
- "graph_generated": "2026-12-06T18:48:56+00:00",
+ "refreshed": "2026-12-06T19:35:24+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47692153358",
+ "checked": "2026-12-06T19:35:25+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47692153358",
+ "graph_generated": "2026-12-06T19:34:36+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -13,18 +13,18 @@
  },
  "summary": {
   "current": 23,
-  "stale": 1,
-  "unreachable": 7
+  "stale": 0,
+  "unreachable": 8
  },
  "members": [
   {
    "id": "robot_sdk",
    "kind": "directory",
    "repo": "robot_sdk",
-   "recorded": "3d5f5ca",
-   "live": "3d5f5ca",
+   "recorded": "408d70c",
+   "live": "408d70c",
    "state": "current",
-   "detail": "main is 3d5f5ca"
+   "detail": "main is 408d70c"
   },
   {
    "id": "robot_msgs",
@@ -234,13 +234,13 @@
    "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_probe is not public); showing the last snapshot @ 2aa1f95"
   },
   {
-   "id": "robot_geometry_utils",
+   "id": "robot_joint_limits",
    "kind": "package",
-   "repo": "robot_reach",
-   "recorded": "df30a81",
-   "live": "c45faa9",
-   "state": "stale",
-   "detail": "recorded df30a81, main is c45faa9"
+   "repo": "robot_joint_limits",
+   "recorded": "5efe0c2",
+   "live": null,
+   "state": "unreachable",
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_joint_limits is not public); showing the last snapshot @ 5efe0c2"
   },
   {
    "id": "robot_placement",

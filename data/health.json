@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T19:31:33+00:00",
- "graph_generated": "2026-12-06T18:48:56+00:00",
+ "generated": "2026-12-06T19:35:21+00:00",
+ "graph_generated": "2026-12-06T19:34:36+00:00",
  "checks": [
   {
    "id": "tests",
@@ -1353,7 +1353,7 @@
    }
   },
   {
-   "id": "robot_geometry_utils",
+   "id": "robot_joint_limits",
    "kind": "package",
    "category": "core",
    "pinned": true,
@@ -1364,12 +1364,10 @@
      "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
     },
     "conform": {
-     "state": "warn",
-     "detail": "1 warning: ci-tests",
-     "failures": [
-      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
-     ],
-     "issues": 1
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -1377,9 +1375,9 @@
      "failures": []
     },
     "types": {
-     "state": "none",
-     "detail": "no type uses",
-     "verified": 0,
+     "state": "pass",
+     "detail": "2 declared + verified · 0 found, not declared · 0 missing",
+     "verified": 2,
      "found": 0,
      "missing": 0
     },
@@ -1389,17 +1387,19 @@
      "pinned": "~=0.1.0",
      "pypi_latest": null,
      "satisfied": false,
-     "url": "https://pypi.org/project/robot-geometry-utils/"
+     "url": "https://pypi.org/project/robot-joint-limits/"
     },
     "upstream": {
      "state": "fail",
      "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "warn",
+     "detail": "https://robot-joint-limits.zacharyyamaoka.com/ is private: it redirects to a Cloudflare Access login (jolly-grass-83a6.cloudflareaccess.com); content not checked; README not read",
+     "url": "https://robot-joint-limits.zacharyyamaoka.com/",
+     "readme": null,
+     "http": 302,
+     "private": true
     }
    }
   },
@@ -1534,9 +1534,11 @@
      "where": "robot-sdk.toml:18"
     },
     "release": {
-     "state": "unknown",
-     "detail": "pins ~=0.1.0; PyPI: URLError: _ssl.c:994: The handshake operation timed out",
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
      "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
      "url": "https://pypi.org/project/robot-model-viz/"
     },
     "upstream": {
