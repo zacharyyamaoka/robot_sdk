@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T17:11:06+00:00",
+ "generated": "2026-12-06T17:19:22+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "0261212",
   "robot_models": "ca1648c",
   "robot_controllers": "5dcbbcd",
-  "robot_reach": "0e011a1",
+  "robot_reach": "b989c91",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -200,13 +200,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "42 modules"
+     "evidence": "44 modules"
     },
     {
      "id": "cpp",
@@ -4407,7 +4407,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:75",
+   "where": "src/robot_reach/workspace.py:76",
    "public": false,
    "declared": false,
    "verified": true
@@ -4419,6 +4419,16 @@
    "symbol": "robot_reach.robots.five_bar_pan_hook",
    "where": "src/robot_reach/robots/five_bar_pan_hook.py:45",
    "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_reach",
+   "type": "robot_msgs.manipulation.IKFailure",
+   "kind": "produces",
+   "symbol": "robot_reach.codes.Code.failure",
+   "where": "src/robot_reach/codes.py:58",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -4437,7 +4447,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:81",
+   "where": "src/robot_reach/workspace.py:82",
    "public": false,
    "declared": false,
    "verified": true
