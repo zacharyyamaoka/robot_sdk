@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-06T18:45:28+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47687041742",
- "checked": "2026-12-06T18:45:29+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47687041742",
+ "refreshed": "2026-12-06T18:47:34+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47687249848",
+ "checked": "2026-12-06T18:47:34+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47687249848",
  "graph_generated": "2026-12-06T18:17:04+00:00",
  "cadence": {
   "check_minutes": 2,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 1,
+  "current": 22,
+  "stale": 2,
   "unreachable": 7
  },
  "members": [
@@ -58,9 +58,9 @@
    "kind": "package",
    "repo": "robot_reach",
    "recorded": "ce1bd73",
-   "live": "ce1bd73",
-   "state": "current",
-   "detail": "main is ce1bd73"
+   "live": "c45faa9",
+   "state": "stale",
+   "detail": "recorded ce1bd73, main is c45faa9"
   },
   {
    "id": "robot_collision",
@@ -238,9 +238,9 @@
    "kind": "package",
    "repo": "robot_reach",
    "recorded": "df30a81",
-   "live": "ce1bd73",
+   "live": "c45faa9",
    "state": "stale",
-   "detail": "recorded df30a81, main is ce1bd73"
+   "detail": "recorded df30a81, main is c45faa9"
   },
   {
    "id": "robot_placement",
