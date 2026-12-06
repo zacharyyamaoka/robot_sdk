@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T17:19:22+00:00",
+ "generated": "2026-12-06T18:07:54+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "0261212",
   "robot_models": "ca1648c",
   "robot_controllers": "5dcbbcd",
-  "robot_reach": "b989c91",
+  "robot_reach": "6746a65",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -181,8 +181,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Workspace and IK-branch reach of any arm, FK/IK passed in",
-   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Ready and rest poses: `robot_reach.rest` measures a pose's footprint, clearance and holding power over a scene, and `robot_reach.goals.solve` picks the best one for a use case (a `PoseGoal`: clearances, held or limp, readiness to a workspace, energy), whose record `to_named_pose` turns into a robot_msgs NamedPose. Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs.",
-   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, placing a robot or a bin, arm sizing, choosing a ready or rest pose (and its NamedPose).",
+   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Its two inputs are robot_geometry_utils' `PositionSet` and `OrientationSet` (re-exported). Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs. Add-ons in their own packages: robot_placement (where to put the arm), robot_ready_pose (ready and rest poses).",
+   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, arm sizing, comparing robots' reach. Placing a robot: robot_placement; a ready or rest pose: robot_ready_pose.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_reach",
     "pypi": "https://pypi.org/project/robot-reach/",
@@ -206,7 +206,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "44 modules"
+     "evidence": "30 modules"
     },
     {
      "id": "cpp",
@@ -4430,16 +4430,6 @@
    "where": "src/robot_reach/codes.py:58",
    "public": true,
    "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_reach",
-   "type": "robot_msgs.manipulation.NamedPose",
-   "kind": "produces",
-   "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:897",
-   "public": true,
-   "declared": true,
    "verified": true
   },
   {

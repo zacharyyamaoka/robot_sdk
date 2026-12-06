@@ -1,12 +1,12 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T13:56:25+00:00",
+ "generated": "2026-12-06T17:19:22+00:00",
  "sources": {
   "robot_sdk": "778dda0",
-  "robot_msgs": "f80d1a4",
+  "robot_msgs": "0261212",
   "robot_models": "ca1648c",
-  "robot_controllers": "c978bb9",
-  "robot_reach": "4cf93b1",
+  "robot_controllers": "5dcbbcd",
+  "robot_reach": "b989c91",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
@@ -46,7 +46,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.22.0",
+   "version": "0.23.0",
    "deps": {
     "required": [],
     "extras": {
@@ -200,13 +200,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "35 modules"
+     "evidence": "44 modules"
     },
     {
      "id": "cpp",
@@ -3497,7 +3497,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:540",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:541",
    "public": true,
    "declared": false,
    "verified": true
@@ -3507,7 +3507,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:867",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:873",
    "public": true,
    "declared": false,
    "verified": true
@@ -3667,7 +3667,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:581",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:582",
    "public": true,
    "declared": false,
    "verified": true
@@ -3677,7 +3677,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:539",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:540",
    "public": true,
    "declared": false,
    "verified": true
@@ -3687,7 +3687,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:867",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:873",
    "public": true,
    "declared": false,
    "verified": true
@@ -4107,7 +4107,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:521",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:522",
    "public": true,
    "declared": true,
    "verified": true
@@ -4117,7 +4117,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:555",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:556",
    "public": true,
    "declared": false,
    "verified": true
@@ -4127,7 +4127,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:577",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:578",
    "public": true,
    "declared": true,
    "verified": true
@@ -4137,7 +4137,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:856",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:862",
    "public": true,
    "declared": false,
    "verified": true
@@ -4147,7 +4147,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:875",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:881",
    "public": true,
    "declared": false,
    "verified": true
@@ -4407,7 +4407,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:75",
+   "where": "src/robot_reach/workspace.py:76",
    "public": false,
    "declared": false,
    "verified": true
@@ -4424,10 +4424,20 @@
   },
   {
    "package": "robot_reach",
+   "type": "robot_msgs.manipulation.IKFailure",
+   "kind": "produces",
+   "symbol": "robot_reach.codes.Code.failure",
+   "where": "src/robot_reach/codes.py:58",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_reach",
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
    "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:896",
+   "where": "src/robot_reach/goals.py:897",
    "public": true,
    "declared": true,
    "verified": true
@@ -4437,7 +4447,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:81",
+   "where": "src/robot_reach/workspace.py:82",
    "public": false,
    "declared": false,
    "verified": true
@@ -15873,7 +15883,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:501",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:502",
    "verified": true
   },
   {
@@ -15897,7 +15907,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:845",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:851",
    "verified": true
   },
   {

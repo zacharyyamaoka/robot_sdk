@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T17:20:15+00:00",
- "graph_generated": "2026-12-06T17:19:22+00:00",
+ "generated": "2026-12-06T18:08:44+00:00",
+ "graph_generated": "2026-12-06T18:07:54+00:00",
  "checks": [
   {
    "id": "tests",
@@ -223,11 +223,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main b989c91",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47678127146",
+     "detail": "test.yml passed on main 6746a65",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47683046338",
      "workflow": "test.yml",
-     "sha": "b989c91",
-     "at": "2026-12-06T17:16:41Z"
+     "sha": "6746a65",
+     "at": "2026-12-06T18:05:14Z"
     },
     "conform": {
      "state": "pass",
@@ -244,9 +244,9 @@
      "url": "https://github.com/zacharyyamaoka/robot_reach/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "pass",
-     "detail": "1 declared + verified · 4 found, not declared · 0 missing",
-     "verified": 1,
+     "state": "warn",
+     "detail": "0 declared + verified · 4 found, not declared · 0 missing: none of its type uses are declared",
+     "verified": 0,
      "found": 4,
      "missing": 0
     },
