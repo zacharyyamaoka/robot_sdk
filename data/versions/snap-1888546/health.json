@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-05T20:29:27+00:00",
- "graph_generated": "2026-12-05T20:28:40+00:00",
+ "generated": "2026-12-06T17:09:48+00:00",
+ "graph_generated": "2026-12-06T17:09:13+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f80d1a4",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47529099391",
+     "detail": "test.yml passed on main 0261212",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47675697911",
      "workflow": "test.yml",
-     "sha": "f80d1a4",
-     "at": "2026-12-05T14:11:24Z"
+     "sha": "0261212",
+     "at": "2026-12-06T16:52:44Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c978bb9",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47399993161",
+     "detail": "test.yml failed on main 5dcbbcd",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47677311145",
      "workflow": "test.yml",
-     "sha": "c978bb9",
-     "at": "2026-12-04T18:39:09Z"
+     "sha": "5dcbbcd",
+     "at": "2026-12-06T17:08:46Z"
     },
     "conform": {
      "state": "pass",
@@ -219,15 +219,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 5ae5fd2",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47565409444",
+     "detail": "test.yml passed on main 0e011a1",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47677089350",
      "workflow": "test.yml",
-     "sha": "5ae5fd2",
-     "at": "2026-12-05T20:26:22Z"
+     "sha": "0e011a1",
+     "at": "2026-12-06T17:06:36Z"
     },
     "conform": {
      "state": "pass",
@@ -262,10 +262,11 @@
      "url": "https://github.com/zacharyyamaoka/robot_reach"
     },
     "landing": {
-     "state": "fail",
-     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
-     "url": null,
-     "readme": null
+     "state": "warn",
+     "detail": "README does not link to it; https://zacharyyamaoka.github.io/robot_reach/ answers 200 with a real page (robot_reach)",
+     "url": "https://zacharyyamaoka.github.io/robot_reach/",
+     "readme": false,
+     "http": 200
     }
    }
   },
@@ -1551,8 +1552,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 6,
-  "fail": 19,
+  "warn": 7,
+  "fail": 18,
   "unknown": 0
  }
 }
