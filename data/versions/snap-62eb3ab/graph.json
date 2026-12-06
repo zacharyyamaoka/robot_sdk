@@ -1,19 +1,19 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-05T19:33:35+00:00",
+ "generated": "2026-12-06T14:18:17+00:00",
  "sources": {
   "robot_sdk": "778dda0",
   "robot_msgs": "f80d1a4",
   "robot_models": "ca1648c",
   "robot_controllers": "c978bb9",
-  "robot_reach": "658761a",
+  "robot_reach": "29865e3",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "2c584fd",
+  "robot_skills": "f72faab",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
@@ -185,7 +185,8 @@
    "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, placing a robot or a bin, arm sizing, choosing a ready or rest pose (and its NamedPose).",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_reach",
-    "pypi": "https://pypi.org/project/robot-reach/"
+    "pypi": "https://pypi.org/project/robot-reach/",
+    "site": "https://zacharyyamaoka.github.io/robot_reach/"
    },
    "version": "0.1.0",
    "deps": {
@@ -205,7 +206,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "34 modules"
+     "evidence": "35 modules"
     },
     {
      "id": "cpp",
@@ -4426,7 +4427,7 @@
    "type": "robot_msgs.manipulation.NamedPose",
    "kind": "produces",
    "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:860",
+   "where": "src/robot_reach/goals.py:896",
    "public": true,
    "declared": true,
    "verified": true
@@ -7166,7 +7167,17 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "consumes",
    "symbol": "robot_skills.pick_loop.grasp_select.flipped_pose",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:253",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:273",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_skills.pick_loop.grasp_select.grasp_yaw",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:301",
    "public": true,
    "declared": false,
    "verified": true
@@ -7176,7 +7187,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.grasp_select.Kinematics.ik",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:176",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:196",
    "public": true,
    "declared": false,
    "verified": true
@@ -7186,7 +7197,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "produces",
    "symbol": "robot_skills.pick_loop.grasp_select.flipped_pose",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:253",
+   "where": "src/robot_skills/pick_loop/grasp_select.py:273",
    "public": true,
    "declared": false,
    "verified": true
