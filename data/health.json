@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-07T16:47:37+00:00",
- "graph_generated": "2026-12-07T16:46:46+00:00",
+ "generated": "2026-12-07T17:15:31+00:00",
+ "graph_generated": "2026-12-07T17:14:58+00:00",
  "checks": [
   {
    "id": "tests",
@@ -1039,8 +1039,8 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "running",
-     "detail": "test.yml is running on main e8e244d",
+     "state": "fail",
+     "detail": "test.yml failed on main e8e244d",
      "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47869896467",
      "workflow": "test.yml",
      "sha": "e8e244d",
