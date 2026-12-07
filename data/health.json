@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-07T00:49:32+00:00",
- "graph_generated": "2026-12-06T20:01:00+00:00",
+ "generated": "2026-12-07T01:38:02+00:00",
+ "graph_generated": "2026-12-07T01:37:19+00:00",
  "checks": [
   {
    "id": "tests",
@@ -631,10 +631,8 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/grasp_select.py:196: public API robot_skills.pick_loop.grasp_select.Kinematics.ik produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
@@ -645,9 +643,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 207 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
      "verified": 104,
-     "found": 207,
+     "found": 208,
      "missing": 0
     },
     "release": {
@@ -847,8 +845,9 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: GitHub API: HTTP 502"
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/robot_dashboards/actions"
     },
     "conform": {
      "state": "warn",
