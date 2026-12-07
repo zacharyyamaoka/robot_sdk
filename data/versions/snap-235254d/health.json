@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T20:01:55+00:00",
- "graph_generated": "2026-12-06T20:01:00+00:00",
+ "generated": "2026-12-07T17:30:15+00:00",
+ "graph_generated": "2026-12-07T17:29:39+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0261212",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47675697911",
+     "detail": "test.yml passed on main 5885907",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47878108712",
      "workflow": "test.yml",
-     "sha": "0261212",
-     "at": "2026-12-06T16:52:44Z"
+     "sha": "5885907",
+     "at": "2026-12-07T17:23:14Z"
     },
     "conform": {
      "state": "pass",
@@ -631,10 +631,8 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/grasp_select.py:196: public API robot_skills.pick_loop.grasp_select.Kinematics.ik produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
@@ -645,9 +643,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 207 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
      "verified": 104,
-     "found": 207,
+     "found": 208,
      "missing": 0
     },
     "release": {
@@ -925,11 +923,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main bd91ff9",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/47446038990",
+     "detail": "test.yml passed on main b90c47e",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/47764771295",
      "workflow": "test.yml",
-     "sha": "bd91ff9",
-     "at": "2026-12-04T23:21:14Z"
+     "sha": "b90c47e",
+     "at": "2026-12-07T06:34:00Z"
     },
     "conform": {
      "state": "warn",
@@ -987,11 +985,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 89935a0",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46721054458",
+     "detail": "test.yml passed on main 0845c40",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/47878630064",
      "workflow": "test.yml",
-     "sha": "89935a0",
-     "at": "2026-12-01T18:59:03Z"
+     "sha": "0845c40",
+     "at": "2026-12-07T17:25:43Z"
     },
     "conform": {
      "state": "pass",
@@ -1042,11 +1040,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main db7b9dd",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47490842556",
+     "detail": "test.yml failed on main c0a75ad",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47878240555",
      "workflow": "test.yml",
-     "sha": "db7b9dd",
-     "at": "2026-12-05T06:48:32Z"
+     "sha": "c0a75ad",
+     "at": "2026-12-07T17:23:52Z"
     },
     "conform": {
      "state": "warn",
