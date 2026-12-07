@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-07T17:33:50+00:00",
+ "generated": "2026-12-07T17:41:56+00:00",
  "sources": {
   "robot_sdk": "408d70c",
   "robot_msgs": "5885907",
@@ -21,7 +21,7 @@
   "sim2real": "b90c47e",
   "robot_diagnostics": "0845c40",
   "like_keras": "c0a75ad",
-  "data_recorder": "10dd361",
+  "data_recorder": "eea10ce",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -984,7 +984,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "36 modules"
+     "evidence": "37 modules"
     }
    ],
    "category": "core",
