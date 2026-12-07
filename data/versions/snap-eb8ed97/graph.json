@@ -1,24 +1,24 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-06T16:54:51+00:00",
+ "generated": "2026-12-07T10:34:34+00:00",
  "sources": {
-  "robot_sdk": "778dda0",
+  "robot_sdk": "408d70c",
   "robot_msgs": "0261212",
   "robot_models": "ca1648c",
-  "robot_controllers": "c978bb9",
-  "robot_reach": "181c795",
+  "robot_controllers": "5dcbbcd",
+  "robot_reach": "d411805",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
   "robot_trajectories": "880e099",
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "f72faab",
+  "robot_skills": "0f4c8ed",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
   "robot_dashboards": "49c5545",
-  "sim2real": "bd91ff9",
+  "sim2real": "b90c47e",
   "robot_diagnostics": "89935a0",
   "like_keras": "db7b9dd",
   "data_recorder": "67fe441",
@@ -27,9 +27,12 @@
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "c3aebf2",
   "robot_fleet": "95a5d69",
-  "robot_probe": "00e4485",
+  "robot_probe": "2aa1f95",
+  "robot_joint_limits": "5efe0c2",
+  "robot_placement": "cdc2c7d",
+  "robot_ready_pose": "c602433",
   "robot_model_viz": "08059a6",
-  "cad2robot": "63745c4"
+  "cad2robot": "2fd2d4e"
  },
  "packages": [
   {
@@ -181,8 +184,8 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Workspace and IK-branch reach of any arm, FK/IK passed in",
-   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Ready and rest poses: `robot_reach.rest` measures a pose's footprint, clearance and holding power over a scene, and `robot_reach.goals.solve` picks the best one for a use case (a `PoseGoal`: clearances, held or limp, readiness to a workspace, energy), whose record `to_named_pose` turns into a robot_msgs NamedPose. Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs.",
-   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, placing a robot or a bin, arm sizing, choosing a ready or rest pose (and its NamedPose).",
+   "summary": "Reachability of any arm in Cartesian and joint space, from FK and IK passed in as pure functions. Reach maps, joint maps, IK branches, orientations; save results, view them in viser, and hand them downstream as a `ReachableWorkspace` (`robot_reach.workspace`, from `ReachResult.workspace()`) whose named regions (reachable, top-down, hemisphere, dexterous, your own) sample IK-checked poses. Its two inputs are robot_geometry_utils' `PositionSet` and `OrientationSet` (re-exported). Example arms built in (pendulum, RR, five-bar, 3-DOF shoulder, UR5e); loads URDFs. Add-ons in their own packages: robot_placement (where to put the arm), robot_ready_pose (ready and rest poses).",
+   "use_when": "Workspace, \"can the arm reach X\", IK branch choice, sampling reachable poses for a task, arm sizing, comparing robots' reach. Placing a robot: robot_placement; a ready or rest pose: robot_ready_pose.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_reach",
     "pypi": "https://pypi.org/project/robot-reach/",
@@ -196,7 +199,8 @@
     "extras": {
      "plot": [],
      "viz": [],
-     "test": []
+     "test": [],
+     "docs": []
     }
    },
    "declaration": "robot-sdk.toml",
@@ -206,7 +210,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_reach",
-     "evidence": "40 modules"
+     "evidence": "34 modules"
     },
     {
      "id": "cpp",
@@ -530,7 +534,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "263 modules"
+     "evidence": "264 modules"
     }
    ],
    "category": "core",
@@ -1214,6 +1218,131 @@
    "upstream": "missing"
   },
   {
+   "id": "robot_joint_limits",
+   "pypi": "robot-joint-limits",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_joint_limits",
+   "role": "library",
+   "layer": "leaf",
+   "one_line": "Every limit on every joint, with its kind, severity and source; a policy picks which to keep, the envelope says which binds",
+   "summary": "The single place a robot's joint limits live. A LimitSet holds every limit on position, speed, acceleration, jerk, torque and torque rate per joint, each with an exact kind (hardstop, cable_wrap, motor_max_speed, back_emf, drive_current_cap, foc_current_slew, gearbox_peak_torque, braking_room, speed_envelope_rated25, ...), a severity (physical = not possible, damage, recommended, operational) and a Source (datasheet, derived, measured, chosen + who). rules.py derives limits from datasheet numbers, simplest first (motor speed, back-EMF, kt x current, torque / inertia, current slew, a x f1, braking room before a stop); some limits vary with state (configuration, temperature, distance to a stop). A Policy picks the severities to respect; envelope() gives the box and the binding limit per side and exports robot_msgs JointLimits; audit() flags artificial caps, unsourced limits, conflicts and gaps; write_html() draws every joint x quantity with its sources on one page.",
+   "use_when": "Setting, checking or explaining a robot's joint limits: what speed, acceleration, jerk or torque a planner may use, where a number came from, which limit is binding, whether an agent or a session cap is silently limiting the robot, physical vs recommended limits, giving Ruckig or the twin a JointLimits with provenance.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/robot_joint_limits",
+    "pypi": "https://pypi.org/project/robot-joint-limits/",
+    "site": "https://robot-joint-limits.zacharyyamaoka.com/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [
+     "robot_msgs"
+    ],
+    "extras": {
+     "test": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/robot_joint_limits",
+     "evidence": "11 modules"
+    }
+   ],
+   "category": "core",
+   "pinned": true,
+   "conformance": {
+    "state": "pass",
+    "issues": []
+   },
+   "upstream": "missing"
+  },
+  {
+   "id": "robot_placement",
+   "pypi": "robot-placement",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_placement",
+   "role": "library",
+   "layer": "outer",
+   "one_line": "Where to put a robot: base placement over a box, mounting height over a belt",
+   "summary": "An add-on to robot_reach. `placement.optimise` finds the base pose (any of x, y, z, roll, pitch, yaw free within bounds) that covers the most of a box workspace, read from a saved reach map (`ReachGrid.from_result`), nothing re-solved; ties broken by base height or margin. `mounting` picks a planar arm's mounting height over a belt from a `PlaneMap`. Both have a viser viewer.",
+   "use_when": "Placing a robot arm's base relative to a belt, bin or table; choosing a mounting height; comparing base poses by workspace coverage.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/robot_placement",
+    "pypi": "https://pypi.org/project/robot-placement/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [
+     "robot_msgs",
+     "robot_reach"
+    ],
+    "extras": {
+     "viz": [],
+     "test": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/robot_placement",
+     "evidence": "6 modules"
+    }
+   ],
+   "category": "core",
+   "pinned": true,
+   "conformance": {
+    "state": "pass",
+    "issues": []
+   },
+   "upstream": "missing"
+  },
+  {
+   "id": "robot_ready_pose",
+   "pypi": "robot-ready-pose",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_ready_pose",
+   "role": "library",
+   "layer": "outer",
+   "one_line": "Ready and rest poses for any arm, handed over as a robot_msgs NamedPose",
+   "summary": "An add-on to robot_reach. Where should an arm wait? `ready` measures candidate poses once and scores them by a weighted sum (readiness to a pick zone, reach, clearance over the items, camera occlusion, gravity torque), fast enough for sliders; `rest` measures a pose's footprint, clearance and holding power over a scene; `goals.solve` picks the best pose for a use case (a `PoseGoal`: clearances, held or limp, readiness, energy) through gates and a Pareto set. Every IK answer is re-checked by robot_reach. The pick goes out as a robot_msgs NamedPose (`ready.ready_poses`, `goals.to_named_pose`). Also the pick IK debugger viewer.",
+   "use_when": "Choosing a ready, rest, standby or sleep pose for an arm (and its NamedPose); debugging an arm's pick IK.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/robot_ready_pose",
+    "pypi": "https://pypi.org/project/robot-ready-pose/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [
+     "robot_msgs",
+     "robot_reach"
+    ],
+    "extras": {
+     "viz": [],
+     "test": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/robot_ready_pose",
+     "evidence": "11 modules"
+    }
+   ],
+   "category": "core",
+   "pinned": true,
+   "conformance": {
+    "state": "pass",
+    "issues": []
+   },
+   "upstream": "missing"
+  },
+  {
    "id": "robot_model_viz",
    "pypi": "robot-model-viz",
    "repo_url": "https://github.com/zacharyyamaoka/robot_model_viz",
@@ -1283,6 +1412,7 @@
     "required": [],
     "extras": {
      "hardstops": [],
+     "visual": [],
      "step": []
     }
    },
@@ -1293,7 +1423,7 @@
      "id": "python",
      "status": "full",
      "where": "cad2robot",
-     "evidence": "29 modules"
+     "evidence": "32 modules"
     }
    ],
    "category": "dev",
@@ -3497,7 +3627,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:540",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:541",
    "public": true,
    "declared": false,
    "verified": true
@@ -3507,7 +3637,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:867",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:873",
    "public": true,
    "declared": false,
    "verified": true
@@ -3667,7 +3797,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:581",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:582",
    "public": true,
    "declared": false,
    "verified": true
@@ -3677,7 +3807,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:539",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:540",
    "public": true,
    "declared": false,
    "verified": true
@@ -3687,7 +3817,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.tick",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:867",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:873",
    "public": true,
    "declared": false,
    "verified": true
@@ -4107,7 +4237,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:521",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:522",
    "public": true,
    "declared": true,
    "verified": true
@@ -4117,7 +4247,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:555",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:556",
    "public": true,
    "declared": false,
    "verified": true
@@ -4127,7 +4257,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.JointTrajectoryController.submit",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:577",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:578",
    "public": true,
    "declared": true,
    "verified": true
@@ -4137,7 +4267,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:856",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:862",
    "public": true,
    "declared": false,
    "verified": true
@@ -4147,7 +4277,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.joint_trajectory.TapeFeeder.replace_input",
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:875",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:881",
    "public": true,
    "declared": false,
    "verified": true
@@ -4407,7 +4537,7 @@
    "type": "robot_msgs.geometry.Pose",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:75",
+   "where": "src/robot_reach/workspace.py:76",
    "public": false,
    "declared": false,
    "verified": true
@@ -4424,10 +4554,10 @@
   },
   {
    "package": "robot_reach",
-   "type": "robot_msgs.manipulation.NamedPose",
+   "type": "robot_msgs.manipulation.IKFailure",
    "kind": "produces",
-   "symbol": "robot_reach.goals.to_named_pose",
-   "where": "src/robot_reach/goals.py:897",
+   "symbol": "robot_reach.codes.Code.failure",
+   "where": "src/robot_reach/codes.py:58",
    "public": true,
    "declared": true,
    "verified": true
@@ -4437,7 +4567,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "imports",
    "symbol": "robot_reach.workspace",
-   "where": "src/robot_reach/workspace.py:81",
+   "where": "src/robot_reach/workspace.py:82",
    "public": false,
    "declared": false,
    "verified": true
@@ -7165,40 +7295,60 @@
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "consumes",
-   "symbol": "robot_skills.pick_loop.grasp_select.flipped_pose",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:273",
-   "public": true,
+   "kind": "imports",
+   "symbol": "robot_skills.pick_loop.loop",
+   "where": "src/robot_skills/pick_loop/loop.py:78",
+   "public": false,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "consumes",
-   "symbol": "robot_skills.pick_loop.grasp_select.grasp_yaw",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:301",
-   "public": true,
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.aruco_check",
+   "where": "src/robot_skills/skills/calibrate/aruco_check.py:217",
+   "public": false,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "produces",
-   "symbol": "robot_skills.pick_loop.grasp_select.Kinematics.ik",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:196",
-   "public": true,
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.hand_eye",
+   "where": "src/robot_skills/skills/calibrate/hand_eye.py:114",
+   "public": false,
    "declared": false,
    "verified": true
   },
   {
    "package": "robot_skills",
    "type": "robot_msgs.geometry.Pose",
-   "kind": "produces",
-   "symbol": "robot_skills.pick_loop.grasp_select.flipped_pose",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:273",
-   "public": true,
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.hand_eye_fit",
+   "where": "src/robot_skills/skills/calibrate/hand_eye_fit.py:102",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.pick_place.claw.grasp",
+   "where": "src/robot_skills/skills/pick_place/claw/grasp.py:146",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.pick_place.hover",
+   "where": "src/robot_skills/skills/pick_place/hover.py:45",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -7278,16 +7428,6 @@
    "kind": "consumes",
    "symbol": "robot_skills.skills.calibrate.touch_scene.scene_verifier",
    "where": "src/robot_skills/skills/calibrate/touch_scene.py:371",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_skills",
-   "type": "robot_msgs.manipulation.GraspPose",
-   "kind": "consumes",
-   "symbol": "robot_skills.pick_loop.grasp_select.GraspCandidate.grasp",
-   "where": "src/robot_skills/pick_loop/grasp_select.py:57",
    "public": true,
    "declared": false,
    "verified": true
@@ -13837,7 +13977,7 @@
    "type": "robot_msgs.shape.Plane",
    "kind": "produces",
    "symbol": "sim2real.fit.conveyor_model.BoardFit.plane",
-   "where": "src/sim2real/fit/conveyor_model.py:466",
+   "where": "src/sim2real/fit/conveyor_model.py:508",
    "public": true,
    "declared": true,
    "verified": true
@@ -15013,6 +15153,36 @@
    "verified": true
   },
   {
+   "package": "robot_joint_limits",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "consumes",
+   "symbol": "robot_joint_limits.convert.from_joint_limits",
+   "where": "src/robot_joint_limits/convert.py:26",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_joint_limits",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "produces",
+   "symbol": "robot_joint_limits.policy.Envelope.to_joint_limits",
+   "where": "src/robot_joint_limits/policy.py:125",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_ready_pose",
+   "type": "robot_msgs.manipulation.NamedPose",
+   "kind": "produces",
+   "symbol": "robot_ready_pose.goals.to_named_pose",
+   "where": "src/robot_ready_pose/goals.py:897",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
    "package": "robot_model_viz",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "produces",
@@ -15873,7 +16043,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:501",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:502",
    "verified": true
   },
   {
@@ -15897,7 +16067,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_controllers/controllers/joint_trajectory.py:845",
+   "where": "src/robot_controllers/controllers/joint_trajectory.py:851",
    "verified": true
   },
   {
