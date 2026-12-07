@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-07T17:22:06+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47877497752",
- "checked": "2026-12-07T17:22:07+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47877497752",
- "graph_generated": "2026-12-07T17:21:27+00:00",
+ "refreshed": "2026-12-07T17:26:25+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47878341343",
+ "checked": "2026-12-07T17:26:25+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47878341343",
+ "graph_generated": "2026-12-07T17:25:39+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 21,
+  "stale": 2,
   "unreachable": 8
  },
  "members": [
@@ -30,10 +30,10 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "0802557",
-   "live": "0802557",
+   "recorded": "5885907",
+   "live": "5885907",
    "state": "current",
-   "detail": "main is 0802557"
+   "detail": "main is 5885907"
   },
   {
    "id": "robot_models",
@@ -175,27 +175,27 @@
    "kind": "package",
    "repo": "robot_diagnostics",
    "recorded": "fa14531",
-   "live": "fa14531",
-   "state": "current",
-   "detail": "main is fa14531"
+   "live": "0845c40",
+   "state": "stale",
+   "detail": "recorded fa14531, main is 0845c40"
   },
   {
    "id": "like_keras",
    "kind": "package",
    "repo": "like_keras",
-   "recorded": "e8e244d",
-   "live": "e8e244d",
+   "recorded": "c0a75ad",
+   "live": "c0a75ad",
    "state": "current",
-   "detail": "main is e8e244d"
+   "detail": "main is c0a75ad"
   },
   {
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
    "recorded": "78eb21c",
-   "live": "78eb21c",
-   "state": "current",
-   "detail": "main is 78eb21c"
+   "live": "d5180a9",
+   "state": "stale",
+   "detail": "recorded 78eb21c, main is d5180a9"
   },
   {
    "id": "gripper-collision-tuner",
