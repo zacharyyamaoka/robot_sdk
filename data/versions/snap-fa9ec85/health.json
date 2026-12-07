@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-06T15:15:57+00:00",
- "graph_generated": "2026-12-06T15:15:21+00:00",
+ "generated": "2026-12-07T01:38:02+00:00",
+ "graph_generated": "2026-12-07T01:37:19+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f80d1a4",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47529099391",
+     "detail": "test.yml passed on main 0261212",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47675697911",
      "workflow": "test.yml",
-     "sha": "f80d1a4",
-     "at": "2026-12-05T14:11:24Z"
+     "sha": "0261212",
+     "at": "2026-12-06T16:52:44Z"
     },
     "conform": {
      "state": "pass",
@@ -160,11 +160,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c978bb9",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47399993161",
+     "detail": "test.yml failed on main 5dcbbcd",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47677311145",
      "workflow": "test.yml",
-     "sha": "c978bb9",
-     "at": "2026-12-04T18:39:09Z"
+     "sha": "5dcbbcd",
+     "at": "2026-12-06T17:08:46Z"
     },
     "conform": {
      "state": "pass",
@@ -223,11 +223,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0f36287",
-     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47665526548",
+     "detail": "test.yml passed on main d411805",
+     "url": "https://github.com/zacharyyamaoka/robot_reach/actions/runs/47694755771",
      "workflow": "test.yml",
-     "sha": "0f36287",
-     "at": "2026-12-06T15:12:50Z"
+     "sha": "d411805",
+     "at": "2026-12-06T19:59:16Z"
     },
     "conform": {
      "state": "pass",
@@ -631,10 +631,8 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/robot_skills/pick_loop/grasp_select.py:273: public API robot_skills.pick_loop.grasp_select.flipped_pose consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
-      "src/robot_skills/pick_loop/grasp_select.py:196: public API robot_skills.pick_loop.grasp_select.Kinematics.ik produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:128: public API robot_skills.pick_loop.bt_functions.is_held consumes robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_parts.py:84: public API robot_skills.pick_loop.bt_parts.GraspMonitor.update produces robot_msgs.manipulation.GraspStatus, which robot-sdk.toml doesn't declare",
       "src/robot_skills/pick_loop/bt_functions.py:164: public API robot_skills.pick_loop.bt_functions.plan_failed_with consumes robot_msgs.manipulation.PlanResult, which robot-sdk.toml doesn't declare",
@@ -645,9 +643,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 207 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
      "verified": 104,
-     "found": 207,
+     "found": 208,
      "missing": 0
     },
     "release": {
@@ -1353,6 +1351,155 @@
    }
   },
   {
+   "id": "robot_joint_limits",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code (from the last good graph)",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "2 declared + verified · 0 found, not declared · 0 missing",
+     "verified": 2,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-joint-limits/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "landing": {
+     "state": "warn",
+     "detail": "https://robot-joint-limits.zacharyyamaoka.com/ is private: it redirects to a Cloudflare Access login (jolly-grass-83a6.cloudflareaccess.com); content not checked; README not read",
+     "url": "https://robot-joint-limits.zacharyyamaoka.com/",
+     "readme": null,
+     "http": 302,
+     "private": true
+    }
+   }
+  },
+  {
+   "id": "robot_placement",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code (from the last good graph)",
+     "failures": []
+    },
+    "types": {
+     "state": "none",
+     "detail": "no type uses",
+     "verified": 0,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-placement/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "landing": {
+     "state": "fail",
+     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
+     "url": null,
+     "readme": null
+    }
+   }
+  },
+  {
+   "id": "robot_ready_pose",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "unknown",
+     "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "conform": {
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code (from the last good graph)",
+     "failures": []
+    },
+    "types": {
+     "state": "pass",
+     "detail": "1 declared + verified · 0 found, not declared · 0 missing",
+     "verified": 1,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-ready-pose/"
+    },
+    "upstream": {
+     "state": "fail",
+     "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
+    },
+    "landing": {
+     "state": "fail",
+     "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
+     "url": null,
+     "readme": null
+    }
+   }
+  },
+  {
    "id": "robot_model_viz",
    "kind": "package",
    "category": "core",
@@ -1553,7 +1700,7 @@
  "summary": {
   "pass": 2,
   "warn": 7,
-  "fail": 18,
+  "fail": 21,
   "unknown": 0
  }
 }
