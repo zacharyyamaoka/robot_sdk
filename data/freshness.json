@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-07T16:41:18+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47869129967",
- "checked": "2026-12-07T16:41:18+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47869129967",
- "graph_generated": "2026-12-07T16:40:38+00:00",
+ "refreshed": "2026-12-07T16:45:06+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47869947989",
+ "checked": "2026-12-07T16:45:06+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47869947989",
+ "graph_generated": "2026-12-07T16:44:27+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 8
  },
  "members": [
@@ -30,10 +30,10 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "0261212",
-   "live": "0261212",
+   "recorded": "0802557",
+   "live": "0802557",
    "state": "current",
-   "detail": "main is 0261212"
+   "detail": "main is 0802557"
   },
   {
    "id": "robot_models",
@@ -174,28 +174,28 @@
    "id": "robot_diagnostics",
    "kind": "package",
    "repo": "robot_diagnostics",
-   "recorded": "89935a0",
-   "live": "89935a0",
+   "recorded": "fa14531",
+   "live": "fa14531",
    "state": "current",
-   "detail": "main is 89935a0"
+   "detail": "main is fa14531"
   },
   {
    "id": "like_keras",
    "kind": "package",
    "repo": "like_keras",
-   "recorded": "db7b9dd",
-   "live": "db7b9dd",
+   "recorded": "e8e244d",
+   "live": "e8e244d",
    "state": "current",
-   "detail": "main is db7b9dd"
+   "detail": "main is e8e244d"
   },
   {
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "4540580",
-   "live": "4540580",
-   "state": "current",
-   "detail": "main is 4540580"
+   "recorded": "99fc850",
+   "live": "461d9d5",
+   "state": "stale",
+   "detail": "recorded 99fc850, main is 461d9d5"
   },
   {
    "id": "gripper-collision-tuner",
