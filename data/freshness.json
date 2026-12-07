@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-07T18:25:47+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47890046501",
- "checked": "2026-12-07T18:56:02+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47895617992",
- "graph_generated": "2026-12-07T18:24:50+00:00",
+ "refreshed": "2026-12-07T19:12:14+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47899207204",
+ "checked": "2026-12-07T19:12:15+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/47899207204",
+ "graph_generated": "2026-12-07T19:11:33+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,8 +12,8 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
-  "stale": 0,
+  "current": 22,
+  "stale": 1,
   "unreachable": 8
  },
  "members": [
@@ -192,10 +192,10 @@
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "1e841cb",
-   "live": "1e841cb",
-   "state": "current",
-   "detail": "main is 1e841cb"
+   "recorded": "7e3e498",
+   "live": "72509f7",
+   "state": "stale",
+   "detail": "recorded 7e3e498, main is 72509f7"
   },
   {
    "id": "gripper-collision-tuner",
