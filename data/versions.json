@@ -1,6 +1,6 @@
 {
  "schema": "robot-sdk-versions/1",
- "generated": "2026-12-07T19:12:14+00:00",
+ "generated": "2026-12-08T03:40:16+00:00",
  "default": "live",
  "versions": [
   {
@@ -11,7 +11,205 @@
    "summary": "every package at its main branch, refreshed hourly",
    "graph": "graph.json",
    "health": "health.json",
+   "generated": "2026-12-08T03:39:20+00:00",
+   "packages": {
+    "robot_msgs": {
+     "version": "0.24.0",
+     "ref": "main",
+     "sha": "5885907"
+    },
+    "robot_models": {
+     "version": "0.4.0",
+     "ref": "main",
+     "sha": "ca1648c"
+    },
+    "robot_controllers": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "5dcbbcd"
+    },
+    "robot_reach": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "d411805"
+    },
+    "robot_collision": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "d6e6f13"
+    },
+    "robot_thermal_performance": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "5891741"
+    },
+    "robot_trajectories": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "880e099"
+    },
+    "robot_autonomy": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "2503682"
+    },
+    "robot_metrics": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "fb0179a"
+    },
+    "robot_activity": {
+     "version": "0.1.1",
+     "ref": "main",
+     "sha": "396d5fd"
+    },
+    "robot_skills": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "63fce43"
+    },
+    "pidtuna": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "da60f39"
+    },
+    "traj_compare": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "45eb710"
+    },
+    "robot_msg_viz": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "83cc1f6"
+    },
+    "robot_dashboards": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "49c5545"
+    },
+    "sim2real": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "b90c47e"
+    },
+    "robot_diagnostics": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "0845c40"
+    },
+    "like_keras": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "c0a75ad"
+    },
+    "data_recorder": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "1b415d6"
+    },
+    "gripper-collision-tuner": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "74d6d65"
+    },
+    "robot_bt": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "c3aebf2"
+    },
+    "robot_fleet": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "95a5d69"
+    },
+    "robot_probe": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "2aa1f95"
+    },
+    "robot_joint_limits": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "5efe0c2"
+    },
+    "robot_placement": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "cdc2c7d"
+    },
+    "robot_ready_pose": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "c602433"
+    },
+    "robot_model_viz": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "08059a6"
+    },
+    "cad2robot": {
+     "version": "0.1.0",
+     "ref": "main",
+     "sha": "2fd2d4e"
+    }
+   }
+  },
+  {
+   "id": "release",
+   "label": "Latest release",
+   "kind": "release",
+   "summary": "each package at its newest v* tag: 4 of 18 tagged; robot-sdk itself is not released yet",
+   "graph": "versions/release/graph.json",
+   "health": "versions/release/health.json",
+   "generated": "2026-12-08T03:40:15+00:00",
+   "packages": {
+    "robot_msgs": {
+     "version": "0.3.2",
+     "ref": "v0.3.2",
+     "sha": "cc40339"
+    },
+    "robot_models": {
+     "version": "0.2.0",
+     "ref": "v0.2.0",
+     "sha": "486ecc2"
+    },
+    "robot_controllers": null,
+    "robot_reach": null,
+    "robot_collision": null,
+    "robot_thermal_performance": null,
+    "robot_trajectories": null,
+    "robot_autonomy": null,
+    "robot_metrics": {
+     "version": "0.1.0",
+     "ref": "v0.1.0",
+     "sha": "2573912"
+    },
+    "robot_activity": {
+     "version": "0.1.1",
+     "ref": "v0.1.1",
+     "sha": "7680692"
+    },
+    "robot_skills": null,
+    "pidtuna": null,
+    "traj_compare": null,
+    "robot_msg_viz": null,
+    "robot_dashboards": null,
+    "sim2real": null,
+    "robot_diagnostics": null,
+    "like_keras": null
+   }
+  },
+  {
+   "id": "snap-72d0329",
+   "label": "Dec 7, 12:12",
+   "kind": "snapshot",
+   "summary": "the live directory as published from main 408d70c",
+   "graph": "versions/snap-72d0329/graph.json",
+   "health": "versions/snap-72d0329/health.json",
    "generated": "2026-12-07T19:11:33+00:00",
+   "built_from": "408d70c",
+   "published": "2026-12-07T19:12:15Z",
    "packages": {
     "robot_msgs": {
      "version": "0.24.0",
@@ -153,51 +351,6 @@
      "ref": "main",
      "sha": "2fd2d4e"
     }
-   }
-  },
-  {
-   "id": "release",
-   "label": "Latest release",
-   "kind": "release",
-   "summary": "each package at its newest v* tag: 4 of 18 tagged; robot-sdk itself is not released yet",
-   "graph": "versions/release/graph.json",
-   "health": "versions/release/health.json",
-   "generated": "2026-12-07T19:12:13+00:00",
-   "packages": {
-    "robot_msgs": {
-     "version": "0.3.2",
-     "ref": "v0.3.2",
-     "sha": "cc40339"
-    },
-    "robot_models": {
-     "version": "0.2.0",
-     "ref": "v0.2.0",
-     "sha": "486ecc2"
-    },
-    "robot_controllers": null,
-    "robot_reach": null,
-    "robot_collision": null,
-    "robot_thermal_performance": null,
-    "robot_trajectories": null,
-    "robot_autonomy": null,
-    "robot_metrics": {
-     "version": "0.1.0",
-     "ref": "v0.1.0",
-     "sha": "2573912"
-    },
-    "robot_activity": {
-     "version": "0.1.1",
-     "ref": "v0.1.1",
-     "sha": "7680692"
-    },
-    "robot_skills": null,
-    "pidtuna": null,
-    "traj_compare": null,
-    "robot_msg_viz": null,
-    "robot_dashboards": null,
-    "sim2real": null,
-    "robot_diagnostics": null,
-    "like_keras": null
    }
   },
   {
@@ -1795,159 +1948,6 @@
      "version": "0.1.0",
      "ref": "main",
      "sha": "0f4c8ed"
-    },
-    "pidtuna": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "da60f39"
-    },
-    "traj_compare": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "45eb710"
-    },
-    "robot_msg_viz": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "83cc1f6"
-    },
-    "robot_dashboards": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "49c5545"
-    },
-    "sim2real": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "b90c47e"
-    },
-    "robot_diagnostics": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "89935a0"
-    },
-    "like_keras": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "db7b9dd"
-    },
-    "data_recorder": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "67fe441"
-    },
-    "gripper-collision-tuner": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "74d6d65"
-    },
-    "robot_bt": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "c3aebf2"
-    },
-    "robot_fleet": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "95a5d69"
-    },
-    "robot_probe": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "2aa1f95"
-    },
-    "robot_joint_limits": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "5efe0c2"
-    },
-    "robot_placement": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "cdc2c7d"
-    },
-    "robot_ready_pose": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "c602433"
-    },
-    "robot_model_viz": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "08059a6"
-    },
-    "cad2robot": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "2fd2d4e"
-    }
-   }
-  },
-  {
-   "id": "snap-aebcdf9",
-   "label": "Dec 6, 23:35",
-   "kind": "snapshot",
-   "summary": "the live directory as published from main 408d70c",
-   "graph": "versions/snap-aebcdf9/graph.json",
-   "health": "versions/snap-aebcdf9/health.json",
-   "generated": "2026-12-07T06:35:12+00:00",
-   "built_from": "408d70c",
-   "published": "2026-12-07T06:35:55Z",
-   "packages": {
-    "robot_msgs": {
-     "version": "0.23.0",
-     "ref": "main",
-     "sha": "0261212"
-    },
-    "robot_models": {
-     "version": "0.4.0",
-     "ref": "main",
-     "sha": "ca1648c"
-    },
-    "robot_controllers": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "5dcbbcd"
-    },
-    "robot_reach": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "d411805"
-    },
-    "robot_collision": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "d6e6f13"
-    },
-    "robot_thermal_performance": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "5891741"
-    },
-    "robot_trajectories": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "880e099"
-    },
-    "robot_autonomy": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "2503682"
-    },
-    "robot_metrics": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "fb0179a"
-    },
-    "robot_activity": {
-     "version": "0.1.1",
-     "ref": "main",
-     "sha": "396d5fd"
-    },
-    "robot_skills": {
-     "version": "0.1.0",
-     "ref": "main",
-     "sha": "cd03b9a"
     },
     "pidtuna": {
      "version": "0.1.0",
