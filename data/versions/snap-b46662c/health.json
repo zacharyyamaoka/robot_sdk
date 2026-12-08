@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-07T06:35:52+00:00",
- "graph_generated": "2026-12-07T06:35:12+00:00",
+ "generated": "2026-12-08T03:40:14+00:00",
+ "graph_generated": "2026-12-08T03:39:20+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0261212",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47675697911",
+     "detail": "test.yml passed on main 5885907",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47878108712",
      "workflow": "test.yml",
-     "sha": "0261212",
-     "at": "2026-12-06T16:52:44Z"
+     "sha": "5885907",
+     "at": "2026-12-07T17:23:14Z"
     },
     "conform": {
      "state": "pass",
@@ -985,11 +985,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 89935a0",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/46721054458",
+     "detail": "test.yml passed on main 0845c40",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/47878630064",
      "workflow": "test.yml",
-     "sha": "89935a0",
-     "at": "2026-12-01T18:59:03Z"
+     "sha": "0845c40",
+     "at": "2026-12-07T17:25:43Z"
     },
     "conform": {
      "state": "pass",
@@ -1040,11 +1040,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main db7b9dd",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47490842556",
+     "detail": "test.yml failed on main c0a75ad",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47878240555",
      "workflow": "test.yml",
-     "sha": "db7b9dd",
-     "at": "2026-12-05T06:48:32Z"
+     "sha": "c0a75ad",
+     "at": "2026-12-07T17:23:52Z"
     },
     "conform": {
      "state": "warn",
@@ -1102,19 +1102,20 @@
     },
     "conform": {
      "state": "warn",
-     "detail": "3 warnings: ci-tests; license; pinned-core",
+     "detail": "4 warnings: ci-tests; lazy-deps-declared; license; pinned-core",
      "failures": [
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
+      "lazy-deps-declared (warn): a function imports robot_dashboards, which no dependency or extra declares",
       "pinned-core (warn): ws.toml says core, but robot-sdk does not pin it"
      ],
-     "issues": 3
+     "issues": 4
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:870: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/data_recorder/runs.py:783: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+      "src/data_recorder/runs.py:870: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },

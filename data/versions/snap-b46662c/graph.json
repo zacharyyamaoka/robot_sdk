@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-07T10:34:34+00:00",
+ "generated": "2026-12-08T03:39:20+00:00",
  "sources": {
   "robot_sdk": "408d70c",
-  "robot_msgs": "0261212",
+  "robot_msgs": "5885907",
   "robot_models": "ca1648c",
   "robot_controllers": "5dcbbcd",
   "robot_reach": "d411805",
@@ -13,15 +13,15 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "0f4c8ed",
+  "robot_skills": "63fce43",
   "pidtuna": "da60f39",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
   "robot_dashboards": "49c5545",
   "sim2real": "b90c47e",
-  "robot_diagnostics": "89935a0",
-  "like_keras": "db7b9dd",
-  "data_recorder": "67fe441",
+  "robot_diagnostics": "0845c40",
+  "like_keras": "c0a75ad",
+  "data_recorder": "1b415d6",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -49,7 +49,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.23.0",
+   "version": "0.24.0",
    "deps": {
     "required": [],
     "extras": {
@@ -984,7 +984,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "30 modules"
+     "evidence": "48 modules"
     }
    ],
    "category": "core",
@@ -1001,6 +1001,11 @@
       "rule": "license",
       "severity": "warn",
       "message": "no LICENSE file"
+     },
+     {
+      "rule": "lazy-deps-declared",
+      "severity": "warn",
+      "message": "a function imports robot_dashboards, which no dependency or extra declares"
      },
      {
       "rule": "pinned-core",
@@ -14387,7 +14392,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1419",
+   "where": "src/data_recorder/runs.py:1506",
    "public": false,
    "declared": false,
    "verified": true
@@ -14397,7 +14402,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:783",
+   "where": "src/data_recorder/runs.py:870",
    "public": true,
    "declared": false,
    "verified": true
@@ -14407,7 +14412,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:824",
+   "where": "src/data_recorder/runs.py:911",
    "public": false,
    "declared": false,
    "verified": true
