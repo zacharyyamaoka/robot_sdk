@@ -2,8 +2,8 @@
  "schema": "robot-sdk-freshness/1",
  "refreshed": "2026-12-09T15:04:37+00:00",
  "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48331290472",
- "checked": "2026-12-09T16:06:41+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48339642323",
+ "checked": "2026-12-09T16:37:25+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48350036053",
  "graph_generated": "2026-12-09T15:03:52+00:00",
  "cadence": {
   "check_minutes": 2,
