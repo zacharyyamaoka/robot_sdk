@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-08T03:40:14+00:00",
- "graph_generated": "2026-12-08T03:39:20+00:00",
+ "generated": "2026-12-09T01:57:38+00:00",
+ "graph_generated": "2026-12-09T01:56:53+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 5885907",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/47878108712",
+     "detail": "test.yml passed on main 98ddb49",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48159528581",
      "workflow": "test.yml",
-     "sha": "5885907",
-     "at": "2026-12-07T17:23:14Z"
+     "sha": "98ddb49",
+     "at": "2026-12-08T20:56:44Z"
     },
     "conform": {
      "state": "pass",
@@ -1113,9 +1113,9 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:870: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: src/data_recorder/runs.py:884: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare",
      "failures": [
-      "src/data_recorder/runs.py:870: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
+      "src/data_recorder/runs.py:884: public API data_recorder.runs.RunEvent.to_event produces robot_msgs.data.Event, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/data_recorder/blob/main/robot-sdk.toml"
     },

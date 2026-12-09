@@ -1,9 +1,9 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-08T15:41:13+00:00",
+ "generated": "2026-12-09T01:56:53+00:00",
  "sources": {
   "robot_sdk": "408d70c",
-  "robot_msgs": "5885907",
+  "robot_msgs": "98ddb49",
   "robot_models": "ca1648c",
   "robot_controllers": "5dcbbcd",
   "robot_reach": "d411805",
@@ -13,15 +13,15 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "a77de1e",
-  "pidtuna": "da60f39",
+  "robot_skills": "3506276",
+  "pidtuna": "d359e8f",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
   "robot_dashboards": "49c5545",
   "sim2real": "b90c47e",
   "robot_diagnostics": "0845c40",
   "like_keras": "c0a75ad",
-  "data_recorder": "1b415d6",
+  "data_recorder": "42345a0",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -49,7 +49,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.24.0",
+   "version": "0.25.0",
    "deps": {
     "required": [],
     "extras": {
@@ -69,7 +69,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "189 modules"
+     "evidence": "191 modules"
     },
     {
      "id": "cpp",
@@ -984,7 +984,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "48 modules"
+     "evidence": "49 modules"
     }
    ],
    "category": "core",
@@ -1484,10 +1484,10 @@
    "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
   },
   {
-   "id": "robot_msgs.behavior.bt_state.FrozenDict",
+   "id": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "name": "FrozenDict",
    "package": "robot_msgs",
-   "module": "robot_msgs.behavior.bt_state",
+   "module": "robot_msgs.behavior.bt_blackboard",
    "what": "A read-only dict for mapping-valued fields (`channels`)",
    "docs_url": null
   },
@@ -2929,7 +2929,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results._result",
    "where": "src/robot_models/results/_result.py:8",
@@ -2939,7 +2939,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.as_built",
    "where": "src/robot_models/results/as_built.py:5",
@@ -2949,7 +2949,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.hover_result",
    "where": "src/robot_models/results/hover_result.py:5",
@@ -2959,7 +2959,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.joint_limits_report",
    "where": "src/robot_models/results/joint_limits_report.py:5",
@@ -2969,7 +2969,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.kinematic_calibration",
    "where": "src/robot_models/results/kinematic_calibration.py:5",
@@ -2979,7 +2979,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.mass_parameters",
    "where": "src/robot_models/results/mass_parameters.py:5",
@@ -2989,7 +2989,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.ready_result",
    "where": "src/robot_models/results/ready_result.py:5",
@@ -2999,7 +2999,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.tracking_report",
    "where": "src/robot_models/results/tracking_report.py:5",
@@ -3009,7 +3009,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.turn_resolution",
    "where": "src/robot_models/results/turn_resolution.py:5",
@@ -12139,7 +12139,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fivebar_twin",
    "where": "src/sim2real/hardware/fivebar_twin.py:12",
@@ -12149,7 +12149,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fullarm_twin",
    "where": "src/sim2real/hardware/fullarm_twin.py:13",
@@ -12159,7 +12159,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
    "where": "src/sim2real/hardware/mock.py:41",
@@ -12169,7 +12169,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.mujoco",
    "where": "src/sim2real/hardware/mujoco.py:398",
@@ -12179,7 +12179,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
    "where": "src/sim2real/hardware/simple.py:22",
@@ -12189,7 +12189,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.ur5e_twin",
    "where": "src/sim2real/hardware/ur5e_twin.py:9",
@@ -14392,7 +14392,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1506",
+   "where": "src/data_recorder/runs.py:1520",
    "public": false,
    "declared": false,
    "verified": true
@@ -14402,7 +14402,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:870",
+   "where": "src/data_recorder/runs.py:884",
    "public": true,
    "declared": false,
    "verified": true
@@ -14412,7 +14412,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:911",
+   "where": "src/data_recorder/runs.py:925",
    "public": false,
    "declared": false,
    "verified": true
