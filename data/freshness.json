@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-09T01:57:40+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48208897683",
- "checked": "2026-12-09T03:28:42+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48214916197",
- "graph_generated": "2026-12-09T01:56:53+00:00",
+ "refreshed": "2026-12-09T15:04:37+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48331290472",
+ "checked": "2026-12-09T15:04:37+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48331290472",
+ "graph_generated": "2026-12-09T15:03:52+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "3506276",
-   "live": "3506276",
+   "recorded": "20e1060",
+   "live": "20e1060",
    "state": "current",
-   "detail": "main is 3506276"
+   "detail": "main is 20e1060"
   },
   {
    "id": "pidtuna",
@@ -192,10 +192,10 @@
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "42345a0",
-   "live": "42345a0",
+   "recorded": "b72ff2f",
+   "live": "b72ff2f",
    "state": "current",
-   "detail": "main is 42345a0"
+   "detail": "main is b72ff2f"
   },
   {
    "id": "gripper-collision-tuner",
