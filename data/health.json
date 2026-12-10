@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-10T15:52:34+00:00",
- "graph_generated": "2026-12-10T15:51:36+00:00",
+ "generated": "2026-12-10T22:45:04+00:00",
+ "graph_generated": "2026-12-10T22:44:24+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main f353bbe",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48580195809",
+     "detail": "test.yml passed on main 55da777",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48633454678",
      "workflow": "test.yml",
-     "sha": "f353bbe",
-     "at": "2026-12-10T15:25:48Z"
+     "sha": "55da777",
+     "at": "2026-12-10T19:53:22Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 152 shared types; uses none of them",
+     "detail": "defines 156 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -104,12 +104,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 4754c22",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48581969596",
+     "state": "pass",
+     "detail": "test.yml passed on main 9a84575",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48664556187",
      "workflow": "test.yml",
-     "sha": "4754c22",
-     "at": "2026-12-10T15:34:09Z"
+     "sha": "9a84575",
+     "at": "2026-12-10T22:39:14Z"
     },
     "conform": {
      "state": "pass",
@@ -119,19 +119,33 @@
     },
     "lint": {
      "state": "fail",
-     "detail": "robot-sdk.toml disagrees with the code: src/robot_models/interfaces/servo.py:34: public API robot_models.interfaces.servo.Servo.configure consumes robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:101: declares robot_models.interfaces.camera.RgbdFrame.color consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
      "failures": [
-      "src/robot_models/interfaces/servo.py:34: public API robot_models.interfaces.servo.Servo.configure consumes robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/servo.py:34: public API robot_models.interfaces.servo.Servo.configure produces robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare"
+      "robot-sdk.toml:101: declares robot_models.interfaces.camera.RgbdFrame.color consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:102: declares robot_models.interfaces.camera.RgbdFrame.depth consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:114: declares robot_models.interfaces.camera.RgbdFrame.header consumes robot_msgs.std.Header, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:154: declares robot_models.interfaces.ideal.IdealCamera.camera_info produces robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_models/interfaces/can_bus.py:62: public API robot_models.interfaces.can_bus.CanBus.configure consumes robot_msgs.control.CanBusSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/can_bus.py:62: public API robot_models.interfaces.can_bus.CanBus.configure produces robot_msgs.control.CanBusSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/can_bus.py:58: public API robot_models.interfaces.can_bus.CanBus.read produces robot_msgs.control.CanBusStatus, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/joint_model.py:181: public API robot_models.interfaces.joint_model.JointModelPart.command produces robot_msgs.control.JointCommand, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/servo.py:35: public API robot_models.interfaces.servo.Servo.configure consumes robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/servo.py:35: public API robot_models.interfaces.servo.Servo.configure produces robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/generic.py:372: public API robot_models.interfaces.generic.GenericCamera consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/robot_models/mujoco_world.py:418: public API robot_models.mujoco_world.MujocoScene.camera_pose produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera_model.py:49: public API robot_models.interfaces.camera_model.CameraModelPart.command produces robot_msgs.sensor.CameraCommand, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/camera_model.py:47: public API robot_models.interfaces.camera_model.CameraModelPart.read consumes robot_msgs.sensor.RgbdFrame, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/compute.py:140: public API robot_models.interfaces.compute.ComputerState.header produces robot_msgs.std.Header, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_models/blob/main/robot-sdk.toml"
     },
     "types": {
-     "state": "pass",
-     "detail": "37 declared + verified · 42 found, not declared · 0 missing",
-     "verified": 37,
-     "found": 42,
-     "missing": 0
+     "state": "fail",
+     "detail": "33 declared + verified · 84 found, not declared · 4 missing: robot_models.interfaces.ideal.IdealCamera.camera_info (produces robot_msgs.sensor.CameraInfo) not found",
+     "verified": 33,
+     "found": 84,
+     "missing": 4,
+     "where": "robot-sdk.toml:154"
     },
     "release": {
      "state": "warn",
@@ -163,11 +177,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main f62d186",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/48361824270",
+     "detail": "test.yml failed on main 0f11a80",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/48644917333",
      "workflow": "test.yml",
-     "sha": "f62d186",
-     "at": "2026-12-09T17:27:19Z"
+     "sha": "0f11a80",
+     "at": "2026-12-10T20:52:31Z"
     },
     "conform": {
      "state": "pass",
@@ -190,9 +204,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "19 declared + verified · 91 found, not declared · 0 missing",
-     "verified": 19,
-     "found": 91,
+     "detail": "21 declared + verified · 100 found, not declared · 0 missing",
+     "verified": 21,
+     "found": 100,
      "missing": 0
     },
     "release": {
@@ -336,12 +350,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 5891741",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/46532902956",
+     "state": "fail",
+     "detail": "test.yml failed on main 5272c4f",
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/48620972868",
      "workflow": "test.yml",
-     "sha": "5891741",
-     "at": "2026-11-30T23:02:32Z"
+     "sha": "5272c4f",
+     "at": "2026-12-10T18:50:28Z"
     },
     "conform": {
      "state": "pass",
@@ -620,14 +634,15 @@
     },
     "conform": {
      "state": "warn",
-     "detail": "4 warnings: ci-tests; lazy-deps-declared; license",
+     "detail": "5 warnings: ci-tests; lazy-deps-declared; license",
      "failures": [
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
+      "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_models, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares"
      ],
-     "issues": 4
+     "issues": 5
     },
     "lint": {
      "state": "fail",
@@ -643,9 +658,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "104 declared + verified · 208 found, not declared · 0 missing",
+     "detail": "104 declared + verified · 210 found, not declared · 0 missing",
      "verified": 104,
-     "found": 208,
+     "found": 210,
      "missing": 0
     },
     "release": {
@@ -923,11 +938,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main d8cb2dd",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48527481343",
+     "detail": "test.yml passed on main 130af5b",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48638499856",
      "workflow": "test.yml",
-     "sha": "d8cb2dd",
-     "at": "2026-12-10T10:40:40Z"
+     "sha": "130af5b",
+     "at": "2026-12-10T20:19:02Z"
     },
     "conform": {
      "state": "warn",
@@ -987,11 +1002,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0845c40",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/47878630064",
+     "detail": "test.yml passed on main 50ee2b2",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/48621940214",
      "workflow": "test.yml",
-     "sha": "0845c40",
-     "at": "2026-12-07T17:25:43Z"
+     "sha": "50ee2b2",
+     "at": "2026-12-10T18:55:16Z"
     },
     "conform": {
      "state": "pass",
@@ -1042,11 +1057,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c0a75ad",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/47878240555",
+     "detail": "test.yml failed on main d8af487",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48653391554",
      "workflow": "test.yml",
-     "sha": "c0a75ad",
-     "at": "2026-12-07T17:23:52Z"
+     "sha": "d8af487",
+     "at": "2026-12-10T21:37:14Z"
     },
     "conform": {
      "state": "warn",

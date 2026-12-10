@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-01T02:41:13+00:00",
- "graph_generated": "2026-12-01T02:41:12+00:00",
+ "generated": "2026-12-10T22:45:08+00:00",
+ "graph_generated": "2026-12-10T22:45:06+00:00",
  "checks": [
   {
    "id": "tests",
@@ -53,7 +53,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 7 shared types; uses none of them",
+     "detail": "defines 16 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -110,6 +110,52 @@
      "state": "pass",
      "detail": "public on GitHub",
      "url": "https://github.com/zacharyyamaoka/robot_models"
+    }
+   }
+  },
+  {
+   "id": "robot_controllers",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "fail",
+     "detail": "test.yml failed at v0.1 0a8eaba",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/48630736508",
+     "workflow": "test.yml",
+     "sha": "0a8eaba",
+     "at": "2026-12-10T19:39:35Z"
+    },
+    "lint": {
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:73: declares robot_controllers.bench.stack_replay.PlantBackend consumes robot_msgs.control.JointTable, but the code doesn't (no public signature of that name names the type)",
+     "failures": [
+      "robot-sdk.toml:73: declares robot_controllers.bench.stack_replay.PlantBackend consumes robot_msgs.control.JointTable, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml: robot_msgs.control.JointTable is not a shared type (no public class at that path)"
+     ],
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "fail",
+     "detail": "20 declared + verified · 75 found, not declared · 1 missing: robot_controllers.bench.stack_replay.PlantBackend (consumes robot_msgs.control.JointTable) not found",
+     "verified": 20,
+     "found": 75,
+     "missing": 1,
+     "where": "robot-sdk.toml:73"
+    },
+    "release": {
+     "state": "warn",
+     "detail": "v0.1 is tagged; robot-controllers is not on PyPI yet",
+     "tag": "v0.1",
+     "url": "https://pypi.org/project/robot-controllers/",
+     "published": false
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers"
     }
    }
   },
@@ -194,12 +240,54 @@
      "url": "https://github.com/zacharyyamaoka/robot_activity"
     }
    }
+  },
+  {
+   "id": "robot_diagnostics",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "warn",
+   "checks": {
+    "tests": {
+     "state": "pass",
+     "detail": "test.yml passed at v0.1 50ee2b2",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/48621967952",
+     "workflow": "test.yml",
+     "sha": "50ee2b2",
+     "at": "2026-12-10T18:55:24Z"
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "warn",
+     "detail": "0 declared + verified · 2 found, not declared · 0 missing: none of its type uses are declared",
+     "verified": 0,
+     "found": 2,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "v0.1 is tagged; robot-diagnostics is not on PyPI yet",
+     "tag": "v0.1",
+     "url": "https://pypi.org/project/robot-diagnostics/",
+     "published": false
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics"
+    }
+   }
   }
  ],
  "summary": {
   "pass": 1,
-  "warn": 3,
-  "fail": 0,
+  "warn": 4,
+  "fail": 1,
   "unknown": 0
  }
 }
