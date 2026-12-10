@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-09T01:57:38+00:00",
- "graph_generated": "2026-12-09T01:56:53+00:00",
+ "generated": "2026-12-10T05:49:30+00:00",
+ "graph_generated": "2026-12-10T05:48:44+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 98ddb49",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48159528581",
+     "detail": "test.yml passed on main 0b8f0ba",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48468753470",
      "workflow": "test.yml",
-     "sha": "98ddb49",
-     "at": "2026-12-08T20:56:44Z"
+     "sha": "0b8f0ba",
+     "at": "2026-12-10T04:01:09Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 151 shared types; uses none of them",
+     "detail": "defines 152 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main ca1648c",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/46949393317",
+     "detail": "test.yml failed on main c0f3008",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48468759132",
      "workflow": "test.yml",
-     "sha": "ca1648c",
-     "at": "2026-12-02T19:15:03Z"
+     "sha": "c0f3008",
+     "at": "2026-12-10T04:01:12Z"
     },
     "conform": {
      "state": "pass",
@@ -118,16 +118,19 @@
      "issues": 0
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/robot_models/interfaces/servo.py:34: public API robot_models.interfaces.servo.Servo.configure consumes robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/robot_models/interfaces/servo.py:34: public API robot_models.interfaces.servo.Servo.configure consumes robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/servo.py:34: public API robot_models.interfaces.servo.Servo.configure produces robot_msgs.control.ServoSettings, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/robot_models/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "37 declared + verified · 39 found, not declared · 0 missing",
+     "detail": "37 declared + verified · 42 found, not declared · 0 missing",
      "verified": 37,
-     "found": 39,
+     "found": 42,
      "missing": 0
     },
     "release": {
@@ -160,11 +163,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 5dcbbcd",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/47677311145",
+     "detail": "test.yml failed on main f62d186",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/48361824270",
      "workflow": "test.yml",
-     "sha": "5dcbbcd",
-     "at": "2026-12-06T17:08:46Z"
+     "sha": "f62d186",
+     "at": "2026-12-09T17:27:19Z"
     },
     "conform": {
      "state": "pass",
@@ -923,11 +926,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main b90c47e",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/47764771295",
+     "detail": "test.yml passed on main 1b443c3",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48446389068",
      "workflow": "test.yml",
-     "sha": "b90c47e",
-     "at": "2026-12-07T06:34:00Z"
+     "sha": "1b443c3",
+     "at": "2026-12-10T01:12:16Z"
     },
     "conform": {
      "state": "warn",
@@ -943,16 +946,18 @@
      "issues": 6
     },
     "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code",
-     "failures": [],
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: src/sim2real/hwi/backends.py:298: public API sim2real.hwi.backends.connect produces robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare",
+     "failures": [
+      "src/sim2real/hwi/backends.py:298: public API sim2real.hwi.backends.connect produces robot_msgs.control.HardwareInterface, which robot-sdk.toml doesn't declare"
+     ],
      "url": "https://github.com/zacharyyamaoka/sim2real/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "pass",
-     "detail": "37 declared + verified · 175 found, not declared · 0 missing",
+     "detail": "37 declared + verified · 180 found, not declared · 0 missing",
      "verified": 37,
-     "found": 175,
+     "found": 180,
      "missing": 0
     },
     "release": {

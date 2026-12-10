@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-09T15:04:37+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48331290472",
- "checked": "2026-12-09T16:37:25+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48350036053",
- "graph_generated": "2026-12-09T15:03:52+00:00",
+ "refreshed": "2026-12-10T05:49:32+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48482250875",
+ "checked": "2026-12-10T05:49:32+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48482250875",
+ "graph_generated": "2026-12-10T05:48:44+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -30,28 +30,28 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "98ddb49",
-   "live": "98ddb49",
+   "recorded": "0b8f0ba",
+   "live": "0b8f0ba",
    "state": "current",
-   "detail": "main is 98ddb49"
+   "detail": "main is 0b8f0ba"
   },
   {
    "id": "robot_models",
    "kind": "package",
    "repo": "robot_models",
-   "recorded": "ca1648c",
-   "live": "ca1648c",
+   "recorded": "c0f3008",
+   "live": "c0f3008",
    "state": "current",
-   "detail": "main is ca1648c"
+   "detail": "main is c0f3008"
   },
   {
    "id": "robot_controllers",
    "kind": "package",
    "repo": "robot_controllers",
-   "recorded": "5dcbbcd",
-   "live": "5dcbbcd",
+   "recorded": "f62d186",
+   "live": "f62d186",
    "state": "current",
-   "detail": "main is 5dcbbcd"
+   "detail": "main is f62d186"
   },
   {
    "id": "robot_reach",
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "20e1060",
-   "live": "20e1060",
+   "recorded": "448fbc2",
+   "live": "448fbc2",
    "state": "current",
-   "detail": "main is 20e1060"
+   "detail": "main is 448fbc2"
   },
   {
    "id": "pidtuna",
@@ -165,10 +165,10 @@
    "id": "sim2real",
    "kind": "package",
    "repo": "sim2real",
-   "recorded": "b90c47e",
-   "live": "b90c47e",
+   "recorded": "1b443c3",
+   "live": "1b443c3",
    "state": "current",
-   "detail": "main is b90c47e"
+   "detail": "main is 1b443c3"
   },
   {
    "id": "robot_diagnostics",
