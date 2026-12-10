@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-10T05:49:30+00:00",
- "graph_generated": "2026-12-10T05:48:44+00:00",
+ "generated": "2026-12-10T15:52:34+00:00",
+ "graph_generated": "2026-12-10T15:51:36+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 0b8f0ba",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48468753470",
+     "detail": "test.yml passed on main f353bbe",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48580195809",
      "workflow": "test.yml",
-     "sha": "0b8f0ba",
-     "at": "2026-12-10T04:01:09Z"
+     "sha": "f353bbe",
+     "at": "2026-12-10T15:25:48Z"
     },
     "conform": {
      "state": "pass",
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c0f3008",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48468759132",
+     "detail": "test.yml failed on main 4754c22",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48581969596",
      "workflow": "test.yml",
-     "sha": "c0f3008",
-     "at": "2026-12-10T04:01:12Z"
+     "sha": "4754c22",
+     "at": "2026-12-10T15:34:09Z"
     },
     "conform": {
      "state": "pass",
@@ -386,26 +386,23 @@
   {
    "id": "robot_trajectories",
    "kind": "package",
-   "category": "dev",
+   "category": "core",
    "pinned": true,
-   "state": "fail",
+   "state": "warn",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 880e099",
-     "url": "https://github.com/zacharyyamaoka/robot_trajectories/actions/runs/46423701723",
+     "detail": "test.yml passed on main 7d3aa2c",
+     "url": "https://github.com/zacharyyamaoka/robot_trajectories/actions/runs/48543171652",
      "workflow": "test.yml",
-     "sha": "880e099",
-     "at": "2026-11-30T12:58:12Z"
+     "sha": "7d3aa2c",
+     "at": "2026-12-10T12:12:29Z"
     },
     "conform": {
-     "state": "fail",
-     "detail": "1 failing · 1 warning: pinned-core; ws-category",
-     "failures": [
-      "ws-category (fail): no ws.toml (or not valid TOML): category unknown, read as dev",
-      "pinned-core (warn): robot-sdk pins it, but its category is dev"
-     ],
-     "issues": 2
+     "state": "pass",
+     "detail": "follows every rule that applies to it",
+     "failures": [],
+     "issues": 0
     },
     "lint": {
      "state": "pass",
@@ -415,9 +412,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "13 declared + verified · 33 found, not declared · 0 missing",
+     "detail": "13 declared + verified · 36 found, not declared · 0 missing",
      "verified": 13,
-     "found": 33,
+     "found": 36,
      "missing": 0
     },
     "release": {
@@ -506,11 +503,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main fb0179a",
-     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/46335714326",
+     "detail": "test.yml passed on main e68c923",
+     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/48543127767",
      "workflow": "test.yml",
-     "sha": "fb0179a",
-     "at": "2026-11-30T01:34:52Z"
+     "sha": "e68c923",
+     "at": "2026-12-10T12:12:13Z"
     },
     "conform": {
      "state": "pass",
@@ -926,11 +923,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 1b443c3",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48446389068",
+     "detail": "test.yml passed on main d8cb2dd",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48527481343",
      "workflow": "test.yml",
-     "sha": "1b443c3",
-     "at": "2026-12-10T01:12:16Z"
+     "sha": "d8cb2dd",
+     "at": "2026-12-10T10:40:40Z"
     },
     "conform": {
      "state": "warn",
@@ -1705,8 +1702,8 @@
  ],
  "summary": {
   "pass": 2,
-  "warn": 7,
-  "fail": 21,
+  "warn": 8,
+  "fail": 20,
   "unknown": 0
  }
 }

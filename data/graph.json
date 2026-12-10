@@ -1,28 +1,28 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-10T05:48:44+00:00",
+ "generated": "2026-12-10T15:51:36+00:00",
  "sources": {
   "robot_sdk": "408d70c",
-  "robot_msgs": "0b8f0ba",
-  "robot_models": "c0f3008",
+  "robot_msgs": "f353bbe",
+  "robot_models": "4754c22",
   "robot_controllers": "f62d186",
   "robot_reach": "d411805",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
-  "robot_trajectories": "880e099",
+  "robot_trajectories": "7d3aa2c",
   "robot_autonomy": "2503682",
-  "robot_metrics": "fb0179a",
+  "robot_metrics": "e68c923",
   "robot_activity": "396d5fd",
-  "robot_skills": "448fbc2",
+  "robot_skills": "c358421",
   "pidtuna": "d359e8f",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
   "robot_dashboards": "49c5545",
-  "sim2real": "1b443c3",
+  "sim2real": "d8cb2dd",
   "robot_diagnostics": "0845c40",
   "like_keras": "c0a75ad",
-  "data_recorder": "b72ff2f",
-  "gripper-collision-tuner": "74d6d65",
+  "data_recorder": "68fc7fe",
+  "gripper-collision-tuner": "aa2a233",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
   "robot_bt": "c3aebf2",
@@ -49,7 +49,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.27.0",
+   "version": "0.28.0",
    "deps": {
     "required": [],
     "extras": {
@@ -69,7 +69,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "199 modules"
+     "evidence": "200 modules"
     },
     {
      "id": "cpp",
@@ -117,7 +117,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_models",
-     "evidence": "126 modules"
+     "evidence": "123 modules"
     }
    ],
    "category": "core",
@@ -348,25 +348,14 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_trajectories",
-     "evidence": "103 modules"
+     "evidence": "104 modules"
     }
    ],
-   "category": "dev",
+   "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "fail",
-    "issues": [
-     {
-      "rule": "ws-category",
-      "severity": "fail",
-      "message": "no ws.toml (or not valid TOML): category unknown, read as dev"
-     },
-     {
-      "rule": "pinned-core",
-      "severity": "warn",
-      "message": "robot-sdk pins it, but its category is dev"
-     }
-    ]
+    "state": "pass",
+    "issues": []
    }
   },
   {
@@ -534,7 +523,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "264 modules"
+     "evidence": "278 modules"
     }
    ],
    "category": "core",
@@ -4679,6 +4668,16 @@
    "package": "robot_trajectories",
    "type": "robot_msgs.trajectory.JointLimits",
    "kind": "consumes",
+   "symbol": "robot_trajectories.limit_estimation.estimate_joint_limits",
+   "where": "src/robot_trajectories/limit_estimation.py:34",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "consumes",
    "symbol": "robot_trajectories.segments.guard",
    "where": "src/robot_trajectories/segments.py:96",
    "public": true,
@@ -4789,6 +4788,16 @@
    "package": "robot_trajectories",
    "type": "robot_msgs.trajectory.JointLimits",
    "kind": "produces",
+   "symbol": "robot_trajectories.limit_estimation.JointLimitEstimate.limits",
+   "where": "src/robot_trajectories/limit_estimation.py:25",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "produces",
    "symbol": "robot_trajectories.space.limits_from_json",
    "where": "src/robot_trajectories/space.py:254",
    "public": true,
@@ -4801,6 +4810,16 @@
    "kind": "produces",
    "symbol": "robot_trajectories.this_week.read_limits",
    "where": "src/robot_trajectories/this_week.py:40",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_trajectories.limit_estimation.estimate_joint_limits",
+   "where": "src/robot_trajectories/limit_estimation.py:38",
    "public": true,
    "declared": false,
    "verified": true
@@ -13380,7 +13399,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.tick",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:660",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:722",
    "public": true,
    "declared": false,
    "verified": true
@@ -13890,7 +13909,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.reset",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:491",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:553",
    "public": true,
    "declared": false,
    "verified": true
@@ -13900,7 +13919,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.state",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:727",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:792",
    "public": true,
    "declared": false,
    "verified": true
@@ -13910,7 +13929,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.tick",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:660",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:722",
    "public": true,
    "declared": false,
    "verified": true

@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-10T05:49:32+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48482250875",
- "checked": "2026-12-10T07:22:44+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48493640762",
- "graph_generated": "2026-12-10T05:48:44+00:00",
+ "refreshed": "2026-12-10T15:52:36+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48585006268",
+ "checked": "2026-12-10T15:52:37+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48585006268",
+ "graph_generated": "2026-12-10T15:51:36+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -30,19 +30,19 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "0b8f0ba",
-   "live": "0b8f0ba",
+   "recorded": "f353bbe",
+   "live": "f353bbe",
    "state": "current",
-   "detail": "main is 0b8f0ba"
+   "detail": "main is f353bbe"
   },
   {
    "id": "robot_models",
    "kind": "package",
    "repo": "robot_models",
-   "recorded": "c0f3008",
-   "live": "c0f3008",
+   "recorded": "4754c22",
+   "live": "4754c22",
    "state": "current",
-   "detail": "main is c0f3008"
+   "detail": "main is 4754c22"
   },
   {
    "id": "robot_controllers",
@@ -84,10 +84,10 @@
    "id": "robot_trajectories",
    "kind": "package",
    "repo": "robot_trajectories",
-   "recorded": "880e099",
-   "live": "880e099",
+   "recorded": "7d3aa2c",
+   "live": "7d3aa2c",
    "state": "current",
-   "detail": "main is 880e099"
+   "detail": "main is 7d3aa2c"
   },
   {
    "id": "robot_autonomy",
@@ -102,10 +102,10 @@
    "id": "robot_metrics",
    "kind": "package",
    "repo": "robot_metrics",
-   "recorded": "fb0179a",
-   "live": "fb0179a",
+   "recorded": "e68c923",
+   "live": "e68c923",
    "state": "current",
-   "detail": "main is fb0179a"
+   "detail": "main is e68c923"
   },
   {
    "id": "robot_activity",
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "448fbc2",
-   "live": "448fbc2",
+   "recorded": "c358421",
+   "live": "c358421",
    "state": "current",
-   "detail": "main is 448fbc2"
+   "detail": "main is c358421"
   },
   {
    "id": "pidtuna",
@@ -165,10 +165,10 @@
    "id": "sim2real",
    "kind": "package",
    "repo": "sim2real",
-   "recorded": "1b443c3",
-   "live": "1b443c3",
+   "recorded": "d8cb2dd",
+   "live": "d8cb2dd",
    "state": "current",
-   "detail": "main is 1b443c3"
+   "detail": "main is d8cb2dd"
   },
   {
    "id": "robot_diagnostics",
@@ -192,19 +192,19 @@
    "id": "data_recorder",
    "kind": "package",
    "repo": "data_recorder",
-   "recorded": "b72ff2f",
-   "live": "b72ff2f",
+   "recorded": "68fc7fe",
+   "live": "68fc7fe",
    "state": "current",
-   "detail": "main is b72ff2f"
+   "detail": "main is 68fc7fe"
   },
   {
    "id": "gripper-collision-tuner",
    "kind": "package",
    "repo": "gripper-collision-tuner",
-   "recorded": "74d6d65",
-   "live": "74d6d65",
+   "recorded": "aa2a233",
+   "live": "aa2a233",
    "state": "current",
-   "detail": "main is 74d6d65"
+   "detail": "main is aa2a233"
   },
   {
    "id": "robot_bt",

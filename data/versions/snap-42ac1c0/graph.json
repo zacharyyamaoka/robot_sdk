@@ -1,11 +1,11 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-07T17:14:58+00:00",
+ "generated": "2026-12-10T05:48:44+00:00",
  "sources": {
   "robot_sdk": "408d70c",
-  "robot_msgs": "0802557",
-  "robot_models": "ca1648c",
-  "robot_controllers": "5dcbbcd",
+  "robot_msgs": "0b8f0ba",
+  "robot_models": "c0f3008",
+  "robot_controllers": "f62d186",
   "robot_reach": "d411805",
   "robot_collision": "d6e6f13",
   "robot_thermal_performance": "5891741",
@@ -13,15 +13,15 @@
   "robot_autonomy": "2503682",
   "robot_metrics": "fb0179a",
   "robot_activity": "396d5fd",
-  "robot_skills": "0f4c8ed",
-  "pidtuna": "da60f39",
+  "robot_skills": "448fbc2",
+  "pidtuna": "d359e8f",
   "traj_compare": "45eb710",
   "robot_msg_viz": "83cc1f6",
   "robot_dashboards": "49c5545",
-  "sim2real": "b90c47e",
-  "robot_diagnostics": "fa14531",
-  "like_keras": "e8e244d",
-  "data_recorder": "38e4871",
+  "sim2real": "1b443c3",
+  "robot_diagnostics": "0845c40",
+  "like_keras": "c0a75ad",
+  "data_recorder": "b72ff2f",
   "gripper-collision-tuner": "74d6d65",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
@@ -49,7 +49,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.24.0",
+   "version": "0.27.0",
    "deps": {
     "required": [],
     "extras": {
@@ -69,7 +69,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "189 modules"
+     "evidence": "199 modules"
     },
     {
      "id": "cpp",
@@ -111,7 +111,7 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
@@ -161,7 +161,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "69 modules"
+     "evidence": "70 modules"
     },
     {
      "id": "cpp",
@@ -808,13 +808,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "160 modules"
+     "evidence": "170 modules"
     }
    ],
    "category": "core",
@@ -984,7 +984,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "34 modules"
+     "evidence": "50 modules"
     }
    ],
    "category": "core",
@@ -1001,6 +1001,11 @@
       "rule": "license",
       "severity": "warn",
       "message": "no LICENSE file"
+     },
+     {
+      "rule": "lazy-deps-declared",
+      "severity": "warn",
+      "message": "a function imports robot_dashboards, which no dependency or extra declares"
      },
      {
       "rule": "pinned-core",
@@ -1479,10 +1484,10 @@
    "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
   },
   {
-   "id": "robot_msgs.behavior.bt_state.FrozenDict",
+   "id": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "name": "FrozenDict",
    "package": "robot_msgs",
-   "module": "robot_msgs.behavior.bt_state",
+   "module": "robot_msgs.behavior.bt_blackboard",
    "what": "A read-only dict for mapping-valued fields (`channels`)",
    "docs_url": null
   },
@@ -1845,6 +1850,14 @@
    "module": "robot_msgs.control",
    "what": "Targets for servo `name[i]`, in SI",
    "docs_url": "https://robotmsgs.com/types/control/ServoCommand/"
+  },
+  {
+   "id": "robot_msgs.control.ServoSettings",
+   "name": "ServoSettings",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Settings in effect on one servo from `header.stamp` on, `header.frame_id` the joint (or empty)",
+   "docs_url": "https://robotmsgs.com/types/control/ServoSettings/"
   },
   {
    "id": "robot_msgs.control.ServoState",
@@ -2924,7 +2937,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results._result",
    "where": "src/robot_models/results/_result.py:8",
@@ -2934,7 +2947,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.as_built",
    "where": "src/robot_models/results/as_built.py:5",
@@ -2944,7 +2957,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.hover_result",
    "where": "src/robot_models/results/hover_result.py:5",
@@ -2954,7 +2967,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.joint_limits_report",
    "where": "src/robot_models/results/joint_limits_report.py:5",
@@ -2964,7 +2977,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.kinematic_calibration",
    "where": "src/robot_models/results/kinematic_calibration.py:5",
@@ -2974,7 +2987,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.mass_parameters",
    "where": "src/robot_models/results/mass_parameters.py:5",
@@ -2984,7 +2997,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.ready_result",
    "where": "src/robot_models/results/ready_result.py:5",
@@ -2994,7 +3007,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.tracking_report",
    "where": "src/robot_models/results/tracking_report.py:5",
@@ -3004,7 +3017,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.turn_resolution",
    "where": "src/robot_models/results/turn_resolution.py:5",
@@ -3097,7 +3110,37 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
    "symbol": "robot_models.interfaces.servo.Servo.command",
-   "where": "src/robot_models/interfaces/servo.py:46",
+   "where": "src/robot_models/interfaces/servo.py:30",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.ServoSettings",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.servo.Servo.configure",
+   "where": "src/robot_models/interfaces/servo.py:34",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.ServoSettings",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.servo.Servo.settings",
+   "where": "src/robot_models/interfaces/servo.py:32",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.ServoSettings",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.servo.Servo.configure",
+   "where": "src/robot_models/interfaces/servo.py:34",
    "public": true,
    "declared": false,
    "verified": true
@@ -3107,7 +3150,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.servo.Servo.read",
-   "where": "src/robot_models/interfaces/servo.py:44",
+   "where": "src/robot_models/interfaces/servo.py:28",
    "public": true,
    "declared": true,
    "verified": true
@@ -12127,14 +12170,14 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:2243",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2294",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fivebar_twin",
    "where": "src/sim2real/hardware/fivebar_twin.py:12",
@@ -12144,7 +12187,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fullarm_twin",
    "where": "src/sim2real/hardware/fullarm_twin.py:13",
@@ -12154,7 +12197,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
    "where": "src/sim2real/hardware/mock.py:41",
@@ -12164,7 +12207,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.mujoco",
    "where": "src/sim2real/hardware/mujoco.py:398",
@@ -12174,7 +12217,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
    "where": "src/sim2real/hardware/simple.py:22",
@@ -12184,10 +12227,20 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.ur5e_twin",
    "where": "src/sim2real/hardware/ur5e_twin.py:9",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.conformance",
+   "where": "src/sim2real/hardware/conformance.py:89",
    "public": false,
    "declared": false,
    "verified": true
@@ -12254,6 +12307,26 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hwi.backends",
+   "where": "src/sim2real/hwi/backends.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hwi.cli",
+   "where": "src/sim2real/hwi/cli.py:275",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
    "symbol": "sim2real.hardware.camera_settings",
@@ -12267,7 +12340,7 @@
    "type": "robot_msgs.control.Command",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12287,7 +12360,7 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12317,7 +12390,7 @@
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12337,7 +12410,7 @@
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:372",
+   "where": "src/sim2real/hardware/mock.py:391",
    "public": false,
    "declared": false,
    "verified": true
@@ -12427,7 +12500,7 @@
    "type": "robot_msgs.control.Event",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:373",
+   "where": "src/sim2real/hardware/mock.py:392",
    "public": false,
    "declared": false,
    "verified": true
@@ -12514,6 +12587,26 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "consumes",
+   "symbol": "sim2real.hwi.backends.connect",
+   "where": "src/sim2real/hwi/backends.py:297",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "produces",
+   "symbol": "sim2real.hwi.backends.connect",
+   "where": "src/sim2real/hwi/backends.py:298",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "produces",
    "symbol": "sim2real.hardware.camera_settings.exposure_probe_sequence",
@@ -12537,7 +12630,7 @@
    "type": "robot_msgs.control.InCollision",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12607,7 +12700,7 @@
    "type": "robot_msgs.control.JointCommandResult",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:235",
+   "where": "src/sim2real/hardware/mock.py:252",
    "public": false,
    "declared": false,
    "verified": true
@@ -13087,7 +13180,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1236",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1292",
    "public": false,
    "declared": false,
    "verified": true
@@ -13147,7 +13240,7 @@
    "type": "robot_msgs.control.SequenceRun",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:236",
+   "where": "src/sim2real/hardware/mock.py:253",
    "public": false,
    "declared": false,
    "verified": true
@@ -13177,7 +13270,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1236",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1292",
    "public": false,
    "declared": false,
    "verified": true
@@ -13207,7 +13300,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.capped",
-   "where": "src/sim2real/hardware/commands.py:64",
+   "where": "src/sim2real/hardware/commands.py:67",
    "public": true,
    "declared": false,
    "verified": true
@@ -13217,7 +13310,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.servo_mode",
-   "where": "src/sim2real/hardware/commands.py:45",
+   "where": "src/sim2real/hardware/commands.py:48",
    "public": true,
    "declared": false,
    "verified": true
@@ -13227,7 +13320,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mock.MockBackend.write",
-   "where": "src/sim2real/hardware/mock.py:151",
+   "where": "src/sim2real/hardware/mock.py:164",
    "public": true,
    "declared": false,
    "verified": true
@@ -13267,7 +13360,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
-   "where": "src/sim2real/hardware/simple.py:222",
+   "where": "src/sim2real/hardware/simple.py:228",
    "public": true,
    "declared": false,
    "verified": true
@@ -13277,7 +13370,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.KinematicBackend.write",
-   "where": "src/sim2real/hardware/simple.py:133",
+   "where": "src/sim2real/hardware/simple.py:137",
    "public": true,
    "declared": false,
    "verified": true
@@ -13347,7 +13440,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mock.MockBackend.read",
-   "where": "src/sim2real/hardware/mock.py:142",
+   "where": "src/sim2real/hardware/mock.py:155",
    "public": true,
    "declared": true,
    "verified": true
@@ -13387,7 +13480,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.simple.KinematicBackend.read",
-   "where": "src/sim2real/hardware/simple.py:125",
+   "where": "src/sim2real/hardware/simple.py:129",
    "public": true,
    "declared": false,
    "verified": true
@@ -13397,7 +13490,7 @@
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:372",
+   "where": "src/sim2real/hardware/mock.py:391",
    "public": false,
    "declared": false,
    "verified": true
@@ -13427,7 +13520,7 @@
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -14057,7 +14150,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1040",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1096",
    "public": false,
    "declared": false,
    "verified": true
@@ -14387,7 +14480,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1419",
+   "where": "src/data_recorder/runs.py:1520",
    "public": false,
    "declared": false,
    "verified": true
@@ -14397,7 +14490,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:783",
+   "where": "src/data_recorder/runs.py:884",
    "public": true,
    "declared": false,
    "verified": true
@@ -14407,7 +14500,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:824",
+   "where": "src/data_recorder/runs.py:925",
    "public": false,
    "declared": false,
    "verified": true
@@ -16139,7 +16232,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_msgs/control/hardware_interface.py:116",
+   "where": "src/robot_msgs/control/hardware_interface.py:120",
    "verified": true
   },
   {
@@ -16175,7 +16268,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:101",
+   "where": "src/sim2real/hardware/simple.py:105",
    "verified": true
   },
   {
@@ -16187,7 +16280,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:199",
+   "where": "src/sim2real/hardware/simple.py:205",
    "verified": true
   },
   {
@@ -16199,7 +16292,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mock.py:119",
+   "where": "src/sim2real/hardware/mock.py:132",
    "verified": true
   },
   {
