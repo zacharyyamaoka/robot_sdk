@@ -69,6 +69,11 @@ dependencies = [
   "robot-diagnostics~=0.1.0",
   # communication
   "like_keras~=0.1.0",
+  # WHY robot-components (2026-12-10, Zach: "make sure to add this to robot-sdk"; "RobotComponent actually 100% needs to
+  # [live] in our domain because we get the robot_msgs and like keras should not depend on robot_msgs!!!"): the
+  # components on the standard robot ports (RobotComponent, PartComponent, servo and camera components), on robot_msgs +
+  # like_keras. Private repo, not on PyPI yet: the pin lists it, as robot-probe's does.
+  "robot-components~=0.1.0",
   # CAD -> robot: the CAD exporter (CAD in, CadDescription out) and cad2robot (a sim/robot payload), one repo.
   # WHY pinned though private and not on PyPI (2026-11-30, Zach: "go on robot sdk, see the cad2robot package"): a pin
   # is how the directory lists a package; the refresh keeps it from main's graph.json while its repo can't be cloned.
@@ -124,5 +129,6 @@ robot-model-viz = { path = "../robot_model_viz", editable = true }
 sim2real = { path = "../sim2real", editable = true }
 robot-diagnostics = { path = "../robot_diagnostics", editable = true }
 like_keras = { path = "../like_keras", editable = true }
+robot-components = { path = "../robot_components", editable = true }
 # ../cad2robot is a link to bam_ws src/dev/cad-exporter (github.com/zacharyyamaoka/cad-exporter, private).
 cad2robot = { path = "../cad2robot", editable = true }

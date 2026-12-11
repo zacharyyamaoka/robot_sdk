@@ -20,7 +20,11 @@ SINKS = {"viewers"}  # layers no package outside them may depend on, whatever it
 # Zach split robot_dashboards (stock use-case dashboards) from robot_msg_viz (one view per type) on purpose, and a
 # dashboard composes the per-type views, so it needs them. Both stay end points, since nothing below the viewers layer
 # imports either, so the sink's purpose holds; only a cycle between viewers is refused. Undo: drop SAME_LAYER_OK.
-SAME_LAYER_OK = {"viewers"}
+SAME_LAYER_OK = {"viewers", "comms"}
+# WHY comms too (2026-12-10, the default taken for adding robot_components): robot_components' own robot-sdk.toml puts it
+# in comms, beside like_keras, and it is built on like_keras (Zach: "RobotComponent actually 100% needs to [live] in our
+# domain because we get the robot_msgs and like keras should not depend on robot_msgs"). Only a cycle is refused.
+# Undo: drop "comms" here and have robot_components move to a layer above it.
 ROOT = pathlib.Path(__file__).resolve().parents[2]  # /home/bam
 REPO_OF = {"robot_models": "robot_models"}  # import name == repo dir for all today
 
