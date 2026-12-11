@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-11T02:36:15+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48699211558",
- "checked": "2026-12-11T02:36:15+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48699211558",
- "graph_generated": "2026-12-11T02:35:35+00:00",
+ "refreshed": "2026-12-11T12:09:00+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48779334962",
+ "checked": "2026-12-11T12:09:00+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48779334962",
+ "graph_generated": "2026-12-11T12:08:06+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -30,37 +30,37 @@
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "c55e861",
-   "live": "c55e861",
+   "recorded": "6c295f4",
+   "live": "6c295f4",
    "state": "current",
-   "detail": "main is c55e861"
+   "detail": "main is 6c295f4"
   },
   {
    "id": "robot_models",
    "kind": "package",
    "repo": "robot_models",
-   "recorded": "47a1643",
-   "live": "47a1643",
+   "recorded": "cb58d64",
+   "live": "cb58d64",
    "state": "current",
-   "detail": "main is 47a1643"
+   "detail": "main is cb58d64"
   },
   {
    "id": "robot_controllers",
    "kind": "package",
    "repo": "robot_controllers",
-   "recorded": "233e1e3",
-   "live": "233e1e3",
+   "recorded": "928152d",
+   "live": "928152d",
    "state": "current",
-   "detail": "main is 233e1e3"
+   "detail": "main is 928152d"
   },
   {
    "id": "robot_reach",
    "kind": "package",
    "repo": "robot_reach",
-   "recorded": "d411805",
-   "live": "d411805",
+   "recorded": "9f64081",
+   "live": "9f64081",
    "state": "current",
-   "detail": "main is d411805"
+   "detail": "main is 9f64081"
   },
   {
    "id": "robot_collision",
@@ -75,55 +75,55 @@
    "id": "robot_thermal_performance",
    "kind": "package",
    "repo": "robot_thermal_performance",
-   "recorded": "5272c4f",
-   "live": "5272c4f",
+   "recorded": "a6328f1",
+   "live": "a6328f1",
    "state": "current",
-   "detail": "main is 5272c4f"
+   "detail": "main is a6328f1"
   },
   {
    "id": "robot_trajectories",
    "kind": "package",
    "repo": "robot_trajectories",
-   "recorded": "7d3aa2c",
-   "live": "7d3aa2c",
+   "recorded": "026d320",
+   "live": "026d320",
    "state": "current",
-   "detail": "main is 7d3aa2c"
+   "detail": "main is 026d320"
   },
   {
    "id": "robot_autonomy",
    "kind": "package",
    "repo": "robot_autonomy",
-   "recorded": "2503682",
-   "live": "2503682",
+   "recorded": "3a9b863",
+   "live": "3a9b863",
    "state": "current",
-   "detail": "main is 2503682"
+   "detail": "main is 3a9b863"
   },
   {
    "id": "robot_metrics",
    "kind": "package",
    "repo": "robot_metrics",
-   "recorded": "e68c923",
-   "live": "e68c923",
+   "recorded": "2bd7be0",
+   "live": "2bd7be0",
    "state": "current",
-   "detail": "main is e68c923"
+   "detail": "main is 2bd7be0"
   },
   {
    "id": "robot_activity",
    "kind": "package",
    "repo": "robot_activity",
-   "recorded": "396d5fd",
-   "live": "396d5fd",
+   "recorded": "48cc17b",
+   "live": "48cc17b",
    "state": "current",
-   "detail": "main is 396d5fd"
+   "detail": "main is 48cc17b"
   },
   {
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "2a7d48a",
-   "live": "2a7d48a",
+   "recorded": "3d99b73",
+   "live": "3d99b73",
    "state": "current",
-   "detail": "main is 2a7d48a"
+   "detail": "main is 3d99b73"
   },
   {
    "id": "pidtuna",
@@ -138,10 +138,10 @@
    "id": "traj_compare",
    "kind": "package",
    "repo": "trajectory_comparison_viewer",
-   "recorded": "45eb710",
-   "live": "45eb710",
+   "recorded": "b68cda1",
+   "live": "b68cda1",
    "state": "current",
-   "detail": "main is 45eb710"
+   "detail": "main is b68cda1"
   },
   {
    "id": "robot_msg_viz",
@@ -156,37 +156,37 @@
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "49c5545",
-   "live": "49c5545",
+   "recorded": "2b403b0",
+   "live": "2b403b0",
    "state": "current",
-   "detail": "main is 49c5545"
+   "detail": "main is 2b403b0"
   },
   {
    "id": "sim2real",
    "kind": "package",
    "repo": "sim2real",
-   "recorded": "38d4296",
-   "live": "38d4296",
+   "recorded": "54f1b2f",
+   "live": "54f1b2f",
    "state": "current",
-   "detail": "main is 38d4296"
+   "detail": "main is 54f1b2f"
   },
   {
    "id": "robot_diagnostics",
    "kind": "package",
    "repo": "robot_diagnostics",
-   "recorded": "7a85435",
-   "live": "7a85435",
+   "recorded": "ab262db",
+   "live": "ab262db",
    "state": "current",
-   "detail": "main is 7a85435"
+   "detail": "main is ab262db"
   },
   {
    "id": "like_keras",
    "kind": "package",
    "repo": "like_keras",
-   "recorded": "3249f11",
-   "live": "3249f11",
+   "recorded": "21eb8a8",
+   "live": "21eb8a8",
    "state": "current",
-   "detail": "main is 3249f11"
+   "detail": "main is 21eb8a8"
   },
   {
    "id": "data_recorder",
