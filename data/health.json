@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-11T12:08:55+00:00",
- "graph_generated": "2026-12-11T12:08:06+00:00",
+ "generated": "2026-12-12T03:21:03+00:00",
+ "graph_generated": "2026-12-12T03:20:24+00:00",
  "checks": [
   {
    "id": "tests",
@@ -49,11 +49,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 6c295f4",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48709869263",
+     "detail": "test.yml passed on main eea6c9c",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48922876682",
      "workflow": "test.yml",
-     "sha": "6c295f4",
-     "at": "2026-12-11T03:59:33Z"
+     "sha": "eea6c9c",
+     "at": "2026-12-12T03:03:40Z"
     },
     "conform": {
      "state": "pass",
@@ -69,7 +69,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 160 shared types; uses none of them",
+     "detail": "defines 162 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main cb58d64",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48711390016",
+     "detail": "test.yml passed on main 964c735",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48923442653",
      "workflow": "test.yml",
-     "sha": "cb58d64",
-     "at": "2026-12-11T04:11:43Z"
+     "sha": "964c735",
+     "at": "2026-12-12T03:09:31Z"
     },
     "conform": {
      "state": "pass",
@@ -124,41 +124,41 @@
       "robot-sdk.toml:55: declares robot_models.interfaces.adapters.HardwareInterfaceCamera consumes robot_msgs.control.HardwareInterface, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:56: declares robot_models.interfaces.adapters.HardwareInterfaceServo consumes robot_msgs.control.HardwareInterface, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:62: declares robot_models.interfaces.servo.Servo.read consumes robot_msgs.control.ServoState, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:95: declares robot_models.interfaces.camera.Camera.configure consumes robot_msgs.sensor.CameraConfig, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:89: declares robot_models.interfaces.adapters.HardwareInterfaceCamera consumes robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:95: declares robot_models.interfaces.camera.Camera.configure consumes robot_msgs.sensor.CameraSettings, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:101: declares robot_models.interfaces.camera.RgbdFrame.color consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:102: declares robot_models.interfaces.camera.RgbdFrame.depth consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:114: declares robot_models.interfaces.camera.RgbdFrame.header consumes robot_msgs.std.Header, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:115: declares robot_models.interfaces.camera.SpectralFrame.header consumes robot_msgs.std.Header, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:127: declares robot_models.interfaces.gripper.Gripper.command produces robot_msgs.control.GripperCommand, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:160: declares robot_models.interfaces.camera.Camera.configure produces robot_msgs.sensor.CameraConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:161: declares robot_models.interfaces.camera.Camera.settings produces robot_msgs.sensor.CameraConfig, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:152: declares robot_models.interfaces.adapters.HardwareInterfaceCamera.camera_info produces robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:153: declares robot_models.interfaces.camera.Camera.camera_info produces robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:154: declares robot_models.interfaces.ideal.IdealCamera.camera_info produces robot_msgs.sensor.CameraInfo, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:160: declares robot_models.interfaces.camera.Camera.configure produces robot_msgs.sensor.CameraSettings, but the code doesn't (no public signature of that name names the type)",
-      "robot-sdk.toml:161: declares robot_models.interfaces.camera.Camera.settings produces robot_msgs.sensor.CameraSettings, but the code doesn't (no public signature of that name names the type)",
       "robot-sdk.toml:167: declares robot_models.interfaces.encoder.Encoder.read produces robot_msgs.sensor.JointState, but the code doesn't (no public signature of that name names the type)",
-      "src/robot_models/interfaces/signatures.py:229: public API robot_models.interfaces.signatures.SteppedRigidJoint.__call__ consumes robot_msgs.control.JointCommand, which robot-sdk.toml doesn't declare",
+      "src/robot_models/actuators/servo/servo_model.py:100: public API robot_models.actuators.servo.servo_model.ServoModelFromParts.__call__ consumes robot_msgs.control.JointCommand, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/joint_model.py:167: public API robot_models.interfaces.joint_model.JointModelPart.command produces robot_msgs.control.JointCommand, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/joint_model.py:171: public API robot_models.interfaces.joint_model.JointModelPart.configure consumes robot_msgs.control.JointPhysics, which robot-sdk.toml doesn't declare",
+      "src/robot_models/actuators/servo/servo_model.py:57: public API robot_models.actuators.servo.servo_model.load_joint consumes robot_msgs.control.JointPhysics, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/joint_model.py:171: public API robot_models.interfaces.joint_model.JointModelPart.configure produces robot_msgs.control.JointPhysics, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/signatures.py:285: public API robot_models.interfaces.switch_model.SteppedSwitch.__call__ consumes robot_msgs.control.SwitchCommand, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/signatures.py:326: public API robot_models.interfaces.switch_model.SteppedSwitch.__call__ consumes robot_msgs.control.SwitchCommand, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/switch_model.py:37: public API robot_models.interfaces.switch_model.SwitchModelPart.command produces robot_msgs.control.SwitchCommand, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/signatures.py:279: public API robot_models.interfaces.switch_model.SteppedSwitch consumes robot_msgs.control.SwitchSettings, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/switch_model.py:41: public API robot_models.interfaces.switch_model.SwitchModelPart.configure produces robot_msgs.control.SwitchSettings, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/signatures.py:320: public API robot_models.interfaces.switch_model.SteppedSwitch consumes robot_msgs.control.SwitchConfig, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/switch_model.py:41: public API robot_models.interfaces.switch_model.SwitchModelPart.configure produces robot_msgs.control.SwitchConfig, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/switch_model.py:35: public API robot_models.interfaces.switch_model.SwitchModelPart.read consumes robot_msgs.control.SwitchState, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/signatures.py:285: public API robot_models.interfaces.switch_model.SteppedSwitch.__call__ produces robot_msgs.control.SwitchState, which robot-sdk.toml doesn't declare",
+      "src/robot_models/interfaces/signatures.py:326: public API robot_models.interfaces.switch_model.SteppedSwitch.__call__ produces robot_msgs.control.SwitchState, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/camera_model.py:111: public API robot_models.interfaces.camera_model.CameraModelBehindContract.command consumes robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/camera_model.py:53: public API robot_models.interfaces.camera_model.CameraModelPart.command produces robot_msgs.geometry.Pose, which robot-sdk.toml doesn't declare",
       "src/robot_models/interfaces/camera_model.py:51: public API robot_models.interfaces.camera_model.CameraModelPart.read consumes robot_msgs.sensor.RgbdFrame, which robot-sdk.toml doesn't declare",
-      "src/robot_models/interfaces/signatures.py:258: public API robot_models.interfaces.signatures.SteppedCamera.__call__ produces robot_msgs.sensor.RgbdFrame, which robot-sdk.toml doesn't declare"
+      "src/robot_models/interfaces/signatures.py:299: public API robot_models.interfaces.signatures.SteppedCamera.__call__ produces robot_msgs.sensor.RgbdFrame, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_models/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "fail",
-     "detail": "21 declared + verified · 87 found, not declared · 16 missing: robot_models.interfaces.gripper.Gripper.command (produces robot_msgs.control.GripperCommand) not found",
+     "detail": "21 declared + verified · 95 found, not declared · 16 missing: robot_models.interfaces.gripper.Gripper.command (produces robot_msgs.control.GripperCommand) not found",
      "verified": 21,
-     "found": 87,
+     "found": 95,
      "missing": 16,
      "where": "robot-sdk.toml:127"
     },
@@ -192,11 +192,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 928152d",
-     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/48749870865",
+     "detail": "test.yml failed on main bff6c6f",
+     "url": "https://github.com/zacharyyamaoka/robot_controllers/actions/runs/48845406287",
      "workflow": "test.yml",
-     "sha": "928152d",
-     "at": "2026-12-11T08:59:47Z"
+     "sha": "bff6c6f",
+     "at": "2026-12-11T18:16:09Z"
     },
     "conform": {
      "state": "pass",
@@ -366,11 +366,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main a6328f1",
-     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/48753697297",
+     "detail": "test.yml failed on main 7d79b5e",
+     "url": "https://github.com/zacharyyamaoka/robot_thermal_performance/actions/runs/48914996182",
      "workflow": "test.yml",
-     "sha": "a6328f1",
-     "at": "2026-12-11T09:23:56Z"
+     "sha": "7d79b5e",
+     "at": "2026-12-12T01:46:31Z"
     },
     "conform": {
      "state": "pass",
@@ -532,11 +532,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 2bd7be0",
-     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/48702626129",
+     "detail": "test.yml passed on main 8a4acd9",
+     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/48923145850",
      "workflow": "test.yml",
-     "sha": "2bd7be0",
-     "at": "2026-12-11T03:01:12Z"
+     "sha": "8a4acd9",
+     "at": "2026-12-12T03:06:23Z"
     },
     "conform": {
      "state": "pass",
@@ -572,7 +572,7 @@
     },
     "landing": {
      "state": "pass",
-     "detail": "https://zacharyyamaoka.github.io/robot_metrics/ answers 200 with a real page (robot_metrics); README links to it",
+     "detail": "https://zacharyyamaoka.github.io/robot_metrics/ answers 200 with a real page (robot-metrics); README links to it",
      "url": "https://zacharyyamaoka.github.io/robot_metrics/",
      "readme": true,
      "http": 200
@@ -952,12 +952,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main 54f1b2f",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48778105308",
+     "state": "fail",
+     "detail": "test.yml failed on main 1fb1998",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48924184914",
      "workflow": "test.yml",
-     "sha": "54f1b2f",
-     "at": "2026-12-11T11:59:11Z"
+     "sha": "1fb1998",
+     "at": "2026-12-12T03:17:01Z"
     },
     "conform": {
      "state": "warn",
@@ -1018,11 +1018,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main ab262db",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/48707158641",
+     "detail": "test.yml passed on main a8d2149",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/48923445238",
      "workflow": "test.yml",
-     "sha": "ab262db",
-     "at": "2026-12-11T03:37:18Z"
+     "sha": "a8d2149",
+     "at": "2026-12-12T03:09:32Z"
     },
     "conform": {
      "state": "pass",
@@ -1073,11 +1073,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main 21eb8a8",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48711709366",
+     "detail": "test.yml failed on main c7e0b2c",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48923320274",
      "workflow": "test.yml",
-     "sha": "21eb8a8",
-     "at": "2026-12-11T04:28:00Z"
+     "sha": "c7e0b2c",
+     "at": "2026-12-12T03:08:13Z"
     },
     "conform": {
      "state": "warn",
@@ -1118,6 +1118,68 @@
      "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
      "url": null,
      "readme": null
+    }
+   }
+  },
+  {
+   "id": "robot_components",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "pass",
+     "detail": "test.yml passed on main ded62a2",
+     "url": "https://github.com/zacharyyamaoka/robot_components/actions/runs/48924387852",
+     "workflow": "test.yml",
+     "sha": "ded62a2",
+     "at": "2026-12-12T03:19:07Z"
+    },
+    "conform": {
+     "state": "fail",
+     "detail": "1 failing: layer-rule",
+     "failures": [
+      "layer-rule (fail): robot_components (comms) depends on robot_diagnostics (checks)"
+     ],
+     "issues": 1
+    },
+    "lint": {
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:43: declares robot_components.camera.camera_finding consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
+     "failures": [
+      "robot-sdk.toml:43: declares robot_components.camera.camera_finding consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_components/robot.py:255: public API robot_components.robot.RobotComponent.diagnose_now produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare"
+     ],
+     "url": "https://github.com/zacharyyamaoka/robot_components/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "fail",
+     "detail": "23 declared + verified · 18 found, not declared · 1 missing: robot_components.camera.camera_finding (consumes robot_msgs.sensor.Image) not found",
+     "verified": 23,
+     "found": 18,
+     "missing": 1,
+     "where": "robot-sdk.toml:43"
+    },
+    "release": {
+     "state": "warn",
+     "detail": "pins ~=0.1.0; not on PyPI yet",
+     "pinned": "~=0.1.0",
+     "pypi_latest": null,
+     "satisfied": false,
+     "url": "https://pypi.org/project/robot-components/"
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_components"
+    },
+    "landing": {
+     "state": "pass",
+     "detail": "https://zacharyyamaoka.github.io/robot_components/ answers 200 with a real page (robot-components); README links to it",
+     "url": "https://zacharyyamaoka.github.io/robot_components/",
+     "readme": true,
+     "http": 200
     }
    }
   },
@@ -1230,7 +1292,7 @@
    }
   },
   {
-   "id": "robot_bt",
+   "id": "robot_behaviour_tree",
    "kind": "package",
    "category": "core",
    "pinned": true,
@@ -1267,7 +1329,7 @@
      "pinned": "~=0.1.0",
      "pypi_latest": null,
      "satisfied": false,
-     "url": "https://pypi.org/project/robot-bt/"
+     "url": "https://pypi.org/project/robot-behaviour-tree/"
     },
     "upstream": {
      "state": "fail",
@@ -1582,61 +1644,6 @@
      "detail": "no landing page: robot-sdk.toml has no [links] site = \"https://…\"",
      "url": null,
      "readme": null
-    }
-   }
-  },
-  {
-   "id": "robot_components",
-   "kind": "package",
-   "category": "core",
-   "pinned": true,
-   "state": "fail",
-   "checks": {
-    "tests": {
-     "state": "unknown",
-     "detail": "CI not readable: pinned, but the GitHub repo is not reachable (kept from the last good graph)"
-    },
-    "conform": {
-     "state": "fail",
-     "detail": "2 failing · 1 warning: ci-tests; layer-rule; ws-category",
-     "failures": [
-      "ws-category (fail): no ws.toml (or not valid TOML): category unknown, read as core",
-      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
-      "layer-rule (fail): robot_components (comms) depends on like_keras (comms)"
-     ],
-     "issues": 3
-    },
-    "lint": {
-     "state": "pass",
-     "detail": "robot-sdk.toml matches the code (from the last good graph)",
-     "failures": []
-    },
-    "types": {
-     "state": "pass",
-     "detail": "9 declared + verified · 9 found, not declared · 0 missing",
-     "verified": 9,
-     "found": 9,
-     "missing": 0
-    },
-    "release": {
-     "state": "warn",
-     "detail": "pins ~=0.1.0; not on PyPI yet",
-     "pinned": "~=0.1.0",
-     "pypi_latest": null,
-     "satisfied": false,
-     "url": "https://pypi.org/project/robot-components/"
-    },
-    "upstream": {
-     "state": "fail",
-     "detail": "pinned, but the GitHub repo is not reachable (kept from the last good graph)"
-    },
-    "landing": {
-     "state": "warn",
-     "detail": "https://robot-components.zacharyyamaoka.com/ is private: it redirects to a Cloudflare Access login (jolly-grass-83a6.cloudflareaccess.com); content not checked; README not read",
-     "url": "https://robot-components.zacharyyamaoka.com/",
-     "readme": null,
-     "http": 302,
-     "private": true
     }
    }
   },

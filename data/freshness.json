@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-freshness/1",
- "refreshed": "2026-12-11T12:09:00+00:00",
- "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48779334962",
- "checked": "2026-12-11T12:40:05+00:00",
- "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48783526644",
- "graph_generated": "2026-12-11T12:08:06+00:00",
+ "refreshed": "2026-12-12T03:21:07+00:00",
+ "refresh_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48924404309",
+ "checked": "2026-12-12T03:21:07+00:00",
+ "check_run": "https://github.com/zacharyyamaoka/robot_sdk/actions/runs/48924404309",
+ "graph_generated": "2026-12-12T03:20:24+00:00",
  "cadence": {
   "check_minutes": 2,
   "heartbeat_minutes": 30,
@@ -12,46 +12,46 @@
   "ceiling_minutes": 120
  },
  "summary": {
-  "current": 23,
+  "current": 24,
   "stale": 0,
-  "unreachable": 9
+  "unreachable": 8
  },
  "members": [
   {
    "id": "robot_sdk",
    "kind": "directory",
    "repo": "robot_sdk",
-   "recorded": "5073e34",
-   "live": "5073e34",
+   "recorded": "619a44b",
+   "live": "619a44b",
    "state": "current",
-   "detail": "main is 5073e34"
+   "detail": "main is 619a44b"
   },
   {
    "id": "robot_msgs",
    "kind": "package",
    "repo": "robot_msgs",
-   "recorded": "6c295f4",
-   "live": "6c295f4",
+   "recorded": "eea6c9c",
+   "live": "eea6c9c",
    "state": "current",
-   "detail": "main is 6c295f4"
+   "detail": "main is eea6c9c"
   },
   {
    "id": "robot_models",
    "kind": "package",
    "repo": "robot_models",
-   "recorded": "cb58d64",
-   "live": "cb58d64",
+   "recorded": "964c735",
+   "live": "964c735",
    "state": "current",
-   "detail": "main is cb58d64"
+   "detail": "main is 964c735"
   },
   {
    "id": "robot_controllers",
    "kind": "package",
    "repo": "robot_controllers",
-   "recorded": "928152d",
-   "live": "928152d",
+   "recorded": "bff6c6f",
+   "live": "bff6c6f",
    "state": "current",
-   "detail": "main is 928152d"
+   "detail": "main is bff6c6f"
   },
   {
    "id": "robot_reach",
@@ -75,10 +75,10 @@
    "id": "robot_thermal_performance",
    "kind": "package",
    "repo": "robot_thermal_performance",
-   "recorded": "a6328f1",
-   "live": "a6328f1",
+   "recorded": "7d79b5e",
+   "live": "7d79b5e",
    "state": "current",
-   "detail": "main is a6328f1"
+   "detail": "main is 7d79b5e"
   },
   {
    "id": "robot_trajectories",
@@ -102,10 +102,10 @@
    "id": "robot_metrics",
    "kind": "package",
    "repo": "robot_metrics",
-   "recorded": "2bd7be0",
-   "live": "2bd7be0",
+   "recorded": "8a4acd9",
+   "live": "8a4acd9",
    "state": "current",
-   "detail": "main is 2bd7be0"
+   "detail": "main is 8a4acd9"
   },
   {
    "id": "robot_activity",
@@ -120,10 +120,10 @@
    "id": "robot_skills",
    "kind": "package",
    "repo": "robot_skills",
-   "recorded": "3d99b73",
-   "live": "3d99b73",
+   "recorded": "68f70d6",
+   "live": "68f70d6",
    "state": "current",
-   "detail": "main is 3d99b73"
+   "detail": "main is 68f70d6"
   },
   {
    "id": "pidtuna",
@@ -147,46 +147,55 @@
    "id": "robot_msg_viz",
    "kind": "package",
    "repo": "robot_msg_viz",
-   "recorded": "83cc1f6",
-   "live": "83cc1f6",
+   "recorded": "4964cd2",
+   "live": "4964cd2",
    "state": "current",
-   "detail": "main is 83cc1f6"
+   "detail": "main is 4964cd2"
   },
   {
    "id": "robot_dashboards",
    "kind": "package",
    "repo": "robot_dashboards",
-   "recorded": "2b403b0",
-   "live": "2b403b0",
+   "recorded": "556d15f",
+   "live": "556d15f",
    "state": "current",
-   "detail": "main is 2b403b0"
+   "detail": "main is 556d15f"
   },
   {
    "id": "sim2real",
    "kind": "package",
    "repo": "sim2real",
-   "recorded": "54f1b2f",
-   "live": "54f1b2f",
+   "recorded": "1fb1998",
+   "live": "1fb1998",
    "state": "current",
-   "detail": "main is 54f1b2f"
+   "detail": "main is 1fb1998"
   },
   {
    "id": "robot_diagnostics",
    "kind": "package",
    "repo": "robot_diagnostics",
-   "recorded": "ab262db",
-   "live": "ab262db",
+   "recorded": "a8d2149",
+   "live": "a8d2149",
    "state": "current",
-   "detail": "main is ab262db"
+   "detail": "main is a8d2149"
   },
   {
    "id": "like_keras",
    "kind": "package",
    "repo": "like_keras",
-   "recorded": "21eb8a8",
-   "live": "21eb8a8",
+   "recorded": "c7e0b2c",
+   "live": "c7e0b2c",
    "state": "current",
-   "detail": "main is 21eb8a8"
+   "detail": "main is c7e0b2c"
+  },
+  {
+   "id": "robot_components",
+   "kind": "package",
+   "repo": "robot_components",
+   "recorded": "ded62a2",
+   "live": "ded62a2",
+   "state": "current",
+   "detail": "main is ded62a2"
   },
   {
    "id": "data_recorder",
@@ -207,13 +216,13 @@
    "detail": "main is aa2a233"
   },
   {
-   "id": "robot_bt",
+   "id": "robot_behaviour_tree",
    "kind": "package",
-   "repo": "robot_bt",
-   "recorded": "aed72af",
+   "repo": "robot_behaviour_tree",
+   "recorded": "faa07e1",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_bt is not public); showing the last snapshot @ aed72af"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_behaviour_tree is not public); showing the last snapshot @ faa07e1"
   },
   {
    "id": "robot_fleet",
@@ -228,19 +237,19 @@
    "id": "robot_probe",
    "kind": "package",
    "repo": "robot_probe",
-   "recorded": "b31dc8c",
+   "recorded": "fb24661",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_probe is not public); showing the last snapshot @ b31dc8c"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_probe is not public); showing the last snapshot @ fb24661"
   },
   {
    "id": "robot_joint_limits",
    "kind": "package",
    "repo": "robot_joint_limits",
-   "recorded": "901ac3c",
+   "recorded": "7450871",
    "live": null,
    "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_joint_limits is not public); showing the last snapshot @ 901ac3c"
+   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_joint_limits is not public); showing the last snapshot @ 7450871"
   },
   {
    "id": "robot_placement",
@@ -268,15 +277,6 @@
    "live": null,
    "state": "unreachable",
    "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_model_viz is not public); showing the last snapshot @ 08059a6"
-  },
-  {
-   "id": "robot_components",
-   "kind": "package",
-   "repo": "robot_components",
-   "recorded": "35152e4",
-   "live": null,
-   "state": "unreachable",
-   "detail": "can't refresh: private repo (github.com/zacharyyamaoka/robot_components is not public); showing the last snapshot @ 35152e4"
   },
   {
    "id": "cad2robot",
