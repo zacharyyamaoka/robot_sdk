@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-12T05:59:27+00:00",
- "graph_generated": "2026-12-12T05:58:32+00:00",
+ "generated": "2026-12-12T14:46:53+00:00",
+ "graph_generated": "2026-12-12T14:45:54+00:00",
  "checks": [
   {
    "id": "tests",
@@ -11,7 +11,7 @@
   {
    "id": "conform",
    "label": "Lint",
-   "what": "the repo follows robot-sdk's conformance rules: declaration, ws.toml category, GitHub remote, tests and CI, license, declared imports, the layer rule (python -m tools.sdk_graph check; the Linter page)"
+   "what": "the repo follows robot-sdk's conformance rules: declaration, ws.toml category, GitHub remote, tests and CI, license, declared imports, the layer rule, versioning (semver, changelog, tag) (python -m tools.sdk_graph check; the Linter page)"
   },
   {
    "id": "lint",
@@ -48,18 +48,21 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 8e31588",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48926897248",
+     "state": "pass",
+     "detail": "test.yml passed on main 8d73bed",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48978644340",
      "workflow": "test.yml",
-     "sha": "8e31588",
-     "at": "2026-12-12T03:45:26Z"
+     "sha": "8d73bed",
+     "at": "2026-12-12T13:15:33Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 1 warning: changelog; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.43.0 (local tags; check --online asks origin)"
+     ],
+     "issues": 2
     },
     "lint": {
      "state": "pass",
@@ -69,7 +72,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 162 shared types; uses none of them",
+     "detail": "defines 166 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -112,10 +115,14 @@
      "at": "2026-12-12T03:43:13Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; changelog-docs; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.13.0 (local tags; check --online asks origin)",
+      "changelog-docs (warn): mkdocs.yml's nav has no changelog page"
+     ],
+     "issues": 3
     },
     "lint": {
      "state": "fail",
@@ -199,10 +206,13 @@
      "at": "2026-12-11T18:16:09Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 1 warning: changelog; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.2.0 (local tags; check --online asks origin)"
+     ],
+     "issues": 2
     },
     "lint": {
      "state": "fail",
@@ -251,7 +261,7 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
@@ -262,10 +272,14 @@
      "at": "2026-12-11T03:01:53Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; changelog-docs; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)",
+      "changelog-docs (warn): mkdocs.yml's nav has no changelog page"
+     ],
+     "issues": 3
     },
     "lint": {
      "state": "pass",
@@ -373,10 +387,13 @@
      "at": "2026-12-12T01:46:31Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 1 warning: changelog; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
+     ],
+     "issues": 2
     },
     "lint": {
      "state": "pass",
@@ -417,7 +434,7 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
@@ -428,10 +445,13 @@
      "at": "2026-12-11T03:01:08Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 1 warning: changelog; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
+     ],
+     "issues": 2
     },
     "lint": {
      "state": "pass",
@@ -477,17 +497,19 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 3a9b863",
-     "url": "https://github.com/zacharyyamaoka/robot_autonomy/actions/runs/48702636115",
+     "detail": "test.yml passed on main b3b5f36",
+     "url": "https://github.com/zacharyyamaoka/robot_autonomy/actions/runs/48986613040",
      "workflow": "test.yml",
-     "sha": "3a9b863",
-     "at": "2026-12-11T03:01:17Z"
+     "sha": "b3b5f36",
+     "at": "2026-12-12T14:38:46Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "warn",
+     "detail": "1 warning: version-tagged",
+     "failures": [
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
+     ],
+     "issues": 1
     },
     "lint": {
      "state": "pass",
@@ -528,21 +550,25 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 8a4acd9",
-     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/48923145850",
+     "detail": "test.yml passed on main 8c71fe8",
+     "url": "https://github.com/zacharyyamaoka/robot_metrics/actions/runs/48979348447",
      "workflow": "test.yml",
-     "sha": "8a4acd9",
-     "at": "2026-12-12T03:06:23Z"
+     "sha": "8c71fe8",
+     "at": "2026-12-12T13:23:00Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; changelog-docs; version-tagged",
+     "failures": [
+      "changelog (fail): missing its start marker <!-- towncrier release notes start -->, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.5.0 (local tags; check --online asks origin)",
+      "changelog-docs (warn): mkdocs.yml's nav has no changelog page"
+     ],
+     "issues": 3
     },
     "lint": {
      "state": "pass",
@@ -552,9 +578,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "6 declared + verified · 5 found, not declared · 0 missing",
+     "detail": "6 declared + verified · 8 found, not declared · 0 missing",
      "verified": 6,
-     "found": 5,
+     "found": 8,
      "missing": 0
     },
     "release": {
@@ -588,11 +614,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 48cc17b",
-     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/48702630331",
+     "detail": "test.yml passed on main 08b2752",
+     "url": "https://github.com/zacharyyamaoka/robot_activity/actions/runs/48986584008",
      "workflow": "test.yml",
-     "sha": "48cc17b",
-     "at": "2026-12-11T03:01:14Z"
+     "sha": "08b2752",
+     "at": "2026-12-12T14:38:27Z"
     },
     "conform": {
      "state": "pass",
@@ -648,16 +674,18 @@
      "url": "https://github.com/zacharyyamaoka/robot_skills/actions"
     },
     "conform": {
-     "state": "warn",
-     "detail": "5 warnings: ci-tests; lazy-deps-declared; license",
+     "state": "fail",
+     "detail": "1 failing · 6 warnings: changelog; ci-tests; lazy-deps-declared; license; version-tagged",
      "failures": [
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
       "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_models, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares"
+      "lazy-deps-declared (warn): a function imports sim2real, which no dependency or extra declares",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 5
+     "issues": 7
     },
     "lint": {
      "state": "fail",
@@ -704,7 +732,7 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "none",
@@ -712,14 +740,16 @@
      "url": "https://github.com/zacharyyamaoka/pidtuna/actions"
     },
     "conform": {
-     "state": "warn",
-     "detail": "3 warnings: ci-tests; license; robot-msgs",
+     "state": "fail",
+     "detail": "1 failing · 4 warnings: changelog; ci-tests; license; robot-msgs; version-tagged",
      "failures": [
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
-      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
+      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 3
+     "issues": 5
     },
     "lint": {
      "state": "pass",
@@ -772,10 +802,13 @@
      "at": "2026-12-11T03:01:21Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 1 warning: changelog; version-tagged",
+     "failures": [
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
+     ],
+     "issues": 2
     },
     "lint": {
      "state": "pass",
@@ -817,7 +850,7 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "none",
@@ -825,12 +858,14 @@
      "url": "https://github.com/zacharyyamaoka/robot_msg_viz/actions"
     },
     "conform": {
-     "state": "warn",
-     "detail": "1 warning: ci-tests",
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; ci-tests; version-tagged",
      "failures": [
-      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 1
+     "issues": 3
     },
     "lint": {
      "state": "pass",
@@ -880,12 +915,14 @@
      "url": "https://github.com/zacharyyamaoka/robot_dashboards/actions"
     },
     "conform": {
-     "state": "warn",
-     "detail": "1 warning: ci-tests",
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; ci-tests; version-tagged",
      "failures": [
-      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 1
+     "issues": 3
     },
     "lint": {
      "state": "fail",
@@ -953,24 +990,26 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 7fd408f",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48938398461",
+     "detail": "test.yml passed on main 5c060ab",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48967819396",
      "workflow": "test.yml",
-     "sha": "7fd408f",
-     "at": "2026-12-12T05:50:58Z"
+     "sha": "5c060ab",
+     "at": "2026-12-12T11:17:59Z"
     },
     "conform": {
-     "state": "warn",
-     "detail": "6 warnings: lazy-deps-declared",
+     "state": "fail",
+     "detail": "1 failing · 7 warnings: changelog; lazy-deps-declared; version-tagged",
      "failures": [
       "lazy-deps-declared (warn): a function imports data_recorder, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports like_keras, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_controllers, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_diagnostics, which no dependency or extra declares",
       "lazy-deps-declared (warn): a function imports robot_reach, which no dependency or extra declares",
-      "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares"
+      "lazy-deps-declared (warn): a function imports robot_skills, which no dependency or extra declares",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 6
+     "issues": 8
     },
     "lint": {
      "state": "fail",
@@ -983,9 +1022,9 @@
     },
     "types": {
      "state": "pass",
-     "detail": "37 declared + verified · 177 found, not declared · 0 missing",
+     "detail": "37 declared + verified · 180 found, not declared · 0 missing",
      "verified": 37,
-     "found": 177,
+     "found": 180,
      "missing": 0
     },
     "release": {
@@ -1018,17 +1057,21 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main a8d2149",
-     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/48923445238",
+     "detail": "test.yml passed on main 92cccb1",
+     "url": "https://github.com/zacharyyamaoka/robot_diagnostics/actions/runs/48986635083",
      "workflow": "test.yml",
-     "sha": "a8d2149",
-     "at": "2026-12-12T03:09:32Z"
+     "sha": "92cccb1",
+     "at": "2026-12-12T14:39:00Z"
     },
     "conform": {
-     "state": "pass",
-     "detail": "follows every rule that applies to it",
-     "failures": [],
-     "issues": 0
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; changelog-docs; version-tagged",
+     "failures": [
+      "changelog (fail): missing its start marker <!-- towncrier release notes start -->, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.5.0 (local tags; check --online asks origin)",
+      "changelog-docs (warn): mkdocs.yml's nav has no changelog page"
+     ],
+     "issues": 3
     },
     "lint": {
      "state": "pass",
@@ -1072,20 +1115,21 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 356ccf6",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48932509357",
+     "state": "running",
+     "detail": "test.yml is running on main 9a4050b",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48987039964",
      "workflow": "test.yml",
-     "sha": "356ccf6",
-     "at": "2026-12-12T04:45:47Z"
+     "sha": "9a4050b",
+     "at": "2026-12-12T14:43:08Z"
     },
     "conform": {
-     "state": "warn",
-     "detail": "1 warning: robot-msgs",
+     "state": "fail",
+     "detail": "1 failing · 1 warning: changelog; robot-msgs",
      "failures": [
-      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs"
+      "robot-msgs (warn): pyproject.toml does not depend on robot-msgs",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
      ],
-     "issues": 1
+     "issues": 2
     },
     "lint": {
      "state": "pass",
@@ -1130,11 +1174,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main d84e75d",
-     "url": "https://github.com/zacharyyamaoka/robot_components/actions/runs/48929747321",
+     "detail": "test.yml passed on main a47e067",
+     "url": "https://github.com/zacharyyamaoka/robot_components/actions/runs/48986337740",
      "workflow": "test.yml",
-     "sha": "d84e75d",
-     "at": "2026-12-12T04:15:57Z"
+     "sha": "a47e067",
+     "at": "2026-12-12T14:35:52Z"
     },
     "conform": {
      "state": "fail",
@@ -1150,15 +1194,16 @@
      "failures": [
       "robot-sdk.toml:43: declares robot_components.camera.camera_finding consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
       "src/robot_components/ready.py:59: public API robot_components.ready.ReadySignal.forward produces robot_msgs.control.SwitchState, which robot-sdk.toml doesn't declare",
-      "src/robot_components/robot.py:259: public API robot_components.robot.RobotComponent.diagnose_now produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare"
+      "src/robot_components/robot.py:282: public API robot_components.robot.RobotComponent.set_activity consumes robot_msgs.std.Activity, which robot-sdk.toml doesn't declare",
+      "src/robot_components/robot.py:318: public API robot_components.robot.RobotComponent.diagnose_now produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_components/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "fail",
-     "detail": "23 declared + verified · 20 found, not declared · 1 missing: robot_components.camera.camera_finding (consumes robot_msgs.sensor.Image) not found",
+     "detail": "23 declared + verified · 34 found, not declared · 1 missing: robot_components.camera.camera_finding (consumes robot_msgs.sensor.Image) not found",
      "verified": 23,
-     "found": 20,
+     "found": 34,
      "missing": 1,
      "where": "robot-sdk.toml:43"
     },
@@ -1197,15 +1242,17 @@
      "url": "https://github.com/zacharyyamaoka/data_recorder/actions"
     },
     "conform": {
-     "state": "warn",
-     "detail": "4 warnings: ci-tests; lazy-deps-declared; license; pinned-core",
+     "state": "fail",
+     "detail": "1 failing · 5 warnings: changelog; ci-tests; lazy-deps-declared; license; pinned-core; version-tagged",
      "failures": [
       "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
       "license (warn): no LICENSE file",
       "lazy-deps-declared (warn): a function imports robot_dashboards, which no dependency or extra declares",
-      "pinned-core (warn): ws.toml says core, but robot-sdk does not pin it"
+      "pinned-core (warn): ws.toml says core, but robot-sdk does not pin it",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 4
+     "issues": 6
     },
     "lint": {
      "state": "fail",
@@ -1245,7 +1292,7 @@
    "kind": "package",
    "category": "dev",
    "pinned": false,
-   "state": "warn",
+   "state": "fail",
    "checks": {
     "tests": {
      "state": "none",
@@ -1253,12 +1300,14 @@
      "url": "https://github.com/zacharyyamaoka/gripper-collision-tuner/actions"
     },
     "conform": {
-     "state": "warn",
-     "detail": "1 warning: ci-tests",
+     "state": "fail",
+     "detail": "1 failing · 2 warnings: changelog; ci-tests; version-tagged",
      "failures": [
-      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)"
+      "ci-tests (warn): no .github/workflows/test.yml (the Tests column has nothing to read)",
+      "changelog (fail): missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder",
+      "version-tagged (warn): no git tag v0.1.0 (local tags; check --online asks origin)"
      ],
-     "issues": 1
+     "issues": 3
     },
     "lint": {
      "state": "pass",
@@ -1796,8 +1845,8 @@
  ],
  "summary": {
   "pass": 1,
-  "warn": 8,
-  "fail": 22,
+  "warn": 2,
+  "fail": 28,
   "unknown": 0
  }
 }

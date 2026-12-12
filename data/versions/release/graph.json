@@ -1,14 +1,17 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-12T03:21:05+00:00",
+ "generated": "2026-12-12T14:46:57+00:00",
  "sources": {
-  "robot_sdk": "619a44b",
+  "robot_sdk": "a11df79",
   "robot_msgs": "cc40339",
   "robot_models": "486ecc2",
   "robot_controllers": "0a8eaba",
+  "robot_collision": "28f5121",
   "robot_metrics": "2573912",
   "robot_activity": "7680692",
-  "robot_diagnostics": "50ee2b2"
+  "robot_diagnostics": "50ee2b2",
+  "like_keras": "caca613",
+  "robot_components": "3a73ad5"
  },
  "packages": [
   {
@@ -133,6 +136,44 @@
    "pinned": true
   },
   {
+   "id": "robot_collision",
+   "pypi": "robot-collision",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_collision",
+   "role": "library",
+   "layer": "leaf",
+   "one_line": "Allowed Collision Matrix for any robot, robots, or robot + scene",
+   "summary": "Computes the Allowed Collision Matrix (SRDF disable_collisions) for one robot, several robots, or a robot and its scene: a robot description, or your own pure FK function plus bodies, in; a robot_msgs AllowedCollisionMatrix out, proved equal to brute force. Closed linkages (five-bar, delta) work through the description's own expand(q). Viewed in viser with a floating matrix window.",
+   "use_when": "Which link pairs to collision-check, generating an SRDF, viewing a robot's collision pairs.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/robot_collision",
+    "pypi": "https://pypi.org/project/robot-collision/",
+    "site": "https://zacharyyamaoka.github.io/robot_collision/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [
+     "robot_msgs"
+    ],
+    "extras": {
+     "urdf": [],
+     "viz": [],
+     "test": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/robot_collision",
+     "evidence": "13 modules"
+    }
+   ],
+   "category": "core",
+   "pinned": true
+  },
+  {
    "id": "robot_metrics",
    "pypi": "robot-metrics",
    "repo_url": "https://github.com/zacharyyamaoka/robot_metrics",
@@ -242,6 +283,88 @@
    ],
    "category": "core",
    "pinned": true
+  },
+  {
+   "id": "like_keras",
+   "pypi": "like_keras",
+   "repo_url": "https://github.com/zacharyyamaoka/like_keras",
+   "role": "library",
+   "layer": "comms",
+   "one_line": "Components, ports and systems in Python or C++, over dora; robot_msgs on the wire",
+   "summary": "The communication API: components with ports, systems that wire them from outside, deployments in one process or across the network, over two backends (`inproc` threads and dora-rs 0.5). A component can also be C++, written against one header (`cpp/include/like_keras/lk.hpp`) and built with CMake's `lk_component()` into a `.so` that runs as a dora node or as a GIL-free real-time thread inside a Python process (`like_keras.native`). The frozen v0 contract is `docs/CONTRACT.md`.",
+   "use_when": "Connecting robot components, sensors and processes; dataflows; a C++ real-time controller that swaps in for a Python one in one line.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/like_keras",
+    "pypi": "https://pypi.org/project/like_keras/",
+    "docs": "https://github.com/zacharyyamaoka/like_keras/blob/main/docs/CONTRACT.md"
+   },
+   "version": "0.2.0",
+   "deps": {
+    "required": [],
+    "extras": {
+     "wire": [],
+     "dora": [],
+     "rerun": [],
+     "foxglove": [],
+     "test": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "pass",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/like_keras",
+     "evidence": "38 modules"
+    },
+    {
+     "id": "cpp",
+     "status": "partial",
+     "where": "cpp",
+     "evidence": "6 headers: abi, lk, msgs/control, msgs/sensor +2 more"
+    }
+   ],
+   "category": "core",
+   "pinned": true
+  },
+  {
+   "id": "robot_components",
+   "pypi": "robot-components",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_components",
+   "role": "library",
+   "layer": "comms",
+   "one_line": "The robotics domain's like_keras components: RobotComponent with the standard robot ports, PartComponent, servo/conveyor/switch/CAN bus/camera components",
+   "summary": "`RobotComponent(lk.Component)` is the base of every component of the robotic system, hardware or software, with one set of standard ports (in: `set_config`, `request`; out: `current_state`, `current_config`, `diagnostics`, `status`, `response`, `log`, `metrics`; `diagnostics` is its health, since like_keras declares no port of its own, A75). `PartComponent` holds a driver reached only through its `typing.Protocol`; `ServoComponent`, `ConveyorComponent`, `SwitchComponent`, `CanBusComponent`, `CameraComponent`, `RgbdCameraComponent` and `HyperspectralCameraComponent` are the part types. The driver protocols import only the standard library and robot_msgs, so a driver never imports like_keras.",
+   "use_when": "Putting a servo, conveyor, switch, CAN bus or camera driver (or a planner, controller or skill) on like_keras ports with the standard robot ports and diagnostics.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/robot_components",
+    "pypi": "https://pypi.org/project/robot-components/",
+    "site": "https://zacharyyamaoka.github.io/robot_components/"
+   },
+   "version": "1.1.0",
+   "deps": {
+    "required": [
+     "robot_msgs",
+     "like_keras",
+     "robot_diagnostics"
+    ],
+    "extras": {
+     "hardware": []
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "fail",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/robot_components",
+     "evidence": "22 modules"
+    }
+   ],
+   "category": "core",
+   "pinned": true
   }
  ],
  "types": [
@@ -326,6 +449,30 @@
    "docs_url": "https://robotmsgs.com/types/geometry/Wrench/"
   },
   {
+   "id": "robot_msgs.manipulation.AllowedCollisionMatrix",
+   "name": "AllowedCollisionMatrix",
+   "package": "robot_msgs",
+   "module": "robot_msgs.manipulation",
+   "what": "Pairwise allowed-contact matrix over named bodies (robot links and scene objects)",
+   "docs_url": "https://robotmsgs.com/types/manipulation/AllowedCollisionMatrix/"
+  },
+  {
+   "id": "robot_msgs.sensor.CameraInfo",
+   "name": "CameraInfo",
+   "package": "robot_msgs",
+   "module": "robot_msgs.sensor",
+   "what": "Image size, camera matrix `k`, distortion `d`, rectification `r`, projection `p`",
+   "docs_url": "https://robotmsgs.com/types/sensor/CameraInfo/"
+  },
+  {
+   "id": "robot_msgs.sensor.Image",
+   "name": "Image",
+   "package": "robot_msgs",
+   "module": "robot_msgs.sensor",
+   "what": "`data` is (H, W) or (H, W, C) in the dtype `encoding` names; the dtype is kept as is",
+   "docs_url": "https://robotmsgs.com/types/sensor/Image/"
+  },
+  {
    "id": "robot_msgs.sensor.JointState",
    "name": "JointState",
    "package": "robot_msgs",
@@ -334,12 +481,52 @@
    "docs_url": "https://robotmsgs.com/types/sensor/JointState/"
   },
   {
+   "id": "robot_msgs.shape.Mesh",
+   "name": "Mesh",
+   "package": "robot_msgs",
+   "module": "robot_msgs.shape",
+   "what": "`vertices` is ``(N, 3)`` float64 metres; `triangles` is ``(M, 3)`` int32 vertex indices (ROS's ``MeshTriangle.vertex_indices``), counter-clockwise seen from outside",
+   "docs_url": "https://robotmsgs.com/types/shape/Mesh/"
+  },
+  {
+   "id": "robot_msgs.shape.SolidPrimitive",
+   "name": "SolidPrimitive",
+   "package": "robot_msgs",
+   "module": "robot_msgs.shape",
+   "what": "`type` is one of the ROS constants below and `dimensions` follows ROS's index layout:",
+   "docs_url": "https://robotmsgs.com/types/shape/SolidPrimitive/"
+  },
+  {
+   "id": "robot_msgs.std.DiagnosticRecord",
+   "name": "DiagnosticRecord",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "One evaluation of one component's health, sent periodically",
+   "docs_url": "https://robotmsgs.com/types/std/DiagnosticRecord/"
+  },
+  {
    "id": "robot_msgs.std.Header",
    "name": "Header",
    "package": "robot_msgs",
    "module": "robot_msgs.std",
    "what": "`stamp` is seconds since the Unix epoch (or since sim start); `frame_id` names the frame",
    "docs_url": "https://robotmsgs.com/types/std/Header/"
+  },
+  {
+   "id": "robot_msgs.std.LogRecord",
+   "name": "LogRecord",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "One log line from a running component, as it crosses a process or lands in a recording",
+   "docs_url": "https://robotmsgs.com/types/std/LogRecord/"
+  },
+  {
+   "id": "robot_msgs.std.Metrics",
+   "name": "Metrics",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "`values[i]` (float64) is the metric `names[i]`, as `path` measured it at `header.stamp`",
+   "docs_url": "https://robotmsgs.com/types/std/Metrics/"
   },
   {
    "id": "robot_msgs.trajectory.JointTrajectory",
@@ -366,10 +553,82 @@
    "docs_url": "https://robotmsgs.com/types/trajectory/Trajectory/"
   },
   {
+   "id": "robot_msgs.control.CanBusConfig",
+   "name": "CanBusConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.CanBusStatus",
+   "name": "CanBusStatus",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.HardwareInterface",
+   "name": "HardwareInterface",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
    "id": "robot_msgs.control.JointTable",
    "name": "JointTable",
    "package": "robot_msgs",
    "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.ServoConfig",
+   "name": "ServoConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.SwitchCommand",
+   "name": "SwitchCommand",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.SwitchConfig",
+   "name": "SwitchConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.SwitchState",
+   "name": "SwitchState",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.sensor.CameraConfig",
+   "name": "CameraConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.sensor",
+   "what": "",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.sensor.RgbdFrame",
+   "name": "RgbdFrame",
+   "package": "robot_msgs",
+   "module": "robot_msgs.sensor",
    "what": "",
    "docs_url": null
   }
@@ -1406,6 +1665,36 @@
    "verified": true
   },
   {
+   "package": "robot_collision",
+   "type": "robot_msgs.manipulation.AllowedCollisionMatrix",
+   "kind": "produces",
+   "symbol": "robot_collision.analysis.CollisionAnalysis.acm",
+   "where": "src/robot_collision/analysis.py:136",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_collision",
+   "type": "robot_msgs.shape.Mesh",
+   "kind": "consumes",
+   "symbol": "robot_collision.geometry.coal_geometry",
+   "where": "src/robot_collision/geometry.py:21",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_collision",
+   "type": "robot_msgs.shape.SolidPrimitive",
+   "kind": "consumes",
+   "symbol": "robot_collision.geometry.coal_geometry",
+   "where": "src/robot_collision/geometry.py:21",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
    "package": "robot_metrics",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
@@ -1534,6 +1823,406 @@
    "public": false,
    "declared": false,
    "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.configure",
+   "where": "robot-sdk.toml:75",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.configure",
+   "where": "robot-sdk.toml:79",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusStatus",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.read",
+   "where": "robot-sdk.toml:71",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "consumes",
+   "symbol": "robot_components.hardware_interface.serve_hardware_interface",
+   "where": "robot-sdk.toml:93",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "produces",
+   "symbol": "robot_components.hardware_interface.attached_hardware_interface",
+   "where": "robot-sdk.toml:105",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "consumes",
+   "symbol": "robot_components.hardware_interface.AttachedBackend",
+   "where": "robot-sdk.toml:97",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "produces",
+   "symbol": "robot_components.hardware_interface.identity_table",
+   "where": "robot-sdk.toml:109",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "consumes",
+   "symbol": "robot_components.hardware_interface.AttachedBackend.write",
+   "where": "src/robot_components/hardware_interface.py:247",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ConveyorDriver.command",
+   "where": "src/robot_components/driver_protocols.py:102",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.command",
+   "where": "src/robot_components/driver_protocols.py:153",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.exchange",
+   "where": "src/robot_components/driver_protocols.py:151",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoDriver.command",
+   "where": "src/robot_components/driver_protocols.py:67",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoDriver.configure",
+   "where": "robot-sdk.toml:27",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoDriver.configure",
+   "where": "robot-sdk.toml:83",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.exchange",
+   "where": "src/robot_components/driver_protocols.py:151",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.read",
+   "where": "src/robot_components/driver_protocols.py:149",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoDriver.read",
+   "where": "src/robot_components/driver_protocols.py:65",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "produces",
+   "symbol": "robot_components.hardware_interface.AttachedBackend.read",
+   "where": "src/robot_components/hardware_interface.py:232",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.command",
+   "where": "robot-sdk.toml:63",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.configure",
+   "where": "robot-sdk.toml:59",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.configure",
+   "where": "robot-sdk.toml:67",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.read",
+   "where": "robot-sdk.toml:55",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.configure",
+   "where": "robot-sdk.toml:35",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.CameraDriver.configure",
+   "where": "robot-sdk.toml:87",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.camera_info",
+   "where": "src/robot_components/driver_protocols.py:84",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_components.camera.camera_finding",
+   "where": "robot-sdk.toml:43",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.read",
+   "where": "src/robot_components/driver_protocols.py:82",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ConveyorDriver.read",
+   "where": "src/robot_components/driver_protocols.py:100",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.RgbdFrame",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.read",
+   "where": "robot-sdk.toml:39",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "produces",
+   "symbol": "robot_components.robot.RobotComponent.diagnose_now",
+   "where": "src/robot_components/robot.py:307",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.hardware",
+   "where": "src/robot_components/hardware.py:159",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.hardware_interface",
+   "where": "src/robot_components/hardware_interface.py:74",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.ladder",
+   "where": "src/robot_components/ladder.py:41",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.lifecycle_bridge",
+   "where": "src/robot_components/lifecycle_bridge.py:47",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.ready",
+   "where": "src/robot_components/ready.py:32",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.reporting",
+   "where": "src/robot_components/reporting.py:25",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:311",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.servo_bus",
+   "where": "src/robot_components/servo_bus.py:276",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "imports",
+   "symbol": "robot_components.reporting",
+   "where": "src/robot_components/reporting.py:25",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "imports",
+   "symbol": "robot_components.reporting",
+   "where": "src/robot_components/reporting.py:84",
+   "public": false,
+   "declared": false,
+   "verified": true
   }
  ],
  "agents": [],
@@ -1638,6 +2327,54 @@
   }
  ],
  "boxes": [
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "Camera component (any CameraDriver, colour)",
+   "symbol": "robot_components.CameraComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:29",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "RGBD camera component (colour + a depth port)",
+   "symbol": "robot_components.RgbdCameraComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:29",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "Hyperspectral camera component (a spectral cube on current_state)",
+   "symbol": "robot_components.HyperspectralCameraComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:29",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "CAN bus component (any CanBusDriver on the standard ports, read-only: the adapter's CanBusStatus on current_state)",
+   "symbol": "robot_components.CanBusComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:30",
+   "verified": true
+  },
   {
    "package": "robot_controllers",
    "place": "mind.controllers",
@@ -1756,6 +2493,66 @@
    "implements": null,
    "note": null,
    "where": "src/robot_diagnostics/stock/jtc.py:170",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "interface",
+   "name": "Robot component (the standard robot ports, hardware or software)",
+   "symbol": "robot_components.RobotComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:58",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "interface",
+   "name": "Part component (a driver inside, reached only through its Protocol)",
+   "symbol": "robot_components.PartComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:55",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "actuators",
+   "name": "Servo component (any ServoDriver on the standard ports)",
+   "symbol": "robot_components.ServoComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:68",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "actuators",
+   "name": "Conveyor component (any ConveyorDriver on the standard ports, a belt speed on set_state)",
+   "symbol": "robot_components.ConveyorComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:31",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "actuators",
+   "name": "Switch component (any SwitchDriver on the standard ports: on/off on set_state, the last command re-sent as keep-alive)",
+   "symbol": "robot_components.SwitchComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:69",
    "verified": true
   }
  ],
@@ -1922,6 +2719,72 @@
    "what": "A package whose ws.toml says core is pinned in robot-sdk's pyproject.toml, and a pinned package says core.",
    "why": "Core is \"a stable sub-assembly other packages build on\" (ws.toml); robot-sdk is the set of them pinned to versions that work together. A core package missing from the pins is not installed by `pip install robot-sdk`; a pinned dev package is pinned before it is stable.",
    "fix": "Pin it in robot_sdk's pyproject.toml ([project].dependencies + [tool.uv.sources]), or change its category."
+  },
+  {
+   "id": "version-semver",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Has one static version",
+   "what": "pyproject.toml has a static `[project].version` of the form MAJOR.MINOR.PATCH (never `dynamic`).",
+   "why": "The versioning convention (versioning/1, 2026-12-12): pyproject's version is the one truth that dependents pin, the CHANGELOG's newest section names and the `v<version>` tag marks. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Set `version = \"X.Y.Z\"` under [project] (drop `dynamic = [\"version\"]`); `copier update` from package_template brings the rest of the convention (`tools/release.py`, `changes/`, CHANGELOG.md)."
+  },
+  {
+   "id": "changelog",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Keeps a changelog",
+   "what": "CHANGELOG.md at the repo root with the towncrier start marker, pyproject.toml's [tool.towncrier] directory = \"changes\", and a changes/ folder for pending fragments.",
+   "why": "Each change lands with a `changes/<slug>.<type>.md` fragment, and `tools/release.py` turns them into the next CHANGELOG section and the version bump (SemVer + Keep a Changelog, towncrier as pip and pytest use it), so a dependent can read what moved before it bumps a pin. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "`copier update` from package_template (adds CHANGELOG.md, changes/README.md, [tool.towncrier] and `tools/release.py`); an existing hand-written changelog keeps its sections below the start marker."
+  },
+  {
+   "id": "changelog-current",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Its changelog names its version",
+   "what": "CHANGELOG.md's newest `## X.Y.Z` section is pyproject.toml's version.",
+   "why": "A version with no changelog section was bumped by hand, around `tools/release.py`: the changelog then lies about what that version contains. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Release through `python tools/release.py` (it sets the version and writes the section from `changes/` together); a repo adopting the convention seeds `## <version> — <date>` / `- First versioned release; earlier history is in git.`"
+  },
+  {
+   "id": "version-tagged",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Its version is tagged",
+   "what": "A git tag `v<version>` exists for pyproject.toml's version (local tags; `check --online` also asks origin).",
+   "why": "Dependents pin our packages by tag ([tool.uv.sources] `tag = \"vX.Y.Z\"`), and `tools/release.py`'s API check diffs against `v<current>`: an untagged version can be neither pinned nor checked. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Release through `python tools/release.py --push` (it commits and tags `vX.Y.Z`), or tag the release commit: `git tag -a vX.Y.Z -m \"Release X.Y.Z\"` and push the tag."
+  },
+  {
+   "id": "changelog-docs",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Its docs show the changelog",
+   "what": "When the repo has mkdocs.yml, its nav lists a changelog page (docs/changelog.md including CHANGELOG.md).",
+   "why": "The docs site is where a reader of the package looks for what changed; the page includes the root file, so it is never a second copy to keep in sync. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "`copier update` from package_template adds docs/changelog.md (`--8<-- \"CHANGELOG.md\"`) and its nav entry \"Changelog\"."
+  },
+  {
+   "id": "pinned-sources",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Pins members by tag, not branch",
+   "what": "No [tool.uv.sources] entry for a robot-sdk member uses `branch =`.",
+   "why": "A `branch = \"main\"` source moves under the dependent on every lock: the declared range says one thing and the code another. Pin `tag = \"vX.Y.Z\"` (or `rev = \"<sha>\"` until a tag exists); uv.lock records the sha. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Replace `branch = \"main\"` with `tag = \"vX.Y.Z\"` of a released version (see the member's CHANGELOG.md; it releases with `tools/release.py`) and declare a range in [project].dependencies, e.g. `robot-components>=0.2,<0.3`."
   },
   {
    "id": "agent-format",

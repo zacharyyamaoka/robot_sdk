@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-10T22:45:08+00:00",
- "graph_generated": "2026-12-10T22:45:06+00:00",
+ "generated": "2026-12-12T14:46:59+00:00",
+ "graph_generated": "2026-12-12T14:46:57+00:00",
  "checks": [
   {
    "id": "tests",
@@ -53,7 +53,7 @@
     },
     "types": {
      "state": "none",
-     "detail": "defines 16 shared types; uses none of them",
+     "detail": "defines 33 shared types; uses none of them",
      "verified": 0,
      "found": 0,
      "missing": 0
@@ -156,6 +156,45 @@
      "state": "pass",
      "detail": "public on GitHub",
      "url": "https://github.com/zacharyyamaoka/robot_controllers"
+    }
+   }
+  },
+  {
+   "id": "robot_collision",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "warn",
+   "checks": {
+    "tests": {
+     "state": "none",
+     "detail": "the repo has no test workflow",
+     "url": "https://github.com/zacharyyamaoka/robot_collision/actions"
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/robot_collision/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "pass",
+     "detail": "3 declared + verified · 0 found, not declared · 0 missing",
+     "verified": 3,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "v0.1.0 is tagged; robot-collision is not on PyPI yet",
+     "tag": "v0.1.0",
+     "url": "https://pypi.org/project/robot-collision/",
+     "published": false
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_collision"
     }
    }
   },
@@ -282,12 +321,126 @@
      "url": "https://github.com/zacharyyamaoka/robot_diagnostics"
     }
    }
+  },
+  {
+   "id": "like_keras",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "fail",
+     "detail": "test.yml failed at v0.2.0 caca613",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48985875198",
+     "workflow": "test.yml",
+     "sha": "caca613",
+     "at": "2026-12-12T14:31:04Z"
+    },
+    "lint": {
+     "state": "pass",
+     "detail": "robot-sdk.toml matches the code",
+     "failures": [],
+     "url": "https://github.com/zacharyyamaoka/like_keras/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "none",
+     "detail": "no type uses",
+     "verified": 0,
+     "found": 0,
+     "missing": 0
+    },
+    "release": {
+     "state": "warn",
+     "detail": "v0.2.0 is tagged; like_keras is not on PyPI yet",
+     "tag": "v0.2.0",
+     "url": "https://pypi.org/project/like_keras/",
+     "published": false
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/like_keras"
+    }
+   }
+  },
+  {
+   "id": "robot_components",
+   "kind": "package",
+   "category": "core",
+   "pinned": true,
+   "state": "fail",
+   "checks": {
+    "tests": {
+     "state": "pass",
+     "detail": "test.yml passed at v1.1.0 3a73ad5",
+     "url": "https://github.com/zacharyyamaoka/robot_components/actions/runs/48984557385",
+     "workflow": "test.yml",
+     "sha": "3a73ad5",
+     "at": "2026-12-12T14:17:43Z"
+    },
+    "lint": {
+     "state": "fail",
+     "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:75: declares robot_components.driver_protocols.CanBusDriver.configure consumes robot_msgs.control.CanBusConfig, but the code doesn't (no public signature of that name names the type)",
+     "failures": [
+      "robot-sdk.toml:75: declares robot_components.driver_protocols.CanBusDriver.configure consumes robot_msgs.control.CanBusConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:71: declares robot_components.driver_protocols.CanBusDriver.read consumes robot_msgs.control.CanBusStatus, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:93: declares robot_components.hardware_interface.serve_hardware_interface consumes robot_msgs.control.HardwareInterface, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:97: declares robot_components.hardware_interface.AttachedBackend consumes robot_msgs.control.JointTable, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:27: declares robot_components.driver_protocols.ServoDriver.configure consumes robot_msgs.control.ServoConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:59: declares robot_components.driver_protocols.SwitchDriver.configure consumes robot_msgs.control.SwitchConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:55: declares robot_components.driver_protocols.SwitchDriver.read consumes robot_msgs.control.SwitchState, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:35: declares robot_components.driver_protocols.CameraDriver.configure consumes robot_msgs.sensor.CameraConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:43: declares robot_components.camera.camera_finding consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:39: declares robot_components.driver_protocols.CameraDriver.read consumes robot_msgs.sensor.RgbdFrame, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:79: declares robot_components.driver_protocols.CanBusDriver.configure produces robot_msgs.control.CanBusConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:105: declares robot_components.hardware_interface.attached_hardware_interface produces robot_msgs.control.HardwareInterface, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:109: declares robot_components.hardware_interface.identity_table produces robot_msgs.control.JointTable, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:83: declares robot_components.driver_protocols.ServoDriver.configure produces robot_msgs.control.ServoConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:63: declares robot_components.driver_protocols.SwitchDriver.command produces robot_msgs.control.SwitchCommand, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:67: declares robot_components.driver_protocols.SwitchDriver.configure produces robot_msgs.control.SwitchConfig, but the code doesn't (no public signature of that name names the type)",
+      "robot-sdk.toml:87: declares robot_components.driver_protocols.CameraDriver.configure produces robot_msgs.sensor.CameraConfig, but the code doesn't (no public signature of that name names the type)",
+      "src/robot_components/robot.py:307: public API robot_components.robot.RobotComponent.diagnose_now produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare",
+      "robot-sdk.toml: robot_msgs.control.CanBusConfig is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.CanBusStatus is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.HardwareInterface is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.JointTable is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.ServoConfig is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.SwitchCommand is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.SwitchConfig is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.control.SwitchState is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.sensor.CameraConfig is not a shared type (no public class at that path)",
+      "robot-sdk.toml: robot_msgs.sensor.RgbdFrame is not a shared type (no public class at that path)"
+     ],
+     "url": "https://github.com/zacharyyamaoka/robot_components/blob/main/robot-sdk.toml"
+    },
+    "types": {
+     "state": "fail",
+     "detail": "7 declared + verified · 16 found, not declared · 17 missing: robot_components.driver_protocols.CanBusDriver.configure (consumes robot_msgs.control.CanBusConfig) not found",
+     "verified": 7,
+     "found": 16,
+     "missing": 17,
+     "where": "robot-sdk.toml:75"
+    },
+    "release": {
+     "state": "warn",
+     "detail": "v1.1.0 is tagged; robot-components is not on PyPI yet",
+     "tag": "v1.1.0",
+     "url": "https://pypi.org/project/robot-components/",
+     "published": false
+    },
+    "upstream": {
+     "state": "pass",
+     "detail": "public on GitHub",
+     "url": "https://github.com/zacharyyamaoka/robot_components"
+    }
+   }
   }
  ],
  "summary": {
   "pass": 1,
-  "warn": 4,
-  "fail": 1,
+  "warn": 5,
+  "fail": 3,
   "unknown": 0
  }
 }

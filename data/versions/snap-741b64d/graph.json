@@ -1,38 +1,39 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-07T19:11:33+00:00",
+ "generated": "2026-12-12T05:58:32+00:00",
  "sources": {
-  "robot_sdk": "408d70c",
-  "robot_msgs": "5885907",
-  "robot_models": "ca1648c",
-  "robot_controllers": "5dcbbcd",
-  "robot_reach": "d411805",
+  "robot_sdk": "619a44b",
+  "robot_msgs": "8e31588",
+  "robot_models": "e1a0cae",
+  "robot_controllers": "bff6c6f",
+  "robot_reach": "9f64081",
   "robot_collision": "d6e6f13",
-  "robot_thermal_performance": "5891741",
-  "robot_trajectories": "880e099",
-  "robot_autonomy": "2503682",
-  "robot_metrics": "fb0179a",
-  "robot_activity": "396d5fd",
-  "robot_skills": "0f4c8ed",
-  "pidtuna": "da60f39",
-  "traj_compare": "45eb710",
-  "robot_msg_viz": "83cc1f6",
-  "robot_dashboards": "49c5545",
-  "sim2real": "b90c47e",
-  "robot_diagnostics": "0845c40",
-  "like_keras": "c0a75ad",
-  "data_recorder": "7e3e498",
-  "gripper-collision-tuner": "74d6d65",
+  "robot_thermal_performance": "7d79b5e",
+  "robot_trajectories": "026d320",
+  "robot_autonomy": "3a9b863",
+  "robot_metrics": "8a4acd9",
+  "robot_activity": "48cc17b",
+  "robot_skills": "855a873",
+  "pidtuna": "d359e8f",
+  "traj_compare": "b68cda1",
+  "robot_msg_viz": "4964cd2",
+  "robot_dashboards": "9f283ae",
+  "sim2real": "7fd408f",
+  "robot_diagnostics": "a8d2149",
+  "like_keras": "356ccf6",
+  "robot_components": "d84e75d",
+  "data_recorder": "1c2cee6",
+  "gripper-collision-tuner": "aa2a233",
   "robot_sdk_agent": "1d59dea",
   "trajectory_tracking_agent": "72bdbd4",
-  "robot_bt": "c3aebf2",
+  "robot_behaviour_tree": "faa07e1",
   "robot_fleet": "95a5d69",
-  "robot_probe": "2aa1f95",
-  "robot_joint_limits": "5efe0c2",
+  "robot_probe": "fb24661",
+  "robot_joint_limits": "7450871",
   "robot_placement": "cdc2c7d",
   "robot_ready_pose": "c602433",
   "robot_model_viz": "08059a6",
-  "cad2robot": "2fd2d4e"
+  "cad2robot": "a15d0d5"
  },
  "packages": [
   {
@@ -49,7 +50,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.24.0",
+   "version": "0.39.1",
    "deps": {
     "required": [],
     "extras": {
@@ -69,7 +70,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "189 modules"
+     "evidence": "207 modules"
     },
     {
      "id": "cpp",
@@ -97,27 +98,28 @@
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_models",
     "pypi": "https://pypi.org/project/robot-models-lib/",
-    "docs": "https://github.com/zacharyyamaoka/robot_models/tree/main/docs/peps",
+    "docs": "https://zacharyyamaoka.github.io/robot_models/",
     "issues": "https://github.com/zacharyyamaoka/robot_models/issues"
    },
-   "version": "0.4.0",
+   "version": "0.13.0",
    "deps": {
     "required": [
      "robot_msgs"
     ],
     "extras": {
      "contact": [],
+     "mujoco": [],
      "test": []
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/robot_models",
-     "evidence": "126 modules"
+     "evidence": "158 modules"
     }
    ],
    "category": "core",
@@ -142,7 +144,7 @@
     "site": "https://zacharyyamaoka.github.io/robot-controllers/",
     "docs": "https://github.com/zacharyyamaoka/robot_controllers/blob/main/docs/CONTRACT.md"
    },
-   "version": "0.1.0",
+   "version": "0.2.0",
    "deps": {
     "required": [
      "robot_msgs"
@@ -151,7 +153,9 @@
      "bench": [],
      "tracking": [],
      "site": [],
-     "test": []
+     "test": [
+      "robot_models"
+     ]
     }
    },
    "declaration": "robot-sdk.toml",
@@ -161,7 +165,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_controllers",
-     "evidence": "69 modules"
+     "evidence": "75 modules"
     },
     {
      "id": "cpp",
@@ -348,25 +352,14 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_trajectories",
-     "evidence": "103 modules"
+     "evidence": "104 modules"
     }
    ],
-   "category": "dev",
+   "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "fail",
-    "issues": [
-     {
-      "rule": "ws-category",
-      "severity": "fail",
-      "message": "no ws.toml (or not valid TOML): category unknown, read as dev"
-     },
-     {
-      "rule": "pinned-core",
-      "severity": "warn",
-      "message": "robot-sdk pins it, but its category is dev"
-     }
-    ]
+    "state": "pass",
+    "issues": []
    }
   },
   {
@@ -425,7 +418,7 @@
     "site": "https://zacharyyamaoka.github.io/robot_metrics/",
     "changelog": "https://github.com/zacharyyamaoka/robot_metrics/blob/main/CHANGELOG.md"
    },
-   "version": "0.1.0",
+   "version": "0.2.0",
    "deps": {
     "required": [
      "robot_msgs"
@@ -445,7 +438,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_metrics",
-     "evidence": "19 modules"
+     "evidence": "20 modules"
     }
    ],
    "category": "core",
@@ -534,7 +527,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "264 modules"
+     "evidence": "292 modules"
     }
    ],
    "category": "core",
@@ -551,6 +544,11 @@
       "rule": "license",
       "severity": "warn",
       "message": "no LICENSE file"
+     },
+     {
+      "rule": "lazy-deps-declared",
+      "severity": "warn",
+      "message": "a function imports robot_diagnostics, which no dependency or extra declares"
      },
      {
       "rule": "lazy-deps-declared",
@@ -755,7 +753,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "69 modules"
+     "evidence": "68 modules"
     }
    ],
    "category": "core",
@@ -808,13 +806,13 @@
     }
    },
    "declaration": "robot-sdk.toml",
-   "lint": "pass",
+   "lint": "fail",
    "languages": [
     {
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "160 modules"
+     "evidence": "194 modules"
     }
    ],
    "category": "core",
@@ -861,21 +859,25 @@
    "repo_url": "https://github.com/zacharyyamaoka/robot_diagnostics",
    "role": "library",
    "layer": "checks",
-   "one_line": "Diagnostics as pure functions: diagnose(config, data) -> Result",
-   "summary": "Robot Diagnostics (RobotDx). Diagnostics as checks: a diagnostic = a metric + a threshold, with a registry, records (ROS `DiagnosticStatus` shape), roll-ups and ~33 stock checks: tracking and stop error, ISO 9283, frequency response, fidelity, coverage, feedback, health, camera, events. JTC diagnostics (`stock.jtc`): one causal per-tick monitor over target, command and measured state (ros2 JTC tolerances, command sent, tick timing, torque residual, blocked / contact / collision, servo timeout and fault), the same numbers live and on a replay. Stdlib-only core; the stock maths (numpy, robot_metrics, sim2real) is the `stock` extra, imported lazily. The io-diagnostics app (dashboard, device tree) uses it.",
-   "use_when": "Is this robot, joint or sensor healthy? Pass/fail checks on runs, health dashboards, turning a metric into an alarm. A joint trajectory controller's per-tick diagnostics and collision detection.",
+   "one_line": "Diagnostics as pure functions: live (spec per robot_msgs type, observe every read, diagnose on publish) and offline (diagnose(config, data) -> Result)",
+   "summary": "Robot Diagnostics (RobotDx). Live, inside a part's component (PEP 0002): ServoDiagnostics / CameraDiagnostics / RgbdCameraDiagnostics / ImuDiagnostics / CanBusDiagnostics / ComputerDiagnostics specs (pure data: named tasks with Limits), observe(spec, dx_state, reading, now) on every read into a plain-data dx_state kept in the component State, diagnose(...) -> robot_msgs DiagnosticRecords on a 1 Hz tick, replay for recordings. Offline, diagnostics as checks: a diagnostic = a metric + a threshold, with a registry, records (ROS `DiagnosticStatus` shape), roll-ups and ~33 stock checks: tracking and stop error, ISO 9283, frequency response, fidelity, coverage, feedback, health, camera, events. JTC diagnostics (`stock.jtc`): one causal per-tick monitor over target, command and measured state (ros2 JTC tolerances, command sent, tick timing, torque residual, blocked / contact / collision, servo timeout and fault), the same numbers live and on a replay. One runtime dependency (robot_msgs); our modules are stdlib-only; the offline maths (numpy, robot_metrics, sim2real) is the `analysis` extra (`stock` kept as its alias), imported lazily. The io-diagnostics app (dashboard, device tree) uses it.",
+   "use_when": "A part's live health inside its component (servo, camera, RGBD, IMU, CAN bus, computer). Is this robot, joint or sensor healthy? Pass/fail checks on runs, health dashboards, turning a metric into an alarm. A joint trajectory controller's per-tick diagnostics and collision detection.",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_diagnostics",
     "pypi": "https://pypi.org/project/robot-diagnostics/"
    },
-   "version": "0.1.0",
+   "version": "0.3.0",
    "deps": {
-    "required": [],
+    "required": [
+     "robot_msgs",
+     "robot_metrics"
+    ],
     "extras": {
-     "stock": [
-      "robot_msgs",
-      "robot_metrics",
+     "analysis": [
       "sim2real"
+     ],
+     "stock": [
+      "robot_diagnostics"
      ],
      "test": []
     }
@@ -887,7 +889,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_diagnostics",
-     "evidence": "32 modules"
+     "evidence": "38 modules"
     }
    ],
    "category": "core",
@@ -915,12 +917,10 @@
    "deps": {
     "required": [],
     "extras": {
-     "robot": [
-      "robot_msgs"
-     ],
      "wire": [],
      "dora": [],
      "rerun": [],
+     "foxglove": [],
      "test": []
     }
    },
@@ -931,7 +931,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "28 modules"
+     "evidence": "31 modules"
     },
     {
      "id": "cpp",
@@ -946,9 +946,59 @@
     "state": "warn",
     "issues": [
      {
-      "rule": "lazy-deps-declared",
+      "rule": "robot-msgs",
       "severity": "warn",
-      "message": "a function imports robot_models, which no dependency or extra declares"
+      "message": "pyproject.toml does not depend on robot-msgs"
+     }
+    ]
+   }
+  },
+  {
+   "id": "robot_components",
+   "pypi": "robot-components",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_components",
+   "role": "library",
+   "layer": "comms",
+   "one_line": "The robotics domain's like_keras components: RobotComponent with the standard robot ports, PartComponent, servo/conveyor/switch/CAN bus/camera components",
+   "summary": "`RobotComponent(lk.Component)` is the base of every component of the robotic system, hardware or software, with one set of standard ports (in: `set_config`, `request`; out: `current_state`, `current_config`, `diagnostics`, `status`, `response`, `log`, `metrics`; `diagnostics` is its health, since like_keras declares no port of its own, A75). `PartComponent` holds a driver reached only through its `typing.Protocol`; `ServoComponent`, `ConveyorComponent`, `SwitchComponent`, `CanBusComponent`, `CameraComponent`, `RgbdCameraComponent` and `HyperspectralCameraComponent` are the part types. The driver protocols import only the standard library and robot_msgs, so a driver never imports like_keras.",
+   "use_when": "Putting a servo, conveyor, switch, CAN bus or camera driver (or a planner, controller or skill) on like_keras ports with the standard robot ports and diagnostics.",
+   "links": {
+    "github": "https://github.com/zacharyyamaoka/robot_components",
+    "pypi": "https://pypi.org/project/robot-components/",
+    "site": "https://zacharyyamaoka.github.io/robot_components/"
+   },
+   "version": "0.1.0",
+   "deps": {
+    "required": [
+     "robot_msgs",
+     "like_keras",
+     "robot_diagnostics"
+    ],
+    "extras": {
+     "hardware": [
+      "robot_models"
+     ]
+    }
+   },
+   "declaration": "robot-sdk.toml",
+   "lint": "fail",
+   "languages": [
+    {
+     "id": "python",
+     "status": "full",
+     "where": "src/robot_components",
+     "evidence": "17 modules"
+    }
+   ],
+   "category": "core",
+   "pinned": true,
+   "conformance": {
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "layer-rule",
+      "severity": "fail",
+      "message": "robot_components (comms) depends on robot_diagnostics (checks)"
      }
     ]
    }
@@ -972,7 +1022,12 @@
      "robot_msgs"
     ],
     "extras": {
-     "test": [],
+     "test": [
+      "robot_models"
+     ],
+     "pages": [
+      "robot_models"
+     ],
      "overlay": [],
      "foxglove": []
     }
@@ -984,7 +1039,7 @@
      "id": "python",
      "status": "full",
      "where": "src/data_recorder",
-     "evidence": "38 modules"
+     "evidence": "51 modules"
     }
    ],
    "category": "core",
@@ -1001,6 +1056,11 @@
       "rule": "license",
       "severity": "warn",
       "message": "no LICENSE file"
+     },
+     {
+      "rule": "lazy-deps-declared",
+      "severity": "warn",
+      "message": "a function imports robot_dashboards, which no dependency or extra declares"
      },
      {
       "rule": "pinned-core",
@@ -1055,17 +1115,17 @@
    }
   },
   {
-   "id": "robot_bt",
-   "pypi": "robot-bt",
-   "repo_url": "https://github.com/zacharyyamaoka/robot_bt",
+   "id": "robot_behaviour_tree",
+   "pypi": "robot-behaviour-tree",
+   "repo_url": "https://github.com/zacharyyamaoka/robot_behaviour_tree",
    "role": "library",
    "layer": "leaf",
    "one_line": "The behaviour-tree tool: load, tick, simulate, view and draw BT.CPP v4 trees from any tree folder",
-   "summary": "A stdlib behaviour-tree engine for BT.CPP v4 XML: it loads a tree folder (flat leaves/ + subtrees/, or layered skills/ tasks/ missions/ with leaves/ trees/ scenarios/ inside), ticks a tree to completion against a state (`BehaviorTree(...).run_until_done()`) or on a simulated clock against mocked leaves, writes a BT.CPP-style transition trace, and views (`view`/`serve`) and draws (`svg`) it. `robot_bt.session` loads a robot's last state, ticks a tree, runs your block and saves the state stamped. The robot's own trees (PreflightCheck, Bringup, the skill subtrees) live in robot_skills; robot_bt keeps a robot-agnostic bring-up fixture (leaves/, subtrees/) for its tests.",
-   "use_when": "Running, simulating, viewing or drawing a behaviour tree; writing a leaf adapter (function_leaf, skill_leaf); ticking a tree before a script (robot_bt.session). To find or add the robot's trees and leaves, go to robot_skills (skills/ tasks/ missions/).",
+   "summary": "A stdlib behaviour-tree engine for BT.CPP v4 XML: it loads a tree folder (flat leaves/ + subtrees/, or layered skills/ tasks/ missions/ with leaves/ trees/ scenarios/ inside), ticks a tree to completion against a state (`BehaviorTree(...).run_until_done()`) or on a simulated clock against mocked leaves, writes a BT.CPP-style transition trace, and views (`view`/`serve`) and draws (`svg`) it. `robot_behaviour_tree.session` loads a robot's last state, ticks a tree, runs your block and saves the state stamped. The robot's own trees (PreflightCheck, Bringup, the skill subtrees) live in robot_skills; robot_behaviour_tree keeps a robot-agnostic bring-up fixture (leaves/, subtrees/) for its tests.",
+   "use_when": "Running, simulating, viewing or drawing a behaviour tree; writing a leaf adapter (function_leaf, skill_leaf); ticking a tree before a script (robot_behaviour_tree.session). To find or add the robot's trees and leaves, go to robot_skills (skills/ tasks/ missions/).",
    "links": {
-    "github": "https://github.com/zacharyyamaoka/robot_bt",
-    "pypi": "https://pypi.org/project/robot-bt/"
+    "github": "https://github.com/zacharyyamaoka/robot_behaviour_tree",
+    "pypi": "https://pypi.org/project/robot-behaviour-tree/"
    },
    "version": "0.1.0",
    "deps": {
@@ -1077,7 +1137,8 @@
      "groot2": [],
      "lk": [
       "like_keras"
-     ]
+     ],
+     "foxglove": []
     }
    },
    "declaration": "robot-sdk.toml",
@@ -1086,14 +1147,14 @@
     {
      "id": "python",
      "status": "full",
-     "where": "src/robot_bt",
-     "evidence": "72 modules"
+     "where": "src/robot_behaviour_tree",
+     "evidence": "83 modules"
     },
     {
      "id": "cpp",
      "status": "partial",
      "where": "cpp",
-     "evidence": "5 headers: robot_bt_cpp/capi, robot_bt_cpp/clock_timeout, robot_bt_cpp/nav2_nodes, robot_bt_cpp/runner +1 more"
+     "evidence": "6 headers: robot_bt_cpp/capi, robot_bt_cpp/clock_timeout, robot_bt_cpp/host_leaf, robot_bt_cpp/nav2_nodes +2 more"
     }
    ],
    "category": "core",
@@ -1247,7 +1308,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_joint_limits",
-     "evidence": "11 modules"
+     "evidence": "12 modules"
     }
    ],
    "category": "core",
@@ -1479,10 +1540,10 @@
    "docs_url": "https://robotmsgs.com/types/behavior/BTState/"
   },
   {
-   "id": "robot_msgs.behavior.bt_state.FrozenDict",
+   "id": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "name": "FrozenDict",
    "package": "robot_msgs",
-   "module": "robot_msgs.behavior.bt_state",
+   "module": "robot_msgs.behavior.bt_blackboard",
    "what": "A read-only dict for mapping-valued fields (`channels`)",
    "docs_url": null
   },
@@ -1589,6 +1650,22 @@
    "module": "robot_msgs.control",
    "what": "A deployment's backend cannot be opened here (no hardware, no driver, refused on purpose)",
    "docs_url": null
+  },
+  {
+   "id": "robot_msgs.control.CanBusConfig",
+   "name": "CanBusConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "The configuration in effect on one bus from `header.stamp` on",
+   "docs_url": "https://robotmsgs.com/types/control/CanBusConfig/"
+  },
+  {
+   "id": "robot_msgs.control.CanBusStatus",
+   "name": "CanBusStatus",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "One CAN bus as its adapter sees it at `header.stamp` (`header.frame_id` the part's name, or empty)",
+   "docs_url": "https://robotmsgs.com/types/control/CanBusStatus/"
   },
   {
    "id": "robot_msgs.control.Capture",
@@ -1791,6 +1868,14 @@
    "docs_url": "https://robotmsgs.com/types/control/JointCommandStep/"
   },
   {
+   "id": "robot_msgs.control.JointPhysics",
+   "name": "JointPhysics",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "One joint model's physical parameters from `header.stamp` on, `header.frame_id` the joint (or empty)",
+   "docs_url": "https://robotmsgs.com/types/control/JointPhysics/"
+  },
+  {
    "id": "robot_msgs.control.JointTable",
    "name": "JointTable",
    "package": "robot_msgs",
@@ -1847,6 +1932,14 @@
    "docs_url": "https://robotmsgs.com/types/control/ServoCommand/"
   },
   {
+   "id": "robot_msgs.control.ServoConfig",
+   "name": "ServoConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "The configuration in effect on one servo from `header.stamp` on, `header.frame_id` the joint (or empty)",
+   "docs_url": "https://robotmsgs.com/types/control/ServoConfig/"
+  },
+  {
    "id": "robot_msgs.control.ServoState",
    "name": "ServoState",
    "package": "robot_msgs",
@@ -1885,6 +1978,30 @@
    "module": "robot_msgs.control",
    "what": "Done when `joint`'s setpoint leads it by more than `lead` (in the direction of motion) while it moves slower than `speed`, for `dwell` seconds: something stopped it",
    "docs_url": "https://robotmsgs.com/types/control/Stall/"
+  },
+  {
+   "id": "robot_msgs.control.SwitchCommand",
+   "name": "SwitchCommand",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Switch the one switch named `name` on (`on=True`) or off",
+   "docs_url": "https://robotmsgs.com/types/control/SwitchCommand/"
+  },
+  {
+   "id": "robot_msgs.control.SwitchConfig",
+   "name": "SwitchConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "The configuration in effect on one switch from `header.stamp` on, `header.frame_id` the switch (or empty)",
+   "docs_url": "https://robotmsgs.com/types/control/SwitchConfig/"
+  },
+  {
+   "id": "robot_msgs.control.SwitchState",
+   "name": "SwitchState",
+   "package": "robot_msgs",
+   "module": "robot_msgs.control",
+   "what": "Whether the one switch named `name` is on, as the device reads it back (never what was last asked)",
+   "docs_url": "https://robotmsgs.com/types/control/SwitchState/"
   },
   {
    "id": "robot_msgs.control.WaitFor",
@@ -2135,6 +2252,14 @@
    "docs_url": "https://robotmsgs.com/types/geometry/Wrench/"
   },
   {
+   "id": "robot_msgs.interaction.CommandRequest",
+   "name": "CommandRequest",
+   "package": "robot_msgs",
+   "module": "robot_msgs.interaction",
+   "what": "A command a front-end already parsed: `verb` (a skill name) and its numeric `args`",
+   "docs_url": "https://robotmsgs.com/types/interaction/CommandRequest/"
+  },
+  {
    "id": "robot_msgs.interaction.UserResponse",
    "name": "UserResponse",
    "package": "robot_msgs",
@@ -2263,20 +2388,20 @@
    "docs_url": "https://robotmsgs.com/types/robot/RobotState/"
   },
   {
+   "id": "robot_msgs.sensor.CameraConfig",
+   "name": "CameraConfig",
+   "package": "robot_msgs",
+   "module": "robot_msgs.sensor",
+   "what": "The configuration in effect for the frames stamped from `header.stamp` on, `header.frame_id` the camera",
+   "docs_url": "https://robotmsgs.com/types/sensor/CameraConfig/"
+  },
+  {
    "id": "robot_msgs.sensor.CameraInfo",
    "name": "CameraInfo",
    "package": "robot_msgs",
    "module": "robot_msgs.sensor",
    "what": "Image size, camera matrix `k`, distortion `d`, rectification `r`, projection `p`",
    "docs_url": "https://robotmsgs.com/types/sensor/CameraInfo/"
-  },
-  {
-   "id": "robot_msgs.sensor.CameraSettings",
-   "name": "CameraSettings",
-   "package": "robot_msgs",
-   "module": "robot_msgs.sensor",
-   "what": "Settings in effect for the frames stamped from `header.stamp` on, `header.frame_id` the camera",
-   "docs_url": "https://robotmsgs.com/types/sensor/CameraSettings/"
   },
   {
    "id": "robot_msgs.sensor.Image",
@@ -2309,6 +2434,14 @@
    "module": "robot_msgs.sensor",
    "what": "`points` is (N, 3) float32 in `header.frame_id`; each channel has leading dimension N",
    "docs_url": "https://robotmsgs.com/types/sensor/PointCloud/"
+  },
+  {
+   "id": "robot_msgs.sensor.RgbdFrame",
+   "name": "RgbdFrame",
+   "package": "robot_msgs",
+   "module": "robot_msgs.sensor",
+   "what": "A colour image and the depth image registered to it, taken together",
+   "docs_url": "https://robotmsgs.com/types/sensor/RgbdFrame/"
   },
   {
    "id": "robot_msgs.shape.Mesh",
@@ -2663,6 +2796,22 @@
    "docs_url": "https://robotmsgs.com/types/vision/Sighting/"
   },
   {
+   "id": "robot_msgs.behavior.BTBlackboard",
+   "name": "BTBlackboard",
+   "package": "robot_msgs",
+   "module": "robot_msgs.behavior",
+   "what": "The root blackboard after a tick: key → the value's JSON text (`values()` reads them back)",
+   "docs_url": "https://robotmsgs.com/types/behavior/BTBlackboard/"
+  },
+  {
+   "id": "robot_msgs.behavior.BTStatusChange",
+   "name": "BTStatusChange",
+   "package": "robot_msgs",
+   "module": "robot_msgs.behavior",
+   "what": "One status transition of one node, on the tree's own clock (``header.stamp``, s, sim or wall)",
+   "docs_url": "https://robotmsgs.com/types/behavior/BTStatusChange/"
+  },
+  {
    "id": "robot_msgs.robot.RobotCopy",
    "name": "RobotCopy",
    "package": "robot_msgs",
@@ -2924,7 +3073,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results._result",
    "where": "src/robot_models/results/_result.py:8",
@@ -2934,7 +3083,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.as_built",
    "where": "src/robot_models/results/as_built.py:5",
@@ -2944,7 +3093,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.hover_result",
    "where": "src/robot_models/results/hover_result.py:5",
@@ -2954,7 +3103,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.joint_limits_report",
    "where": "src/robot_models/results/joint_limits_report.py:5",
@@ -2964,7 +3113,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.kinematic_calibration",
    "where": "src/robot_models/results/kinematic_calibration.py:5",
@@ -2974,7 +3123,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.mass_parameters",
    "where": "src/robot_models/results/mass_parameters.py:5",
@@ -2984,7 +3133,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.ready_result",
    "where": "src/robot_models/results/ready_result.py:5",
@@ -2994,7 +3143,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.tracking_report",
    "where": "src/robot_models/results/tracking_report.py:5",
@@ -3004,7 +3153,7 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "robot_models.results.turn_resolution",
    "where": "src/robot_models/results/turn_resolution.py:5",
@@ -3017,29 +3166,89 @@
    "type": "robot_msgs.control.GripperCommand",
    "kind": "produces",
    "symbol": "robot_models.interfaces.gripper.Gripper.command",
-   "where": "src/robot_models/interfaces/gripper.py:42",
+   "where": "robot-sdk.toml:127",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
    "type": "robot_msgs.control.HardwareInterface",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceCamera",
-   "where": "src/robot_models/interfaces/adapters.py:161",
+   "where": "robot-sdk.toml:55",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
    "type": "robot_msgs.control.HardwareInterface",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceServo",
-   "where": "src/robot_models/interfaces/adapters.py:114",
+   "where": "robot-sdk.toml:56",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "consumes",
+   "symbol": "robot_models.actuators.servo.servo_model.ServoModelFromParts.__call__",
+   "where": "src/robot_models/actuators/servo/servo_model.py:100",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.SteppedRigidJoint.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:270",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.joint_model",
+   "where": "src/robot_models/interfaces/signatures.py:75",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.servo_model",
+   "where": "src/robot_models/interfaces/signatures.py:116",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.joint_model.JointModelPart.command",
+   "where": "src/robot_models/interfaces/joint_model.py:167",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointCommand",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.signatures.ServoModel.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:130",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3064,6 +3273,76 @@
   },
   {
    "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "consumes",
+   "symbol": "robot_models.actuators.servo.servo_model.load_joint",
+   "where": "src/robot_models/actuators/servo/servo_model.py:57",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "consumes",
+   "symbol": "robot_models.actuators.servo.servo_model.servo_model_from_parts",
+   "where": "src/robot_models/actuators/servo/servo_model.py:144",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.joint_model.JointModelPart.configure",
+   "where": "src/robot_models/interfaces/joint_model.py:171",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.joint_model.JointModelPart.settings",
+   "where": "src/robot_models/interfaces/joint_model.py:169",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.SteppedRigidJoint",
+   "where": "src/robot_models/interfaces/signatures.py:263",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.joint_model",
+   "where": "src/robot_models/interfaces/signatures.py:75",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.JointPhysics",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.joint_model.JointModelPart.configure",
+   "where": "src/robot_models/interfaces/joint_model.py:171",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.backlash_transmission.BacklashTransmission.write",
@@ -3084,33 +3363,13 @@
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.control.ServoCommand",
-   "kind": "produces",
-   "symbol": "robot_models.interfaces.conveyor.Conveyor.command",
-   "where": "src/robot_models/interfaces/conveyor.py:44",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_models",
-   "type": "robot_msgs.control.ServoCommand",
-   "kind": "produces",
-   "symbol": "robot_models.interfaces.servo.Servo.command",
-   "where": "src/robot_models/interfaces/servo.py:46",
-   "public": true,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "robot_models",
    "type": "robot_msgs.control.ServoState",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.servo.Servo.read",
-   "where": "src/robot_models/interfaces/servo.py:44",
+   "where": "robot-sdk.toml:62",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
@@ -3120,6 +3379,186 @@
    "where": "src/robot_models/interfaces/backlash_transmission.py:103",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchCommand",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.switch_model.SteppedSwitch.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:326",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchCommand",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.switch_model.SwitchModelPart.command",
+   "where": "src/robot_models/interfaces/switch_model.py:37",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.switch_model.SteppedSwitch",
+   "where": "src/robot_models/interfaces/signatures.py:320",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.switch_model.SwitchModelPart.configure",
+   "where": "src/robot_models/interfaces/switch_model.py:41",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.switch_model.SwitchModelPart.settings",
+   "where": "src/robot_models/interfaces/switch_model.py:39",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.switch_model.SwitchModelPart.configure",
+   "where": "src/robot_models/interfaces/switch_model.py:41",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchState",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.switch_model.SwitchModelPart.read",
+   "where": "src/robot_models/interfaces/switch_model.py:35",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.control.SwitchState",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.switch_model.SteppedSwitch.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:326",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelBehindContract.command",
+   "where": "src/robot_models/interfaces/camera_model.py:111",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.SteppedCamera.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:299",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.camera_model",
+   "where": "src/robot_models/interfaces/signatures.py:82",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.mujoco_world.MujocoScene.look",
+   "where": "src/robot_models/mujoco_world.py:483",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.sensors.camera_model.IdealScene.look",
+   "where": "src/robot_models/sensors/camera_model.py:255",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.sensors.camera_model.PinholeCameraModel.render",
+   "where": "src/robot_models/sensors/camera_model.py:219",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "consumes",
+   "symbol": "robot_models.sensors.camera_model.Scene.look",
+   "where": "src/robot_models/sensors/camera_model.py:103",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelPart.command",
+   "where": "src/robot_models/interfaces/camera_model.py:53",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "produces",
+   "symbol": "robot_models.mujoco_world.MujocoScene.camera_pose",
+   "where": "src/robot_models/mujoco_world.py:475",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.geometry.Pose",
+   "kind": "produces",
+   "symbol": "robot_models.sensors.camera_model.IdealScene.camera_pose",
+   "where": "src/robot_models/sensors/camera_model.py:251",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3204,12 +3643,152 @@
   },
   {
    "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.camera.Camera.configure",
+   "where": "robot-sdk.toml:95",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelBehindContract.command",
+   "where": "src/robot_models/interfaces/camera_model.py:111",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.SteppedCamera.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:299",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.camera_model",
+   "where": "src/robot_models/interfaces/signatures.py:82",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.sensors.camera_model.PinholeCameraModel.render",
+   "where": "src/robot_models/sensors/camera_model.py:219",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_models.sensors.camera_model.PinholeCameraModel.response",
+   "where": "src/robot_models/sensors/camera_model.py:194",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.camera.Camera.configure",
+   "where": "robot-sdk.toml:160",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.camera.Camera.settings",
+   "where": "robot-sdk.toml:161",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelPart.command",
+   "where": "src/robot_models/interfaces/camera_model.py:53",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceCamera",
-   "where": "src/robot_models/interfaces/adapters.py:161",
+   "where": "robot-sdk.toml:89",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelPart.configure",
+   "where": "src/robot_models/interfaces/camera_model.py:57",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelPart.settings",
+   "where": "src/robot_models/interfaces/camera_model.py:55",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.SteppedCamera",
+   "where": "src/robot_models/interfaces/signatures.py:292",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.signatures.camera_model",
+   "where": "src/robot_models/interfaces/signatures.py:82",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_models.sensors.camera_model.PinholeCameraModel.from_camera_info",
+   "where": "src/robot_models/sensors/camera_model.py:134",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3217,19 +3796,29 @@
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "produces",
    "symbol": "robot_models.interfaces.adapters.HardwareInterfaceCamera.camera_info",
-   "where": "src/robot_models/interfaces/adapters.py:178",
+   "where": "robot-sdk.toml:152",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "produces",
    "symbol": "robot_models.interfaces.camera.Camera.camera_info",
-   "where": "src/robot_models/interfaces/camera.py:88",
+   "where": "robot-sdk.toml:153",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelPart.configure",
+   "where": "src/robot_models/interfaces/camera_model.py:57",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3237,39 +3826,19 @@
    "type": "robot_msgs.sensor.CameraInfo",
    "kind": "produces",
    "symbol": "robot_models.interfaces.ideal.IdealCamera.camera_info",
-   "where": "src/robot_models/interfaces/ideal.py:140",
+   "where": "robot-sdk.toml:154",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
-   "type": "robot_msgs.sensor.CameraSettings",
-   "kind": "consumes",
-   "symbol": "robot_models.interfaces.camera.Camera.configure",
-   "where": "src/robot_models/interfaces/camera.py:92",
-   "public": true,
-   "declared": true,
-   "verified": true
-  },
-  {
-   "package": "robot_models",
-   "type": "robot_msgs.sensor.CameraSettings",
+   "type": "robot_msgs.sensor.CameraInfo",
    "kind": "produces",
-   "symbol": "robot_models.interfaces.camera.Camera.configure",
-   "where": "src/robot_models/interfaces/camera.py:92",
+   "symbol": "robot_models.sensors.camera_model.PinholeCameraModel.camera_info",
+   "where": "src/robot_models/sensors/camera_model.py:154",
    "public": true,
-   "declared": true,
-   "verified": true
-  },
-  {
-   "package": "robot_models",
-   "type": "robot_msgs.sensor.CameraSettings",
-   "kind": "produces",
-   "symbol": "robot_models.interfaces.camera.Camera.settings",
-   "where": "src/robot_models/interfaces/camera.py:90",
-   "public": true,
-   "declared": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3277,19 +3846,39 @@
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.camera.RgbdFrame.color",
-   "where": "src/robot_models/interfaces/camera.py:37",
+   "where": "robot-sdk.toml:101",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
    "type": "robot_msgs.sensor.Image",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.camera.RgbdFrame.depth",
-   "where": "src/robot_models/interfaces/camera.py:38",
+   "where": "robot-sdk.toml:102",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "imports",
+   "symbol": "robot_models.interfaces.camera_model",
+   "where": "src/robot_models/interfaces/camera_model.py:37",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "imports",
+   "symbol": "robot_models.interfaces.signatures",
+   "where": "src/robot_models/interfaces/signatures.py:43",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -3326,8 +3915,8 @@
    "package": "robot_models",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
-   "symbol": "robot_models.interfaces.conveyor.Conveyor.read",
-   "where": "src/robot_models/interfaces/conveyor.py:42",
+   "symbol": "robot_models.interfaces.joint_model.JointModelPart.read",
+   "where": "src/robot_models/interfaces/joint_model.py:165",
    "public": true,
    "declared": false,
    "verified": true
@@ -3336,8 +3925,18 @@
    "package": "robot_models",
    "type": "robot_msgs.sensor.JointState",
    "kind": "consumes",
-   "symbol": "robot_models.interfaces.gripper.Gripper.read",
-   "where": "src/robot_models/interfaces/gripper.py:40",
+   "symbol": "robot_models.interfaces.signatures.ServoModel.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:130",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_models.actuators.servo.servo_model.ServoModelFromParts.__call__",
+   "where": "src/robot_models/actuators/servo/servo_model.py:100",
    "public": true,
    "declared": false,
    "verified": true
@@ -3347,9 +3946,69 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "robot_models.interfaces.encoder.Encoder.read",
-   "where": "src/robot_models/interfaces/encoder.py:39",
+   "where": "robot-sdk.toml:167",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.signatures.SteppedRigidJoint.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:270",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.signatures.joint_model",
+   "where": "src/robot_models/interfaces/signatures.py:75",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.signatures.servo_model",
+   "where": "src/robot_models/interfaces/signatures.py:116",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.RgbdFrame",
+   "kind": "consumes",
+   "symbol": "robot_models.interfaces.camera_model.CameraModelPart.read",
+   "where": "src/robot_models/interfaces/camera_model.py:51",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.RgbdFrame",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.signatures.SteppedCamera.__call__",
+   "where": "src/robot_models/interfaces/signatures.py:299",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.sensor.RgbdFrame",
+   "kind": "produces",
+   "symbol": "robot_models.interfaces.signatures.camera_model",
+   "where": "src/robot_models/interfaces/signatures.py:82",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -3367,7 +4026,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "produces",
    "symbol": "robot_models.interfaces.base.PartBase.diagnostics",
-   "where": "src/robot_models/interfaces/base.py:63",
+   "where": "src/robot_models/interfaces/base.py:66",
    "public": true,
    "declared": true,
    "verified": true
@@ -3377,7 +4036,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "produces",
    "symbol": "robot_models.interfaces.core.Part.diagnostics",
-   "where": "src/robot_models/interfaces/core.py:86",
+   "where": "src/robot_models/interfaces/core.py:89",
    "public": true,
    "declared": true,
    "verified": true
@@ -3387,19 +4046,69 @@
    "type": "robot_msgs.std.Header",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.camera.RgbdFrame.header",
-   "where": "src/robot_models/interfaces/camera.py:39",
+   "where": "robot-sdk.toml:114",
    "public": true,
    "declared": true,
-   "verified": true
+   "verified": false
   },
   {
    "package": "robot_models",
    "type": "robot_msgs.std.Header",
    "kind": "consumes",
    "symbol": "robot_models.interfaces.camera.SpectralFrame.header",
-   "where": "src/robot_models/interfaces/camera.py:56",
+   "where": "robot-sdk.toml:115",
    "public": true,
    "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_models.interfaces.base",
+   "where": "src/robot_models/interfaces/base.py:24",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_models.interfaces.camera_model",
+   "where": "src/robot_models/interfaces/camera_model.py:38",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_models.interfaces.joint_model",
+   "where": "src/robot_models/interfaces/joint_model.py:46",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_models.interfaces.signatures",
+   "where": "src/robot_models/interfaces/signatures.py:44",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_models",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_models.sensors.camera_model",
+   "where": "src/robot_models/sensors/camera_model.py:40",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -3616,6 +4325,46 @@
    "package": "robot_controllers",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_controllers.controllers.gravity_compensation.GravityCompensationController.tick",
+   "where": "src/robot_controllers/controllers/gravity_compensation.py:198",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.gravity_compensation.gravity_compensation_tick",
+   "where": "src/robot_controllers/controllers/gravity_compensation.py:117",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.joint_hold.JointHoldController.tick",
+   "where": "src/robot_controllers/controllers/joint_hold.py:116",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_controllers.controllers.joint_hold.hold_command",
+   "where": "src/robot_controllers/controllers/joint_hold.py:71",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_controllers.controllers.joint_impedance.JointImpedanceController.tick",
    "where": "src/robot_controllers/controllers/joint_impedance.py:157",
    "public": true,
@@ -3778,6 +4527,46 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.compliant_trajectory.CompliantTrajectoryController.tick",
    "where": "src/robot_controllers/controllers/compliant_trajectory.py:88",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.gravity_compensation.GravityCompensationController",
+   "where": "src/robot_controllers/controllers/gravity_compensation.py:185",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.gravity_compensation.GravityCompensationController.tick",
+   "where": "src/robot_controllers/controllers/gravity_compensation.py:198",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.joint_hold.JointHoldController",
+   "where": "src/robot_controllers/controllers/joint_hold.py:108",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_controllers.controllers.joint_hold.JointHoldController.tick",
+   "where": "src/robot_controllers/controllers/joint_hold.py:116",
    "public": true,
    "declared": false,
    "verified": true
@@ -4028,6 +4817,16 @@
    "kind": "consumes",
    "symbol": "robot_controllers.controllers.branching_jtc_cpp.BranchingJointTrajectoryControllerCpp.splice",
    "where": "src/robot_controllers/controllers/branching_jtc_cpp.py:543",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_controllers.bench.a_to_b.move_jerk",
+   "where": "src/robot_controllers/bench/a_to_b.py:257",
    "public": true,
    "declared": false,
    "verified": true
@@ -4336,6 +5135,26 @@
    "package": "robot_controllers",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
+   "symbol": "robot_controllers.bench.a_to_b.a_to_b_move",
+   "where": "src/robot_controllers/bench/a_to_b.py:237",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_controllers.bench.bringup.min_jerk_move",
+   "where": "src/robot_controllers/bench/bringup.py:85",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
    "symbol": "robot_controllers.bench.real_leg_sweep.leg_trajectory",
    "where": "src/robot_controllers/bench/real_leg_sweep.py:246",
    "public": true,
@@ -4636,6 +5455,16 @@
    "package": "robot_trajectories",
    "type": "robot_msgs.trajectory.JointLimits",
    "kind": "consumes",
+   "symbol": "robot_trajectories.limit_estimation.estimate_joint_limits",
+   "where": "src/robot_trajectories/limit_estimation.py:34",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "consumes",
    "symbol": "robot_trajectories.segments.guard",
    "where": "src/robot_trajectories/segments.py:96",
    "public": true,
@@ -4746,6 +5575,16 @@
    "package": "robot_trajectories",
    "type": "robot_msgs.trajectory.JointLimits",
    "kind": "produces",
+   "symbol": "robot_trajectories.limit_estimation.JointLimitEstimate.limits",
+   "where": "src/robot_trajectories/limit_estimation.py:25",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "produces",
    "symbol": "robot_trajectories.space.limits_from_json",
    "where": "src/robot_trajectories/space.py:254",
    "public": true,
@@ -4758,6 +5597,16 @@
    "kind": "produces",
    "symbol": "robot_trajectories.this_week.read_limits",
    "where": "src/robot_trajectories/this_week.py:40",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_trajectories",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "consumes",
+   "symbol": "robot_trajectories.limit_estimation.estimate_joint_limits",
+   "where": "src/robot_trajectories/limit_estimation.py:38",
    "public": true,
    "declared": false,
    "verified": true
@@ -5347,7 +6196,17 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "robot_skills.skills.home.pendulum",
-   "where": "src/robot_skills/skills/home/pendulum.py:147",
+   "where": "src/robot_skills/skills/home/pendulum.py:150",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Condition",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.home.pendulum_centre",
+   "where": "src/robot_skills/skills/home/pendulum_centre.py:83",
    "public": false,
    "declared": false,
    "verified": true
@@ -6267,7 +7126,7 @@
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "produces",
    "symbol": "robot_skills.skills.home.pendulum.HomePendulumBottom.__call__",
-   "where": "src/robot_skills/skills/home/pendulum.py:143",
+   "where": "src/robot_skills/skills/home/pendulum.py:146",
    "public": true,
    "declared": true,
    "verified": true
@@ -6597,7 +7456,7 @@
    "type": "robot_msgs.control.Record",
    "kind": "imports",
    "symbol": "robot_skills.skills.home.pendulum",
-   "where": "src/robot_skills/skills/home/pendulum.py:147",
+   "where": "src/robot_skills/skills/home/pendulum.py:150",
    "public": false,
    "declared": false,
    "verified": true
@@ -6967,7 +7826,17 @@
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
    "symbol": "robot_skills.skills.home.pendulum",
-   "where": "src/robot_skills/skills/home/pendulum.py:146",
+   "where": "src/robot_skills/skills/home/pendulum.py:149",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.control.Settled",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.home.pendulum_centre",
+   "where": "src/robot_skills/skills/home/pendulum_centre.py:82",
    "public": false,
    "declared": false,
    "verified": true
@@ -7097,7 +7966,7 @@
    "type": "robot_msgs.control.ZeroCrossing",
    "kind": "imports",
    "symbol": "robot_skills.skills.home.pendulum",
-   "where": "src/robot_skills/skills/home/pendulum.py:147",
+   "where": "src/robot_skills/skills/home/pendulum.py:150",
    "public": false,
    "declared": false,
    "verified": true
@@ -8249,6 +9118,36 @@
    "symbol": "robot_skills.pick_loop.stop_tail.stop_tail",
    "where": "src/robot_skills/pick_loop/stop_tail.py:80",
    "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.pendulum",
+   "where": "src/robot_skills/skills/calibrate/pendulum.py:96",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.pendulum_slow",
+   "where": "src/robot_skills/skills/calibrate/pendulum_slow.py:119",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_skills",
+   "type": "robot_msgs.trajectory.ServoCommandTrajectory",
+   "kind": "imports",
+   "symbol": "robot_skills.skills.calibrate.pendulum_verify",
+   "where": "src/robot_skills/skills/calibrate/pendulum_verify.py:102",
+   "public": false,
    "declared": false,
    "verified": true
   },
@@ -12126,15 +13025,25 @@
    "package": "sim2real",
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
-   "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:2243",
+   "symbol": "sim2real.hardware.bench_rotor_s8",
+   "where": "src/sim2real/hardware/bench_rotor_s8.py:301",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.BTState",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_acceptance",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2918",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fivebar_twin",
    "where": "src/sim2real/hardware/fivebar_twin.py:12",
@@ -12144,7 +13053,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.fullarm_twin",
    "where": "src/sim2real/hardware/fullarm_twin.py:13",
@@ -12154,7 +13063,7 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
    "where": "src/sim2real/hardware/mock.py:41",
@@ -12164,17 +13073,17 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.mujoco",
-   "where": "src/sim2real/hardware/mujoco.py:398",
+   "where": "src/sim2real/hardware/mujoco.py:427",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.simple",
    "where": "src/sim2real/hardware/simple.py:22",
@@ -12184,10 +13093,20 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.behavior.bt_state.FrozenDict",
+   "type": "robot_msgs.behavior.bt_blackboard.FrozenDict",
    "kind": "imports",
    "symbol": "sim2real.hardware.ur5e_twin",
    "where": "src/sim2real/hardware/ur5e_twin.py:9",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.conformance",
+   "where": "src/sim2real/hardware/conformance.py:89",
    "public": false,
    "declared": false,
    "verified": true
@@ -12254,6 +13173,26 @@
   },
   {
    "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hwi.backends",
+   "where": "src/sim2real/hwi/backends.py:34",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.BackendUnavailable",
+   "kind": "imports",
+   "symbol": "sim2real.hwi.cli",
+   "where": "src/sim2real/hwi/cli.py:275",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
    "type": "robot_msgs.control.Capture",
    "kind": "imports",
    "symbol": "sim2real.hardware.camera_settings",
@@ -12267,7 +13206,7 @@
    "type": "robot_msgs.control.Command",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12287,7 +13226,7 @@
    "type": "robot_msgs.control.Condition",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12317,7 +13256,7 @@
    "type": "robot_msgs.control.Delay",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12337,7 +13276,7 @@
    "type": "robot_msgs.control.Elapsed",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:372",
+   "where": "src/sim2real/hardware/mock.py:391",
    "public": false,
    "declared": false,
    "verified": true
@@ -12427,7 +13366,7 @@
    "type": "robot_msgs.control.Event",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:373",
+   "where": "src/sim2real/hardware/mock.py:392",
    "public": false,
    "declared": false,
    "verified": true
@@ -12445,60 +13384,10 @@
   {
    "package": "sim2real",
    "type": "robot_msgs.control.GroundTruth",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.claw_twin",
-   "where": "src/sim2real/hardware/claw_twin.py:12",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.control.GroundTruth",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.fivebar_twin",
-   "where": "src/sim2real/hardware/fivebar_twin.py:13",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.control.GroundTruth",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.fullarm_twin",
-   "where": "src/sim2real/hardware/fullarm_twin.py:14",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.control.GroundTruth",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:42",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.control.GroundTruth",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.mujoco",
-   "where": "src/sim2real/hardware/mujoco.py:35",
-   "public": false,
-   "declared": false,
-   "verified": true
-  },
-  {
-   "package": "sim2real",
-   "type": "robot_msgs.control.GroundTruth",
-   "kind": "imports",
-   "symbol": "sim2real.hardware.simple",
-   "where": "src/sim2real/hardware/simple.py:23",
-   "public": false,
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.mujoco.MujocoConfig.bus_voltage_observer",
+   "where": "src/sim2real/hardware/mujoco.py:123",
+   "public": true,
    "declared": false,
    "verified": true
   },
@@ -12510,6 +13399,26 @@
    "where": "src/sim2real/hardware/tape.py:76",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "consumes",
+   "symbol": "sim2real.hwi.backends.connect",
+   "where": "src/sim2real/hwi/backends.py:297",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.HardwareInterface",
+   "kind": "produces",
+   "symbol": "sim2real.hwi.backends.connect",
+   "where": "src/sim2real/hwi/backends.py:298",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -12537,7 +13446,7 @@
    "type": "robot_msgs.control.InCollision",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -12607,7 +13516,7 @@
    "type": "robot_msgs.control.JointCommandResult",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:235",
+   "where": "src/sim2real/hardware/mock.py:252",
    "public": false,
    "declared": false,
    "verified": true
@@ -13087,7 +13996,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1236",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1692",
    "public": false,
    "declared": false,
    "verified": true
@@ -13147,7 +14056,7 @@
    "type": "robot_msgs.control.SequenceRun",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:236",
+   "where": "src/sim2real/hardware/mock.py:253",
    "public": false,
    "declared": false,
    "verified": true
@@ -13177,7 +14086,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1236",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1692",
    "public": false,
    "declared": false,
    "verified": true
@@ -13207,7 +14116,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.capped",
-   "where": "src/sim2real/hardware/commands.py:64",
+   "where": "src/sim2real/hardware/commands.py:77",
    "public": true,
    "declared": false,
    "verified": true
@@ -13217,7 +14126,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.commands.servo_mode",
-   "where": "src/sim2real/hardware/commands.py:45",
+   "where": "src/sim2real/hardware/commands.py:58",
    "public": true,
    "declared": false,
    "verified": true
@@ -13227,7 +14136,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mock.MockBackend.write",
-   "where": "src/sim2real/hardware/mock.py:151",
+   "where": "src/sim2real/hardware/mock.py:164",
    "public": true,
    "declared": false,
    "verified": true
@@ -13237,7 +14146,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:507",
+   "where": "src/sim2real/hardware/mujoco.py:536",
    "public": true,
    "declared": false,
    "verified": true
@@ -13247,7 +14156,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.write",
-   "where": "src/sim2real/hardware/mujoco.py:278",
+   "where": "src/sim2real/hardware/mujoco.py:290",
    "public": true,
    "declared": false,
    "verified": true
@@ -13267,7 +14176,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.AnalyticalBackend.write",
-   "where": "src/sim2real/hardware/simple.py:222",
+   "where": "src/sim2real/hardware/simple.py:228",
    "public": true,
    "declared": false,
    "verified": true
@@ -13277,7 +14186,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.hardware.simple.KinematicBackend.write",
-   "where": "src/sim2real/hardware/simple.py:133",
+   "where": "src/sim2real/hardware/simple.py:137",
    "public": true,
    "declared": false,
    "verified": true
@@ -13287,7 +14196,7 @@
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.tick",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:660",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:722",
    "public": true,
    "declared": false,
    "verified": true
@@ -13347,7 +14256,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mock.MockBackend.read",
-   "where": "src/sim2real/hardware/mock.py:142",
+   "where": "src/sim2real/hardware/mock.py:155",
    "public": true,
    "declared": true,
    "verified": true
@@ -13357,7 +14266,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.MjcfBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:497",
+   "where": "src/sim2real/hardware/mujoco.py:526",
    "public": true,
    "declared": true,
    "verified": true
@@ -13367,7 +14276,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.mujoco.RackTwinBackend.read",
-   "where": "src/sim2real/hardware/mujoco.py:259",
+   "where": "src/sim2real/hardware/mujoco.py:263",
    "public": true,
    "declared": true,
    "verified": true
@@ -13387,7 +14296,7 @@
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
    "symbol": "sim2real.hardware.simple.KinematicBackend.read",
-   "where": "src/sim2real/hardware/simple.py:125",
+   "where": "src/sim2real/hardware/simple.py:129",
    "public": true,
    "declared": false,
    "verified": true
@@ -13397,7 +14306,7 @@
    "type": "robot_msgs.control.Settled",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:372",
+   "where": "src/sim2real/hardware/mock.py:391",
    "public": false,
    "declared": false,
    "verified": true
@@ -13427,7 +14336,7 @@
    "type": "robot_msgs.control.Stall",
    "kind": "imports",
    "symbol": "sim2real.hardware.mock",
-   "where": "src/sim2real/hardware/mock.py:379",
+   "where": "src/sim2real/hardware/mock.py:398",
    "public": false,
    "declared": false,
    "verified": true
@@ -13764,20 +14673,20 @@
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.sensor.CameraInfo",
-   "kind": "consumes",
-   "symbol": "sim2real.hardware.camera_twin.CameraWorld.intrinsics",
-   "where": "src/sim2real/hardware/camera_twin.py:46",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "produces",
+   "symbol": "sim2real.hardware.camera_settings.locked_settings",
+   "where": "src/sim2real/hardware/camera_settings.py:58",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
    "package": "sim2real",
-   "type": "robot_msgs.sensor.CameraSettings",
-   "kind": "produces",
-   "symbol": "sim2real.hardware.camera_settings.locked_settings",
-   "where": "src/sim2real/hardware/camera_settings.py:58",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "sim2real.hardware.camera_twin.CameraWorld.intrinsics",
+   "where": "src/sim2real/hardware/camera_twin.py:46",
    "public": true,
    "declared": true,
    "verified": true
@@ -13797,7 +14706,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.reset",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:491",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:553",
    "public": true,
    "declared": false,
    "verified": true
@@ -13807,7 +14716,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.state",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:727",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:792",
    "public": true,
    "declared": false,
    "verified": true
@@ -13817,7 +14726,7 @@
    "type": "robot_msgs.sensor.JointState",
    "kind": "produces",
    "symbol": "sim2real.sim.homing.fullarm_plant.FullArmHomingPlant.tick",
-   "where": "src/sim2real/sim/homing/fullarm_plant.py:660",
+   "where": "src/sim2real/sim/homing/fullarm_plant.py:722",
    "public": true,
    "declared": false,
    "verified": true
@@ -14057,7 +14966,17 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1040",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1475",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "sim2real.hardware.pendulum_can11_p4",
+   "where": "src/sim2real/hardware/pendulum_can11_p4.py:10",
    "public": false,
    "declared": false,
    "verified": true
@@ -14244,6 +15163,26 @@
   },
   {
    "package": "robot_diagnostics",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "imports",
+   "symbol": "robot_diagnostics.live.engine",
+   "where": "src/robot_diagnostics/live/engine.py:349",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_diagnostics",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_diagnostics.live.engine",
+   "where": "src/robot_diagnostics/live/engine.py:349",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_diagnostics",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "imports",
    "symbol": "robot_diagnostics._robot_metrics",
@@ -14263,121 +15202,441 @@
    "verified": true
   },
   {
-   "package": "like_keras",
-   "type": "robot_msgs.Msg",
-   "kind": "imports",
-   "symbol": "like_keras.catalogue",
-   "where": "src/like_keras/catalogue.py:186",
-   "public": false,
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:132",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.settings",
+   "where": "src/robot_components/driver_protocols.py:130",
+   "public": true,
    "declared": false,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:132",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.CanBusStatus",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CanBusDriver.read",
+   "where": "src/robot_components/driver_protocols.py:128",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
    "type": "robot_msgs.control.HardwareInterface",
    "kind": "consumes",
-   "symbol": "like_keras.hardware_interface.serve_hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:154",
+   "symbol": "robot_components.hardware_interface.serve_hardware_interface",
+   "where": "src/robot_components/hardware_interface.py:160",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.control.HardwareInterface",
    "kind": "produces",
-   "symbol": "like_keras.hardware_interface.attached_hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:282",
+   "symbol": "robot_components.hardware_interface.attached_hardware_interface",
+   "where": "src/robot_components/hardware_interface.py:288",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.control.JointTable",
    "kind": "consumes",
-   "symbol": "like_keras.hardware_interface.AttachedBackend",
-   "where": "src/like_keras/hardware_interface.py:196",
+   "symbol": "robot_components.hardware_interface.AttachedBackend",
+   "where": "src/robot_components/hardware_interface.py:202",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.control.JointTable",
    "kind": "produces",
-   "symbol": "like_keras.hardware_interface.identity_table",
-   "where": "src/like_keras/hardware_interface.py:182",
+   "symbol": "robot_components.hardware_interface.identity_table",
+   "where": "src/robot_components/hardware_interface.py:188",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
-   "symbol": "like_keras.hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:65",
+   "symbol": "robot_components.hardware_interface",
+   "where": "src/robot_components/hardware_interface.py:72",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "consumes",
-   "symbol": "like_keras.hardware_interface.AttachedBackend.write",
-   "where": "src/like_keras/hardware_interface.py:241",
+   "symbol": "robot_components.hardware_interface.AttachedBackend.write",
+   "where": "src/robot_components/hardware_interface.py:247",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ConveyorDriver.command",
+   "where": "src/robot_components/driver_protocols.py:102",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoDriver.command",
+   "where": "src/robot_components/driver_protocols.py:67",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:71",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoDriver.settings",
+   "where": "src/robot_components/driver_protocols.py:69",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:71",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoDriver.read",
+   "where": "src/robot_components/driver_protocols.py:65",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
    "type": "robot_msgs.control.ServoState",
    "kind": "produces",
-   "symbol": "like_keras.hardware_interface.AttachedBackend.read",
-   "where": "src/like_keras/hardware_interface.py:226",
+   "symbol": "robot_components.hardware_interface.AttachedBackend.read",
+   "where": "src/robot_components/hardware_interface.py:232",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.command",
+   "where": "src/robot_components/driver_protocols.py:115",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:119",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.settings",
+   "where": "src/robot_components/driver_protocols.py:117",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:119",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.SwitchDriver.read",
+   "where": "src/robot_components/driver_protocols.py:113",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.SwitchState",
+   "kind": "produces",
+   "symbol": "robot_components.ready.ReadySignal.forward",
+   "where": "src/robot_components/ready.py:59",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.interaction.CommandRequest",
+   "kind": "imports",
+   "symbol": "robot_components.ladder",
+   "where": "src/robot_components/ladder.py:40",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.interaction.CommandRequest",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:95",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
    "type": "robot_msgs.interaction.UserResponse",
    "kind": "imports",
-   "symbol": "like_keras.part",
-   "where": "src/like_keras/part.py:165",
+   "symbol": "robot_components.hardware",
+   "where": "src/robot_components/hardware.py:241",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
+   "type": "robot_msgs.interaction.UserResponse",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:95",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:88",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.settings",
+   "where": "src/robot_components/driver_protocols.py:86",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraConfig",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.CameraDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:88",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.CameraInfo",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.camera_info",
+   "where": "src/robot_components/driver_protocols.py:84",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_components.camera.camera_finding",
+   "where": "robot-sdk.toml:43",
+   "public": true,
+   "declared": true,
+   "verified": false
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.Image",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.read",
+   "where": "src/robot_components/driver_protocols.py:82",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
    "type": "robot_msgs.sensor.JointState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ConveyorDriver.read",
+   "where": "src/robot_components/driver_protocols.py:100",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.sensor.RgbdFrame",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.CameraDriver.read",
+   "where": "src/robot_components/driver_protocols.py:82",
+   "public": true,
+   "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.DiagnosticRecord",
+   "kind": "produces",
+   "symbol": "robot_components.robot.RobotComponent.diagnose_now",
+   "where": "src/robot_components/robot.py:259",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
    "kind": "imports",
-   "symbol": "like_keras.hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:66",
+   "symbol": "robot_components.hardware",
+   "where": "src/robot_components/hardware.py:153",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
-   "symbol": "like_keras.hardware_interface",
-   "where": "src/like_keras/hardware_interface.py:67",
+   "symbol": "robot_components.hardware_interface",
+   "where": "src/robot_components/hardware_interface.py:74",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "like_keras",
+   "package": "robot_components",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
-   "symbol": "like_keras.part",
-   "where": "src/like_keras/part.py:166",
+   "symbol": "robot_components.ladder",
+   "where": "src/robot_components/ladder.py:41",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.ready",
+   "where": "src/robot_components/ready.py:32",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.reporting",
+   "where": "src/robot_components/reporting.py:25",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:263",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "imports",
+   "symbol": "robot_components.reporting",
+   "where": "src/robot_components/reporting.py:25",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Metrics",
+   "kind": "imports",
+   "symbol": "robot_components.reporting",
+   "where": "src/robot_components/reporting.py:84",
    "public": false,
    "declared": false,
    "verified": true
@@ -14387,7 +15646,7 @@
    "type": "robot_msgs.data.Clip",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:1419",
+   "where": "src/data_recorder/runs.py:1520",
    "public": false,
    "declared": false,
    "verified": true
@@ -14397,7 +15656,7 @@
    "type": "robot_msgs.data.Event",
    "kind": "produces",
    "symbol": "data_recorder.runs.RunEvent.to_event",
-   "where": "src/data_recorder/runs.py:783",
+   "where": "src/data_recorder/runs.py:884",
    "public": true,
    "declared": false,
    "verified": true
@@ -14407,7 +15666,7 @@
    "type": "robot_msgs.data.TimeRange",
    "kind": "imports",
    "symbol": "data_recorder.runs",
-   "where": "src/data_recorder/runs.py:824",
+   "where": "src/data_recorder/runs.py:925",
    "public": false,
    "declared": false,
    "verified": true
@@ -14493,253 +15752,283 @@
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.Msg",
    "kind": "imports",
-   "symbol": "robot_bt.skill_leaf",
-   "where": "src/robot_bt/skill_leaf.py:11",
+   "symbol": "robot_behaviour_tree.skill_leaf",
+   "where": "src/robot_behaviour_tree/skill_leaf.py:11",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
+   "type": "robot_msgs.behavior.BTBlackboard",
+   "kind": "imports",
+   "symbol": "robot_behaviour_tree.record_mcap",
+   "where": "src/robot_behaviour_tree/record_mcap.py:28",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.BehaviorTree.set_state",
-   "where": "src/robot_bt/run.py:177",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.set_state",
+   "where": "src/robot_behaviour_tree/run.py:213",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.bt_state_of",
-   "where": "src/robot_bt/run.py:68",
+   "symbol": "robot_behaviour_tree.run.bt_state_of",
+   "where": "src/robot_behaviour_tree/run.py:88",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.max_time_factor",
-   "where": "src/robot_bt/run.py:77",
+   "symbol": "robot_behaviour_tree.run.max_time_factor",
+   "where": "src/robot_behaviour_tree/run.py:97",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.power_cycled",
-   "where": "src/robot_bt/run.py:92",
+   "symbol": "robot_behaviour_tree.run.power_cycled",
+   "where": "src/robot_behaviour_tree/run.py:112",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "produces",
-   "symbol": "robot_bt.run.BehaviorTree.bt_state",
-   "where": "src/robot_bt/run.py:164",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.bt_state",
+   "where": "src/robot_behaviour_tree/run.py:200",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "produces",
-   "symbol": "robot_bt.run.BehaviorTree.run_until_done",
-   "where": "src/robot_bt/run.py:181",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.run_until_done",
+   "where": "src/robot_behaviour_tree/run.py:217",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "produces",
-   "symbol": "robot_bt.run.BehaviorTree.state",
-   "where": "src/robot_bt/run.py:159",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.state",
+   "where": "src/robot_behaviour_tree/run.py:195",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.behavior.BTState",
    "kind": "produces",
-   "symbol": "robot_bt.run.bt_state_of",
-   "where": "src/robot_bt/run.py:68",
+   "symbol": "robot_behaviour_tree.run.bt_state_of",
+   "where": "src/robot_behaviour_tree/run.py:88",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
+   "type": "robot_msgs.behavior.BTStatusChange",
+   "kind": "imports",
+   "symbol": "robot_behaviour_tree.record_mcap",
+   "where": "src/robot_behaviour_tree/record_mcap.py:28",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.control.HwCommandSequence",
    "kind": "imports",
-   "symbol": "robot_bt.robot",
-   "where": "src/robot_bt/robot.py:95",
+   "symbol": "robot_behaviour_tree.robot",
+   "where": "src/robot_behaviour_tree/robot.py:95",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.control.JointCommandSequence",
    "kind": "imports",
-   "symbol": "robot_bt.robot",
-   "where": "src/robot_bt/robot.py:85",
+   "symbol": "robot_behaviour_tree.robot",
+   "where": "src/robot_behaviour_tree/robot.py:85",
    "public": false,
    "declared": false,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotCopy",
    "kind": "consumes",
-   "symbol": "robot_bt.robot.SequenceRobot",
-   "where": "src/robot_bt/robot.py:75",
+   "symbol": "robot_behaviour_tree.robot.SequenceRobot",
+   "where": "src/robot_behaviour_tree/robot.py:75",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.BehaviorTree.set_state",
-   "where": "src/robot_bt/run.py:177",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.set_state",
+   "where": "src/robot_behaviour_tree/run.py:213",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.bt_state_of",
-   "where": "src/robot_bt/run.py:68",
+   "symbol": "robot_behaviour_tree.run.bt_state_of",
+   "where": "src/robot_behaviour_tree/run.py:88",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.max_time_factor",
-   "where": "src/robot_bt/run.py:77",
+   "symbol": "robot_behaviour_tree.run.max_time_factor",
+   "where": "src/robot_behaviour_tree/run.py:97",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.run.power_cycled",
-   "where": "src/robot_bt/run.py:92",
+   "symbol": "robot_behaviour_tree.run.power_cycled",
+   "where": "src/robot_behaviour_tree/run.py:112",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.session.Run.previous",
-   "where": "src/robot_bt/session.py:95",
+   "symbol": "robot_behaviour_tree.session.Run.previous",
+   "where": "src/robot_behaviour_tree/session.py:95",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.session.Run.state",
-   "where": "src/robot_bt/session.py:94",
+   "symbol": "robot_behaviour_tree.session.Run.state",
+   "where": "src/robot_behaviour_tree/session.py:94",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.session.save_state",
-   "where": "src/robot_bt/session.py:62",
+   "symbol": "robot_behaviour_tree.session.save_state",
+   "where": "src/robot_behaviour_tree/session.py:62",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "consumes",
-   "symbol": "robot_bt.session.with_blackboard",
-   "where": "src/robot_bt/session.py:83",
+   "symbol": "robot_behaviour_tree.session.with_blackboard",
+   "where": "src/robot_behaviour_tree/session.py:83",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "produces",
-   "symbol": "robot_bt.run.BehaviorTree.run_until_done",
-   "where": "src/robot_bt/run.py:181",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.run_until_done",
+   "where": "src/robot_behaviour_tree/run.py:217",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "produces",
-   "symbol": "robot_bt.run.BehaviorTree.state",
-   "where": "src/robot_bt/run.py:159",
+   "symbol": "robot_behaviour_tree.run.BehaviorTree.state",
+   "where": "src/robot_behaviour_tree/run.py:195",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "produces",
-   "symbol": "robot_bt.session.load_state",
-   "where": "src/robot_bt/session.py:56",
+   "symbol": "robot_behaviour_tree.session.load_state",
+   "where": "src/robot_behaviour_tree/session.py:56",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.robot.RobotState",
    "kind": "produces",
-   "symbol": "robot_bt.session.with_blackboard",
-   "where": "src/robot_bt/session.py:83",
+   "symbol": "robot_behaviour_tree.session.with_blackboard",
+   "where": "src/robot_behaviour_tree/session.py:83",
    "public": true,
    "declared": true,
    "verified": true
   },
   {
-   "package": "robot_bt",
+   "package": "robot_behaviour_tree",
    "type": "robot_msgs.std.Header",
    "kind": "produces",
-   "symbol": "robot_bt.lk.messages.message",
-   "where": "src/robot_bt/lk/messages.py:30",
+   "symbol": "robot_behaviour_tree.lk.messages.message",
+   "where": "src/robot_behaviour_tree/lk/messages.py:30",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_behaviour_tree",
+   "type": "robot_msgs.std.LogRecord",
+   "kind": "imports",
+   "symbol": "robot_behaviour_tree.record_mcap",
+   "where": "src/robot_behaviour_tree/record_mcap.py:29",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -15160,6 +16449,16 @@
    "where": "src/robot_joint_limits/convert.py:26",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_joint_limits",
+   "type": "robot_msgs.trajectory.JointLimits",
+   "kind": "consumes",
+   "symbol": "robot_joint_limits.convert.write_urdf_limits",
+   "where": "src/robot_joint_limits/convert.py:154",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -15807,6 +17106,54 @@
    "verified": true
   },
   {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "Camera component (any CameraDriver, colour)",
+   "symbol": "robot_components.CameraComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:28",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "RGBD camera component (colour + a depth port)",
+   "symbol": "robot_components.RgbdCameraComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:28",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "Hyperspectral camera component (a spectral cube on current_state)",
+   "symbol": "robot_components.HyperspectralCameraComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:28",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "sensors",
+   "name": "CAN bus component (any CanBusDriver on the standard ports, read-only: the adapter's CanBusStatus on current_state)",
+   "symbol": "robot_components.CanBusComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:29",
+   "verified": true
+  },
+  {
    "package": "sim2real",
    "place": "mind.perception",
    "name": "ArUco marker detection",
@@ -16031,7 +17378,31 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_msgs/control/joint_command_controller.py:1462",
+   "where": "src/robot_msgs/control/joint_command_controller.py:1473",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Joint hold controller (PD + gravity feed-forward at a pose)",
+   "symbol": "robot_controllers.controllers.joint_hold.JointHoldController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_controllers/controllers/joint_hold.py:98",
+   "verified": true
+  },
+  {
+   "package": "robot_controllers",
+   "place": "mind.controllers",
+   "name": "Gravity compensation controller (stays where it is left)",
+   "symbol": "robot_controllers.controllers.gravity_compensation.GravityCompensationController",
+   "path": null,
+   "kind": "class",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_controllers/controllers/gravity_compensation.py:173",
    "verified": true
   },
   {
@@ -16139,7 +17510,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/robot_msgs/control/hardware_interface.py:116",
+   "where": "src/robot_msgs/control/hardware_interface.py:120",
    "verified": true
   },
   {
@@ -16163,7 +17534,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mujoco.py:426",
+   "where": "src/sim2real/hardware/mujoco.py:455",
    "verified": true
   },
   {
@@ -16175,7 +17546,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:101",
+   "where": "src/sim2real/hardware/simple.py:105",
    "verified": true
   },
   {
@@ -16187,7 +17558,7 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/simple.py:199",
+   "where": "src/sim2real/hardware/simple.py:205",
    "verified": true
   },
   {
@@ -16199,7 +17570,31 @@
    "kind": "class",
    "implements": null,
    "note": null,
-   "where": "src/sim2real/hardware/mock.py:119",
+   "where": "src/sim2real/hardware/mock.py:132",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "interface",
+   "name": "Robot component (the standard robot ports, hardware or software)",
+   "symbol": "robot_components.RobotComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:55",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "interface",
+   "name": "Part component (a driver inside, reached only through its Protocol)",
+   "symbol": "robot_components.PartComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:53",
    "verified": true
   },
   {
@@ -16284,6 +17679,42 @@
    "implements": null,
    "note": null,
    "where": "src/robot_models/arms/rigid_body_chain/__init__.py:1",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "actuators",
+   "name": "Servo component (any ServoDriver on the standard ports)",
+   "symbol": "robot_components.ServoComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:64",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "actuators",
+   "name": "Conveyor component (any ConveyorDriver on the standard ports, a belt speed on set_state)",
+   "symbol": "robot_components.ConveyorComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:30",
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "place": "actuators",
+   "name": "Switch component (any SwitchDriver on the standard ports: on/off on set_state, the last command re-sent as keep-alive)",
+   "symbol": "robot_components.SwitchComponent",
+   "path": null,
+   "kind": "component",
+   "implements": null,
+   "note": null,
+   "where": "src/robot_components/__init__.py:65",
    "verified": true
   }
  ],

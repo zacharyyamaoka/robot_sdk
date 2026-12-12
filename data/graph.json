@@ -1,27 +1,27 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-12T05:58:32+00:00",
+ "generated": "2026-12-12T14:45:54+00:00",
  "sources": {
-  "robot_sdk": "619a44b",
-  "robot_msgs": "8e31588",
+  "robot_sdk": "a11df79",
+  "robot_msgs": "8d73bed",
   "robot_models": "e1a0cae",
   "robot_controllers": "bff6c6f",
   "robot_reach": "9f64081",
-  "robot_collision": "d6e6f13",
+  "robot_collision": "28f5121",
   "robot_thermal_performance": "7d79b5e",
   "robot_trajectories": "026d320",
-  "robot_autonomy": "3a9b863",
-  "robot_metrics": "8a4acd9",
-  "robot_activity": "48cc17b",
-  "robot_skills": "855a873",
+  "robot_autonomy": "b3b5f36",
+  "robot_metrics": "8c71fe8",
+  "robot_activity": "08b2752",
+  "robot_skills": "57e103d",
   "pidtuna": "d359e8f",
   "traj_compare": "b68cda1",
   "robot_msg_viz": "4964cd2",
   "robot_dashboards": "9f283ae",
-  "sim2real": "7fd408f",
-  "robot_diagnostics": "a8d2149",
-  "like_keras": "356ccf6",
-  "robot_components": "d84e75d",
+  "sim2real": "5c060ab",
+  "robot_diagnostics": "92cccb1",
+  "like_keras": "9a4050b",
+  "robot_components": "a47e067",
   "data_recorder": "1c2cee6",
   "gripper-collision-tuner": "aa2a233",
   "robot_sdk_agent": "1d59dea",
@@ -50,7 +50,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.39.1",
+   "version": "0.43.0",
    "deps": {
     "required": [],
     "extras": {
@@ -70,7 +70,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "207 modules"
+     "evidence": "210 modules"
     },
     {
      "id": "cpp",
@@ -82,8 +82,19 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.43.0 (local tags; check --online asks origin)"
+     }
+    ]
    }
   },
   {
@@ -125,8 +136,24 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.13.0 (local tags; check --online asks origin)"
+     },
+     {
+      "rule": "changelog-docs",
+      "severity": "warn",
+      "message": "mkdocs.yml's nav has no changelog page"
+     }
+    ]
    }
   },
   {
@@ -177,8 +204,19 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.2.0 (local tags; check --online asks origin)"
+     }
+    ]
    }
   },
   {
@@ -226,8 +264,24 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
+     },
+     {
+      "rule": "changelog-docs",
+      "severity": "warn",
+      "message": "mkdocs.yml's nav has no changelog page"
+     }
+    ]
    }
   },
   {
@@ -262,7 +316,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_collision",
-     "evidence": "12 modules"
+     "evidence": "13 modules"
     }
    ],
    "category": "core",
@@ -317,8 +371,19 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
+     }
+    ]
    }
   },
   {
@@ -358,8 +423,19 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
+     }
+    ]
    }
   },
   {
@@ -393,14 +469,20 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_autonomy",
-     "evidence": "27 modules"
+     "evidence": "28 modules"
     }
    ],
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "warn",
+    "issues": [
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
+     }
+    ]
    }
   },
   {
@@ -410,15 +492,15 @@
    "role": "library",
    "layer": "leaf",
    "one_line": "Tracking, stop, lag, repeatability metrics over message streams",
-   "summary": "Performance metrics for robot parts: tracking error, stop error, lag, repeatability, with units. Works on a whole recording or a live feed, with identical numbers. Runs group into rungs, stations and deployments; pass/fail targets (objectives) are kept apart from the maths. Shaped like torchmetrics.",
-   "use_when": "Scoring any run: target vs real, sim vs real, before vs after, pass/fail gates.",
+   "summary": "Performance metrics for robot parts: tracking error, stop error, lag, repeatability, with units. Works on a whole recording or a live feed, with identical numbers. Runs group into rungs, stations and deployments; pass/fail thresholds live in robot_diagnostics, apart from the maths. Shaped like torchmetrics.",
+   "use_when": "Scoring any run: target vs real, sim vs real, before vs after (gates on those numbers: robot_diagnostics).",
    "links": {
     "github": "https://github.com/zacharyyamaoka/robot_metrics",
     "pypi": "https://pypi.org/project/robot-metrics/",
     "site": "https://zacharyyamaoka.github.io/robot_metrics/",
     "changelog": "https://github.com/zacharyyamaoka/robot_metrics/blob/main/CHANGELOG.md"
    },
-   "version": "0.2.0",
+   "version": "0.5.0",
    "deps": {
     "required": [
      "robot_msgs"
@@ -438,14 +520,30 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_metrics",
-     "evidence": "20 modules"
+     "evidence": "24 modules"
     }
    ],
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing its start marker <!-- towncrier release notes start -->, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.5.0 (local tags; check --online asks origin)"
+     },
+     {
+      "rule": "changelog-docs",
+      "severity": "warn",
+      "message": "mkdocs.yml's nav has no changelog page"
+     }
+    ]
    }
   },
   {
@@ -482,7 +580,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_activity",
-     "evidence": "17 modules"
+     "evidence": "18 modules"
     }
    ],
    "category": "core",
@@ -527,13 +625,13 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "292 modules"
+     "evidence": "296 modules"
     }
    ],
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "ci-tests",
@@ -559,6 +657,16 @@
       "rule": "lazy-deps-declared",
       "severity": "warn",
       "message": "a function imports sim2real, which no dependency or extra declares"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -600,7 +708,7 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "ci-tests",
@@ -616,6 +724,16 @@
       "rule": "robot-msgs",
       "severity": "warn",
       "message": "pyproject.toml does not depend on robot-msgs"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -664,8 +782,19 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
+     }
+    ]
    }
   },
   {
@@ -704,12 +833,22 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "ci-tests",
       "severity": "warn",
       "message": "no .github/workflows/test.yml (the Tests column has nothing to read)"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -759,12 +898,22 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "ci-tests",
       "severity": "warn",
       "message": "no .github/workflows/test.yml (the Tests column has nothing to read)"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -802,7 +951,8 @@
      "test": [
       "robot_models"
      ],
-     "probe": []
+     "probe": [],
+     "board-twin": []
     }
    },
    "declaration": "robot-sdk.toml",
@@ -812,13 +962,13 @@
      "id": "python",
      "status": "full",
      "where": "src/sim2real",
-     "evidence": "194 modules"
+     "evidence": "198 modules"
     }
    ],
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "lazy-deps-declared",
@@ -849,6 +999,16 @@
       "rule": "lazy-deps-declared",
       "severity": "warn",
       "message": "a function imports robot_skills, which no dependency or extra declares"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -866,7 +1026,7 @@
     "github": "https://github.com/zacharyyamaoka/robot_diagnostics",
     "pypi": "https://pypi.org/project/robot-diagnostics/"
    },
-   "version": "0.3.0",
+   "version": "0.5.0",
    "deps": {
     "required": [
      "robot_msgs",
@@ -889,14 +1049,30 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_diagnostics",
-     "evidence": "38 modules"
+     "evidence": "39 modules"
     }
    ],
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "pass",
-    "issues": []
+    "state": "fail",
+    "issues": [
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing its start marker <!-- towncrier release notes start -->, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.5.0 (local tags; check --online asks origin)"
+     },
+     {
+      "rule": "changelog-docs",
+      "severity": "warn",
+      "message": "mkdocs.yml's nav has no changelog page"
+     }
+    ]
    }
   },
   {
@@ -913,7 +1089,7 @@
     "pypi": "https://pypi.org/project/like_keras/",
     "docs": "https://github.com/zacharyyamaoka/like_keras/blob/main/docs/CONTRACT.md"
    },
-   "version": "0.1.0",
+   "version": "0.2.0",
    "deps": {
     "required": [],
     "extras": {
@@ -931,7 +1107,7 @@
      "id": "python",
      "status": "full",
      "where": "src/like_keras",
-     "evidence": "31 modules"
+     "evidence": "38 modules"
     },
     {
      "id": "cpp",
@@ -943,12 +1119,17 @@
    "category": "core",
    "pinned": true,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "robot-msgs",
       "severity": "warn",
       "message": "pyproject.toml does not depend on robot-msgs"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
      }
     ]
    }
@@ -967,7 +1148,7 @@
     "pypi": "https://pypi.org/project/robot-components/",
     "site": "https://zacharyyamaoka.github.io/robot_components/"
    },
-   "version": "0.1.0",
+   "version": "1.1.0",
    "deps": {
     "required": [
      "robot_msgs",
@@ -987,7 +1168,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_components",
-     "evidence": "17 modules"
+     "evidence": "22 modules"
     }
    ],
    "category": "core",
@@ -1045,7 +1226,7 @@
    "category": "core",
    "pinned": false,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "ci-tests",
@@ -1066,6 +1247,16 @@
       "rule": "pinned-core",
       "severity": "warn",
       "message": "ws.toml says core, but robot-sdk does not pin it"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -1104,12 +1295,22 @@
    "category": "dev",
    "pinned": false,
    "conformance": {
-    "state": "warn",
+    "state": "fail",
     "issues": [
      {
       "rule": "ci-tests",
       "severity": "warn",
       "message": "no .github/workflows/test.yml (the Tests column has nothing to read)"
+     },
+     {
+      "rule": "changelog",
+      "severity": "fail",
+      "message": "missing CHANGELOG.md, [tool.towncrier] directory = \"changes\", a changes/ folder"
+     },
+     {
+      "rule": "version-tagged",
+      "severity": "warn",
+      "message": "no git tag v0.1.0 (local tags; check --online asks origin)"
      }
     ]
    }
@@ -2484,12 +2685,36 @@
    "docs_url": null
   },
   {
+   "id": "robot_msgs.std.Activity",
+   "name": "Activity",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "The inner level, what it is doing inside ``operational``: BehaviorTree.CPP's NodeStatus, lower case, so a tree leaf that calls a component reads the answer as is",
+   "docs_url": null
+  },
+  {
+   "id": "robot_msgs.std.ActivityStatus",
+   "name": "ActivityStatus",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "What a component is doing inside its mode, for machines (a behaviour tree, a cell's controller)",
+   "docs_url": "https://robotmsgs.com/types/std/ActivityStatus/"
+  },
+  {
    "id": "robot_msgs.std.ColorRGBA",
    "name": "ColorRGBA",
    "package": "robot_msgs",
    "module": "robot_msgs.std",
    "what": "Red, green, blue and alpha, each a float in 0..1 (alpha 1 is opaque)",
    "docs_url": "https://robotmsgs.com/types/std/ColorRGBA/"
+  },
+  {
+   "id": "robot_msgs.std.ComponentStatus",
+   "name": "ComponentStatus",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "One component's place in its hierarchical state machine, outer to inner: the value a component HOLDS (0.43)",
+   "docs_url": "https://robotmsgs.com/types/std/ComponentStatus/"
   },
   {
    "id": "robot_msgs.std.DiagnosticRecord",
@@ -2522,6 +2747,14 @@
    "module": "robot_msgs.std",
    "what": "`values[i]` (float64) is the metric `names[i]`, as `path` measured it at `header.stamp`",
    "docs_url": "https://robotmsgs.com/types/std/Metrics/"
+  },
+  {
+   "id": "robot_msgs.std.Mode",
+   "name": "Mode",
+   "package": "robot_msgs",
+   "module": "robot_msgs.std",
+   "what": "Readiness, not severity: io-diagnostics' modes, DroneCAN's names",
+   "docs_url": null
   },
   {
    "id": "robot_msgs.trajectory.CompliantJointTrajectory",
@@ -5963,10 +6196,20 @@
   },
   {
    "package": "robot_metrics",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_metrics.stock",
+   "where": "src/robot_metrics/stock.py:331",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_metrics",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_metrics.alignment.Aligner.push",
-   "where": "src/robot_metrics/alignment.py:150",
+   "where": "src/robot_metrics/alignment.py:151",
    "public": true,
    "declared": true,
    "verified": true
@@ -5976,7 +6219,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
    "symbol": "robot_metrics.alignment.align",
-   "where": "src/robot_metrics/alignment.py:94",
+   "where": "src/robot_metrics/alignment.py:95",
    "public": true,
    "declared": true,
    "verified": true
@@ -5985,8 +6228,8 @@
    "package": "robot_metrics",
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "consumes",
-   "symbol": "robot_metrics.stock.moving",
-   "where": "src/robot_metrics/stock.py:43",
+   "symbol": "robot_metrics.alignment.align_joint_trajectory",
+   "where": "src/robot_metrics/alignment.py:189",
    "public": true,
    "declared": false,
    "verified": true
@@ -6006,7 +6249,7 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_metrics.alignment.Aligned.measured",
-   "where": "src/robot_metrics/alignment.py:47",
+   "where": "src/robot_metrics/alignment.py:48",
    "public": true,
    "declared": true,
    "verified": true
@@ -6016,9 +6259,19 @@
    "type": "robot_msgs.trajectory.JointTrajectory",
    "kind": "produces",
    "symbol": "robot_metrics.alignment.Aligned.target",
-   "where": "src/robot_metrics/alignment.py:46",
+   "where": "src/robot_metrics/alignment.py:47",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_metrics",
+   "type": "robot_msgs.trajectory.JointTrajectory",
+   "kind": "produces",
+   "symbol": "robot_metrics.alignment.align_joint_trajectory",
+   "where": "src/robot_metrics/alignment.py:190",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -6029,6 +6282,16 @@
    "where": "src/robot_metrics/stops.py:61",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_metrics",
+   "type": "robot_msgs.trajectory.PoseTrajectory",
+   "kind": "imports",
+   "symbol": "robot_metrics._pure",
+   "where": "src/robot_metrics/_pure.py:37",
+   "public": false,
+   "declared": false,
    "verified": true
   },
   {
@@ -6046,7 +6309,7 @@
    "type": "robot_msgs.trajectory.PoseTrajectory",
    "kind": "imports",
    "symbol": "robot_metrics.stock",
-   "where": "src/robot_metrics/stock.py:34",
+   "where": "src/robot_metrics/stock.py:43",
    "public": false,
    "declared": false,
    "verified": true
@@ -13036,7 +13299,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:2918",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:3781",
    "public": false,
    "declared": false,
    "verified": true
@@ -13985,6 +14248,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
+   "symbol": "sim2real.hardware.hardstop_stiffness",
+   "where": "src/sim2real/hardware/hardstop_stiffness.py:486",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.JointTable",
+   "kind": "imports",
    "symbol": "sim2real.hardware.pendulum",
    "where": "src/sim2real/hardware/pendulum.py:18",
    "public": false,
@@ -13996,7 +14269,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1692",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2350",
    "public": false,
    "declared": false,
    "verified": true
@@ -14075,6 +14348,16 @@
    "package": "sim2real",
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
+   "symbol": "sim2real.hardware.hardstop_stiffness",
+   "where": "src/sim2real/hardware/hardstop_stiffness.py:486",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.control.Servo",
+   "kind": "imports",
    "symbol": "sim2real.hardware.pendulum",
    "where": "src/sim2real/hardware/pendulum.py:18",
    "public": false,
@@ -14086,7 +14369,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1692",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2350",
    "public": false,
    "declared": false,
    "verified": true
@@ -14945,6 +15228,16 @@
    "package": "sim2real",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "sim2real.hardware.hardstop_stiffness",
+   "where": "src/sim2real/hardware/hardstop_stiffness.py:578",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "sim2real",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "sim2real.hardware.mock",
    "where": "src/sim2real/hardware/mock.py:43",
    "public": false,
@@ -14966,7 +15259,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1475",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1298",
    "public": false,
    "declared": false,
    "verified": true
@@ -15315,10 +15608,50 @@
    "package": "robot_components",
    "type": "robot_msgs.control.ServoCommand",
    "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.command",
+   "where": "src/robot_components/driver_protocols.py:153",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.exchange",
+   "where": "src/robot_components/driver_protocols.py:151",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoCommand",
+   "kind": "produces",
    "symbol": "robot_components.driver_protocols.ServoDriver.command",
    "where": "src/robot_components/driver_protocols.py:67",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:157",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.settings",
+   "where": "src/robot_components/driver_protocols.py:155",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -15345,10 +15678,40 @@
    "package": "robot_components",
    "type": "robot_msgs.control.ServoConfig",
    "kind": "produces",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.configure",
+   "where": "src/robot_components/driver_protocols.py:157",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoConfig",
+   "kind": "produces",
    "symbol": "robot_components.driver_protocols.ServoDriver.configure",
    "where": "src/robot_components/driver_protocols.py:71",
    "public": true,
    "declared": true,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.exchange",
+   "where": "src/robot_components/driver_protocols.py:151",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.control.ServoState",
+   "kind": "consumes",
+   "symbol": "robot_components.driver_protocols.ServoBusDriver.read",
+   "where": "src/robot_components/driver_protocols.py:149",
+   "public": true,
+   "declared": false,
    "verified": true
   },
   {
@@ -15446,7 +15809,7 @@
    "type": "robot_msgs.interaction.CommandRequest",
    "kind": "imports",
    "symbol": "robot_components.robot",
-   "where": "src/robot_components/robot.py:95",
+   "where": "src/robot_components/robot.py:108",
    "public": false,
    "declared": false,
    "verified": true
@@ -15456,7 +15819,17 @@
    "type": "robot_msgs.interaction.UserResponse",
    "kind": "imports",
    "symbol": "robot_components.hardware",
-   "where": "src/robot_components/hardware.py:241",
+   "where": "src/robot_components/hardware.py:247",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.interaction.UserResponse",
+   "kind": "imports",
+   "symbol": "robot_components.lifecycle_bridge",
+   "where": "src/robot_components/lifecycle_bridge.py:46",
    "public": false,
    "declared": false,
    "verified": true
@@ -15466,7 +15839,7 @@
    "type": "robot_msgs.interaction.UserResponse",
    "kind": "imports",
    "symbol": "robot_components.robot",
-   "where": "src/robot_components/robot.py:95",
+   "where": "src/robot_components/robot.py:108",
    "public": false,
    "declared": false,
    "verified": true
@@ -15553,10 +15926,40 @@
   },
   {
    "package": "robot_components",
+   "type": "robot_msgs.std.Activity",
+   "kind": "consumes",
+   "symbol": "robot_components.robot.RobotComponent.set_activity",
+   "where": "src/robot_components/robot.py:282",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.ActivityStatus",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:686",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.ComponentStatus",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:676",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "produces",
    "symbol": "robot_components.robot.RobotComponent.diagnose_now",
-   "where": "src/robot_components/robot.py:259",
+   "where": "src/robot_components/robot.py:318",
    "public": true,
    "declared": false,
    "verified": true
@@ -15566,7 +15969,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_components.hardware",
-   "where": "src/robot_components/hardware.py:153",
+   "where": "src/robot_components/hardware.py:159",
    "public": false,
    "declared": false,
    "verified": true
@@ -15587,6 +15990,16 @@
    "kind": "imports",
    "symbol": "robot_components.ladder",
    "where": "src/robot_components/ladder.py:41",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.lifecycle_bridge",
+   "where": "src/robot_components/lifecycle_bridge.py:47",
    "public": false,
    "declared": false,
    "verified": true
@@ -15616,7 +16029,17 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_components.robot",
-   "where": "src/robot_components/robot.py:263",
+   "where": "src/robot_components/robot.py:322",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
+   "symbol": "robot_components.servo_bus",
+   "where": "src/robot_components/servo_bus.py:276",
    "public": false,
    "declared": false,
    "verified": true
@@ -15637,6 +16060,16 @@
    "kind": "imports",
    "symbol": "robot_components.reporting",
    "where": "src/robot_components/reporting.py:84",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Mode",
+   "kind": "imports",
+   "symbol": "robot_components.robot",
+   "where": "src/robot_components/robot.py:92",
    "public": false,
    "declared": false,
    "verified": true
@@ -17114,7 +17547,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:28",
+   "where": "src/robot_components/__init__.py:29",
    "verified": true
   },
   {
@@ -17126,7 +17559,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:28",
+   "where": "src/robot_components/__init__.py:29",
    "verified": true
   },
   {
@@ -17138,7 +17571,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:28",
+   "where": "src/robot_components/__init__.py:29",
    "verified": true
   },
   {
@@ -17150,7 +17583,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:29",
+   "where": "src/robot_components/__init__.py:30",
    "verified": true
   },
   {
@@ -17582,7 +18015,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:55",
+   "where": "src/robot_components/__init__.py:58",
    "verified": true
   },
   {
@@ -17594,7 +18027,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:53",
+   "where": "src/robot_components/__init__.py:55",
    "verified": true
   },
   {
@@ -17690,7 +18123,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:64",
+   "where": "src/robot_components/__init__.py:68",
    "verified": true
   },
   {
@@ -17702,7 +18135,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:30",
+   "where": "src/robot_components/__init__.py:31",
    "verified": true
   },
   {
@@ -17714,7 +18147,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:65",
+   "where": "src/robot_components/__init__.py:69",
    "verified": true
   }
  ],
@@ -17881,6 +18314,72 @@
    "what": "A package whose ws.toml says core is pinned in robot-sdk's pyproject.toml, and a pinned package says core.",
    "why": "Core is \"a stable sub-assembly other packages build on\" (ws.toml); robot-sdk is the set of them pinned to versions that work together. A core package missing from the pins is not installed by `pip install robot-sdk`; a pinned dev package is pinned before it is stable.",
    "fix": "Pin it in robot_sdk's pyproject.toml ([project].dependencies + [tool.uv.sources]), or change its category."
+  },
+  {
+   "id": "version-semver",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Has one static version",
+   "what": "pyproject.toml has a static `[project].version` of the form MAJOR.MINOR.PATCH (never `dynamic`).",
+   "why": "The versioning convention (versioning/1, 2026-12-12): pyproject's version is the one truth that dependents pin, the CHANGELOG's newest section names and the `v<version>` tag marks. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Set `version = \"X.Y.Z\"` under [project] (drop `dynamic = [\"version\"]`); `copier update` from package_template brings the rest of the convention (`tools/release.py`, `changes/`, CHANGELOG.md)."
+  },
+  {
+   "id": "changelog",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Keeps a changelog",
+   "what": "CHANGELOG.md at the repo root with the towncrier start marker, pyproject.toml's [tool.towncrier] directory = \"changes\", and a changes/ folder for pending fragments.",
+   "why": "Each change lands with a `changes/<slug>.<type>.md` fragment, and `tools/release.py` turns them into the next CHANGELOG section and the version bump (SemVer + Keep a Changelog, towncrier as pip and pytest use it), so a dependent can read what moved before it bumps a pin. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "`copier update` from package_template (adds CHANGELOG.md, changes/README.md, [tool.towncrier] and `tools/release.py`); an existing hand-written changelog keeps its sections below the start marker."
+  },
+  {
+   "id": "changelog-current",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Its changelog names its version",
+   "what": "CHANGELOG.md's newest `## X.Y.Z` section is pyproject.toml's version.",
+   "why": "A version with no changelog section was bumped by hand, around `tools/release.py`: the changelog then lies about what that version contains. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Release through `python tools/release.py` (it sets the version and writes the section from `changes/` together); a repo adopting the convention seeds `## <version> — <date>` / `- First versioned release; earlier history is in git.`"
+  },
+  {
+   "id": "version-tagged",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Its version is tagged",
+   "what": "A git tag `v<version>` exists for pyproject.toml's version (local tags; `check --online` also asks origin).",
+   "why": "Dependents pin our packages by tag ([tool.uv.sources] `tag = \"vX.Y.Z\"`), and `tools/release.py`'s API check diffs against `v<current>`: an untagged version can be neither pinned nor checked. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Release through `python tools/release.py --push` (it commits and tags `vX.Y.Z`), or tag the release commit: `git tag -a vX.Y.Z -m \"Release X.Y.Z\"` and push the tag."
+  },
+  {
+   "id": "changelog-docs",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Its docs show the changelog",
+   "what": "When the repo has mkdocs.yml, its nav lists a changelog page (docs/changelog.md including CHANGELOG.md).",
+   "why": "The docs site is where a reader of the package looks for what changed; the page includes the root file, so it is never a second copy to keep in sync. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "`copier update` from package_template adds docs/changelog.md (`--8<-- \"CHANGELOG.md\"`) and its nav entry \"Changelog\"."
+  },
+  {
+   "id": "pinned-sources",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Pins members by tag, not branch",
+   "what": "No [tool.uv.sources] entry for a robot-sdk member uses `branch =`.",
+   "why": "A `branch = \"main\"` source moves under the dependent on every lock: the declared range says one thing and the code another. Pin `tag = \"vX.Y.Z\"` (or `rev = \"<sha>\"` until a tag exists); uv.lock records the sha. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Replace `branch = \"main\"` with `tag = \"vX.Y.Z\"` of a released version (see the member's CHANGELOG.md; it releases with `tools/release.py`) and declare a range in [project].dependencies, e.g. `robot-components>=0.2,<0.3`."
   },
   {
    "id": "agent-format",
