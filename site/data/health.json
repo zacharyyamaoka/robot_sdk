@@ -634,7 +634,7 @@
    }
   },
   {
-   "id": "robot_bt",
+   "id": "robot_behaviour_tree",
    "kind": "package",
    "category": "core",
    "pinned": true,
@@ -642,7 +642,7 @@
    "checks": {
     "tests": {
      "state": "unknown",
-     "detail": "CI not readable: github.com/zacharyyamaoka/robot_bt is private"
+     "detail": "CI not readable: github.com/zacharyyamaoka/robot_behaviour_tree is private"
     },
     "conform": {
      "state": "warn",
@@ -671,11 +671,11 @@
      "pinned": "~=0.1.0",
      "pypi_latest": null,
      "satisfied": false,
-     "url": "https://pypi.org/project/robot-bt/"
+     "url": "https://pypi.org/project/robot-behaviour-tree/"
     },
     "upstream": {
      "state": "fail",
-     "detail": "github.com/zacharyyamaoka/robot_bt is private"
+     "detail": "github.com/zacharyyamaoka/robot_behaviour_tree is private"
     },
     "landing": {
      "state": "fail",

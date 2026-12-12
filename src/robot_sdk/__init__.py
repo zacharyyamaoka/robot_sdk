@@ -16,7 +16,7 @@ LAYERS = {
     "robot_autonomy": "leaf",
     "robot_metrics": "leaf",
     "robot_activity": "leaf",
-    "robot_bt": "leaf",
+    "robot_behaviour_tree": "leaf",
     "robot_fleet": "leaf",
     "robot_skills": "outer",
     "pidtuna": "leaf",

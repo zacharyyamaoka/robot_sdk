@@ -37,7 +37,7 @@ dependencies = [
   # WHY data_recorder is NOT pinned (same day): PyPI's `data-recorder` is someone else's project, so a pin by that
   # name would install a stranger's package with `--no-sources`. It is listed by its own declaration (core, not
   # pinned: the linter's pinned-core warning) until its distribution name is one Zach owns.
-  "robot-bt~=0.1.0",
+  "robot-behaviour-tree~=0.1.0",
   "robot-fleet~=0.1.0",
   "robot-skills~=0.1.0",
   "pidtuna~=0.1.0",
@@ -113,7 +113,7 @@ robot-trajectories = { path = "../robot_trajectories", editable = true }
 robot-autonomy = { path = "../robot_autonomy", editable = true }
 robot-metrics = { path = "../robot_metrics", editable = true }
 robot-activity = { path = "../robot_activity", editable = true }
-robot-bt = { path = "../robot_bt", editable = true }
+robot-behaviour-tree = { path = "../robot_behaviour_tree", editable = true }
 robot-fleet = { path = "../robot_fleet", editable = true }
 robot-skills = { path = "../robot_skills", editable = true }
 pidtuna = { path = "../pidtuna", editable = true }
