@@ -18641,6 +18641,72 @@
    "fix": "Pin it in robot_sdk's pyproject.toml ([project].dependencies + [tool.uv.sources]), or change its category."
   },
   {
+   "id": "version-semver",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Has one static version",
+   "what": "pyproject.toml has a static `[project].version` of the form MAJOR.MINOR.PATCH (never `dynamic`).",
+   "why": "The versioning convention (versioning/1, 2026-12-12): pyproject's version is the one truth that dependents pin, the CHANGELOG's newest section names and the `v<version>` tag marks. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Set `version = \"X.Y.Z\"` under [project] (drop `dynamic = [\"version\"]`); `copier update` from package_template brings the rest of the convention (`tools/release.py`, `changes/`, CHANGELOG.md)."
+  },
+  {
+   "id": "changelog",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Keeps a changelog",
+   "what": "CHANGELOG.md at the repo root with the towncrier start marker, pyproject.toml's [tool.towncrier] directory = \"changes\", and a changes/ folder for pending fragments.",
+   "why": "Each change lands with a `changes/<slug>.<type>.md` fragment, and `tools/release.py` turns them into the next CHANGELOG section and the version bump (SemVer + Keep a Changelog, towncrier as pip and pytest use it), so a dependent can read what moved before it bumps a pin. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "`copier update` from package_template (adds CHANGELOG.md, changes/README.md, [tool.towncrier] and `tools/release.py`); an existing hand-written changelog keeps its sections below the start marker."
+  },
+  {
+   "id": "changelog-current",
+   "applies": [
+    "package"
+   ],
+   "severity": "fail",
+   "title": "Its changelog names its version",
+   "what": "CHANGELOG.md's newest `## X.Y.Z` section is pyproject.toml's version.",
+   "why": "A version with no changelog section was bumped by hand, around `tools/release.py`: the changelog then lies about what that version contains. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Release through `python tools/release.py` (it sets the version and writes the section from `changes/` together); a repo adopting the convention seeds `## <version> — <date>` / `- First versioned release; earlier history is in git.`"
+  },
+  {
+   "id": "version-tagged",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Its version is tagged",
+   "what": "A git tag `v<version>` exists for pyproject.toml's version (local tags; `check --online` also asks origin).",
+   "why": "Dependents pin our packages by tag ([tool.uv.sources] `tag = \"vX.Y.Z\"`), and `tools/release.py`'s API check diffs against `v<current>`: an untagged version can be neither pinned nor checked. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Release through `python tools/release.py --push` (it commits and tags `vX.Y.Z`), or tag the release commit: `git tag -a vX.Y.Z -m \"Release X.Y.Z\"` and push the tag."
+  },
+  {
+   "id": "changelog-docs",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Its docs show the changelog",
+   "what": "When the repo has mkdocs.yml, its nav lists a changelog page (docs/changelog.md including CHANGELOG.md).",
+   "why": "The docs site is where a reader of the package looks for what changed; the page includes the root file, so it is never a second copy to keep in sync. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "`copier update` from package_template adds docs/changelog.md (`--8<-- \"CHANGELOG.md\"`) and its nav entry \"Changelog\"."
+  },
+  {
+   "id": "pinned-sources",
+   "applies": [
+    "package"
+   ],
+   "severity": "warn",
+   "title": "Pins members by tag, not branch",
+   "what": "No [tool.uv.sources] entry for a robot-sdk member uses `branch =`.",
+   "why": "A `branch = \"main\"` source moves under the dependent on every lock: the declared range says one thing and the code another. Pin `tag = \"vX.Y.Z\"` (or `rev = \"<sha>\"` until a tag exists); uv.lock records the sha. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+   "fix": "Replace `branch = \"main\"` with `tag = \"vX.Y.Z\"` of a released version (see the member's CHANGELOG.md; it releases with `tools/release.py`) and declare a range in [project].dependencies, e.g. `robot-components>=0.2,<0.3`."
+  },
+  {
    "id": "agent-format",
    "applies": [
     "agent"
