@@ -191,7 +191,7 @@ class Built:
 
 
 def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[str, pathlib.Path] | None = None,
-          ids: list[str] | None = None) -> Built:
+          ids: list[str] | None = None, online: bool = False) -> Built:
     """`overrides` maps a package id to a different checkout (the lint's mutation tests point one at a temp copy).
     `ids` names the package folders to scan instead of robot_sdk's pins (versions.py's Latest release: the tagged trees,
     whose pyproject may carry an older PyPI name than the pin, e.g. robot_models v0.2.0 = robot-model-ladders)."""
@@ -332,7 +332,7 @@ def build(root: pathlib.Path = ROOT, sdk: pathlib.Path = SDK, overrides: dict[st
     # The conformance linter (2026-11-30, tools/sdk_graph/conformance.py): every member's repo against robot-sdk's
     # rules. Only for the live directory: a release graph is read from `git archive` trees, which have no remote.
     if live:
-        conformance.annotate(packages, agents, repo_of)
+        conformance.annotate(packages, agents, repo_of, online)  # online: version-tagged also asks origin
     graph = {
         "schema": SCHEMA,
         "generated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),

@@ -5,7 +5,8 @@
                    conformance linter over every member's repo (tools/sdk_graph/conformance.py: exit 1 on any `fail`
                    rule, warnings reported); then each package's landing page: [links] site declared + the README
                    links to it (reported, never exit 1)
-    --online       also fetch every declared link; exit 1 on any that doesn't answer 200 (a PyPI 404 = unpublished),
+    --online       also ask origin for each package's v<version> tag (version-tagged); fetch every declared link;
+                   exit 1 on any that doesn't answer 200 (a PyPI 404 = unpublished),
                    and fetch each landing page (200, real HTML, not a placeholder or GitHub; Access = private)
   readme           rewrite README.md's and skill/SKILL.md's generated tables from site/data/graph.json
   draft <package>  print a first robot-sdk.toml for a package from what the scanner finds (prune it by hand)
@@ -37,7 +38,7 @@ from .scan import PackageScan, TypeIndex
 
 
 def check(online: bool = False) -> int:
-    built = build()
+    built = build(online=online)
     bad = 0
     for package, result in built.lints.items():
         print(f"{result.status:10} {package}")

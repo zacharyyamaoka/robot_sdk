@@ -41,7 +41,8 @@ CHECKS = [
     {"id": "tests", "label": "Tests", "what": "the package's test workflow on main (GitHub Actions)"},
     {"id": "conform", "label": "Lint", "what": "the repo follows robot-sdk's conformance rules: declaration, ws.toml "
                                                "category, GitHub remote, tests and CI, license, declared imports, the "
-                                               "layer rule (python -m tools.sdk_graph check; the Linter page)"},
+                                               "layer rule, versioning (semver, changelog, tag) (python -m tools.sdk_graph check; "
+                                               "the Linter page)"},
     {"id": "lint", "label": "Declaration", "what": "robot-sdk.toml matches the code (python -m tools.sdk_graph check)"},
     {"id": "types", "label": "Types", "what": "declared type uses are found in the code"},
     {"id": "release", "label": "Release", "what": "the version robot-sdk pins is published on PyPI"},

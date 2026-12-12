@@ -7,6 +7,7 @@ No sibling checkouts needed: the toy repo is built in a temp folder, so this run
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -29,6 +30,47 @@ pypi = "https://pypi.org/project/toy-pkg/"
 """
 
 
+PYPROJECT = """[project]
+name = "{name}"
+version = "0.2.0"
+dependencies = ["robot-msgs>=0.37,<0.38"]
+
+[tool.uv.sources]
+robot-msgs = {{ git = "https://github.com/zacharyyamaoka/robot_msgs", tag = "v0.37.0" }}
+numpy = {{ git = "https://github.com/numpy/numpy", branch = "main" }}
+
+[tool.towncrier]
+directory = "changes"
+filename = "CHANGELOG.md"
+start_string = "<!-- towncrier release notes start -->\\n"
+"""
+
+CHANGELOG = """# Changelog
+
+Pending changes are fragments in changes/ (see changes/README.md).
+
+<!-- towncrier release notes start -->
+
+## 0.2.0 — 2026-12-12
+
+### Added
+
+- The toy.
+
+## 0.1.0 — 2026-11-01
+
+- First versioned release; earlier history is in git.
+"""
+
+MKDOCS = """site_name: toy
+markdown_extensions:
+  - pymdownx.snippets
+nav:
+  - Home: index.md
+  - Changelog: changelog.md
+"""
+
+
 def make_repo(tmp_path: pathlib.Path, name: str = "toy_pkg") -> pathlib.Path:
     repo = tmp_path / name
     (repo / "src" / name).mkdir(parents=True)
@@ -41,9 +83,19 @@ def make_repo(tmp_path: pathlib.Path, name: str = "toy_pkg") -> pathlib.Path:
     (repo / "LICENSE").write_text("MIT\n")
     (repo / "ws.toml").write_text('category = "core"\n')
     (repo / decl.FILE).write_text(DECLARATION)
+    # the versioning convention (versioning/1, 2026-12-12): static semver, towncrier changelog, docs page, a v-tag
+    (repo / "pyproject.toml").write_text(PYPROJECT.format(name=name.replace("_", "-")))
+    (repo / "CHANGELOG.md").write_text(CHANGELOG)
+    (repo / "changes").mkdir()
+    (repo / "changes" / "README.md").write_text("One fragment per change: changes/<slug>.<type>.md\n")
+    (repo / "mkdocs.yml").write_text(MKDOCS)
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
     subprocess.run(["git", "-C", str(repo), "remote", "add", "origin", f"git@github.com:zacharyyamaoka/{name}.git"],
                    check=True)  # fmt: skip
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-qm", "Release 0.2.0"], check=True)
+    subprocess.run([*git, "tag", "v0.2.0"], check=True)
     return repo
 
 
@@ -230,3 +282,109 @@ def test_pins_resolve_to_the_uv_source_folder_and_declared_duplicates_are_not_me
     pinned = sdk_packages(root, sdk)
     assert pinned == ["traj_compare"]
     assert declared_packages(root, pinned) == ["toy_dev"]
+
+
+# ------------------------------------------------------------------------------------------ versioning/1 (2026-12-12)
+
+
+def only(issues, rule, severity):
+    assert rules(issues) == [rule], issues
+    assert all(i["severity"] == severity for i in issues)
+    return issues[0]["message"]
+
+
+def edit(path, old, new):
+    text = path.read_text()
+    assert old in text
+    path.write_text(text.replace(old, new))
+
+
+def test_a_non_semver_version_goes_red(repo):
+    edit(repo / "pyproject.toml", 'version = "0.2.0"', 'version = "0.2"')
+    assert "'0.2'" in only(lint(repo), "version-semver", "fail")
+
+
+def test_a_dynamic_version_goes_red(repo):
+    edit(repo / "pyproject.toml", 'version = "0.2.0"', 'dynamic = ["version"]')
+    assert "dynamic" in only(lint(repo), "version-semver", "fail")
+
+
+def test_no_changelog_goes_red(repo):
+    (repo / "CHANGELOG.md").unlink()
+    assert "CHANGELOG.md" in only(lint(repo), "changelog", "fail")
+
+
+def test_changelog_without_marker_or_towncrier_or_changes_goes_red(repo):
+    edit(repo / "CHANGELOG.md", "<!-- towncrier release notes start -->\n", "")
+    assert "start marker" in only(lint(repo), "changelog", "fail")
+    edit(repo / "CHANGELOG.md", "## 0.2.0", "<!-- towncrier release notes start -->\n\n## 0.2.0")
+    edit(repo / "pyproject.toml", 'directory = "changes"', 'directory = "newsfragments"')
+    assert "[tool.towncrier]" in only(lint(repo), "changelog", "fail")
+    edit(repo / "pyproject.toml", 'directory = "newsfragments"', 'directory = "changes"')
+    (repo / "changes" / "README.md").unlink()
+    (repo / "changes").rmdir()
+    assert "changes/ folder" in only(lint(repo), "changelog", "fail")
+
+
+def test_a_changelog_behind_the_version_goes_red(repo):
+    edit(repo / "pyproject.toml", 'version = "0.2.0"', 'version = "0.3.0"')
+    subprocess.run(["git", "-C", str(repo), "tag", "v0.3.0"], check=True)
+    message = only(lint(repo), "changelog-current", "fail")
+    assert "0.2.0" in message and "0.3.0" in message
+
+
+def test_an_untagged_version_warns(repo):
+    subprocess.run(["git", "-C", str(repo), "tag", "-d", "v0.2.0"], check=True, capture_output=True)
+    assert "v0.2.0" in only(lint(repo), "version-tagged", "warn")
+
+
+def test_mkdocs_without_a_changelog_page_warns_and_no_mkdocs_is_fine(repo):
+    edit(repo / "mkdocs.yml", "  - Changelog: changelog.md\n", "")
+    only(lint(repo), "changelog-docs", "warn")
+    (repo / "mkdocs.yml").unlink()
+    assert lint(repo) == []
+
+
+def test_a_member_source_on_a_branch_warns(repo):
+    edit(repo / "pyproject.toml", 'tag = "v0.37.0"', 'branch = "main"')
+    assert "robot-msgs" in only(lint(repo), "pinned-sources", "warn")
+
+
+def test_the_six_versioning_rules_are_in_the_graphs_lint_rules():
+    ids = {r["id"] for r in conformance.rule_rows()}
+    assert {"version-semver", "changelog", "changelog-current", "version-tagged", "changelog-docs",
+            "pinned-sources"} <= ids  # fmt: skip
+
+
+# A package rendered from package_template (versioning/1 landed there 2026-12-12, 4055cfb) passes all six versioning
+# rules: single-language (pyproject at the root) and lanes (version + [tool.towncrier] in python/pyproject.toml,
+# CHANGELOG.md and changes/ at the root). Skipped where copier or a package_template checkout is missing (CI).
+VERSIONING_RULES = {"version-semver", "changelog", "changelog-current", "version-tagged", "changelog-docs",
+                    "pinned-sources"}  # fmt: skip
+TEMPLATE = next((p for p in (SDK.parent / "package_template", pathlib.Path.home() / "package_template")
+                 if (p / "copier.yml").is_file()), None)  # fmt: skip
+
+
+# WHY uvx first: the template's multiselect `languages` answer needs a current copier (pipx's 9.6.0 rejects it).
+COPIER = ["uvx", "copier"] if shutil.which("uvx") else ["copier"] if shutil.which("copier") else None
+
+
+@pytest.mark.skipif(TEMPLATE is None or COPIER is None, reason="needs copier + a package_template checkout")
+@pytest.mark.parametrize("languages", ['["python"]', '["python","js"]'])
+def test_a_package_rendered_from_package_template_passes_the_versioning_rules(tmp_path, languages):
+    target = tmp_path / "toy_pkg"
+    # --skip-tasks: the template's tasks write the vault and GitHub's About link; none of them shape versioning.
+    subprocess.run([*COPIER, "copy", "--trust", "--defaults", "--skip-tasks", "--vcs-ref=HEAD", "-d", "name=toy-pkg",
+                    "-d", "one_line=toy in → toy out", "-d", f"languages={languages}", str(TEMPLATE), str(target)],
+                   check=True, capture_output=True)  # fmt: skip
+    lanes = "js" in languages
+    assert (target / "python" / "pyproject.toml").is_file() == lanes and (target / "CHANGELOG.md").is_file()
+    assert (target / ".github" / "workflows" / "changes.yml").is_file()
+    git = ["git", "-C", str(target), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", "init", "-q", "-b", "main", str(target)], check=True)
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-qm", "Release 0.1.0"], check=True)
+    subprocess.run([*git, "tag", "-a", "v0.1.0", "-m", "Release 0.1.0"], check=True)  # what tools/release.py does
+    issues = lint(target)
+    assert [i for i in issues if i["rule"] in VERSIONING_RULES] == []
+    assert conformance.versioning_issues(target, ROWS) == []

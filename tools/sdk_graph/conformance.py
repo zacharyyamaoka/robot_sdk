@@ -117,6 +117,53 @@ RULES = [
          "versions that work together. A core package missing from the pins is not installed by `pip install "
          "robot-sdk`; a pinned dev package is pinned before it is stable.",
          "Pin it in robot_sdk's pyproject.toml ([project].dependencies + [tool.uv.sources]), or change its category."),
+    Rule("version-semver", ("package",), "fail", "Has one static version",
+         "pyproject.toml has a static `[project].version` of the form MAJOR.MINOR.PATCH (never `dynamic`).",
+         "The versioning convention (versioning/1, 2026-12-12): pyproject's version is the one truth that dependents "
+         "pin, the CHANGELOG's newest section names and the `v<version>` tag marks. Zach, 2026-12-12: \"we want this to "
+         "be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+         "Set `version = \"X.Y.Z\"` under [project] (drop `dynamic = [\"version\"]`); `copier update` from "
+         "package_template brings the rest of the convention (`tools/release.py`, `changes/`, CHANGELOG.md)."),
+    Rule("changelog", ("package",), "fail", "Keeps a changelog",
+         "CHANGELOG.md at the repo root with the towncrier start marker, pyproject.toml's [tool.towncrier] directory "
+         "= \"changes\", and a changes/ folder for pending fragments.",
+         "Each change lands with a `changes/<slug>.<type>.md` fragment, and `tools/release.py` turns them into the "
+         "next CHANGELOG section and the version bump (SemVer + Keep a Changelog, towncrier as pip and pytest use it), "
+         "so a dependent can read what moved before it bumps a pin. Zach, 2026-12-12: \"we want this to be in all our "
+         "robot-sdk packages, so update the robot sdk package to lint for this.\"",
+         "`copier update` from package_template (adds CHANGELOG.md, changes/README.md, [tool.towncrier] and "
+         "`tools/release.py`); an existing hand-written changelog keeps its sections below the start marker."),
+    Rule("changelog-current", ("package",), "fail", "Its changelog names its version",
+         "CHANGELOG.md's newest `## X.Y.Z` section is pyproject.toml's version.",
+         "A version with no changelog section was bumped by hand, around `tools/release.py`: the changelog then lies "
+         "about what that version contains. Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so "
+         "update the robot sdk package to lint for this.\"",
+         "Release through `python tools/release.py` (it sets the version and writes the section from `changes/` "
+         "together); a repo adopting the convention seeds `## <version> — <date>` / `- First versioned release; "
+         "earlier history is in git.`"),
+    Rule("version-tagged", ("package",), "warn", "Its version is tagged",
+         "A git tag `v<version>` exists for pyproject.toml's version (local tags; `check --online` also asks origin).",
+         "Dependents pin our packages by tag ([tool.uv.sources] `tag = \"vX.Y.Z\"`), and `tools/release.py`'s API "
+         "check diffs against `v<current>`: an untagged version can be neither pinned nor checked. Zach, 2026-12-12: "
+         "\"we want this to be in all our robot-sdk packages, so update the robot sdk package to lint for this.\"",
+         "Release through `python tools/release.py --push` (it commits and tags `vX.Y.Z`), or tag the release commit: "
+         "`git tag -a vX.Y.Z -m \"Release X.Y.Z\"` and push the tag."),
+    Rule("changelog-docs", ("package",), "warn", "Its docs show the changelog",
+         "When the repo has mkdocs.yml, its nav lists a changelog page (docs/changelog.md including CHANGELOG.md).",
+         "The docs site is where a reader of the package looks for what changed; the page includes the root file, so "
+         "it is never a second copy to keep in sync. Zach, 2026-12-12: \"we want this to be in all our robot-sdk "
+         "packages, so update the robot sdk package to lint for this.\"",
+         "`copier update` from package_template adds docs/changelog.md (`--8<-- \"CHANGELOG.md\"`) and its nav "
+         "entry \"Changelog\"."),
+    Rule("pinned-sources", ("package",), "warn", "Pins members by tag, not branch",
+         "No [tool.uv.sources] entry for a robot-sdk member uses `branch =`.",
+         "A `branch = \"main\"` source moves under the dependent on every lock: the declared range says one thing and "
+         "the code another. Pin `tag = \"vX.Y.Z\"` (or `rev = \"<sha>\"` until a tag exists); uv.lock records the sha. "
+         "Zach, 2026-12-12: \"we want this to be in all our robot-sdk packages, so update the robot sdk package to "
+         "lint for this.\"",
+         "Replace `branch = \"main\"` with `tag = \"vX.Y.Z\"` of a released version (see the member's CHANGELOG.md; "
+         "it releases with `tools/release.py`) and declare a range in [project].dependencies, e.g. "
+         "`robot-components>=0.2,<0.3`."),
     Rule("agent-format", ("agent",), "warn", "Has the black-box agent files",
          "README.md, OBJECTIVES.md, AGENTS.md, PROGRESS.md and status.json at the repo root.",
          "Every agent keeps the standard format (README's agents section; /home/bam/blackbox_agent): the outside "
@@ -126,6 +173,9 @@ RULES = [
 BY_ID = {rule.id: rule for rule in RULES}
 AGENT_FILES = ("README.md", "OBJECTIVES.md", "AGENTS.md", "PROGRESS.md", "status.json")
 LICENSES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+CHANGELOG_START = "<!-- towncrier release notes start -->"
+CHANGELOG_HEADING = re.compile(r"^##\s+\[?v?(\d+\.\d+\.\d+)\]?(?:\s|$)", re.MULTILINE)
 
 
 def rule_rows() -> list[dict]:
@@ -158,6 +208,33 @@ def origin(repo: pathlib.Path) -> str | None:
         return None
     match = re.match(r"(?:git@github\.com:|https://github\.com/|ssh://git@github\.com/)([^/]+/[^/]+?)(?:\.git)?/?$", url)
     return f"https://github.com/{match.group(1)}" if match else url
+
+
+def has_tag(repo: pathlib.Path, tag: str, online: bool = False) -> bool:
+    """A local tag, or with `online` one on origin (`git ls-remote`). WHY local by default: `check` runs offline and
+    hourly; a shallow CI clone without tags only warns, and `check --online` asks the remote."""
+    done = subprocess.run(["git", "-C", str(repo), "tag", "-l", tag], capture_output=True, text=True, check=False)
+    if done.returncode == 0 and done.stdout.strip():
+        return True
+    if not online:
+        return False
+    try:
+        done = subprocess.run(["git", "-C", str(repo), "ls-remote", "--tags", "origin", f"refs/tags/{tag}"],
+                              capture_output=True, text=True, check=False, timeout=30)  # fmt: skip
+    except subprocess.TimeoutExpired:
+        return False
+    return done.returncode == 0 and bool(done.stdout.strip())
+
+
+def mkdocs_has_changelog(path: pathlib.Path) -> bool:
+    """mkdocs.yml's nav names a changelog page (stdlib only, so a line match: a nav entry `changelog.md` or a
+    `Changelog:` title; mkdocs.yml's `!!python/name` tags make a YAML parse unsafe anyway)."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+    nav = text.split("\nnav:", 1)
+    return len(nav) == 2 and bool(re.search(r"changelog(\.md)?\b", nav[1], re.IGNORECASE))
 
 
 def import_dir(repo: pathlib.Path, name: str) -> pathlib.Path | None:
@@ -255,7 +332,55 @@ def common(repo: pathlib.Path, row: dict) -> list[dict]:
     return out
 
 
-def package_issues(repo: pathlib.Path, row: dict, rows: dict[str, dict]) -> list[dict]:
+def versioning_issues(repo: pathlib.Path, rows: dict[str, dict], online: bool = False) -> list[dict]:
+    """The versioning convention (versioning/1, Zach 2026-12-12): one static semver, a towncrier changelog that names
+    it, a `v<version>` tag, the changelog in the docs, and members pinned by tag rather than branch."""
+    out = []
+    # WHY both pyprojects (package_template versioning/1): a multi-language ("lanes") package keeps its version and
+    # [tool.towncrier] in python/pyproject.toml while CHANGELOG.md and changes/ stay at the repo root.
+    metas = [m for m in (toml(repo / "pyproject.toml"), toml(repo / "python" / "pyproject.toml")) if m]
+    project = next((m["project"] for m in metas if m.get("project")), {})
+    version = project.get("version")
+    if "version" in (project.get("dynamic") or []):
+        out.append(issue("version-semver", "pyproject.toml's version is dynamic; set a static [project].version"))
+        version = None
+    elif not isinstance(version, str) or not SEMVER.match(version):
+        out.append(issue("version-semver", f"pyproject.toml's [project].version is {version!r}, not MAJOR.MINOR.PATCH"))
+        version = None
+    changelog = repo / "CHANGELOG.md"
+    text = changelog.read_text(encoding="utf-8", errors="replace") if changelog.is_file() else None
+    towncrier = next((m["tool"]["towncrier"] for m in metas if (m.get("tool") or {}).get("towncrier")), {})
+    missing = [what for what, ok in (
+        ("CHANGELOG.md", text is not None),
+        (f"its start marker {CHANGELOG_START}", text is None or CHANGELOG_START in text),
+        ('[tool.towncrier] directory = "changes"', towncrier.get("directory") == "changes"),
+        ("a changes/ folder", (repo / "changes").is_dir()),
+    ) if not ok]  # fmt: skip
+    if missing:
+        out.append(issue("changelog", "missing " + ", ".join(missing)))
+    if text is not None and version:
+        newest = CHANGELOG_HEADING.search(text)
+        if newest is None:
+            out.append(issue("changelog-current", f"CHANGELOG.md has no `## X.Y.Z` section; pyproject says {version}"))
+        elif newest.group(1) != version:
+            out.append(issue("changelog-current", f"CHANGELOG.md's newest section is {newest.group(1)}, but pyproject "
+                                                  f"says {version}"))  # fmt: skip
+    if version and not has_tag(repo, f"v{version}", online):
+        where = "" if online else " (local tags; check --online asks origin)"
+        out.append(issue("version-tagged", f"no git tag v{version}{where}"))
+    if (repo / "mkdocs.yml").is_file() and not mkdocs_has_changelog(repo / "mkdocs.yml"):
+        out.append(issue("changelog-docs", "mkdocs.yml's nav has no changelog page"))
+    members = {re.sub(r"[-_.]+", "_", name.lower()) for r in rows.values() for name in (r["id"], r.get("pypi") or "")}
+    sources = [(name, source) for m in metas for name, source in
+               (((m.get("tool") or {}).get("uv") or {}).get("sources") or {}).items()]  # fmt: skip
+    for name, source in sorted(sources, key=lambda pair: pair[0]):
+        entries = source if isinstance(source, list) else [source]
+        if re.sub(r"[-_.]+", "_", name.lower()) in members and any(isinstance(e, dict) and "branch" in e for e in entries):
+            out.append(issue("pinned-sources", f"[tool.uv.sources] {name} follows a branch; pin tag = \"vX.Y.Z\""))
+    return out
+
+
+def package_issues(repo: pathlib.Path, row: dict, rows: dict[str, dict], online: bool = False) -> list[dict]:
     out = common(repo, row)
     name = row["id"].replace("-", "_")
     folder = import_dir(repo, name)
@@ -284,6 +409,7 @@ def package_issues(repo: pathlib.Path, row: dict, rows: dict[str, dict]) -> list
         out.append(issue("pinned-core", "ws.toml says core, but robot-sdk does not pin it"))
     elif pinned and not core:
         out.append(issue("pinned-core", f"robot-sdk pins it, but its category is {row.get('category')}"))
+    out += versioning_issues(repo, rows, online)
     return out
 
 
@@ -306,11 +432,11 @@ def agent_issues(repo: pathlib.Path, row: dict) -> list[dict]:
     return out
 
 
-def annotate(packages: list[dict], agents: list[dict], repo_of) -> None:
+def annotate(packages: list[dict], agents: list[dict], repo_of, online: bool = False) -> None:
     """Add `conformance` = {state, issues} to every package and agent row of a live graph."""
     rows = {p["id"]: p for p in packages}
     for row in packages:
-        issues = package_issues(repo_of(row["id"]), row, rows)
+        issues = package_issues(repo_of(row["id"]), row, rows, online)
         row["conformance"] = {"state": state_of(issues), "issues": issues}
     for row in agents:
         issues = agent_issues(repo_of(row["id"]), row)
