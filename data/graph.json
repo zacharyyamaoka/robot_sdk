@@ -1,10 +1,10 @@
 {
  "schema": "robot-sdk-graph/1",
- "generated": "2026-12-12T03:20:24+00:00",
+ "generated": "2026-12-12T05:58:32+00:00",
  "sources": {
   "robot_sdk": "619a44b",
-  "robot_msgs": "eea6c9c",
-  "robot_models": "964c735",
+  "robot_msgs": "8e31588",
+  "robot_models": "e1a0cae",
   "robot_controllers": "bff6c6f",
   "robot_reach": "9f64081",
   "robot_collision": "d6e6f13",
@@ -13,15 +13,15 @@
   "robot_autonomy": "3a9b863",
   "robot_metrics": "8a4acd9",
   "robot_activity": "48cc17b",
-  "robot_skills": "68f70d6",
+  "robot_skills": "855a873",
   "pidtuna": "d359e8f",
   "traj_compare": "b68cda1",
   "robot_msg_viz": "4964cd2",
-  "robot_dashboards": "556d15f",
-  "sim2real": "1fb1998",
+  "robot_dashboards": "9f283ae",
+  "sim2real": "7fd408f",
   "robot_diagnostics": "a8d2149",
-  "like_keras": "c7e0b2c",
-  "robot_components": "ded62a2",
+  "like_keras": "356ccf6",
+  "robot_components": "d84e75d",
   "data_recorder": "1c2cee6",
   "gripper-collision-tuner": "aa2a233",
   "robot_sdk_agent": "1d59dea",
@@ -50,7 +50,7 @@
     "pypi": "https://pypi.org/project/robot-msgs/",
     "site": "https://robotmsgs.com"
    },
-   "version": "0.37.0",
+   "version": "0.39.1",
    "deps": {
     "required": [],
     "extras": {
@@ -70,7 +70,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_msgs",
-     "evidence": "209 modules"
+     "evidence": "207 modules"
     },
     {
      "id": "cpp",
@@ -527,7 +527,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_skills",
-     "evidence": "291 modules"
+     "evidence": "292 modules"
     }
    ],
    "category": "core",
@@ -753,7 +753,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_dashboards",
-     "evidence": "69 modules"
+     "evidence": "68 modules"
     }
    ],
    "category": "core",
@@ -987,7 +987,7 @@
      "id": "python",
      "status": "full",
      "where": "src/robot_components",
-     "evidence": "16 modules"
+     "evidence": "17 modules"
     }
    ],
    "category": "core",
@@ -13036,7 +13036,7 @@
    "type": "robot_msgs.behavior.BTState",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:2808",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:2918",
    "public": false,
    "declared": false,
    "verified": true
@@ -13996,7 +13996,7 @@
    "type": "robot_msgs.control.JointTable",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1635",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1692",
    "public": false,
    "declared": false,
    "verified": true
@@ -14086,7 +14086,7 @@
    "type": "robot_msgs.control.Servo",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1635",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1692",
    "public": false,
    "declared": false,
    "verified": true
@@ -14966,7 +14966,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "sim2real.hardware.pendulum_acceptance",
-   "where": "src/sim2real/hardware/pendulum_acceptance.py:1418",
+   "where": "src/sim2real/hardware/pendulum_acceptance.py:1475",
    "public": false,
    "declared": false,
    "verified": true
@@ -15423,6 +15423,16 @@
   },
   {
    "package": "robot_components",
+   "type": "robot_msgs.control.SwitchState",
+   "kind": "produces",
+   "symbol": "robot_components.ready.ReadySignal.forward",
+   "where": "src/robot_components/ready.py:59",
+   "public": true,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
    "type": "robot_msgs.interaction.CommandRequest",
    "kind": "imports",
    "symbol": "robot_components.ladder",
@@ -15546,7 +15556,7 @@
    "type": "robot_msgs.std.DiagnosticRecord",
    "kind": "produces",
    "symbol": "robot_components.robot.RobotComponent.diagnose_now",
-   "where": "src/robot_components/robot.py:255",
+   "where": "src/robot_components/robot.py:259",
    "public": true,
    "declared": false,
    "verified": true
@@ -15585,6 +15595,16 @@
    "package": "robot_components",
    "type": "robot_msgs.std.Header",
    "kind": "imports",
+   "symbol": "robot_components.ready",
+   "where": "src/robot_components/ready.py:32",
+   "public": false,
+   "declared": false,
+   "verified": true
+  },
+  {
+   "package": "robot_components",
+   "type": "robot_msgs.std.Header",
+   "kind": "imports",
    "symbol": "robot_components.reporting",
    "where": "src/robot_components/reporting.py:25",
    "public": false,
@@ -15596,7 +15616,7 @@
    "type": "robot_msgs.std.Header",
    "kind": "imports",
    "symbol": "robot_components.robot",
-   "where": "src/robot_components/robot.py:259",
+   "where": "src/robot_components/robot.py:263",
    "public": false,
    "declared": false,
    "verified": true
@@ -15616,7 +15636,7 @@
    "type": "robot_msgs.std.Metrics",
    "kind": "imports",
    "symbol": "robot_components.reporting",
-   "where": "src/robot_components/reporting.py:71",
+   "where": "src/robot_components/reporting.py:84",
    "public": false,
    "declared": false,
    "verified": true
@@ -17670,7 +17690,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:63",
+   "where": "src/robot_components/__init__.py:64",
    "verified": true
   },
   {
@@ -17694,7 +17714,7 @@
    "kind": "component",
    "implements": null,
    "note": null,
-   "where": "src/robot_components/__init__.py:64",
+   "where": "src/robot_components/__init__.py:65",
    "verified": true
   }
  ],

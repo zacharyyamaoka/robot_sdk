@@ -1,7 +1,7 @@
 {
  "schema": "robot-sdk-health/1",
- "generated": "2026-12-12T03:21:03+00:00",
- "graph_generated": "2026-12-12T03:20:24+00:00",
+ "generated": "2026-12-12T05:59:27+00:00",
+ "graph_generated": "2026-12-12T05:58:32+00:00",
  "checks": [
   {
    "id": "tests",
@@ -45,15 +45,15 @@
    "kind": "package",
    "category": "core",
    "pinned": true,
-   "state": "pass",
+   "state": "fail",
    "checks": {
     "tests": {
-     "state": "pass",
-     "detail": "test.yml passed on main eea6c9c",
-     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48922876682",
+     "state": "fail",
+     "detail": "test.yml failed on main 8e31588",
+     "url": "https://github.com/zacharyyamaoka/robot_msgs/actions/runs/48926897248",
      "workflow": "test.yml",
-     "sha": "eea6c9c",
-     "at": "2026-12-12T03:03:40Z"
+     "sha": "8e31588",
+     "at": "2026-12-12T03:45:26Z"
     },
     "conform": {
      "state": "pass",
@@ -105,11 +105,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main 964c735",
-     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48923442653",
+     "detail": "test.yml passed on main e1a0cae",
+     "url": "https://github.com/zacharyyamaoka/robot_models/actions/runs/48926686214",
      "workflow": "test.yml",
-     "sha": "964c735",
-     "at": "2026-12-12T03:09:31Z"
+     "sha": "e1a0cae",
+     "at": "2026-12-12T03:43:13Z"
     },
     "conform": {
      "state": "pass",
@@ -952,12 +952,12 @@
    "state": "fail",
    "checks": {
     "tests": {
-     "state": "fail",
-     "detail": "test.yml failed on main 1fb1998",
-     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48924184914",
+     "state": "pass",
+     "detail": "test.yml passed on main 7fd408f",
+     "url": "https://github.com/zacharyyamaoka/sim2real/actions/runs/48938398461",
      "workflow": "test.yml",
-     "sha": "1fb1998",
-     "at": "2026-12-12T03:17:01Z"
+     "sha": "7fd408f",
+     "at": "2026-12-12T05:50:58Z"
     },
     "conform": {
      "state": "warn",
@@ -1073,11 +1073,11 @@
    "checks": {
     "tests": {
      "state": "fail",
-     "detail": "test.yml failed on main c7e0b2c",
-     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48923320274",
+     "detail": "test.yml failed on main 356ccf6",
+     "url": "https://github.com/zacharyyamaoka/like_keras/actions/runs/48932509357",
      "workflow": "test.yml",
-     "sha": "c7e0b2c",
-     "at": "2026-12-12T03:08:13Z"
+     "sha": "356ccf6",
+     "at": "2026-12-12T04:45:47Z"
     },
     "conform": {
      "state": "warn",
@@ -1130,11 +1130,11 @@
    "checks": {
     "tests": {
      "state": "pass",
-     "detail": "test.yml passed on main ded62a2",
-     "url": "https://github.com/zacharyyamaoka/robot_components/actions/runs/48924387852",
+     "detail": "test.yml passed on main d84e75d",
+     "url": "https://github.com/zacharyyamaoka/robot_components/actions/runs/48929747321",
      "workflow": "test.yml",
-     "sha": "ded62a2",
-     "at": "2026-12-12T03:19:07Z"
+     "sha": "d84e75d",
+     "at": "2026-12-12T04:15:57Z"
     },
     "conform": {
      "state": "fail",
@@ -1149,15 +1149,16 @@
      "detail": "robot-sdk.toml disagrees with the code: robot-sdk.toml:43: declares robot_components.camera.camera_finding consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
      "failures": [
       "robot-sdk.toml:43: declares robot_components.camera.camera_finding consumes robot_msgs.sensor.Image, but the code doesn't (no public signature of that name names the type)",
-      "src/robot_components/robot.py:255: public API robot_components.robot.RobotComponent.diagnose_now produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare"
+      "src/robot_components/ready.py:59: public API robot_components.ready.ReadySignal.forward produces robot_msgs.control.SwitchState, which robot-sdk.toml doesn't declare",
+      "src/robot_components/robot.py:259: public API robot_components.robot.RobotComponent.diagnose_now produces robot_msgs.std.DiagnosticRecord, which robot-sdk.toml doesn't declare"
      ],
      "url": "https://github.com/zacharyyamaoka/robot_components/blob/main/robot-sdk.toml"
     },
     "types": {
      "state": "fail",
-     "detail": "23 declared + verified · 18 found, not declared · 1 missing: robot_components.camera.camera_finding (consumes robot_msgs.sensor.Image) not found",
+     "detail": "23 declared + verified · 20 found, not declared · 1 missing: robot_components.camera.camera_finding (consumes robot_msgs.sensor.Image) not found",
      "verified": 23,
-     "found": 18,
+     "found": 20,
      "missing": 1,
      "where": "robot-sdk.toml:43"
     },
@@ -1794,9 +1795,9 @@
   }
  ],
  "summary": {
-  "pass": 2,
+  "pass": 1,
   "warn": 8,
-  "fail": 21,
+  "fail": 22,
   "unknown": 0
  }
 }
